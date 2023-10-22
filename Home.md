@@ -2,7 +2,7 @@
 
 Visual Pinball is ... TODO
 
-## How does it work?
+## How Does It Work?
 
 TODO
 
