@@ -1,5 +1,3 @@
-# How It Works
-
 Visual Pinball was built over 20 years ago using Microsoft technologies such as OLE Compound Documents, DirectX, VBScript, COM, and ATL -- many of which have no cross platform equivalents or support. A common misconception is that VPX Standalone runs under Wine. In fact, it only uses *just enough* of Wine's source code for things like the VBScript engine. More on this below.
 
 To make a successful port, we had to tackle a number of tasks:
