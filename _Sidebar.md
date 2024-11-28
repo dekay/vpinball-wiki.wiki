@@ -11,4 +11,4 @@ Getting Started
 * [Desktop UI Overview]()
 * [The VPX .ini file]()
 * [Adding Tables]()
-* [Additional Resources]()
+* [Additional Resources](Additional-resources.md)
