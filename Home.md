@@ -1,6 +1,8 @@
 # Welcome to the Visual Pinball Wiki!
 
-Visual Pinball is an open-source, cross-platform pinball simulator. The Windows version also provides table editor support. This project was started by Randy Davis who open sourced the code in 2010. The Visual Pinball Team has continued its development with a steady stream of new features.
+Visual Pinball is an open-source, cross-platform pinball simulator. The Windows version also provides table editor support.
+
+This project was started by Randy Davis who open sourced the code in 2010. The Visual Pinball Team has continued its development with a steady stream of new features.
 
 ## Features
 
