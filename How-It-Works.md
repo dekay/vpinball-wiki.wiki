@@ -21,7 +21,7 @@ To make a successful port, we had to tackle a number of tasks:
 >
 > **Solution**
 > - Leverage the VBScript engine from [Wine](https://github.com/wine-mirror/wine/tree/master/dlls/vbscript).
-> - Fix bugs in Wine's VBScript engine. The progress on these bugs are tracked [on this page](Fixing-Non-Working-Tables).
+> - Fix bugs in Wine's VBScript engine. The progress on these bugs are tracked [on this page](Fixing-Broken-Tables).
 
 > - Add support for `Scripting.FileSystemObject` and `Scripting.Dictionary` leveraging Wine's `scrrun` code.
 > - Add support for `E_NOTIMPL` commands to Wine's VBScript engine:
