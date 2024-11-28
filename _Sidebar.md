@@ -29,7 +29,7 @@ VPX Software Dev
 ---
 * Windows(Help-Wanted)
 * VPX Standalone
-  * [How It Works](Help-Wanted)
+  * [How It Works](How-It-Works)
 
 VPX Table Dev
 ---
