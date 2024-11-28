@@ -1,20 +1,29 @@
 ## Visual Pinball Wiki
 Getting Started
 ---
-* [Background]()
-* [Key Concepts]()
-* [Installation on Windows]()
-* [Installation on Other OS’s]()
-  * [Linux]()
-  * [iOS]()
-  * [Android]()
-* [Desktop UI Overview]()
-* [The VPX .ini file]()
-* [Adding Tables]()
+* [Background](Help-Wanted)
+* [Key Concepts](Help-Wanted)
+* [Installation on Windows](Help-Wanted)
+* [Installation on Other OS’s](Help-Wanted)
+  * [Linux](Help-Wanted)
+  * [iOS](Help-Wanted)
+  * [Android](Help-Wanted)
+* [Desktop UI Overview](Help-Wanted)
+* [The VPX .ini file](Help-Wanted)
+* [Adding Tables](Help-Wanted)
 * [Additional Resources](Additional-resources)
-* [FAQ]()
+* [FAQ](Help-Wanted)
 
-Desktop / Mobile Features and Add-Ons
+Features & Add-Ons
 ---
-* [POV - Point of View Adjustment]()
-* [Etc]()
+* [POV - Point of View Adjustment](Help-Wanted)
+* [Etc](Help-Wanted)
+
+Cabinet Addons
+---
+* [Controllers](Help-Wanted)
+* [Etc](Help-Wanted)
+
+VPX Table Dev
+---
+* [Etc](Help-Wanted)
