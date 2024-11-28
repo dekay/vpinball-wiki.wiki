@@ -12,3 +12,9 @@ Getting Started
 * [The VPX .ini file]()
 * [Adding Tables]()
 * [Additional Resources](Additional-resources)
+* [FAQ]()
+
+Desktop / Mobile Features and Add-Ons
+---
+* [POV - Point of View Adjustment]()
+* [Etc]()
