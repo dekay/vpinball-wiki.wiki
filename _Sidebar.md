@@ -25,6 +25,12 @@ Cabinet Addons
 * [Controllers](Help-Wanted)
 * [Etc](Help-Wanted)
 
+VPX Software Dev
+---
+* Windows(Help-Wanted)
+* VPX Standalone
+  * [How It Works](Help-Wanted)
+
 VPX Table Dev
 ---
 * [Etc](Help-Wanted)
