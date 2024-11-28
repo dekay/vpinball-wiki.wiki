@@ -30,6 +30,7 @@ VPX Software Dev
 * Windows(Help-Wanted)
 * VPX Standalone
   * [How It Works](How-It-Works)
+  * [Fixing Broken Tables](Fixing-Broken-Tables)
 
 VPX Table Dev
 ---
