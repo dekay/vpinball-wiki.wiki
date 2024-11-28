@@ -28,7 +28,7 @@ Cabinet Addons
 VPX Software Dev
 ---
 * [Windows](Help-Wanted)
-* VPX Standalone(Help-Wanted)
+* [VPX Standalone](Help-Wanted)
   * [How It Works](How-It-Works)
   * [Fixing Broken Tables](Fixing-Broken-Tables)
 
