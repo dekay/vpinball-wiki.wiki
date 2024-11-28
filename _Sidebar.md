@@ -6,12 +6,13 @@ Getting Started
 * [Installation on Windows](Help-Wanted)
 * [Installation on Other OS’s](Help-Wanted)
   * [Linux](Help-Wanted)
+  * [macOS](Help-Wanted)
   * [iOS](Help-Wanted)
   * [Android](Help-Wanted)
 * [Desktop UI Overview](Help-Wanted)
 * [The VPX .ini file](Help-Wanted)
 * [Adding Tables](Help-Wanted)
-* [Additional Resources](Additional-resources)
+* [Additional Resources](Additional-Resources)
 * [FAQ](Help-Wanted)
 
 Features & Add-Ons
