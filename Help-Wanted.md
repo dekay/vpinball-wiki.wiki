@@ -18,8 +18,8 @@ You've created a page. Good job! It should show up if you expand the "Pages" but
 This wiki uses a custom sidebar to organize the information rather than Github's default of showing the list in alphabetical order. To add your new page to the sidebar...
 - Click the pencil icon to the right of the "Visual Pinball Wiki" on the wiki sidebar.
 - Add your page to an appropriate spot within the sidebar using Markdown syntax. It will look something like `[My Page Title](My-Page-Title)` (remember how Github replaces spaces in file names with hyphens?). If you aren't sure what the file name is, you can hover your cursor over the file that shows up under the "Pages" button.
-- Flip back and forth between the "Write" and "Preview" buttons to get things looking write. You can also right-click on a page in the "Preview" view to make sure the page opens as it should
-- Finally, add an appropriate "Edit Message" and click "Save Page"
+- Flip back and forth between the "Write" and "Preview" buttons to get things looking right.
+- Finally, add an appropriate "Edit Message" and click "Save Page".
 
 # Tips
 - Don't use hyphenation in your file names. That tends to mess things up because Github seems to replace those hyphens with Unicode instead. A title like "Fix Broken Tables" is better than "Fix Non-Working Tables"
