@@ -7,7 +7,7 @@ If your table is non in that list of roms pressing `F3` (reset PinMAME) or resta
 
 _There currently is a vpinball standalone bug where the [DMD window disappears when pressing F3](https://github.com/vpinball/vpinball/issues/1334)._
 
-### How can I backup my tables
+### How can I backup my tables?
 
 Backing up your tables to an online storage like google cloud drive can be done using [rclone](https://rclone.org/). See their website for initial setup instructions.
 
