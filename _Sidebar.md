@@ -14,6 +14,7 @@ Getting Started
 * [Adding Tables](Help-Wanted)
 * [Additional Resources](Additional-Resources)
 * [FAQ](FAQ)
+* [Contribution Guidelines](Contribution-Guidelines)
 
 Features & Add-Ons
 ---
