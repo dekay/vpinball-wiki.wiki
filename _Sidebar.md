@@ -13,7 +13,7 @@ Getting Started
 * [The VPX .ini file](Help-Wanted)
 * [Adding Tables](Help-Wanted)
 * [Additional Resources](Additional-Resources)
-* [FAQ](Help-Wanted)
+* [FAQ](FAQ)
 
 Features & Add-Ons
 ---
