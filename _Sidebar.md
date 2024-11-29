@@ -17,7 +17,7 @@ Getting Started
 
 Features & Add-Ons
 ---
-* [POV - Point of View Adjustment](Help-Wanted)
+* [POV - Point of View Adjustment](POV)
 * [Etc](Help-Wanted)
 
 Cabinet Addons
