@@ -4,11 +4,42 @@ VPX Standalone makes use of Wine's VBScript engine to interpret the Visual Basic
 
 @jsm174's [VPX Standalone Script repository](https://github.com/jsm174/vpx-standalone-scripts) contains a large number of patches for tables broken by bugs in the VBScript interpreter...
 
-**TODO** Finish this up. Explain how these patches are used
+## Installing a script
 
-## Using Vpxtool to Fix Broken Tables
+Visual Pinball supports 'sidecar' scripts. If a `.vbs` file with the same name as the table is put next to the table then that will be used instead of the embedded script.
+Installing script from the script repository is a matter of finding the correct `.vbs` for your table and putting it next to the table.
 
-**TODO**
+## Extracting the script
+
+There are 2 ways to extract the script
+
+```
+VPinballX_GL -extractvbs <VPXPATH>
+```
+
+or using vpxtool (faster)
+
+```
+vpxtool extractvbs <VPXPATH>
+```
+
+## Using Vpxtool to auto-fix issues
+
+Vpxtool can patch some typical issues, but don't expect wonders.
+
+```
+vpxtool script patch <VPXPATH>
+```
+
+This will report applied fixes
+
+_Most commands are also available in the vpxtool frontend._
+
+## Using Vpxtool to generate patches
+
+Currently this is only available in the frontend
+
+![image](https://github.com/user-attachments/assets/3b252774-cb9e-434c-8b5d-38d7234bd6e4)
 
 ## VBScript Bug Tracker
 
