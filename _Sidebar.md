@@ -19,6 +19,7 @@ Getting Started
 Features & Add-Ons
 ---
 * [POV - Point of View Adjustment](Point-Of-View)
+* [PUP Packs](PUP-Packs)
 * [Etc](Help-Wanted)
 
 Cabinet Addons
