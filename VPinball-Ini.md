@@ -542,21 +542,20 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
   - 1 - Fullscreen: Gives you a top-down view on the playfield when playing on an actual virtual pinball cabinet. You can also use Fullscreen in a multi-window setup on your desktop.
   - 2 - Full Single Screen (FSS): Tries to show the whole machine including backglass if set up by the table designer. Otherwise it falls back to Desktop view.
 
-<a name="syncmode"></a>
-**SyncMode**: Syncs the frame rate with the refresh rate of your monitor. This is specified as an integer in the range of 0 - 3.
+<a name="syncmode"></a>**SyncMode**: Syncs the frame rate with the refresh rate of your monitor. This is specified as an integer in the range of 0 - 3.
 
   - 0 - None: No synchronization. VPX just runs as fast as possible. Unless you are playing on a very powerful system, this will lead to some input latency (due to lack of input syncing) and render latency (due to flooding the GPU frame queue)
   - 1 - Vertical Sync (VSync): Synchronize on video sync which avoids video tearing, but has higher input latency.
   - 2 - Adaptive VSync is the same as 'VSync', but when a frame is late (=missing the refresh rate), it is displayed immediately. This should reduce stutter but features the same input latency.
   - 3 - Frame Pacing (default): VPX will try to run the input & physics simulation continuously in real time instead of only once per frame. This lowers the input latency, especially if the computer is powerful enough to run at the monitor refresh rate. This also allows to have the input synchronized to PinMAME when enabling it, fixing some synchronization bugs seen in earlier version of VPinball.
 
-**MaxFramerate**: Sets the target rate that VPinball will generate video frames. This will influence input latency unless frame pacing is configured. The default is the playfield display refresh rate. Use `0` for an unbound frame rate (which also requires setting [SyncMode](#syncmode) to 0).
+<a name="maxframerate"></a>**MaxFramerate**: Sets the target rate that VPinball will generate video frames. This will influence input latency unless frame pacing is configured. The default is the playfield display refresh rate. Use `0` for an unbound frame rate (which also requires setting [SyncMode](#syncmode) to 0).
 
-The `SyncMode` setting still applies. Therefore, selecting a frame rate that is higher than the monitor refresh rate requires the use of 'None' for `SyncMode`. Note that VPinball will apply a minimum frame rate of 24fps to keep the game playable and prevent the physics from breaking.
+Whatever the value set here, the `SyncMode` setting still applies. Therefore, selecting a frame rate that is higher than the monitor refresh rate requires the use of 'None' for `SyncMode`. Note that VPinball will apply a minimum frame rate of 24fps to keep the game playable and prevent the physics from breaking.
 
-**MaxPrerenderedFrames**: 
+<a name="maxprerenderedframes"></a>**MaxPrerenderedFrames**: Pre-rendering frames is a technique used to help reduce lag in games. Leave this value at the default of `0` if you have enabled "Low Latency" or "Anti Lag" settings in your graphics driver. Otherwise experiment with a value of `1` or `2` for a chance of lag reduction at the cost of a small framerate reduction.
 
-**FXAA**: Specify the type and quality of the anti-aliasing (AA) algorithms used to smooth jagged visual edges. Pick from one of these seven values.
+<a name="fxaa"></a>**FXAA**: Specify the type and quality of the anti-aliasing (AA) algorithms used to smooth jagged visual edges. Pick from one of these seven values.
 
   - 0 - Disabled. This turns off anti-aliasing and is the default. This is the least demanding on your system but delivers the lowest image quality.
   - 1 - Fast FXAA ([Fast approximate anti-aliasing](https://en.wikipedia.org/wiki/Fast_approximate_anti-aliasing) works by selectively reducing the contrast of the image to smooth out visually obvious jaggies and isolated pixels. It's advantage is that it does not require large amounts of computing power.
@@ -580,7 +579,7 @@ Experiment to find a setting that works well for your setup. The higher the anti
 
 **ScaleFXDMD**: 
 
-**DisableAO**, **DynamicAO**:: AO stands for "Ambient Occlusions", which adds shadows around the edges of objects. These two settings are combined as a pair in the Windows configuration GUI and work as follows:
+<a name="disableao"></a>**DisableAO**, **DynamicAO**:: AO stands for "Ambient Occlusions", which adds shadows around the edges of objects. These two settings are combined as a pair in the Windows configuration GUI and work as follows:
 
   - `DisableAO = 1`, `DynamicAO = 0`: This combination disables AO altogether. See below.
   - `DisableAO = 0`, `DynamicAO = 0`: This combination enables "Static AO", limiting its quality for better performance.
@@ -589,31 +588,31 @@ Experiment to find a setting that works well for your setup. The higher the anti
 
 Ambient occlusions are not rendered at a very high resolution in VPinball and many newer tables will bake in the shadows AO would generate anyway. Disabling AO with `DisableAO = 1`, `DynamicAO = 0` is a common optimization that improves performance with little impact on visual quality.
 
-**SSRefl**: 
+<a name="ssrefl"></a>**SSRefl**: 
 ; Screen Space Reflections
-  - 0 - Disable screen space reflections
+  - 0 - Disable screen space reflections (default)
   - 1 - Enable screen space reflections
 
-**PFReflection**: 
+<a name="pfreflection"></a>**PFReflection**: Adjusts the quality of playfield reflections vs performance. The "Dynamic" setting is recommended and will give the best visual results but may harm performance. "Static Only" has no performance cost except for VR rendering. Other options feature different trade-offs between quality and performance. This setting is an integer value with six possible values:
 
-; Playfield Reflection
   - 0: Disable reflections (default?)
-  - 1: Balls only
-  - 2: Static only
-  - 3: Static and balls
-  - 4: Static and unsynced dynamics
-  - 5: Dynamic
+  - 1: Ball reflections only
+  - 2: Static (prerendered) reflections only
+  - 3: Static reflections and balls without depth sync. Static or dynamic reflections may be rendered when they should instead be occluded.
+  - 4: Static and dynamic reflections without depth sync. Again, static or dynamic reflections may be rendered when they should instead be occluded.
+  - 5: Dynamic. All reflections are dynamic, allowing for correct occlusion between them at the cost of performance (static reflections are still prerendered)
 
 **MaxTexDimension**: 
 ; Max Texture Dimension
   - 0 - Unlimited (default)
 
-**AAFactor**: 
+<a name="aafactor"></a>**AAFactor**: 
 ; Anti-aliasing Supersampling
   - 0.00 to 2.00
 
-**MSAASamples**: 
-  - 0 - None
+<a name="msaasamples"></a>**MSAASamples**: Set the number of samples used for Multi-Sample Anti-Aliasing (MSAA). MSAA can help reduce geometry aliasing at the cost of performance and GPU memory. This can improve image quality if [supersampling](#aafactor) is not being used. The following four values are supported:
+
+  - 0 - No MSAA
   - 4 - 4 samples
   - 6 - 6 samples
   - 8 - 8 samples
@@ -625,7 +624,6 @@ Ambient occlusions are not rendered at a very high resolution in VPinball and ma
 **HDRDisableToneMapper**: 
 
 **HDRGlobalExposure**: 
-
 
 **ForceBloomOff**: 
 ; Bloom Effects
