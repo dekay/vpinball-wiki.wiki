@@ -228,7 +228,7 @@ Following the release of VPX 10.8, VPinball moved to a plugin-based system for c
 
 ### [Player] ###
 
-**Sound3D**: This is an integer value that selects how VPinball generates its audio. Six options are available.
+<a name="sound3d"></a>**Sound3D**: This is an integer value that selects how VPinball generates its audio. Six options are available.
   - 0 - Standard 2 channel (default)
   - 1 - Surround (All effects to rear channels)
   - 2 - Surround (Front is rear of cab)
@@ -236,7 +236,7 @@ Following the release of VPX 10.8, VPinball moved to a plugin-based system for c
   - 4 - 7.1 Surround (Front is rear, back is side, backbox is front)
   - 5 - 7.1 Surround Sound Feedback (SSF) This exaggerates the positional feel of the playfield sound effects when played in a cabinet with exciter pairs positioned at each end of the cabinet
 
-**SoundDevice**: This is the text name of the main sound device that will be used by VPinball for Table mechanical sounds like flippers and bumpers (Music and backglass sounds are handled according to the `SoundDeviceBG` parameter discussed next). Determine this name by running VPinball with the `-listsnd` parameter. On Linux for example...
+<a name="sounddevice"></a>**SoundDevice**: This is the text name of the main sound device that will be used by VPinball for Table mechanical sounds like flippers and bumpers (Music and backglass sounds are handled according to the `SoundDeviceBG` parameter discussed next). Determine this name by running VPinball with the `-listsnd` parameter. On Linux for example...
 ```
 [dk@ryzen build]$ ./VPinballX_BGFX -listsnd
 2025-02-11 08:45:29.270 INFO  [54718] [VPApp::InitInstance@891] Available sound devices:
@@ -258,19 +258,19 @@ Note the following:
 - in the event that VPinball cannot find your sound device, you'll see a message like `No sound device by that name found in VPinball.ini.  Using Default` in your `vpinball.log` file.
 - if the name is left blank, VPinball will use whatever the default audio device is on your system.
 
-**SoundDeviceBG**: This is the text name of the main sound device that will be used by VPinball for Music and Backglass sounds, including those from PUP packs and PinMAME (Table sounds are handled according to the `SoundDevice` parameter discussed previously). The ini file documents this setting with `"Optional secondary sound device for backglass. Use "VPinballX -listsnd" to get the id's."` However at time of writing, only one audio device is supported because of mixer limitations. If you set `SoundDevice` to a non-default value and leave this setting blank (to use the default), that effectively tells VPinball to use two different devices and that isn't supported. So either both `SoundDevice` and `SoundDeviceBG` should both be left blank to use your system's default, or they should both be set to exactly the same value. To go with the example for `SoundDevice` above:
+<a name="sounddevicebg"></a>**SoundDeviceBG**: This is the text name of the main sound device that will be used by VPinball for Music and Backglass sounds, including those from PUP packs and PinMAME (Table sounds are handled according to the `SoundDevice` parameter discussed previously). The ini file documents this setting with `"Optional secondary sound device for backglass. Use "VPinballX -listsnd" to get the id's."` However at time of writing, only one audio device is supported because of mixer limitations. If you set `SoundDevice` to a non-default value and leave this setting blank (to use the default), that effectively tells VPinball to use two different devices and that isn't supported. So either both `SoundDevice` and `SoundDeviceBG` should both be left blank to use your system's default, or they should both be set to exactly the same value. To go with the example for `SoundDevice` above:
 ```
     SoundDeviceBG = CM106 Like Sound Device Analog Surround 7.1
 ```
-**PlayMusic**:  Setting this to 0 disables Music from being played, 1 enables Music (the default). Music sounds are those routed through `SoundDeviceBG` and includes not only music but backglass sounds plus PinMAME and PUP audio.
+<a name="playmusic"></a>**PlayMusic**:  Setting this to 0 disables Music from being played, 1 enables Music (the default). Music sounds are those routed through `SoundDeviceBG` and includes not only music but backglass sounds plus PinMAME and PUP audio.
 
-**MusicVolume**: an integer number in the range of 0 - 100 for those sounds defined as Music above. The default value is 100 (maximum volume).
+<a name="musicvolume"></a>**MusicVolume**: an integer number in the range of 0 - 100 for those sounds defined as Music above. The default value is 100 (maximum volume).
 
 This is a good use case for [per-table ini settings](#pertableini). The Music volume across different tables is not standardized so some tables will be too quiet or too loud in comparison to the rest. Setting the global value to something less than 100 in `VPinballX.ini` gives some range to tweak the volume of individual tables higher or lower as you prefer.
 
-**PlaySound**: Setting this to 0 disables Table sounds from being played, 1 enables Table sounds (the default). Table sounds are those sounds routed through `SoundDevice` like those from flipper and bumpers.
+<a name="playsound"></a>**PlaySound**: Setting this to 0 disables Table sounds from being played, 1 enables Table sounds (the default). Table sounds are those sounds routed through `SoundDevice` like those from flipper and bumpers.
 
-**SoundVolume**: an integer number in the range of 0 - 100 for the Table mechanical sounds as defined above. The default value is 100 (full volume)
+<a name="soundvolume"></a>**SoundVolume**: an integer number in the range of 0 - 100 for the Table mechanical sounds as defined above. The default value is 100 (full volume)
 
 ; Nudge
 
@@ -282,11 +282,11 @@ This is a good use case for [per-table ini settings](#pertableini). The Music vo
 
 **UDAxisFlip**: 
 
-**PBWEnabled**: This enables analog nudging from hardware acceleration sensors, both from purpose-built controllers like the KL25Z-based [Pinscape](https://github.com/mjrgh/Pinscape_Controller) or from video game console controllers like the Playstation 4 Dualshock. Setting this to 0 disables the acceleration sensor, 1 enables it (the default).
+<a name="pbwenabled"></a>**PBWEnabled**: This enables analog nudging from hardware acceleration sensors, both from purpose-built controllers like the KL25Z-based [Pinscape](https://github.com/mjrgh/Pinscape_Controller) or from video game console controllers like the Playstation 4 Dualshock. Setting this to 0 disables the acceleration sensor, 1 enables it (the default).
 
 VPinball will also map a joystick to this function for some controllers like the XBox 360's that *does not* have a built-in accelerometer. **This can break the table physics** if your controller has some amount of vertical drift to it: the ball will either act floaty as if the table were near horizontal or slam downward as if the table was very steep. If you are experiencing strange table physics and are using a console controller, try setting `PBWEnabled = 0`. This will disable analog nudging on both X and Y. Alternatively, you can set one of the `PBWAccelGain` settings documented a little further down to `0` to disable analog nudge on just one axis to retain it on the other.
 
-Historical note: PBW is apparently an abbreviation for the [Pinball Wizard controller](https://www.nanotechgaming.com/pinball-wizard.php) that dates back to at least 2009 and is still available for sale today. It was likely one of the first controllers with a built-in accelerometer to sense nudging.
+Historical note: PBW is apparently an abbreviation for the [Pinball Wizard controller](https://www.nanotechgaming.com/pinball-wizard.php) that dates back to at least 2009 and is still available for sale today. It was likely one of the first controllers with a built-in accelerometer to sense nudging
 
 **PBWNormalMount**: 
 
