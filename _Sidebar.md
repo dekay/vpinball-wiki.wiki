@@ -10,7 +10,7 @@ Getting Started
   * [iOS](Help-Wanted)
   * [Android](Help-Wanted)
 * [Desktop UI Overview](Help-Wanted)
-* [The VPX .ini file](VPinball-Ini)
+* [The VPX .ini file](VPinballIni)
 * [Adding Tables](Help-Wanted)
 * [Additional Resources](Additional-Resources)
 * [Glossary](Glossary)
