@@ -700,9 +700,12 @@ Ambient occlusions are not rendered at a very high resolution in VPinball and ma
 ; Max Texture Dimension
   - 0 - Unlimited (default)
 
-<a name="aafactor"></a>**AAFactor**: 
-; Anti-aliasing Supersampling
-  - 0.00 to 2.00
+<a name="aafactor"></a>**AAFactor**: sets the parameters for Supersampling anti-aliasing. Supersampling is similar to NVidia's Dynamic Super Resolution technique, which renders the game at a different resolution from your display. The default value of 1 means VPinball will render at your displays resolution, essentially disabling this feature. A value less than one will have it render at a lower resolution and then upsample to the resolution of your display. A value greater than one does the opposite, rendering at a higher resolution from your display and then downsampling. Values greater than one deliver very good quality but have a significant performance impact.
+
+VPinball uses values within the range of 0.5 to 2.0, corresponding to a range of 50% upsampling to 200% downsampling. Set `AAFactor` to one of the values below: VPinball will otherwise pick the closest value to one of these numbers anyway.
+  - 0.5, 0.75: VPinball will render at less than your display resolution and upscale
+  - 1.0: Disable Supersampling anti-aliasing (Default)
+  - 1.25, 1.33, 1.5, 1.75, 2.0: VPinball will render at greater than your display resolution and downscale to improve image quality.
 
 <a name="msaasamples"></a>**MSAASamples**: Set the number of samples used for Multi-Sample Anti-Aliasing (MSAA). MSAA can help reduce geometry aliasing at the cost of performance and GPU memory. This can improve image quality if [supersampling](#aafactor) is not being used. The following four values are supported:
 
