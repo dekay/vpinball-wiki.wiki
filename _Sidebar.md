@@ -1,14 +1,14 @@
-## Visual Pinball Wiki
+## Visual Pinball Wiki ##
 Getting Started
 ---
 * [Background](Help-Wanted)
 * [Key Concepts](Help-Wanted)
-* [Installation on Windows](Help-Wanted)
-* [Installation on Other OS’s](Help-Wanted)
-  * [Linux](Help-Wanted)
-  * [macOS](Help-Wanted)
-  * [iOS](Help-Wanted)
-  * [Android](Help-Wanted)
+* [Running on Windows](Help-Wanted)
+* [Running on Other OS's](Running-On-Other-OSs)
+  * [Running on Linux](Running-On-Linux)
+  * [Running on macOS](Running-On-macOS)
+  * [Running on iOS](Running-On-iOS)
+  * [Running on Android](Running-On-Android)
 * [Desktop UI Overview](Help-Wanted)
 * [The VPX .ini file](VPinball-Ini)
 * [Adding Tables](Help-Wanted)
