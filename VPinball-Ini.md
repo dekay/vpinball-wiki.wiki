@@ -181,7 +181,7 @@ The settings in this section are specific to the Standalone version of VPinball 
 
 <a name="puptopperwindowx"></a>**PUPTopperWindowX**, **PUPTopperWindowY**, **PUPTopperWindowWidth**, **PUPTopperWindowHeight**: 
 
-<a name="puptopperwindowrotation">**PUPTopperWindowRotation**: 
+<a name="puptopperwindowrotation"></a>**PUPTopperWindowRotation**: 
 
 **PUPBackglassScreen**: 
 
@@ -444,6 +444,11 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 **DisableESC**: 
 
+VPinball supports key remapping by specifying a new keycode for a given action. The settings are based on DirectInput `DIK_` values as defined [here](https://gitlab.winehq.org/wine/wine/-/blob/master/include/dinput.h#L470-607). The VPX Standalone documentation provides [a much more readable version of these values](https://github.com/vpinball/vpinball/blob/standalone/standalone/README.md#keyboard) that you can use directly.
+
+> [!NOTE]
+> VPinball *may* will switch to [SDL3 Keycodes](https://wiki.libsdl.org/SDL3/SDL_Keycode) at some point in the future to improve cross-platform support.
+
 **LFlipKey**: 
 
 **RFlipKey**: 
@@ -661,7 +666,7 @@ Whatever the value set here, the `SyncMode` setting still applies. Therefore, se
 
 Experiment to find a setting that works well for your setup. The higher the anti-alias setting, the higher the demand on your CPU and GPU. This is a good use case for [per-table ini settings](#pertableini): if your system struggles to run a demanding table smoothly, specify a lower value / lower quality setting for this parameter in a per-table ini file and use a higher value / higher quality setting in your global `VPinballX.ini` for the rest of your tables where your system is up to the task.
 
-<a name="sharpen">**Sharpen**: enables post-processed Contrast Adaptive Sharpening (CAS) of the playfield image. [Designed by AMD](https://gpuopen.com/fidelityfx-cas), the algorithm adjusts the amount of sharpening per pixel to target an even level of sharpness across the playfield. Areas that are already sharp are sharpened less and vice versa, allowing for higher overall natural visual sharpness with fewer artifacts. This setting is an integer value with three possible values:
+<a name="sharpen"></a>**Sharpen**: enables post-processed Contrast Adaptive Sharpening (CAS) of the playfield image. [Designed by AMD](https://gpuopen.com/fidelityfx-cas), the algorithm adjusts the amount of sharpening per pixel to target an even level of sharpness across the playfield. Areas that are already sharp are sharpened less and vice versa, allowing for higher overall natural visual sharpness with fewer artifacts. This setting is an integer value with three possible values:
 
   - 0 - Disabled. The default value. No sharpening.
   - 1 - CAS. A less agressive but faster algorithm with results that are rather subtle.
