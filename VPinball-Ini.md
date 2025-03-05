@@ -16,12 +16,15 @@ The old method of storing the settings in the registry created a number of issue
   - allows one to see all the available settings at once
   - allows easier collaboration by being able to share the setting file with bug reports.
 
+If you need to reset all settings to their default, just delete the file and it will be recreated the next time it runs. When a property is not defined (nothing after the `=` sign, VPX will use a default value for it. Related settings are grouped together in sections with names surrounded by square brackets e.g. `[Standalone]`.
+
+## Per Table ini Settings ##
+
 <a name="pertableini"></a>If a file with the exact same name as the one of the table file but with an '.ini' extension is found along the table file, it will be used as a settings override for that table. This is extremely useful for adjusting things like Volume on a per-table basis. Note that when used in this way, only those lines that you want to override need to be contained within the table specific ini file. For example, this single line in a file `SpongeBob's Bikini Bottom Pinball VPW 2.1.ini` placed next to the 
 `SpongeBob's Bikini Bottom Pinball VPW 2.1.vpx` table would set its Sound Effects volume to 75%.
 ```
     SoundVolume = 75
 ``` 
-If you need to reset all settings to their default, just delete the file and it will be recreated the next time it runs. When a property is not defined (nothing after the `=` sign, VPX will use a default value for it. Related settings are grouped together in sections with names surrounded by square brackets e.g. `[Standalone]`.
 
 <a name="settingupwindows"></a>
 ## Setting Window Positions and Dimensions ##
