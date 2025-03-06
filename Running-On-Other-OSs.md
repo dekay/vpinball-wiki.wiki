@@ -1,13 +1,17 @@
 # Running Visual Pinball on Other Operating Systems #
 
-Thanks to the hard work of many talented developers, Visual Pinball is now a (mostly) cross-platform application. It was initially developed by @jsm174 in a branch known as "Standalone", referring to the fact that it did not have the Table Editor or Preferences GUI that the Windows version has. Besides Windows, VPinball now runs on
+Thanks to the hard work of many talented developers, Visual Pinball is now a (mostly) cross-platform application. It was initially developed in a branch known as "Standalone", referring to the fact that it does not have the Table Editor or Preferences GUI that the Windows version has. For some more background on how the Standalone branch came to be, check out [the Readme file for VPinball Standalone](https://github.com/vpinball/vpinball/blob/master/standalone/README.md), written by its main developer @jsm174.
+
+Besides Windows, VPinball now runs on
   - Linux x64 ([more here](Running-On-Linux))
   - macOS, both ARM and x64 ([more here](Running-On-macOS))
   - iOS ([more here](Running-On-iOS))
   - Android, both ARM and legacy ARM ([more here](Running-On-Android))
   - Raspberry Pi 64bit ([more here](Running-On-Linux))
 
-New features still appear first in the Standalone branch of the code, but those features are regularly merged into the main code base as of Version 10.8.1.
+TODO Distinguish between officially and unofficially supported versions.
+
+Prior to the 10.8 release, new Standalone features first appeared in its own branch of the code and were regularly merged into the main code base. Now, most of the new development for Standalone happens in VPinball's "master" branch, and you can see the latest changes [here](https://github.com/vpinball/vpinball/commits/master/).
 
 TODO Create a feature table of the different versions
 
@@ -15,13 +19,15 @@ TODO Create a feature table of the different versions
 
 The cross-platform versions became part of VPinball's official releases as of Version 10.8. You can find those releases [here on Github](https://github.com/vpinball/vpinball/releases) Scroll down a bit to the **Assets** section, where you might need to click on "Show all xx assets" to see the version for you.
 
-If you are feeling like running more on the cutting edge, new releases are generated on every commit to the Master branch of the code. To get to those, go to project's [Github Actions page](https://github.com/vpinball/vpinball/actions, click on a recent commit, and scroll down a bit to find the latest release resulting from that commit.
+If you are feeling like running more on the cutting edge, new releases are generated on every commit to the Master branch of the code. To get to those, go to project's [Github Actions page](https://github.com/vpinball/vpinball/actions), click on a recent commit, and scroll down a bit to find the latest release resulting from that commit.
 
 > [!NOTE]
 > You will need to be logged into Github to access these builds
 
 > [!NOTE]
 > A new build may not be created for a given commit for every platform if the change does not impact that platform. Try a few different ones if need be.
+
+If you wish, you can also compile the code from source. Instructions for doing so for any of its supported platforms [are on Github](https://github.com/vpinball/vpinball/blob/master/make/README.md).
 
 ## Tools ##
 

@@ -18,9 +18,10 @@ The old method of storing the settings in the registry created a number of issue
 
 If you need to reset all settings to their default, just delete the file and it will be recreated the next time it runs. When a property is not defined (nothing after the `=` sign, VPX will use a default value for it. Related settings are grouped together in sections with names surrounded by square brackets e.g. `[Standalone]`.
 
+<a name="pertableini">
 ## Per Table ini Settings ##
 
-<a name="pertableini"></a>If a file with the exact same name as the one of the table file but with an '.ini' extension is found along the table file, it will be used as a settings override for that table. This is extremely useful for adjusting things like Volume on a per-table basis. Note that when used in this way, only those lines that you want to override need to be contained within the table specific ini file. For example, this single line in a file `SpongeBob's Bikini Bottom Pinball VPW 2.1.ini` placed next to the 
+</a>If a file with the exact same name as the one of the table file but with an '.ini' extension is found along the table file, it will be used as a settings override for that table. This is extremely useful for adjusting things like Volume on a per-table basis. Note that when used in this way, only those lines that you want to override need to be contained within the table specific ini file. For example, this single line in a file `SpongeBob's Bikini Bottom Pinball VPW 2.1.ini` placed next to the 
 `SpongeBob's Bikini Bottom Pinball VPW 2.1.vpx` table would set its Sound Effects volume to 75%.
 ```
     SoundVolume = 75
@@ -119,13 +120,15 @@ B2SBackglassHeight = 480
 
 Time to get into the nitty gritty of each setting.
 
-### [Standalone] ###
+### Standalone-Specific Settings - [Standalone] ###
 
 The settings in this section are specific to the Standalone version of VPinball that runs on Linux, Mac, and mobile phones.
 
-**LaunchTable**: 
+<a name="launchtable"></a>**LaunchTable**: Fill in this value with the path to the table you would like to run by default. It will otherwise default to VPinball's example table `assets/exampleTable.vpx` if left blank. This setting will automatically revert to the default value when running under iOS, tvOS, and Android if another value is filled in here and the table fails to launch for some reason.
 
-**VPRegPath**: This can be used to override the VPinball table settings directory location. If set to `./`, the current table path will be used.
+TODO Show an example
+
+<a name="vpregpath"></a>**VPRegPath**: This can be used to override the VPinball table settings directory location. If set to `./`, the current table path will be used.
 
 <a name="pinmamepath"></a>**PinMAMEPath**: Defines the path to the PinMAME folder. It is only used if no `pinmame` folder exists in the current table directory. The default is `~/.pinmame)`.
 
@@ -166,7 +169,7 @@ The settings in this section are specific to the Standalone version of VPinball 
 
 <a name="b2sdmdx"></a>**B2SDMDX**,**B2SDMDY**, **B2SDMDWidth**, **B2SDMDHeight**: 
 
-**B2SDMDRotation**: 
+<a name="b2sdmdrotation"></a>**B2SDMDRotation**: 
 
 **B2SDMDFlipY**: 
 
@@ -214,29 +217,31 @@ The settings in this section are specific to the Standalone version of VPinball 
 
 <a name="pupfulldmdwindow"></a>**PUPFullDMDWindow**: 
 
-<a name="pupfulldmdwindow"></a>**PUPFullDMDWindowX**, **PUPFullDMDWindowY**, **PUPFullDMDWindowWidth**, **PUPFullDMDWindowHeight**: 
+<a name="pupfulldmdwindowx"></a>**PUPFullDMDWindowX**, **PUPFullDMDWindowY**, **PUPFullDMDWindowWidth**, **PUPFullDMDWindowHeight**: 
 
-**PUPFullDMDWindowRotation**: 
+<a name="pupfulldmdwindowrotation"></a>**PUPFullDMDWindowRotation**: 
 
-**DOFPlugin**: 
+<a name="windowrendermode"></a>**DOFPlugin**: 
 
-**WindowRenderMode**: 
+<a name=""></a>**WindowRenderMode**: 
 
-**ZeDMD**: 
+<a name="zedmd"></a>**ZeDMD**: 
 
-**ZeDMDDevice**: 
+<a name="zedmddevice"></a>**ZeDMDDevice**: 
 
-**ZeDMDDebug**: 
+<a name="zedmddebug"></a>**ZeDMDDebug**: 0 to disable debug messages for an attached ZeDMD (the default), 1 to enable.
 
-**ZeDMDBrightness**: 
+<a name="zedmdbrightness"></a>**ZeDMDBrightness**: 
 
-**ZeDMDWiFi**: 
+<a name="zedmdwifi"></a>**ZeDMDWiFi**: 
 
-**ZeDMDWiFiAddr**: 
+<a name="zedmdwifiaddr"></a>**ZeDMDWiFiAddr**: 
 
-**Pixelcade**: 
+Default value is `zedmd-wifi.local`.
 
-**PixelcadeDevice**: 
+<a name="pixelcade"></a>**Pixelcade**: 
+
+<a name="pixelcadedevice"></a>**PixelcadeDevice**: 
 
 **DumpDMDTxt**: 
 
@@ -246,9 +251,9 @@ The settings in this section are specific to the Standalone version of VPinball 
 
 **DMDServer**: 
 
-**DMDServerAddr**: 
+**DMDServerAddr**: Default value is `localhost`.
 
-**DMDServerPort**: 
+**DMDServerPort**: Default value is `6789`.
 
 **WebServer**: 
 
@@ -451,6 +456,8 @@ VPinball supports key remapping by specifying a new keycode for a given action. 
 
 > [!NOTE]
 > VPinball *may* will switch to [SDL3 Keycodes](https://wiki.libsdl.org/SDL3/SDL_Keycode) at some point in the future to improve cross-platform support.
+
+See [here](https://github.com/vpinball/vpinball/blob/08e24521781b0ba11db632e788f55eb1478d8846/src/core/player.h#L24) for the code that defines what all these keys to.
 
 **LFlipKey**: 
 

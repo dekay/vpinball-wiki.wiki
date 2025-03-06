@@ -65,3 +65,7 @@ Tables like Star Trek: The Next Generation determine their volume from a setting
   - Start the table again and the new volume levels should take effect immediately.
 
 Having said this, there is no "standard" volume setting across all tables and you might need to tweak those tables which don't have ROM-based volume control. Some tables support volume adjustment in-game from the F12 menu. You can also use per-table `.ini` settings for this [as discussed here](VPinball-Ini/#pertableini), [here](VPinball-Ini/#musicvolume), and [here](VPinball-Ini/#soundvolume).
+
+### How can I compile VPinball for my platform from source?
+
+Instructions for compiling VPinball for any of its supported platforms [are on Github](https://github.com/vpinball/vpinball/blob/master/make/README.md)
