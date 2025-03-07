@@ -404,9 +404,9 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 **PBWRotationvalue**: 
 
-**PBWAccelGainX**: 
+<a name="pbwaccelgainx"></a>**PBWAccelGainX**: This adjusts the accelerometer sensitivity on the X-axis representing left & right nudging expressed as a percentage in the range of 0 - 150%. The default value is the maximum of 150% (or multiply the value by 1.5x). Set this value to zero to disable the accelerometer along the X-axis entirely. The accelerometer reading may come from a purpose-built device like mjr's Pinscape controller, or it might be that built into a connected console controller like the PS4 Dualshock. Remember from the discussion of [`PBWEnabled`](#pbwenabled) that VPinball will by default map a console controller's analog joystick to the hardware accelerometer function for controllers like the XBox360's that don't have an accelerometer built in.
 
-**PBWAccelGainY**: 
+<a name="pbwaccelgainy"></a>**PBWAccelGainY**: The accelerometer sensitivy on the Y-axis representing forward nudging. It is otherwise analogous to [`PBWAccelGainX`](#pbwaccelgainx). Setting this value to zero will disable forward nudging.
 
 **PBWAccelMaxX**: 
 
