@@ -69,3 +69,14 @@ Having said this, there is no "standard" volume setting across all tables and yo
 ### How can I compile VPinball for my platform from source?
 
 Instructions for compiling VPinball for any of its supported platforms [are on Github](https://github.com/vpinball/vpinball/blob/master/make/README.md)
+
+### I use Batocera. How can I get the very latest version of VPinball installed?
+
+The [linked script](files/batocera-vpx-upgrade.sh) courtesy of @jsm174 will pull the newest version of VPinball freshly compiled from its "master" branch on Github and install it in Batocera [(Discord discussion reference)](https://discord.com/channels/652274650524418078/1076655472846831667/1313897530790248569). If you want the version from a different branch, it can be specified on line 56 of the script. You will also need a Github Personal Access Token (PAT) that you have to enter between the quotes of line 3 of the script. [Here are the instructions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic) for generating a Github PAT.
+
+A couple of notes:
+
+- you will need to create a Github account if you don't have one prior to getting your PAT
+- you will need to make the script executable for it to run via
+
+> `$ chmod +x batocera-vpx-upgrade.sh`

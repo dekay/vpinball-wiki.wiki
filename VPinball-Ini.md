@@ -18,7 +18,7 @@ The old method of storing the settings in the registry created a number of issue
 
 If you need to reset all settings to their default, just delete the file and it will be recreated the next time it runs. When a property is not defined (nothing after the `=` sign, VPX will use a default value for it. Related settings are grouped together in sections with names surrounded by square brackets e.g. `[Standalone]`.
 
-<a name="pertableini">
+<a name="pertableini"></a>
 ## Per Table ini Settings ##
 
 </a>If a file with the exact same name as the one of the table file but with an '.ini' extension is found along the table file, it will be used as a settings override for that table. This is extremely useful for adjusting things like Volume on a per-table basis. Note that when used in this way, only those lines that you want to override need to be contained within the table specific ini file. For example, this single line in a file `SpongeBob's Bikini Bottom Pinball VPW 2.1.ini` placed next to the 
@@ -56,6 +56,9 @@ First thing to do is get all of the displays connected to the PC. Next, we'll ge
 2025-03-03 08:30:09.197 INFO  [216870] [VPApp::InitInstance@959] display 3: 1920x1080+6400,0 (refreshRate=60)
 <snip>
 ```
+
+> [!NOTE]
+> As of 2025-03-07, the "master" branch of VPinball has a `-displayid` parameter courtesy of @superhac that you should use instead of the `-listres` parameter above. The `-displayid` parameter should work more reliably than `-listres`, and it also displays its results visually on each connected screen. See it in action in [this pull request](https://github.com/vpinball/vpinball/pull/2218).
 
 VPinball thinks of your physical screens as all merged into one big virtual screen. You place windows by their coordinates and dimensions within this screen. The 4K display will be at the top left of our virtual screen, the 4:3 backglass monitor will be in the middle of our virtual screen, and the 1080p panel will be farthest to the right. That could translate into settings in the ini file that look like this:
 
@@ -404,7 +407,7 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 **PBWRotationvalue**: 
 
-<a name="pbwaccelgainx"></a>**PBWAccelGainX**: This adjusts the accelerometer sensitivity on the X-axis representing left & right nudging expressed as a percentage in the range of 0 - 150%. The default value is the maximum of 150% (or multiply the value by 1.5x). Set this value to zero to disable the accelerometer along the X-axis entirely. The accelerometer reading may come from a purpose-built device like mjr's Pinscape controller, or it might be that built into a connected console controller like the PS4 Dualshock. Remember from the discussion of [`PBWEnabled`](#pbwenabled) that VPinball will by default map a console controller's analog joystick to the hardware accelerometer function for controllers like the XBox360's that don't have an accelerometer built in.
+<a name="pbwaccelgainx"></a>**PBWAccelGainX**: This adjusts the accelerometer sensitivity on the X-axis representing left & right nudging expressed as a percentage in the range of 0 - 150%. The default value is the maximum of 150% (or multiply the value by 1.5x). Set this value to zero to disable the accelerometer along the X-axis entirely. The accelerometer reading may come from a purpose-built device like mjr's [Pinscape](https://github.com/mjrgh/Pinscape_Controller) or that built into a connected console controller like the PS4 Dualshock. Remember from the discussion of [`PBWEnabled`](#pbwenabled) that VPinball will by default map a console controller's analog joystick to the hardware accelerometer function for controllers like the XBox360's that don't have an accelerometer built in.
 
 <a name="pbwaccelgainy"></a>**PBWAccelGainY**: The accelerometer sensitivy on the Y-axis representing forward nudging. It is otherwise analogous to [`PBWAccelGainX`](#pbwaccelgainx). Setting this value to zero will disable forward nudging.
 
