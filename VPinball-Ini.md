@@ -123,6 +123,9 @@ B2SBackglassHeight = 480
 
 Time to get into the nitty gritty of each setting.
 
+> [!TIP]
+> Every setting documented below has an associated html anchor attached to it. The anchor name is the setting name in all lower case. So a link of `https://github.com/dekay/vpinball-wiki/wiki/VPinball-Ini#syncmode` will take you directly to a description of the `SyncMode` parameter. This can be handy when passing on a direct link to help somebody out.
+
 ### Standalone-Specific Settings - [Standalone] ###
 
 The settings in this section are specific to the Standalone version of VPinball that runs on Linux, Mac, and mobile phones.
@@ -654,7 +657,17 @@ See [here](https://github.com/vpinball/vpinball/blob/08e24521781b0ba11db632e788f
   - 1 - Fullscreen: Gives you a top-down view on the playfield when playing on an actual virtual pinball cabinet. You can also use Fullscreen in a multi-window setup on your desktop.
   - 2 - Full Single Screen (FSS): Tries to show the whole machine including backglass if set up by the table designer. Otherwise it falls back to Desktop view.
 
-<a name="syncmode"></a>**SyncMode**: Syncs the frame rate with the refresh rate of your monitor. This is specified as an integer in the range of 0 - 3.
+<a name="syncmode"></a>**SyncMode**: Syncs the frame rate with the refresh rate of your monitor. This is specified as an integer value, the range of which depends on the VPinball version you are using.
+
+> [!WARNING]
+> The `BGFX` version of VPinball (e.g. `VPinballX_BGFX`) *only* supports `syncmode` values of `0` (None) and `1` (VSync). All other versions support a range between `0` and `3`.
+
+BGFX Version
+
+  - 0 - None: Use this if your display supports variable refresh rate or if you are experiencing stutters.
+  - 1 - Vertical Sync: Synchronize on display sync. This avoids video tearing but has higher input latency.
+
+Non-BGFX Version
 
   - 0 - None: No synchronization. VPX just runs as fast as possible. Unless you are playing on a very powerful system, this will lead to some input latency (due to lack of input syncing) and render latency (due to flooding the GPU frame queue)
   - 1 - Vertical Sync (VSync): Synchronize on video sync which avoids video tearing, but has higher input latency.
@@ -667,7 +680,7 @@ Whatever the value set here, the `SyncMode` setting still applies. Therefore, se
 
 <a name="maxprerenderedframes"></a>**MaxPrerenderedFrames**: Pre-rendering frames is a technique used to help reduce lag in games. Leave this value at the default of `0` if you have enabled "Low Latency" or "Anti Lag" settings in your graphics driver. Otherwise experiment with a value of `1` or `2` for a chance of lag reduction at the cost of a small framerate reduction.
 
-<a name="fxaa"></a>**FXAA**: Specify the type and quality of the anti-aliasing (AA) algorithms used to smooth jagged visual edges. Pick from one of these seven values.
+<a name="fxaa"></a>**FXAA**: Specify the type and quality of the anti-aliasing (AA) algorithms used to smooth jagged visual edges at the cost of slight blurring. Pick from one of the seven values below. "Quality FXAA" and "Quality SMAA" are recommended and lead to less artifacts but will harm performance on low-end graphics cards.
 
   - 0 - Disabled. This turns off anti-aliasing and is the default. This is the least demanding on your system but delivers the lowest image quality.
   - 1 - Fast FXAA ([Fast approximate anti-aliasing](https://en.wikipedia.org/wiki/Fast_approximate_anti-aliasing) works by selectively reducing the contrast of the image to smooth out visually obvious jaggies and isolated pixels. It's advantage is that it does not require large amounts of computing power.
@@ -675,7 +688,7 @@ Whatever the value set here, the `SyncMode` setting still applies. Therefore, se
   - 3 - Quality FXAA
   - 4 - Fast NFAA (Normal Filter Anti Aliasing). Both FXAA and NFAA are very efficient and considered to be the best trade-off of processing vs. artifacts. FXAA tends to be blurrier because of how it operates on contrast values, while NFAA more noticeably has grainy salt-and-pepper texture artifacts ([Source](https://www.reddit.com/r/ReShade/comments/sb4uac/can_anyone_help_me_figure_out_the_different_types/)).
   - 5 - Standard DLLA ([Deep Learning Anti Aliasing) offers a high degree of aliasing removal but can introduce large amounts of blur. It requires an Nvidia RTX card for the Tensor cores it depends on. ([Source](https://en.wikipedia.org/wiki/Deep_Learning_Anti-Aliasing))
-  - 6 - Quality SMAA (Subpixel Morphological Antialiasing) has much more intelligent edge detection and is far better at reducing AA without blur, however it's about a magnitude of order more processing-intensive and doesn't work well with transparent textures. It's particularly effective at retaining sharp corners and fine text. While being less blurry than other algorithms it's known to struggle with images that have repetitive closely spaced patterns (e.g. leaves, chain linked fences) ([Source](https://www.reddit.com/r/ReShade/comments/sb4uac/can_anyone_help_me_figure_out_the_different_types/)).
+  - 6 - Quality SMAA (Subpixel Morphological Antialiasing) has much more intelligent edge detection and is far better at reducing AA without blur. However, it is about a magnitude of order more processing-intensive and doesn't work well with transparent textures. It's particularly effective at retaining sharp corners and fine text. While being less blurry than other algorithms, it is known to struggle with images that have repetitive closely spaced patterns (e.g. leaves, chain linked fences) ([Source](https://www.reddit.com/r/ReShade/comments/sb4uac/can_anyone_help_me_figure_out_the_different_types/)).
 
 Experiment to find a setting that works well for your setup. The higher the anti-alias setting, the higher the demand on your CPU and GPU. This is a good use case for [per-table ini settings](#pertableini): if your system struggles to run a demanding table smoothly, specify a lower value / lower quality setting for this parameter in a per-table ini file and use a higher value / higher quality setting in your global `VPinballX.ini` for the rest of your tables where your system is up to the task.
 
@@ -720,6 +733,8 @@ VPinball uses values within the range of 0.5 to 2.0, corresponding to a range of
   - 0.5, 0.75: VPinball will render at less than your display resolution and upscale
   - 1.0: Disable Supersampling anti-aliasing (Default)
   - 1.25, 1.33, 1.5, 1.75, 2.0: VPinball will render at greater than your display resolution and downscale to improve image quality.
+
+The aafactor is applied both to width and height, so a value of 2.0 increases pixel count by 4.
 
 <a name="msaasamples"></a>**MSAASamples**: Set the number of samples used for Multi-Sample Anti-Aliasing (MSAA). MSAA can help reduce geometry aliasing at the cost of performance and GPU memory. This can improve image quality if [supersampling](#aafactor) is not being used. The following four values are supported:
 
@@ -816,15 +831,13 @@ VPinball uses values within the range of 0.5 to 2.0, corresponding to a range of
 
 **EmissionScale**: 
 
-**DynamicDayNight**: 
+<a name="dynamicdaynight"></a>**DynamicDayNight**: Activate this to switch the table brightness automatically based on your PC's clock and your geographic location. 0 disables this feature (the default), 1 enables it. You will need to fill in the [latitude](#latitude) and [longitude](#longitude) for your location for this to work correctly. You may use [openstreetmap.org](https://www.openstreetmap.org) or [Google Maps](https://www.google.com/maps) to get these values in the correct format. More below...
 
-**Latitude**: 
+<a name="latitude"></a>**Latitude**: The latitude of your location. Specify only if you have [DynamicDayNight](#dynamicdaynight) enabled. Use a negative value if you are in the southern hemisphere. For example, `-33.856109` is the latitude of the Sydney Opera House.
 
-**Longitude**: 
+<a name="longitude"></a>**Longitude**: The longitude of your location. Specify only if you have [DynamicDayNight](#dynamicdaynight) enabled. Use a negative value if you are in the western hemisphere. For example, `-87.655818` is the longitude of Wrigley Field in Chicago.
 
-; Visual nudge strength
-
-**NudgeStrength**: 
+<a name="nudgestrength"></a>**NudgeStrength**: Changes the *visual* effect / screen shaking when nudging the table. This *does not* change the actual strength of the nudge. The default setting is 0.02.
 
 ; Level of detail for ball and ramps
 
