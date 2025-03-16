@@ -143,7 +143,7 @@ TODO Show an example
 
 <a name="pinmamewindow"></a>**PinMAMEWindow**: 0 turns DMD window off, 1 turns DMD window on (Default is 1)
 
-<a name="pinmamewindowx"></a>**PinMAMEWindowX**, **PinMAMEWindowY**, **PinMAMEWindowWidth**, **PinMAMEWindowHeight**: The x, y, width, height screen coordinates of the window used by PinMAME.
+<a name="pinmamewindowx"></a><a name="pinmamewindowy"></a><a name="pinmamewindowwidth"></a><a name="pinmamewindowheight"></a>**PinMAMEWindowX**, **PinMAMEWindowY**, **PinMAMEWindowWidth**, **PinMAMEWindowHeight**: The x, y, width, height screen coordinates of the window used by PinMAME.
 
 <a name="pinmamewindowrotation"></a>**PinMAMEWindowRotation**: 
 
@@ -756,10 +756,7 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 ; 0 - Enabled
 ; 1 - Disabled
 
-**ForceMotionBlurOff**: 
-; Ball Motion Blur
-; 0 - Enabled
-; 1 - Disabled
+<a name="forcemotionbluroff"></a>**ForceMotionBlurOff**: This option would be better named as "ForceBallMotionBlurOff" as it operates only on the motion of the ball on the playfield. This method is considered the preferred one for helping follow the motion of the ball on the table now that [BallTrail](#balltrail) is [considered a legacy feature](https://github.com/vpinball/vpinball/issues/2007#issuecomment-2471197082) by the developers that is likely to be disabled by default in future version of VPinball. The default value of 0 keeps ball motion blur enabled, 1 disables it.
 
 **ForceAnisotropicFiltering**: 
 ; Anisotropic Texture Filtering
@@ -770,7 +767,7 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 
 **SoftwareVertexProcessing**: 
 
-**GfxBackend**: This setting is *only* applicable for the [BGFX rendering backend](https://github.com/bkaradzic/bgfx) introduced in VPinball 10.8.1. BGFX provides a cross-platform abstraction to modern rendering API's without having to code directly to those API's. The differences between some of the different backends are documented in [the VPinball docs](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md#bgfx).
+<a name="gfxbackend"></a>**GfxBackend**: This setting is *only* applicable for the [BGFX rendering backend](https://github.com/bkaradzic/bgfx) introduced in VPinball 10.8.1. BGFX provides a cross-platform abstraction to modern rendering API's without having to code directly to those API's. The differences between some of the different backends are documented in [the VPinball docs](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md#bgfx).
 
   - Valid values for `GfxBackend` are: `Noop`, `Agc`, `Direct3D11`, `Direct3D12`, `Gnm`, `Metal`, `Nvn`, `OpenGLES`, `OpenGL`, `Vulkan`, `Default`
     - Don't worry if you don't know what some of these values are. Some like `Gnm` and `Nvn` are console specific and supported by BGFX backend but not by VPinball itself.
@@ -821,9 +818,12 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 
 **DecalImage**: 
 
-**BallTrail**: 
+<a name="balltrail"></a>**BallTrail**: Determines whether the ball is drawn with a trail behind it to more easily follow its motion. A setting of 0 disables ball trails, 1 turns them on (the default). The developers [now consider this a legacy feature](https://github.com/vpinball/vpinball/issues/2007#issuecomment-2471197082) with the introduction of [ball motion blur](#forcemotionbluroff) that is likely to be disabled by default in future versions of VPinball.
 
-**BallTrailStrength**: 
+> [!NOTE]
+> At time of writing, there are [several](https://github.com/vpinball/vpinball/issues/2069) [issues](https://github.com/vpinball/vpinball/issues/2007#issuecomment-2471197082) with this setting leaving random artifacts or streaks of light across the table on the BFGX version of VPinball. Try setting `BallTrail = 0` in your `VPinballX.ini` file if you run into something like this. 
+
+<a name="balltrailstrength"></a>**BallTrailStrength**: Determines the length and intensity of the trail drawn behind the ball's path. It is a floating point value between 0.0 and 1.0, with a default of 0.5. The higher the value, the more intensely the ball's trail is drawn and the easier it is to follow. It only has an effect if [BallTrail](#balltrail) is enabled.
 
 ; Replace table's scene lighting emission scale setup, eventually based on automatic Day/Night computed from geographic position
 
