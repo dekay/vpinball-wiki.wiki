@@ -371,6 +371,9 @@ Note the following:
 - in the event that VPinball cannot find your sound device, you'll see a message like `No sound device by that name found in VPinball.ini.  Using Default` in your `vpinball.log` file.
 - if the name is left blank, VPinball will use whatever the default audio device is on your system.
 
+> [!NOTE]
+> Some onboard audio (e.g. HDA Intel PCH - Realtek ALC897) may not be recognized as 7.1 capable on some Linux distributions, including Batocera. If you have this problem, try running `alsamixer`. You might find that by default only 2 channels are enabled. Manually setting the audio to six channels with `alsamixer` may solve the problem.
+
 <a name="sounddevicebg"></a>**SoundDeviceBG**: This is the text name of the main sound device that will be used by VPinball for Music and Backglass sounds, including those from PUP packs and PinMAME (Table sounds are handled according to the `SoundDevice` parameter discussed previously). The ini file documents this setting with `"Optional secondary sound device for backglass. Use "VPinballX -listsnd" to get the id's."` However at time of writing, only one audio device is supported because of mixer limitations. If you set `SoundDevice` to a non-default value and leave this setting blank (to use the default), that effectively tells VPinball to use two different devices and that isn't supported. So either both `SoundDevice` and `SoundDeviceBG` should both be left blank to use your system's default, or they should both be set to exactly the same value. To go with the example for `SoundDevice` above:
 ```
     SoundDeviceBG = CM106 Like Sound Device Analog Surround 7.1
@@ -619,7 +622,7 @@ See [here](https://github.com/vpinball/vpinball/blob/08e24521781b0ba11db632e788f
 
 **PlayfieldFullScreen**: 
 
-**PlayfieldWndX**:, **PlayfieldWndY**, **PlayfieldWidth**, **PlayfieldHeight**: 
+<a name="playfieldwndx"></a><a name="playfieldwndy"></a><a name="playfieldwndwidth"></a><a name="playfieldwndheight"></a>**PlayfieldWndX**:, **PlayfieldWndY**, **PlayfieldWidth**, **PlayfieldHeight**: 
 
 **PlayfieldAspectRatio**: 
 
@@ -674,9 +677,11 @@ Non-BGFX Version
   - 2 - Adaptive VSync is the same as 'VSync', but when a frame is late (=missing the refresh rate), it is displayed immediately. This should reduce stutter but features the same input latency.
   - 3 - Frame Pacing (default): VPX will try to run the input & physics simulation continuously in real time instead of only once per frame. This lowers the input latency, especially if the computer is powerful enough to run at the monitor refresh rate. This also allows to have the input synchronized to PinMAME when enabling it, fixing some synchronization bugs seen in earlier version of VPinball.
 
-<a name="maxframerate"></a>**MaxFramerate**: Sets the target rate that VPinball will generate video frames. This will influence input latency unless frame pacing is configured. The default is the playfield display refresh rate. Use `0` for an unbound frame rate (which also requires setting [SyncMode](#syncmode) to 0).
+<a name="maxframerate"></a>**MaxFramerate**: Sets the target rate that VPinball will generate video frames. This will influence input latency unless frame pacing is configured. The default is the playfield display refresh rate, which corresponds to a setting of `1`. Use `0` for an unbound frame rate (which also requires setting [SyncMode](#syncmode) to 0).
 
 Whatever the value set here, the `SyncMode` setting still applies. Therefore, selecting a frame rate that is higher than the monitor refresh rate requires the use of 'None' for `SyncMode`. Note that VPinball will apply a minimum frame rate of 24fps to keep the game playable and prevent the physics from breaking.
+
+<a name="visuallatencycorrection"></a>**VisualLatencyCorrection**: Correction expressed in milliseconds applied to ball rendering to account for visual latency. Setting this value to `0` disables this correction, while `1` (the default) derives an appropriate value from the target FPS rate.
 
 <a name="maxprerenderedframes"></a>**MaxPrerenderedFrames**: Pre-rendering frames is a technique used to help reduce lag in games. Leave this value at the default of `0` if you have enabled "Low Latency" or "Anti Lag" settings in your graphics driver. Otherwise experiment with a value of `1` or `2` for a chance of lag reduction at the cost of a small framerate reduction.
 
@@ -1726,14 +1731,6 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 
 **HitThreshold**: 
 
-**Elasticity**: 
-
-**ElasticityFalloff**: 
-
-**Friction**: 
-
-**Scatter**: 
-
 **TargetType**: 
 
 **Collidable**: 
@@ -1948,14 +1945,6 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 
 **HitThreshold**: 
 
-**Elasticity**: 
-
-**ElasticityFalloff**: 
-
-**Friction**: 
-
-**Scatter**: 
-
 **AddBlend**: 
 
 **Opacity**: 
@@ -2149,14 +2138,6 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 **SlingshotForce**: 
 
 **SlingshotAnimation**: 
-
-**Elasticity**: 
-
-**ElasticityFallOff**: 
-
-**Friction**: 
-
-**Scatter**: 
 
 **Visible**: 
 
