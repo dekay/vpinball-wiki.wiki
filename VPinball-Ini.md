@@ -938,107 +938,107 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 
 ### [TableOverride] ###
 
-**Difficulty =
+**Difficulty**:
 
-**ToneMapper =
+**ToneMapper**:
 
 **Exposure =
 
 ; Desktop POV
 
-**ViewDTMode =
+**ViewDTMode**:
 
-**ViewDTScaleX =
+**ViewDTScaleX**:
 
-**ViewDTScaleY =
+**ViewDTScaleY**:
 
-**ViewDTScaleZ =
+**ViewDTScaleZ**:
 
-**ViewDTPlayerX =
+**ViewDTPlayerX**:
 
-**ViewDTPlayerY =
+**ViewDTPlayerY**:
 
-**ViewDTPlayerZ =
+**ViewDTPlayerZ**:
 
-**ViewDTLookAt =
+**ViewDTLookAt**:
 
-**ViewDTRotation =
+**ViewDTRotation**:
 
-**ViewDTFOV =
+**ViewDTFOV**:
 
-**ViewDTLayback =
+**ViewDTLayback**:
 
-**ViewDTHOfs =
+**ViewDTHOfs**:
 
-**ViewDTVOfs =
+**ViewDTVOfs**:
 
-**ViewDTWindowTop =
+**ViewDTWindowTop**:
 
-**ViewDTWindowBot =
+**ViewDTWindowBot**:
 
 ; Cabinet POV
 
-**ViewCabMode =
+**ViewCabMode**:
 
-**ViewCabScaleX =
+**ViewCabScaleX**:
 
-**ViewCabScaleY =
+**ViewCabScaleY**:
 
-**ViewCabScaleZ =
+**ViewCabScaleZ**:
 
-**ViewCabPlayerX =
+**ViewCabPlayerX**:
 
-**ViewCabPlayerY =
+**ViewCabPlayerY**:
 
-**ViewCabPlayerZ =
+**ViewCabPlayerZ**:
 
-**ViewCabLookAt =
+**ViewCabLookAt**:
 
-**ViewCabRotation =
+**ViewCabRotation**:
 
-**ViewCabFOV =
+**ViewCabFOV**:
 
-**ViewCabLayback =
+**ViewCabLayback**:
 
-**ViewCabHOfs =
+**ViewCabHOfs**:
 
-**ViewCabVOfs =
+**ViewCabVOfs**:
 
-**ViewCabWindowTop =
+**ViewCabWindowTop**:
 
-**ViewCabWindowBot =
+**ViewCabWindowBot**:
 
 ; Full Single Screen POV
 
-**ViewFSSMode =
+**ViewFSSMode**:
 
-**ViewFSSScaleX =
+**ViewFSSScaleX**:
 
-**ViewFSSScaleY =
+**ViewFSSScaleY**:
 
-**ViewFSSScaleZ =
+**ViewFSSScaleZ**:
 
-**ViewFSSPlayerX =
+**ViewFSSPlayerX**:
 
-**ViewFSSPlayerY =
+**ViewFSSPlayerY**:
 
-**ViewFSSPlayerZ =
+**ViewFSSPlayerZ**:
 
-**ViewFSSLookAt =
+**ViewFSSLookAt**:
 
-**ViewFSSRotation =
+**ViewFSSRotation**:
 
-**ViewFSSFOV =
+**ViewFSSFOV**:
 
-**ViewFSSLayback =
+**ViewFSSLayback**:
 
-**ViewFSSHOfs =
+**ViewFSSHOfs**:
 
-**ViewFSSVOfs =
+**ViewFSSVOfs**:
 
-**ViewFSSWindowTop =
+**ViewFSSWindowTop**:
 
-**ViewFSSWindowBot =
+**ViewFSSWindowBot**:
 
 ; # VR Player preferences
 

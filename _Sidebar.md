@@ -21,6 +21,7 @@ Features & Add-Ons
 ---
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
+* [VR](VR)
 * [Etc](Help-Wanted)
 
 Cabinet Addons
