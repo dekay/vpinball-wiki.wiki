@@ -100,7 +100,7 @@ Now those files and directories need to be combined into a single file suitable 
 <img src="img/optimizations/L3SP4UL-EndResult.jpg" width="150">
 </p>
 
-## Scenario 3. Generating An Optimized .vpxz file Without a Predefined .vbs File.
+## Scenario 3. Generating An Optimized .vpxz file without needing a Predefined .vbs File.
 
 > [!WARNING]
 > This section is still TODO
@@ -116,32 +116,19 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
   - open VisualPinball-Folder -> open the 1st UUID-Coded Folder, you'll see the just installed VPX-File
   - paste in the pinmame Folder with Subfolders
   - copy TAF_L7.zip into pinmame/roms (you should already have it from the Table done in Step 2)
-  - start VisualPinball, tap the just installed Table, hold it pressed, a Menu will pop up, select "extract VBS-Script"
-  - open the Texteditor of your Choice e.g. "SUBTEXT", open the 1st UUID-Coded Folder, rename/append the VBS-Extension -> TXT 
-  - open the former VBS-File
-  - search the script for "LoadVPM". Just above that line, paste in the code below.
-```
-'            Dim UseVPMDMD : UseVPMDMD = True
-'            Dim UseVPMColoredDMD : UseVPMColoredDMD = True
-             Sub ImplicitDMD_Init
-                 Me.x = 10
-                 Me.y = 670
-                 Me.width = 999
-                 Me.height = 64
-                 Me.fontColor = RGB(255, 255, 255)
-                 Me.visible = true
-                 Me.intensityScale = 1.5
-             End Sub
-```
-
-             The two DIM (only one usually needed) - Lines are not needed for this Table, they are already part of the VBS-Script
-             With this Piece of Code the DMD is enabled for this Table. The Position for the DMD is fixed defined in the Backbox.
-             With Me.fontColor = RGB(R, G, B) the Color of the DMD, can be defined
-             
-     3.7 rename the File-Extension from TXT or VBS.TXT back to VBS
-     3.8 ready to go have fun
+  - start VisualPinball and play the just installed Table
      
 !! iOS & Android !!
+
+- Generate an empty Folder
+- Download the `.vpx` file [from VPUniverse](https://vpuniverse.com/files/file/20836-the-addams-family-bw-mod-bally-1992-2441vpx/)
+- Copy VPX-File into the empty Folder
+- Copy the pinmame folder with subfolders (previous created) into the just generated Folder
+- copy TAF_L7.zip into pinmame/roms (you should already have it from the Table done in Step 2)
+- Select all Files and Folders inside this Folder and compress it -> the-addams-family-bw-mod-bally-1992-2441.vpxz
+- Start VisualPinball, tap (+) and install the just generated VPXZ-File
+     
+## Scenario 4. Generating An Optimized .vpxz file without a Predefined .vbs File.
 
 - Generate an empty Folder
 - Download the `.vpx` file [from VPUniverse](https://vpuniverse.com/files/file/20836-the-addams-family-bw-mod-bally-1992-2441vpx/)
