@@ -131,7 +131,7 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
 ## Scenario 4. Generating an optimized .vpxz file needing a modified .vbs File.
 
 - Generate an empty Folder
-- Download for Example -> "24 (Stern 2009)_Bigus(MOD) 2.0" [from VpForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
+- Download for Example -> `24 (Stern 2009)_Bigus(MOD) 2.0` [from VpForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
 - Copy VPX-File into the empty Folder
 - Copy the pinmame folder with subfolders (previous created) into the just generated Folder
 - download the required ROM -> [twenty4_150] (https://archive.org/download/vpinmame/roms/roms.zip/twenty4_150.zip)
