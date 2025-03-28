@@ -131,7 +131,7 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
 ## Scenario 4. Generating An Optimized .vpxz file needing a modified .vbs File.
 
 - Generate an empty Folder
-- Download the `.vpx` file [from VPUniverse](https://vpuniverse.com/files/file/20836-the-addams-family-bw-mod-bally-1992-2441vpx/)
+- Download the `.vpx` file [from VpForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
 - Copy VPX-File into the empty Folder
 - Copy the pinmame folder with subfolders (previous created) into the just generated Folder
 - copy TAF_L7.zip into pinmame/roms (you should already have it from the Table done in Step 2)
