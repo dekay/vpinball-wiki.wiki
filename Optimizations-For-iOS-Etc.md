@@ -128,7 +128,7 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
 - Select all Files and Folders inside this Folder and compress it -> the-addams-family-bw-mod-bally-1992-2441.vpxz
 - Start VisualPinball, tap (+) and install the just generated VPXZ-File
      
-## Scenario 4. Generating An Optimized .vpxz file without a Predefined .vbs File.
+## Scenario 4. Generating An Optimized .vpxz file needing a modified .vbs File.
 
 - Generate an empty Folder
 - Download the `.vpx` file [from VPUniverse](https://vpuniverse.com/files/file/20836-the-addams-family-bw-mod-bally-1992-2441vpx/)
