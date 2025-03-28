@@ -151,7 +151,7 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
 - Select all Files and Folders inside this Folder and compress it -> the-addams-family-bw-mod-bally-1992-2441.vpxz
 - Start VisualPinball, tap (+) and install the just generated VPXZ-File
 - Tap the just installed Table, hold it pressed, a Menu will pop up, select "extract VBS-Script"
-  - open the Texteditor of your Choice e.g. "SUBTEXT", open the 1st UUID-Coded Folder, rename/append the VBS-Extension -> TXT // for Android-Users 
+  - open the Texteditor of your Choice e.g. "SUBTEXT", open the 1st UUID-Coded Folder, rename/append the VBS-Extension -> TXT // for Android-Users (iOS Users alternative) use WebServer, VBS-File can edited directly on the Device
   - open the former VBS-File
   - search the script for "LoadVPM". Just above that line, paste in the code below.
 
