@@ -131,11 +131,12 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
 ## Scenario 4. Generating An Optimized .vpxz file needing a modified .vbs File.
 
 - Generate an empty Folder
-- Download the `.vpx` file [from VpForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
+- Download for Example -> "24 (Stern 2009)_Bigus(MOD) 2.0" `.vpx` file [from VpForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
 - Copy VPX-File into the empty Folder
 - Copy the pinmame folder with subfolders (previous created) into the just generated Folder
-- copy TAF_L7.zip into pinmame/roms (you should already have it from the Table done in Step 2)
-- Select all Files and Folders inside this Folder and compress it -> the-addams-family-bw-mod-bally-1992-2441.vpxz
+- download the required ROM -> [twenty4_150] (https://archive.org/download/vpinmame/roms/roms.zip/twenty4_150.zip)
+- copy twenty4_150.zip into pinmame/roms (you should already have it from the Table done in Step 2)
+- Select all Files and Folders inside this Folder and compress it -> "24 (Stern 2009)_Bigus(MOD) 2.0.vpxz"
 - Start VisualPinball, tap (+) and install the just generated VPXZ-File
 - Tap the just installed Table, hold it pressed, a Menu will pop up, select "extract VBS-Script"
   - open the Texteditor of your Choice e.g. "SUBTEXT", open the 1st UUID-Coded Folder, rename/append the VBS-Extension -> TXT // for Android-Users (iOS Users alternative) use WebServer, VBS-File can edited directly on the Device
