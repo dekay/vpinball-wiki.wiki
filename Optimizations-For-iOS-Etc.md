@@ -158,7 +158,7 @@ Sub ImplicitDMD2_Init
 End Sub 
 ```
 <p align="center">
-![24 (Stern 2009)_Bigus(MOD) 2.0!
-![](https://lh6.googleusercontent.com/sFPWDU1KYb7igNiU-17uOkcv-DoMFFPbPpV1oWLeQiJlwoDFY6rfh-iGB1sJlaLnA3waLNPJ8Yyrni63Ad0_LqL5nWQ-vbsx9ruZbp8r_9n4x5nfC8Zr3rNmrR1JeRDLlA=w1280)
+!24 (Stern 2009)_Bigus(MOD) 2.0!
+![(https://lh6.googleusercontent.com/sFPWDU1KYb7igNiU-17uOkcv-DoMFFPbPpV1oWLeQiJlwoDFY6rfh-iGB1sJlaLnA3waLNPJ8Yyrni63Ad0_LqL5nWQ-vbsx9ruZbp8r_9n4x5nfC8Zr3rNmrR1JeRDLlA=w1280)]
 </p>
 
