@@ -100,7 +100,7 @@ Now those files and directories need to be combined into a single file suitable 
 <img src="img/optimizations/L3SP4UL-EndResult.jpg" width="150">
 </p>
 
-## Scenario 3. Generating An Optimized .vpxz file without needing a Predefined .vbs File.
+## Scenario 3. Generating an optimized .vpxz file without needing a predefined .vbs File.
 
 > [!WARNING]
 > This section is still TODO
@@ -157,9 +157,9 @@ Sub ImplicitDMD2_Init
    Me.visible = true
 End Sub 
 ```
- - save Changes
- - if Extension was renamed, rename it back to VBS
- - start VisualPinball, tap 24 and have fun 😉
+  - save Changes
+  - if Extension was renamed, rename it back to VBS
+  - start VisualPinball, tap 24 and have fun 😉
 <p align="center">
 insert Picture here 
 </p>
