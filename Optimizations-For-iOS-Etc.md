@@ -157,8 +157,9 @@ Sub ImplicitDMD2_Init
    Me.visible = true
 End Sub 
 ```
-
+ - save Changes
+ - if Extension was renamed, rename it back to VBS
 <p align="center">
-![image](https://github.com/user-attachments/assets/ebad32a6-1112-4239-b3ef-1bd36649b1d8)
+insert Picture here 
 </p>
 
