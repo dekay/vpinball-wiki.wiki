@@ -130,12 +130,12 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
 
 - Generate an empty Folder
 - Download for Example -> `24 (Stern 2009)_Bigus(MOD) 2.0` [from VpForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
-- Copy VPX-File into the empty Folder
-- Copy the pinmame folder with subfolders (previous created) into the just generated Folder
-- download the required ROM -> [twenty4_150] (https://archive.org/download/vpinmame/roms/roms.zip/twenty4_150.zip)
-- copy twenty4_150.zip into pinmame/roms (you should already have it from the Table done in Step 2)
-- Select all Files and Folders inside this Folder and compress it -> `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
-- Start VisualPinball, tap (+) and install the just generated VPXZ-File
+- Copy VPX-File into the empty folder
+- Copy the pinmame folder with subfolders (previous created) into the just generated folder
+- Download the required ROM. For this table, you'll need a ROM named `twenty4_150.zip`. As explained above, ROM's are copyrighted and can't be linked here. You'll need to track it down on your own.
+- Copy `twenty4_150.zip` into `pinmame/roms` (you should already have it from the Table done in Step 2)
+- Select all files and folders inside this folder and compress it -> `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
+- Start Visual Pinball, tap (+) and install the just generated VPXZ-File
 - Tap the just installed Table, hold it pressed, a Menu will pop up, select "extract VBS-Script"
   - open the Texteditor of your Choice e.g. "SUBTEXT", open the 1st UUID-Coded Folder, rename/append the VBS-Extension -> TXT // for Android-Users (iOS Users alternative) use WebServer, VBS-File can edited directly on the Device
   - open the former VBS-File
