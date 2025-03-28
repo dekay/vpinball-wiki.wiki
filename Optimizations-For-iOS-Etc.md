@@ -63,7 +63,7 @@ Sub Table1_Init()
 ```
 The second way is by [importing the table into VPinball](Running-On-iOS#importing-tables) and running it. The table will either fail to load or freeze up. You can then view the `vpinball.log` in *Settings* to get detailed error information. This will contain the name of the ROM it was looking for and failed to find. Again, the name of that ROM would be `TAF_L7` for our example.
 
-So `TAF_L7` is the needed ROM. ROMs are protected by copyright and generally aren't distributed with the tables themselves so you'll have to search them out. Google will help you to find what you need. Good places to look include [archive.org](https://archive.org/), [VPUniverse.com](https://vpuniverse.com/), [VPForums.org](https://www.vpforums.org/), and [PinballNirvana.com](https://pinballnirvana.com/forums/). The last three of these four sites will require you to set up a free account before you can download anything.
+So `TAF_L7` is the needed ROM. ROMs are protected by copyright and generally aren't distributed with the tables themselves so you'll have to search them out. Google will help you to find what you need. Good places to look include [archive.org](https://ia802301.us.archive.org/view_archive.php?archive=/30/items/vpinmame/roms/roms.zip), [VPUniverse.com](https://vpuniverse.com/), [VPForums.org](https://www.vpforums.org/), and [PinballNirvana.com](https://pinballnirvana.com/forums/). The last three of these four sites will require you to set up a free account before you can download anything.
 
 > [!IMPORTANT]
 >  ROMs are generally available in `.zip` format. **Never** unzip the ROM files. VPinball expects them to be in `.zip` format and won't find them otherwise.
@@ -107,6 +107,8 @@ Now those files and directories need to be combined into a single file suitable 
 
 For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.41" as our example. It again assumes the user is on iOS but Android would be similar.
 
+!!! iOS - only !!!
+
 - Download the `.vpx` file [from VPUniverse](https://vpuniverse.com/files/file/20836-the-addams-family-bw-mod-bally-1992-2441vpx/)
 - Install the `.vpx` file (tap on the file's icon to open VisualPinball and confirm the import to install it)
 - Copy the pinmame folder with subfolders (previous created)
@@ -139,6 +141,20 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
      3.7 rename the File-Extension from TXT or VBS.TXT back to VBS
      3.8 ready to go have fun
      
+!! iOS & Android !!
+
+- Generate an empty Folder
+- Download the `.vpx` file [from VPUniverse](https://vpuniverse.com/files/file/20836-the-addams-family-bw-mod-bally-1992-2441vpx/)
+- Copy VPX-File into the empty Folder
+- Copy the pinmame folder with subfolders (previous created) into the just generated Folder
+- copy TAF_L7.zip into pinmame/roms (you should already have it from the Table done in Step 2)
+- Select all Files and Folders inside this Folder and compress it -> the-addams-family-bw-mod-bally-1992-2441.vpxz
+- Start VisualPinball, tap (+) and install the just generated VPXZ-File
+- Tap the just installed Table, hold it pressed, a Menu will pop up, select "extract VBS-Script"
+  - open the Texteditor of your Choice e.g. "SUBTEXT", open the 1st UUID-Coded Folder, rename/append the VBS-Extension -> TXT // for Android-Users 
+  - open the former VBS-File
+  - search the script for "LoadVPM". Just above that line, paste in the code below.
+
      
 
 
