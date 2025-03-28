@@ -160,7 +160,8 @@ End Sub
   - save Changes
   - if Extension was renamed, rename it back to VBS
   - start VisualPinball, tap 24 and have fun 😉
-<p align="center">
-insert Picture here 
+
+<p align="center"> 
+![IMG_2512](https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862)
 </p>
 
