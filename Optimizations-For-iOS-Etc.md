@@ -146,12 +146,12 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
 Dim UseVPMColoredDMD : UseVPMColoredDMD = True
 
 Sub ImplicitDMD2_Init
-   Me.x = 480
-   Me.y = 2120
-   Me.height = 400
-   Me.rotX = 0
-   Me.rotY = 0
-   Me.rotZ = 0
+   Me.x = 480         'X-Position of the DMD (Table related) 
+   Me.y = 50        'Y-Position of the DMD
+   Me.height = 200    'Height above the Playfield
+   Me.rotX = -90        'horizontal Rotation of the DMD 
+   Me.rotY = 0        'vertical Rotation of the DMD
+   Me.rotZ = 0        'Rotation like a Clockface
    Me.color = RGB(255, 0, 0)
    Me.intensityScale = 1.5
    Me.visible = true
