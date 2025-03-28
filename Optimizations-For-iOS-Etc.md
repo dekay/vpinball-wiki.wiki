@@ -12,9 +12,7 @@ There are three scenarios you'll come across.
 
 Some tables will display their DMD on iOS, iPad or Android more or less "out of the box". Most of the time, these are tables that support a [VR](Glossary#vr) or [FSS](Glossary#fss) mode. [Total Nuclear Annihilation (Spooky 2017) VPW](https://vpuniverse.com/files/file/14359-total-nuclear-annihilation-spooky-2017-vpw/) (TNA) is a good example of this. Import the table into Visual Pinball [as described here](Running-On-iOS#importing-tables) and you're ready to play.
 
-<p align="center">
-<video src="img/optimizations/TNA-OutOfBox.mov" controls="controls" width="150">
-</p>
+[Click here to see it in action!](img/optimizations/TNA-OutOfBox.mov")
 
 Just because a table has VR or FSS mode doesn't necessarily mean it will run out of the box. It *might* need [a VBScript patch](https://github.com/jsm174/vpx-standalone-scripts) because of bugs in Wine. It *might* also need ROM files if the table is based on a real machine. TNA is an original table (meaning it was created from scratch) so it doesn't need ROMs. A table like [Harley Davidson](https://virtual-pinball-spreadsheet.web.app/game/QUpU0r4n/) *does* have a VR mode but it also needs ROMs to run, given that it is a recreation of a real table.
 
@@ -30,9 +28,9 @@ Lets work through an example for "The Addams Family (Bally 1992)_Bigus(MOD) 2.1"
 - tap on the `A-B` link to display those tables in that alphabetical range
 
 <p align="center">
-<img src="img/optimizations/L3SP4ULMenu.jpg" width="150" hspace="20">
-<img src="img/optimizations/L3SP4UL-AB.jpg" width="150" hspace="20">
-<img src="img/optimizations/L3SP4UL-Addams.jpg" width="150" hspace="20">
+<img src="img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20">
+<img src="img/optimizations/L3SP4UL-AB.jpg" width="250" hspace="20">
+<img src="img/optimizations/L3SP4UL-Addams.jpg" width="250" hspace="20">
 </p>
 
 Each table has a picture with an underlined text link below it. The Addams Family table we're interested in is shown outlined in red in the image above. Each entry consists of 2 different links.
@@ -97,7 +95,7 @@ The Addams Family (Bally 1992)_Bigus(MOD)2.1.vpx
 Now those files and directories need to be combined into a single file suitable for transferring to your phone or tablet [as described here](Running-On-iOS#importing). When the table is run on your phone or tablet, the patched `.vbs` file will take priority over the one stored within the `.vpx` file downloaded from VPForums. In addition, the settings in the `.ini` file will be picked up to optimize the view settings for the device. The end result should look like this.
 
 <p align="center">
-<img src="img/optimizations/L3SP4UL-EndResult.jpg" width="150">
+<img src="img/optimizations/L3SP4UL-EndResult.jpg" width="200">
 </p>
 
 ## Scenario 3. Generating an optimized .vpxz file without needing a predefined .vbs File.
@@ -161,7 +159,7 @@ End Sub
   - if Extension was renamed, rename it back to VBS
   - start VisualPinball, tap 24 and have fun 😉
 
-<p align="center"> 
-![IMG_2512](https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862)
+<p align="center">
+<img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
 </p>
 
