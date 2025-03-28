@@ -142,6 +142,21 @@ For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.4
   - open the Texteditor of your Choice e.g. "SUBTEXT", open the 1st UUID-Coded Folder, rename/append the VBS-Extension -> TXT // for Android-Users (iOS Users alternative) use WebServer, VBS-File can edited directly on the Device
   - open the former VBS-File
   - search the script for "LoadVPM". Just above that line, paste in the code below.
+```
+Dim UseVPMColoredDMD : UseVPMColoredDMD = True
+
+Sub ImplicitDMD2_Init
+   Me.x = 480
+   Me.y = 2120
+   Me.height = 400
+   Me.rotX = 0
+   Me.rotY = 0
+   Me.rotZ = 0
+   Me.color = RGB(255, 0, 0)
+   Me.intensityScale = 1.5
+   Me.visible = true
+End Sub
+```
 
      
 
