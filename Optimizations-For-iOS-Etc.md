@@ -92,7 +92,7 @@ The Addams Family (Bally 1992)_Bigus(MOD)2.1.vpx
 > [!TIP]
 > Some tables support alternate colored DMD displays and alternate sounds. If you might be interested in trying those out at some point, create two additional directories named `altcolor` and `altsound` inside the `pinmame` directory.
 
-Now those files and directories need to be combined into a single file suitable for transferring to your phone or tablet [as described here](Running-On-iOS#importing). When the table is run on your phone or tablet, the patched `.vbs` file will take priority over the one stored within the `.vpx` file downloaded from VPForums. In addition, the settings in the `.ini` file will be picked up to optimize the view settings for the device. The end result should look like this.
+Now those files and directories need to be combined into a single file suitable for transferring to your phone or tablet [as described here](Running-On-iOS#importing-tables). When the table is run on your phone or tablet, the patched `.vbs` file will take priority over the one stored within the `.vpx` file downloaded from VPForums. In addition, the settings in the `.ini` file will be picked up to optimize the view settings for the device. The end result should look like this.
 
 <p align="center">
 <img src="img/optimizations/L3SP4UL-EndResult.jpg" width="200">
