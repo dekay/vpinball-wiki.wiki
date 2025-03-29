@@ -7,6 +7,7 @@ Getting Started
   * [Running on macOS](Running-On-macOS)
   * [Running on iOS](Running-On-iOS)
   * [Running on Android](Running-On-Android)
+  * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
   * [Fixing Broken Tables](Fixing-Broken-Tables)
 * [The VPX .ini file](VPinball-Ini)
 * [Additional Resources](Additional-Resources)
