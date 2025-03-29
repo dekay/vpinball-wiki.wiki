@@ -63,24 +63,23 @@ The second way is by [importing the table into VPinball](Running-On-iOS#importin
 
 So `TAF_L7` is the needed ROM. ROMs are protected by copyright and generally aren't distributed with the tables themselves so you'll have to search them out. Google will help you to find what you need. Good places to look include [archive.org](https://ia802301.us.archive.org/view_archive.php?archive=/30/items/vpinmame/roms/roms.zip), [VPUniverse.com](https://vpuniverse.com/), [VPForums.org](https://www.vpforums.org/), and [PinballNirvana.com](https://pinballnirvana.com/forums/). The last three of these four sites will require you to set up a free account before you can download anything.
 
-> [!IMPORTANT]
->  ROMs are generally available in `.zip` format. **Never** unzip the ROM files. VPinball expects them to be in `.zip` format and won't find them otherwise.
-
 Now we have a ROM `.zip` file, a `.vpx` table file, and a `.vbs` script file. What we also need *for any ROM-based table* are a couple of empty folders.
 
 > [!IMPORTANT]
-> Folder names are case sensitive.
+> - Folder names are case sensitive.
+> - ROMs are generally available in `.zip` format. **Never** unzip the ROM files. VPinball expects them to be in `.zip` format and won't find them otherwise.
+> - Visual Pinbal expects ROM names to be in lower case. So even if the code expects a ROM file name of `TAF_L7`, it should be saved to your system as `taf_l7.zip`.
 
 - Create an empty `pinmame` folder within the folder that you extracted the `.zip` files downloaded earlier
 - Open the `pinmame` folder and create one folder named `roms` and another named `nvram`
-- Copy the ROM `TAF_L7.zip` into `pinmame/roms`
+- Copy the ROM `taf_l7.zip` into `pinmame/roms`
 
 When you are done, your directory and its contents should look like this
 ```    
 pinmame
   nvram
   roms
-    TAF_L7.zip
+    taf_l7.zip
 The Addams Family (Bally 1992)_Bigus(MOD)2.1.ini
 The Addams Family (Bally 1992)_Bigus(MOD)2.1.vbs
 The Addams Family (Bally 1992)_Bigus(MOD)2.1.vpx
@@ -97,43 +96,15 @@ Now those files and directories need to be combined into a single file suitable 
 <p align="center">
 <img src="img/optimizations/L3SP4UL-EndResult.jpg" width="200">
 </p>
-
-## Scenario 3. Generating an optimized .vpxz file without needing a predefined .vbs File.
-
-> [!WARNING]
-> This section is still TODO
-
-For this example, we'll be using "The Addams Family - B&W mod (Bally 1992) 2.4.41" as our example. It again assumes the user is on iOS but Android would be similar.
-
-!!! iOS - only !!!
-
-- Download the `.vpx` file [from VPUniverse](https://vpuniverse.com/files/file/20836-the-addams-family-bw-mod-bally-1992-2441vpx/)
-- Install the `.vpx` file (tap on the file's icon to open VisualPinball and confirm the import to install it)
-- Copy the pinmame folder with subfolders (previous created)
-  - open File-Explorer -> select "sort by Date"
-  - open VisualPinball-Folder -> open the 1st UUID-Coded Folder, you'll see the just installed VPX-File
-  - paste in the pinmame Folder with Subfolders
-  - copy TAF_L7.zip into pinmame/roms (you should already have it from the Table done in Step 2)
-  - start VisualPinball and play the just installed Table
      
-!! iOS & Android !!
-
-- Generate an empty Folder
-- Download the `.vpx` file [from VPUniverse](https://vpuniverse.com/files/file/20836-the-addams-family-bw-mod-bally-1992-2441vpx/)
-- Copy VPX-File into the empty Folder
-- Copy the pinmame folder with subfolders (previous created) into the just generated Folder
-- copy TAF_L7.zip into pinmame/roms (you should already have it from the Table done in Step 2)
-- Select all Files and Folders inside this Folder and compress it -> `the-addams-family-bw-mod-bally-1992-2441.vpxz`
-- Start VisualPinball, tap (+) and install the just generated VPXZ-File
-     
-## Scenario 4. Generating an optimized .vpxz file needing a modified .vbs File.
+## Scenario 3. Generating an Optimized .vpxz File Needing a Modified .vbs File.
 
 - Generate an empty Folder
 - Download for Example -> `24 (Stern 2009)_Bigus(MOD) 2.0` [from VpForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
-- Copy VPX-File into the empty folder
-- Copy the pinmame folder with subfolders (previous created) into the just generated folder
+- Copy the `.vpx` into an empty folder
+- Create the `pinmame` folder with subfolders as described in Scenario 2 into the just generated folder
 - Download the required ROM. For this table, you'll need a ROM named `twenty4_150.zip`. As explained above, ROM's are copyrighted and can't be linked here. You'll need to track it down on your own.
-- Copy `twenty4_150.zip` into `pinmame/roms` (you should already have it from the Table done in Step 2)
+- Copy `twenty4_150.zip` into `pinmame/roms`
 - Select all files and folders inside this folder and compress it -> `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
 - Start Visual Pinball, tap (+) and install the just generated VPXZ-File
 - Tap the just installed Table, hold it pressed, a Menu will pop up, select "extract VBS-Script"
@@ -162,4 +133,3 @@ End Sub
 <p align="center">
 <img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
 </p>
-
