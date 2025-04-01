@@ -2,13 +2,22 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 # Optimizations for iOS, iPad, and Android
 
-VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is only recently with the advent of VPX Standalone that it became possible to run VPinball on a mobile phone or tablet. They can run VPinball surprisingly well on higher end devices, but they can look and run better when properly optimized.
+VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is only recently with the advent of VPX Standalone that it became possible to run VPinball on a mobile phone or tablet. They can run VPinball surprisingly well on higher end devices, but they can look and run better when properly optimized. There are a couple things you can do here:
 
-## Table Packaging and Tweaking ##
+- [DMD Display Tweaking](#table-packaging-and-dmd-display-tweaking)
+- [Image Resizing](#image-resizing)
 
-There are three scenarios you'll come across.
+## Table Packaging and DMD Display Tweaking
 
-### Scenario 1: Good To Go ###
+The limited screen real estate on phones and tablets often requires tweaks to the Point of View and DMD Settings for the table to look its best. There are three scenarios you'll come across.
+
+- Scenario 1: Good To Go
+- Scenario 2: Using Predefined Optimized Setups
+- Scenario 3: Generating Your Own Optimized Settings
+
+Along the way, you might find that a table needs to be patched to function *at all* on the Standalone version of Visual Pinball upon which the phone and tablet versions are based. You might alway want to play around with alternate DMD colorings or sound packages. All that and more will be covered in the three scenarios that follow. Given them all a read to learn all of the tips and tricks.
+
+### Scenario 1: Good To Go
 
 Some tables will display their DMD on iOS, iPad or Android more or less "out of the box". Most of the time, these are tables that support a [VR](Glossary#vr) or [FSS](Glossary#fss) mode. [Total Nuclear Annihilation (Spooky 2017) VPW](https://vpuniverse.com/files/file/14359-total-nuclear-annihilation-spooky-2017-vpw/) (TNA) is a good example of this. Import the table into Visual Pinball [as described here](Running-On-iOS#importing-tables) and you're ready to play.
 
@@ -18,9 +27,12 @@ Just because a table has VR or FSS mode doesn't necessarily mean it will run out
 
 The next scenario discusses how to deal with ROM-based tables as part of the process for optimizing the display for phones and tablets.
 
-### Scenario 2: Predefined Optimized Setups ###
+### Scenario 2: Using Predefined Optimized Setups
 
 In this scenario, community members have already done the work of optimizing the table for smaller devices. One primary source is the [VP L3SP4UL Settings Page](https://sites.google.com/view/l3sp4ul/home), a collection of settings for over 200 tables. They were generated on an iPhone 15 Pro Max so the table's graphics are perfectly adapted for its display, but they also work on other iPhone/iPad models and Android devices as well. Another source is work done by @gerhard_b and @Fas0 in the [#vpx-standalone-mobile](https://discord.com/channels/652274650524418078/1323445406524248090) channel on Discord.
+
+> [!NOTE]
+> The L3SP4UL settings are based on a device featuring a very high resolution display. Additional tweaks like those described in Scenario 3 might be needed for a table to look its best on your particular device.
 
 Lets work through an example for "The Addams Family (Bally 1992)_Bigus(MOD) 2.1" done by L3SP4UL (it assumes the user is on iOS but Android would be similar). From [L3SP4UL's site](https://sites.google.com/view/l3sp4ul/home):
 
@@ -97,39 +109,99 @@ Now those files and directories need to be combined into a single file suitable 
 <img src="img/optimizations/L3SP4UL-EndResult.jpg" width="200">
 </p>
      
-## Scenario 3. Generating an Optimized .vpxz File Needing a Modified .vbs File.
+## Generating Your Own Optimized Settings
 
-- Generate an empty Folder
-- Download for Example -> `24 (Stern 2009)_Bigus(MOD) 2.0` [from VpForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
-- Copy the `.vpx` into an empty folder
-- Create the `pinmame` folder with subfolders as described in Scenario 2 into the just generated folder
-- Download the required ROM. For this table, you'll need a ROM named `twenty4_150.zip`. As explained above, ROM's are copyrighted and can't be linked here. You'll need to track it down on your own.
-- Copy `twenty4_150.zip` into `pinmame/roms`
-- Select all files and folders inside this folder and compress it -> `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
-- Start Visual Pinball, tap (+) and install the just generated VPXZ-File
-- Tap the just installed Table, hold it pressed, a Menu will pop up, select "extract VBS-Script"
-  - open the Texteditor of your Choice e.g. "SUBTEXT", open the 1st UUID-Coded Folder, rename/append the VBS-Extension -> TXT // for Android-Users (iOS Users alternative) use WebServer, VBS-File can edited directly on the Device
-  - open the former VBS-File
-  - search the script for "LoadVPM". Just above that line, paste in the code below.
+In this scenario, you'll be extracting the Visual Basic `.vbs` script that controls how the table looks, sounds, and plays from the rest of its audio and video assets packed into the the `.vpx` file. It will also cover how to install a colorized version of the DMD graphics. This section assumes you have read over the prior one so it will be a bit less detailed than before.
+
+> [!IMPORTANT]
+> Visual Pinball Standalone upon which the mobile and tablet versions of Visual Pinball are based *only* supports the open-source ["Serum" DMD colorization format](https://www.pincabpassion.net/t15414-comprehensive-tuto-about-colorizingdmd). All other formats are closed source and unsupported. Serum formats can be distinguished from the others by its `.cRZ` filename extension.
+
+This scenario will use "24 (Stern 2009)_Bigus(MOD) 2.0" as its example.
+
+- Download the table from [this link on VPForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
+- Create an empty folder in your file manager and extract the zipped `24 (Stern 2009)_Bigus(MOD)2.0.vpx` file into it
+- Download the required ROM. For this table, you'll need a ROM named `twenty4_150.zip`. Figuring out the name of the required ROM and why it isn't directly linked here was explained in the previous scenario). As before, you'll need to track the ROM down on your own. *Do not* unzip this file.
+- Download the Serum colorization for this table [from VPUniverse](https://vpuniverse.com/files/file/20738-24-stern-2009-serum-colorization/). Like the `.vpx` file and unlike the ROM `.zip` file, Serum colorizations are works of the community and may be freely distributed.
+- Create the `pinmame` folder with `altcolor`, `nvram`, and `roms` subfolders as described in Scenario 2 within the same directory you saved the `.vpx` file to
+- Save the `.crz` and `.zip` files to their respective `pinmame` subdirectories. You should now have something that looks like this:
+
+```
+pinmame
+  altcolor
+    twenty4_150.cRZ
+  nvram
+  roms
+    twenty4_150.zip
+24 (Stern 2009)_Bigus(MOD)2.0.vpx
+```
+
+Now it is time to get these files on your device.
+
+- Select all files and folders inside the folder you initially created and compress it to a `24 (Stern 2009)_Bigus(MOD) 2.0.zip` file
+- Change the extension of this file from `.vpx` to `.vpxz` so that Visual Pinball can automatically recognize it when you transfer it to your device. You should now have a file named `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
+- Start Visual Pinball, tap (+) and [install the just generated `.vpxz` file](Running-On-iOS#importing-tables)
+- Load the table and verify that it runs. Exit back into the Visual Pinball main screen after playing a bit.
+- Do a long press on the "24" table that was just installed.  A menu will pop up from which you'll select "Extract Script". Note that if the script has already been extracted, this option will instead read "View Script".
+
+These next steps are where it gets interesting. The extracted `.vbs` script will be modified to optimize the display of the DMD.
+
+- If you are on an iPhone or iPad...
+  - Open the Files App and choose "Sort By Date".
+  - Open the first UUID-coded folder ([every table gets imported as a UUID](https://discord.com/channels/652274650524418078/1323445406524248090/1347012406290678065) to allow multiple installs of the same title)
+- If you are on Android...
+  - The folders in which the tables are stored are not directly accessible on the device. You will need to access the `.vbs` file in the table you just uploaded via the web server built into the the Visual Pinball app.
+
+- For either Apple or Android devices
+  - Rename the `.vbs` script to `.txt` so you can edit it as a text file. You can skip the renaming of the script if you use a text editor that can open files other than `.txt` directly.
+  - Open the script in your text editor of choice
+  - Search the script for a line starting with `LoadVPM`. Just above that line, paste in the code below.
+
 ```
 Dim UseVPMColoredDMD : UseVPMColoredDMD = True
 
 Sub ImplicitDMD2_Init
-   Me.x = 480
-   Me.y = 2150
-   Me.height = 200
-   Me.rotX = 0
-   Me.rotY = 0
-   Me.rotZ = 0
-   Me.color = RGB(255, 255, 255)
+   Me.x = 480         'X-Position of the DMD in pixels
+   Me.y = 2150        'Y-Position of the DMD in pixels
+   Me.height = 200    'Height of the DMD above the playfield in pixels
+   Me.rotX = 0        'X-axis rotation of the DMD in degrees
+   Me.rotY = 0        'Y-axis rotation of the DMD in degrees
+   Me.rotZ = 0        'Z-axis rotation of the DMD in degrees
+   Me.color = RGB(255, 255, 255)   'Color of the DMD, if supported
    Me.intensityScale = 1.5
    Me.visible = true
 End Sub 
 ```
-  - save Changes
-  - if Extension was renamed, rename it back to VBS
-  - start VisualPinball, tap 24 and have fun 😉
+
+> [!TIP]
+> The text after the ticks in the code above are interpreted as comments by the VBScript interpreter. Use those comments as a guide to tweaking the values to get the DMD in the best position for your display. This will take a bit of experimentation to find the values that look best to you.
+
+> [!TIP]
+> Even though Apple users *can* make these script edits directly on their device, it might be easier to transfer the file to a desktop machine, make the edits, and transfer them back. The same methods that work for transferring the `.vpxz` file described in [Importing Tables](Running-On-iOS#importing-tables) will also work for the back and forth transfer of the `.vbs` file.
+
+  - Save the changes you made to the script.
+  - If you had to change the extension from `.vbs` to `.txt` to open it in your editor, change it back to the original `.vbs`.
+  - Open the table in Visual Pinball once again. This time you should be able to enjoy playing "24" with a well positioned, colorized DMD display.
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
 </p>
+
+## Image Resizing
+
+That phones and tablets can run Visual Pinball at all is *really* impressive considering their limitations. Many tables run great, but those tables with very high resolution textures and the like can push even top-end devices to their limits.
+
+That is where [docker-vpxtool-resize](https://github.com/jsm174/docker-vpxtool-resize/tree/master) comes in. As its name suggests, it builds a [Docker](https://www.docker.com/) image that will automatically reduce the size of images within a `.vpx` file. The default reduction shrinks most images to 25% of their *original* size. In other words, an 8Kx8K texture image as used in some tables by [V-Pin Workshop](https://www.vpinworkshop.com) will be shrunken down to 2Kx2K in size.
+
+If you don't want to use Docker, the resizing script [can be downloaded as a raw file](https://github.com/jsm174/docker-vpxtool-resize/raw/refs/heads/master/resize.sh). You'll need [vpxtool](https://github.com/francisdb/vpxtool) and [ImageMagick](https://imagemagick.org/) installed as dependencies on your Mac or Linux machine. Just remember to make the script executable before trying to run it:
+
+```
+  chmod +x resize.sh
+```
+
+The script can also be edited if you want to tweak the resizing percentage. Look for this line in the script
+
+```
+  magick "$file" -resize 25% "$file"
+```
+
+and change the percentage as you wish. Values greater than 25% will compress the image less, and vice versa.

@@ -1,3 +1,5 @@
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 # Running Visual Pinball on Other Operating Systems #
 
 Thanks to the hard work of many talented developers, Visual Pinball is now a (mostly) cross-platform application. It was initially developed in a branch known as "Standalone", referring to the fact that it does not have the Table Editor or Preferences GUI that the Windows version has. For some more background on how the Standalone branch came to be, check out [the Readme file for VPinball Standalone](https://github.com/vpinball/vpinball/blob/master/standalone/README.md), written by its main developer @jsm174.
@@ -28,6 +30,148 @@ If you are feeling like running more on the cutting edge, new releases are gener
 > A new build may not be created for a given commit for every platform if the change does not impact that platform. Try a few different ones if need be.
 
 If you wish, you can also compile the code from source. Instructions for doing so for any of its supported platforms [are on Github](https://github.com/vpinball/vpinball/blob/master/make/README.md).
+
+## Joystick Configuration
+
+Visual Pinball Standalone uses **SDL Game Controller** mappings instead of SDL Joystick mappings. To set up your controller, add an entry to the `gamecontrollerdb.txt` file. You can find mappings for many popular controllers in the [SDL Game Controller Database](https://github.com/mdqinc/SDL_GameControllerDB).
+
+Once you've updated `gamecontrollerdb.txt`, adjust the corresponding entries in `VPinballX.ini` for your controller. Here's an example configuration for an Xbox controller:
+
+| Button         | Action            | Key = Value              |
+|-----------------|-------------------|--------------------------|
+| Left Shoulder   | Left Flipper      | JoyLFlipKey = 10         |
+| Right Shoulder  | Right Flipper     | JoyRFlipKey = 11         |
+| Left Stick      | Left Magna Save   | JoyLMagnaSave = 8        |
+| Right Stick     | Right Magna Save  | JoyRMagnaSave = 9        |
+| D-pad Up        | Center Tilt       | JoyCTiltKey = 12         |
+| D-pad Left      | Left Tilt         | JoyLTiltKey = 14         |
+| D-pad Right     | Right Tilt        | JoyRTiltKey = 15         |
+| D-pad Down      | Plunger           | JoyPlungerKey = 13       |
+| A               | Add Credit        | JoyAddCreditKey = 1      |
+| B               | Start             | JoyStartGameKey = 2      |
+| X               | FPS               | JoyFrameCount = 3        |
+| Y               | Cancel            | JoyPMCancel = 4          |
+| Guide           | Fire              | JoyLockbarKey = 6        |
+
+Note: Game controller button indexes in `VPinballX.ini` are **1-based**, meaning they start from **1** instead of **0**.
+
+## Keyboard Configuration
+
+If you want to customize the keyboard input, update the `; Keyboard input mappings` section in the [`VPinballX.ini` file](VPinball-Ini). The settings are decimal values based on DirectInput `DIK_` values found [here](https://gitlab.winehq.org/wine/wine/-/blob/master/include/dinput.h#L470-607).
+
+| Key | Value | Notes |
+| --- | --- | --- |
+| ESCAPE | 1 | |
+| 1 | 2 | |
+| 2 | 3 | |
+| 3 | 4 | |
+| 4 | 5 | |
+| 5 | 6 | |
+| 6 | 7 | |
+| 7 | 8 | |
+| 8 | 9 | |
+| 9 | 10 | |
+| 0 | 11 | |
+| MINUS | 12 | - on main keyboard |
+| EQUALS | 13 | |
+| BACK | 14 | Backspace |
+| TAB | 15 | |
+| Q | 16 | |
+| W | 17 | |
+| E | 18 | |
+| R | 19 | |
+| T | 20 | |
+| Y | 21 | |
+| U | 22 | |
+| I | 23 | |
+| O | 24 | |
+| P | 25 | |
+| LBRACKET | 26 | |
+| RBRACKET | 27 | |
+| RETURN | 28 | Enter on main keyboard |
+| LCONTROL | 29 | |
+| A | 30 | |
+| S | 31 | |
+| D | 32 | |
+| F | 33 | |
+| G | 34 | |
+| H | 35 | |
+| J | 36 | |
+| K | 37 | |
+| L | 38 | |
+| SEMICOLON | 39 | |
+| APOSTROPHE | 40 | |
+| GRAVE | 41 | |
+| LSHIFT | 42 | |
+| BACKSLASH | 43 | |
+| Z | 44 | |
+| X | 45 | |
+| C | 46 | |
+| V | 47 | |
+| B | 48 | |
+| N | 49 | |
+| M | 50 | |
+| COMMA | 51 | |
+| PERIOD | 52 | . on main keyboard |
+| SLASH | 53 | / on main keyboard |
+| RSHIFT | 54 | |
+| MULTIPLY | 55 | * on numeric keypad |
+| LMENU | 56 | Left Alt |
+| SPACE | 57 | |
+| CAPITAL | 58 | |
+| F1 | 59 | |
+| F2 | 60 | |
+| F3 | 61 | |
+| F4 | 62 | |
+| F5 | 63 | |
+| F6 | 64 | |
+| F7 | 65 | |
+| F8 | 66 | |
+| F9 | 67 | |
+| F10 | 68 | |
+| NUMLOCK | 69 | |
+| SCROLL | 70 | Scroll Lock |
+| NUMPAD7 | 71 | |
+| NUMPAD8 | 72 | |
+| NUMPAD9 | 73 | |
+| SUBTRACT | 74 | - on numeric keypad |
+| NUMPAD4 | 75 | |
+| NUMPAD5 | 76 | |
+| NUMPAD6 | 77 | |
+| ADD | 78 | + on numeric keypad |
+| NUMPAD1 | 79 | |
+| NUMPAD2 | 80 | |
+| NUMPAD3 | 81 | |
+| NUMPAD0 | 82 | |
+| DECIMAL | 83 | . on numeric keypad |
+| F11 | 87 | |
+| F12 | 88 | |
+| F13 | 100 | |
+| F14 | 101 | |
+| F15 | 102 | |
+| NUMPADEQUALS | 141 | = on numeric keypad |
+| AT | 145 | |
+| COLON | 146 | |
+| UNDERLINE | 147 | |
+| STOP | 149 | |
+| NUMPADENTER | 156 | Enter on numeric keypad |
+| RCONTROL | 157 | |
+| NUMPADCOMMA | 179 | , on numeric keypad |
+| DIVIDE | 181 | / on numeric keypad |
+| RMENU | 184 | Right Alt |
+| PAUSE | 197 | Pause |
+| HOME | 199 | Home on arrow keypad |
+| UP | 200 | Up Arrow on arrow keypad |
+| PRIOR | 201 | Page Up on arrow keypad |
+| LEFT | 203 | Left Arrow on arrow keypad |
+| RIGHT | 205 | Right Arrow on arrow keypad |
+| END | 207 | End on arrow keypad |
+| DOWN | 208 | Down Arrow on arrow keypad |
+| NEXT | 209 | Page Down on arrow keypad |
+| INSERT | 210 | Insert on arrow keypad |
+| DELETE | 211 | Delete on arrow keypad |
+| LWIN | 219 | Left Windows |
+| RWIN | 220 | Right Windows |
 
 ## Tools ##
 
