@@ -165,7 +165,7 @@ The following applies for either Apple or Android devices
 - Rename the `.vbs` script to `.txt` so you can edit it as a text file. You can skip the renaming of the script if you use a text editor that can open files other than `.txt` directly.
 - Open the script in your text editor of choice
 - Search the script for a line starting with `LoadVPM`. 
-- If you want altcolor support, as we do in this example, then determine if the table script already has support for colored DMD's. Add this line of code if something like it doesn't already exist, putting it *after* the line starting with `LoadVPM`.
+- If you want altcolor support, as we do in this example, then determine if the table script already has support for colored DMD's. Add this line of code if something like it doesn't already exist, putting it *infront* the line starting with `LoadVPM`.
 
 ```
 Dim UseVPMColoredDMD : UseVPMColoredDMD = True
