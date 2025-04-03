@@ -21,7 +21,7 @@ Along the way, you might find that a table needs to be patched to function *at a
 
 Some tables will display their DMD on iOS, iPad or Android more or less "out of the box". Most of the time, these are tables that support a [VR](Glossary#vr) or [FSS](Glossary#fss) mode. [Total Nuclear Annihilation (Spooky 2017) VPW](https://vpuniverse.com/files/file/14359-total-nuclear-annihilation-spooky-2017-vpw/) (TNA) is a good example of this. Import the table into Visual Pinball [as described here](Running-On-iOS#importing-tables) and you're ready to play.
 
-[Click here to see it in action!](img/optimizations/TNA-OutOfBox.mov")
+[Click here to see it in action!](img/optimizations/TNA-OutOfBox.mov)
 
 Just because a table has VR or FSS mode doesn't necessarily mean it will run out of the box. It *might* need [a VBScript patch](https://github.com/jsm174/vpx-standalone-scripts) because of bugs in Wine. It *might* also need ROM files if the table is based on a real machine. TNA is an original table (meaning it was created from scratch) so it doesn't need ROMs. A table like [Harley Davidson](https://virtual-pinball-spreadsheet.web.app/game/QUpU0r4n/) *does* have a VR mode but it also needs ROMs to run, given that it is a recreation of a real table.
 
@@ -116,19 +116,24 @@ In this scenario, you'll be extracting the Visual Basic `.vbs` script that contr
 > [!IMPORTANT]
 > Visual Pinball Standalone upon which the mobile and tablet versions of Visual Pinball are based *only* supports the open-source ["Serum" DMD colorization format](https://www.pincabpassion.net/t15414-comprehensive-tuto-about-colorizingdmd). All other formats are closed source and unsupported. Serum formats can be distinguished from the others by its `.cRZ` filename extension.
 
+> [!WARNING]
+> There are *many* different tables out there written over *many* years by *many* different authors. This is a generalized workflow that should work for many tables but there are always exceptions. If you have followed these instructions but can't get things to work, feel free to jump in to the [#vpx-standalone-mobile channel on Discord](https://discord.com/channels/652274650524418078/1323445406524248090) to ask for help.
+
 This scenario will use "24 (Stern 2009)_Bigus(MOD) 2.0" as its example.
 
 - Download the table from [this link on VPForums](https://www.vpforums.org/index.php?app=downloads&showfile=15460)
 - Create an empty folder in your file manager and extract the zipped `24 (Stern 2009)_Bigus(MOD)2.0.vpx` file into it
 - Download the required ROM. For this table, you'll need a ROM named `twenty4_150.zip`. Figuring out the name of the required ROM and why it isn't directly linked here was explained in the previous scenario). As before, you'll need to track the ROM down on your own. *Do not* unzip this file.
-- Download the Serum colorization for this table [from VPUniverse](https://vpuniverse.com/files/file/20738-24-stern-2009-serum-colorization/). Like the `.vpx` file and unlike the ROM `.zip` file, Serum colorizations are works of the community and may be freely distributed.
+- Download the Serum colorization for this table [from VPUniverse](https://vpuniverse.com/files/file/20738-24-stern-2009-serum-colorization/). It should be named `twenty4_150.cRZ`. Like the `.vpx` file and unlike the ROM `.zip` file, Serum colorizations are works of the community and may be freely distributed.
 - Create the `pinmame` folder with `altcolor`, `nvram`, and `roms` subfolders as described in Scenario 2 within the same directory you saved the `.vpx` file to
-- Save the `.crz` and `.zip` files to their respective `pinmame` subdirectories. You should now have something that looks like this:
+- Altcolor support requires that any `.cRZ` file be stored in its own directory of the same name within the `altcolor` directory. So for an alcolor file named `twenty4_150.cRZ`, create a directory `twenty4_150` *within* the `pinmame/altcolor` directory: `pinmame/altcolor/twenty4_150`
+- Save the `.crz` and `.zip` files to their respective subdirectories. You should now have something that looks like this:
 
 ```
 pinmame
   altcolor
-    twenty4_150.cRZ
+    twenty4_150
+      twenty4_150.cRZ
   nvram
   roms
     twenty4_150.zip
@@ -149,16 +154,26 @@ These next steps are where it gets interesting. The extracted `.vbs` script will
   - Open the Files App and choose "Sort By Date".
   - Open the first UUID-coded folder ([every table gets imported as a UUID](https://discord.com/channels/652274650524418078/1323445406524248090/1347012406290678065) to allow multiple installs of the same title)
 - If you are on Android...
-  - The folders in which the tables are stored are not directly accessible on the device. You will need to access the `.vbs` file in the table you just uploaded via the web server built into the the Visual Pinball app.
+  - The folders in which the tables are stored are not directly accessible on the device. You will need to access the `.vbs` file in the table you just uploaded via the web server built into the the Visual Pinball app. It is enabled withing *Settings* and by default is not enabled.
 
-- For either Apple or Android devices
-  - Rename the `.vbs` script to `.txt` so you can edit it as a text file. You can skip the renaming of the script if you use a text editor that can open files other than `.txt` directly.
-  - Open the script in your text editor of choice
-  - Search the script for a line starting with `LoadVPM`. Just above that line, paste in the code below.
+<p align="center">
+<img src="img/optimizations/webserver.jpg" width="250">
+</p>
+
+The following applies for either Apple or Android devices
+
+- Rename the `.vbs` script to `.txt` so you can edit it as a text file. You can skip the renaming of the script if you use a text editor that can open files other than `.txt` directly.
+- Open the script in your text editor of choice
+- Search the script for a line starting with `LoadVPM`. 
+- If you want altcolor support, as we do in this example, then determine if the table script already has support for colored DMD's. Add this line of code if something like it doesn't already exist, putting it *after* the line starting with `LoadVPM`.
 
 ```
 Dim UseVPMColoredDMD : UseVPMColoredDMD = True
+```
 
+- Immediately following that code, add this snippet to the script file.
+
+```
 Sub ImplicitDMD2_Init
    Me.x = 480         'X-Position of the DMD in pixels
    Me.y = 2150        'Y-Position of the DMD in pixels
@@ -178,15 +193,17 @@ End Sub
 > [!TIP]
 > Even though Apple users *can* make these script edits directly on their device, it might be easier to transfer the file to a desktop machine, make the edits, and transfer them back. The same methods that work for transferring the `.vpxz` file described in [Importing Tables](Running-On-iOS#importing-tables) will also work for the back and forth transfer of the `.vbs` file.
 
-  - Save the changes you made to the script.
-  - If you had to change the extension from `.vbs` to `.txt` to open it in your editor, change it back to the original `.vbs`.
-  - Open the table in Visual Pinball once again. This time you should be able to enjoy playing "24" with a well positioned, colorized DMD display.
+- Save the changes you made to the script.
+- If you had to change the extension from `.vbs` to `.txt` to open it in your editor, change it back to the original `.vbs`.
+- Open the table in Visual Pinball once again. This time you should be able to enjoy playing "24" with a well positioned, colorized DMD display.
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
 </p>
 
 ## Image Resizing
+
+### Basic Image Resizing
 
 That phones and tablets can run Visual Pinball at all is *really* impressive considering their limitations. Many tables run great, but those tables with very high resolution textures and the like can push even top-end devices to their limits.
 
@@ -205,3 +222,24 @@ The script can also be edited if you want to tweak the resizing percentage. Look
 ```
 
 and change the percentage as you wish. Values greater than 25% will compress the image less, and vice versa.
+
+
+### Advanced Image Resizing
+
+If the table uses FlexDMD (e.g. [Daredevil and the Defenders 2.0](https://vpuniverse.com/files/file/18196-daredevil-and-the-defenders-2o/)), the  script will shrink the FlexDMD artwork too, breaking how it displays in the process. The script is also limited in that it can only replace compressed artwork of the same filetype as that already inside the `.vpx` file, meaning that it can't automatically switch to a compressed image format that might give better results for use on phones and tablets. The script can also backfire: some [V-Pin Workshop](https://www.vpinworkshop.com) tables can actually increase in size instead of decrease after running it. This might be caused by the original compression of the Blender-generated artwork being somehow lost in the conversion process.
+
+Getting better results is doable but takes more work. Here is a high-level description of one possible workflow for doing so for [Daredevil](https://vpuniverse.com/files/file/18196-daredevil-and-the-defenders-2o/):
+
+- Download the file to your PC
+- Use [`vpxtool`](https://github.com/francisdb/vpxtool) to extract the entire contents of a table's `.vpx` file into a subdirectory
+
+```
+  ./vpxtool extract DAREDEVIL2.0.2.vpx
+```
+
+- Use a program like [GIMP](https://www.gimp.org/) with the BIMP (Batch Image Manipulation Plugin) to selectively compress the artwork you choose. For example, you can shrink Daredevil's artwork and leave the FlexDMD images untouched. You can also change the compression type (e.g. PNG -> WebP) to get smaller files that way.
+- Use [`vpxtool`](https://github.com/francisdb/vpxtool) to reassemble all of the previously extracted files plus the newly converted images back into a `.vpx` file
+
+```
+  ./vpxtool assemble DAREDEVIL2.0.2.vpx
+```
