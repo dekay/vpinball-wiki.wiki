@@ -127,7 +127,7 @@ This scenario will use "24 (Stern 2009)_Bigus(MOD) 2.0" as its example.
 - Download the Serum colorization for this table [from VPUniverse](https://vpuniverse.com/files/file/20738-24-stern-2009-serum-colorization/). It should be named `twenty4_150.cRZ`. Like the `.vpx` file and unlike the ROM `.zip` file, Serum colorizations are works of the community and may be freely distributed.
 - Create the `pinmame` folder with `altcolor`, `nvram`, and `roms` subfolders as described in Scenario 2 within the same directory you saved the `.vpx` file to
 - Altcolor support requires that any `.cRZ` file be stored in its own directory of the same name within the `altcolor` directory. So for an alcolor file named `twenty4_150.cRZ`, create a directory `twenty4_150` *within* the `pinmame/altcolor` directory: `pinmame/altcolor/twenty4_150`
-- Save the `.crz` and `.zip` files to their respective subdirectories. You should now have something that looks like this:
+- Save the `.cRZ` and `.zip` files to their respective subdirectories. You should now have something that looks like this:
 
 ```
 pinmame
