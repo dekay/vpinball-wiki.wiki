@@ -9,6 +9,8 @@ Getting Started
   * [Running on Android](Running-On-Android)
   * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
   * [Fixing Broken Tables](Fixing-Broken-Tables)
+  * [Research](Research)
+    * [PUP Pack Reverse Engineering](PUP-Reverse-Engineering)
 * [The VPX .ini file](VPinball-Ini)
 * [Additional Resources](Additional-Resources)
 * [Glossary](Glossary)
