@@ -42,8 +42,8 @@ Despite the incredible works of the developers so far, PUP Pack functionality in
 This page was initally pulled together from various sources, so let's first give credit where it is due.
 
 - [PUP Pack Table Configuration](https://github.com/LegendsUnchained/vpx-standalone-alp4k/wiki/%5B11%5D-PUP-Pack-Table-Configuration/9d7973bfe2da9ee62990a853977e2dc4bf0ed712) from [LegendsUnchained](https://github.com/LegendsUnchained) [vpx-standalone-alp4k](https://github.com/LegendsUnchained/vpx-standalone-alp4k) wiki. Their material is Apache licensed so presumably it is OK to pull it in here.
-- [VPX Standalone: Reverse Engineering PinUP Player gist] created by [@jsm174](https://github.com/jsm174) with contributions from [@francisdb](https://github.com/francisdb)
-- [PuP-Pack Reserch] created by [@francisdb](https://github.com/francisdb)
+- [VPX Standalone: Reverse Engineering PinUP Player gist](https://gist.github.com/jsm174/e5aa4ebe70052b5cf2ef49ab40c35dfb) created by [@jsm174](https://github.com/jsm174) with contributions from [@francisdb](https://github.com/francisdb)
+- [PuP-Pack Research](https://github.com/francisdb/pup-research) created by [@francisdb](https://github.com/francisdb)
 - Miscellaneous Discord discussions in the [#vpx-standalone Discord channel](https://discord.com/channels/652274650524418078/1076655472846831667)
 - Nailbuster's [official PUP-Pack documentation](https://www.nailbuster.com/wikipinup/doku.php?id=pup_capture)
 
