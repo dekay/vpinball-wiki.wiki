@@ -15,6 +15,7 @@ The limited screen real estate on phones and tablets often requires tweaks to th
 - Scenario 2: Using Predefined Optimized Setups
 - Scenario 3: Generating Your Own Optimized Settings
 - Scenario 4: original Tables using FlexDMD, need some tweaks
+- Scenario 5: using FlexDMD as UltraDMD-Replacement
 
 Along the way, you might find that a table needs to be patched to function *at all* on the Standalone version of Visual Pinball upon which the phone and tablet versions are based. You might alway want to play around with alternate DMD colorings or sound packages. All that and more will be covered in the three scenarios that follow. Given them all a read to learn all of the tips and tricks.
 
@@ -204,9 +205,9 @@ End Sub
 
 ### Scenario 4: original Tables using FlexDMD, need some tweaks
 For this Example 
-1. Download Table -> https://vpuniverse.com/files/file/11454-sotn-mephisto-mod/?fbclid=IwZXh0bgNhZW0CMTEAAR06bGJURj4Q7jDiCFV42AeTSKbioGtut1aavg7W4_J4cQfXGnd-BUTQpGU_aem_2IAvJsQ0E_-WnYUYt94scw
+1. Download Table -> [SOTN (Mephisto MOD)] (https://vpuniverse.com/files/file/11454-sotn-mephisto-mod/?fbclid=IwZXh0bgNhZW0CMTEAAR06bGJURj4Q7jDiCFV42AeTSKbioGtut1aavg7W4_J4cQfXGnd-BUTQpGU_aem_2IAvJsQ0E_-WnYUYt94scw)
 
-2. Install VPX-File 
+2. Install VPX-File - skip this Step if using Android, this is quick and dirty iOS-Style 😉
 3. Extract VBS-File
 4. Open the VBS-File with an Editor of your Choice
    Search the Script for 
