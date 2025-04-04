@@ -14,6 +14,7 @@ The limited screen real estate on phones and tablets often requires tweaks to th
 - Scenario 1: Good To Go
 - Scenario 2: Using Predefined Optimized Setups
 - Scenario 3: Generating Your Own Optimized Settings
+- Scenario 4: original Tables using FlexDMD, need some tweaks
 
 Along the way, you might find that a table needs to be patched to function *at all* on the Standalone version of Visual Pinball upon which the phone and tablet versions are based. You might alway want to play around with alternate DMD colorings or sound packages. All that and more will be covered in the three scenarios that follow. Given them all a read to learn all of the tips and tricks.
 
@@ -200,6 +201,66 @@ End Sub
 <p align="center">
 <img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
 </p>
+
+### Scenario 4: original Tables using FlexDMD, need some tweaks
+For this Example 
+1. Download Table -> https://vpuniverse.com/files/file/11454-sotn-mephisto-mod/?fbclid=IwZXh0bgNhZW0CMTEAAR06bGJURj4Q7jDiCFV42AeTSKbioGtut1aavg7W4_J4cQfXGnd-BUTQpGU_aem_2IAvJsQ0E_-WnYUYt94scw
+
+2. Install VPX-File 
+3. Extract VBS-File
+4. Open the VBS-File with an Editor of your Choice
+   Search the Script for 
+      ‘‘‘Option Explict
+      Randomize‘‘‘
+5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD
+‘‘‘
+Dim FlexDMD, UseFlexDMD
+Sub ImplicitDMD_Init
+   Me.x = 200
+   Me.y = 689
+   Me.width = 600
+   Me.height = 50
+   Me.fontColor = RGB(255, 255, 255)
+   Me.visible = true
+   Me.intensityScale = 1.5
+   Me.timerenabled = true
+End Sub
+
+Sub ImplicitDMD2_Init
+   Me.x = 476          ' X-Position
+   Me.y = 50           ' Y-Position
+   Me.height = 500     ' Hight above the Playfield
+   Me.rotX = -90       ' X-Axis Rotation
+   Me.rotY = 0         ' Y-Axis Rotation
+   Me.rotZ = 0         ' Z-Axis Rotation
+   Me.color = RGB(255, 255, 255)
+   Me.intensityScale = 1.5
+   Me.visible = true
+End Sub
+
+Sub ImplicitDMD_Timer
+   Dim DMDp: DMDp = FlexDMD.DMDColoredPixels
+   If Not IsEmpty(DMDp) Then
+      DMDWidth = FlexDMD.Width
+      DMDHeight = FlexDMD.Height
+      DMDColoredPixels = DMDp
+   End If
+End Sub
+‘‘‘
+
+5. search Script for "dim FlexDMD" -> uncomment additional one
+6. search Script for "dim UseFlexDMD" -> uncomnent additional one
+7. sometimes a Part like this can be found ...
+‘‘‘
+   ' Use FlexDMD if in FS mode
+   Dim UseFlexDMD
+   If Table1.ShowDT = True then
+       UseFlexDMD = false  '<- has to be changed -> True 
+   Else
+       UseFlexDMD = True
+   End If
+‘‘‘
+
 
 ## Image Resizing
 
