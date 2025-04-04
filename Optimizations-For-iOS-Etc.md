@@ -210,10 +210,11 @@ For this Example
 3. Extract VBS-File
 4. Open the VBS-File with an Editor of your Choice
    Search the Script for 
-      'Option Explict
-      Randomize'
+      ` Option Explict
+      Randomize `
 5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD
-'
+
+```
 Dim FlexDMD, UseFlexDMD
 Sub ImplicitDMD_Init
    Me.x = 200
@@ -246,12 +247,12 @@ Sub ImplicitDMD_Timer
       DMDColoredPixels = DMDp
    End If
 End Sub
-'
+```
 
 5. search Script for "dim FlexDMD" -> uncomment additional one
 6. search Script for "dim UseFlexDMD" -> uncomnent additional one
 7. sometimes a Part like this can be found ...
-'
+`
    ' Use FlexDMD if in FS mode
    Dim UseFlexDMD
    If Table1.ShowDT = True then
@@ -259,7 +260,7 @@ End Sub
    Else
        UseFlexDMD = True
    End If
-'
+`
 
 
 ## Image Resizing
