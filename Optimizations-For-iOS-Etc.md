@@ -267,7 +267,7 @@ End Sub
 `
 
 ### Scenario 5: using FlexDMD as UltraDMD-Replacement
-UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" and no longer under development but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script, the Folder isn't found for example **disable.UltraDMD**
+UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" and no longer under development but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script, the Folder isn't found for example **diablo.UltraDMD**
 [Running an UltraDMD table with FlexDMD](https://github.com/vbousquet/flexdmd/blob/master/docs/UltraDMD.md)
 VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement.
 This Part is only copy & paste.
@@ -311,15 +311,24 @@ If the table uses FlexDMD (e.g. [Daredevil and the Defenders 2.0](https://vpuniv
 Getting better results is doable but takes more work. Here is a high-level description of one possible workflow for doing so for [Daredevil](https://vpuniverse.com/files/file/18196-daredevil-and-the-defenders-2o/):
 
 - Download the file to your PC
-- Use [`vpxtool`](https://github.com/francisdb/vpxtool) to extract the entire contents of a table's `.vpx` file into a subdirectory
-
-```
-  ./vpxtool extract DAREDEVIL2.0.2.vpx
-```
-
-- Use a program like [GIMP](https://www.gimp.org/) with the BIMP (Batch Image Manipulation Plugin) to selectively compress the artwork you choose. For example, you can shrink Daredevil's artwork and leave the FlexDMD images untouched. You can also change the compression type (e.g. PNG -> WebP) to get smaller files that way.
-- Use [`vpxtool`](https://github.com/francisdb/vpxtool) to reassemble all of the previously extracted files plus the newly converted images back into a `.vpx` file
-
-```
-  ./vpxtool assemble DAREDEVIL2.0.2.vpx
-```
+- Use VisualPinball build in Mediamanager (Windows only)
+![image](https://github.com/user-attachments/assets/8933f911-9f2a-4221-b527-c5e74d01bd13)
+- select "sort by RAW-Size" biggest first
+- export the biggest RAW-Files using the [Export] Function.
+!!!**never resize/compress LUT-Files**!!!
+- when done, start GIMP, select "batch Manipulation"
+![image](https://github.com/user-attachments/assets/953753d9-7263-4a47-9b9e-5ab8959d4366)
+- select Functions you want to execute
+- resize
+![image](https://github.com/user-attachments/assets/de92918d-c2a3-4918-a1b4-8461761f4d0d)
+- select the Resizerate
+![image](https://github.com/user-attachments/assets/5d725316-f9a8-4f89-8215-f784d9dff4a1)
+- select 2nd Function 
+- change Compression/Filetype
+![image](https://github.com/user-attachments/assets/5421c9b0-2476-408e-9a1e-6878d79799d6)
+- select WebP as compression/Filetype
+![image](https://github.com/user-attachments/assets/40a41e93-fbc9-48df-a452-ffaf34b30141)
+- when done select the Files you want to resize and start the Process (keep Attention where Gimp stores the new Files)
+- when Gimp has finished, you can start replacing the Files using the build in Imagemanager from VisualPinball (Windows)
+- this can only done one by one. **Also here keep Attention, the Name of the File (1. Position) and the Filename/Import Path (2nd Position) need not be the same !!**
+- if you have replaced all resized Files, same the Table/VPX-File.
