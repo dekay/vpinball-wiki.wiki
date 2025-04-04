@@ -267,7 +267,8 @@ End Sub
 `
 
 ### Scenario 5: using FlexDMD as UltraDMD-Replacement
-UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script the Folder isn't found.# ## ### 
+UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script the Folder isn't found. 
+[Running an UltraDMD table with FlexDMD](https://github.com/vbousquet/flexdmd/blob/master/docs/UltraDMD.md)
 VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement.
  this Part is only copy & paste.
 Then the things described in Chapter 4 have to be done with these Scripts too (there are no additional "DIM FlexDMD" or "DIM UseFlexDMD"
