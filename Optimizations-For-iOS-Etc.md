@@ -209,7 +209,7 @@ For this Example
 
 2. Install VPX-File - skip this Step if using Android, this is quick and dirty iOS-Style 😉
 3. Extract VBS-File either using VPXTool or VisualPinball
-4. Open the VBS-File with an Editor of your Choice, iOS Users can edit it directly on the Device, Android-User have to use the Web-Server, in this Case you can edit on the Device with Remote or you edit on an external Device and transfer the ready VBS-Script. 
+4. Open the VBS-File with an Editor of your Choice, iOS Users can edit it directly on the Device, Android-User have to use the Web-Server, in this Case you can edit on the Device with Remote-Access or you edit on an external Device and transfer the ready VBS-Script. 
 Search the Script for 
 
 ```
@@ -239,7 +239,7 @@ Sub ImplicitDMD2_Init  'fooating FlexDMD
    Me.rotX = -90       ' X-Axis Rotation
    Me.rotY = 0         ' Y-Axis Rotation
    Me.rotZ = 0         ' Z-Axis Rotation
-   Me.color = RGB(255, 255, 255) 'if using full color 255 for RGB is needed
+   Me.color = RGB(255, 255, 255) 'if using full color, 255 for RGB is needed
    Me.intensityScale = 1.5
    Me.visible = true 'can be set to false if not needed
 End Sub
@@ -260,23 +260,24 @@ End Sub
    ' Use FlexDMD if in FS mode
    Dim UseFlexDMD
    If Table1.ShowDT = True then
-       UseFlexDMD = false  '<- has to be changed -> True 
+       UseFlexDMD = **false**  '<- has to be changed -> True 
    Else
        UseFlexDMD = True
    End If
 `
 
 ### Scenario 5: using FlexDMD as UltraDMD-Replacement
-UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script the Folder isn't found. 
+UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" and no longer under development but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script, the Folder isn't found for example **disable.UltraDMD**
 [Running an UltraDMD table with FlexDMD](https://github.com/vbousquet/flexdmd/blob/master/docs/UltraDMD.md)
 VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement.
- this Part is only copy & paste.
+This Part is only copy & paste.
 Then the things described in Chapter 4 have to be done with these Scripts too (there are no additional "DIM FlexDMD" or "DIM UseFlexDMD"
 
 > IMPORTANT VPX-STANDALONE-MOBILE can't handle WMV-Files for Animation, often used in UltraDMD-Animations. These Files have to be transformed from WMV -> animated GIF.
 ![image](https://github.com/user-attachments/assets/ac1d2d4a-a6e8-4379-addb-1dfe301861d6)
 
-When this is done, search the Script for ".WMV" and replace with ".GIF"
+When this is done, search the Script for ".WMV" and replace all with ".GIF"
+> IMPORTANT Check the Table1_exit Subroutine, UltraDMD is closed propperly, otherwise VPX-Standalone might crash and not close when you exit the Table.
 
 ... to be continued ...
 
