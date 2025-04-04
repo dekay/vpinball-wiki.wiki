@@ -331,5 +331,5 @@ Getting better results is doable but takes more work. Here is a high-level descr
 ![image](https://github.com/user-attachments/assets/40a41e93-fbc9-48df-a452-ffaf34b30141)
 - when done select the Files you want to resize and start the Process (keep Attention where Gimp stores the new Files)
 - when Gimp has finished, you can start replacing the Files using the build in Imagemanager from VisualPinball (Windows) **[Reimport from]**
-- this can only done one by one. **Also here keep Attention, the Name of the File (1. Position) and the Filename/Import Path (2nd Position) need not be the same !!**
+- this can only done one by one. **Also here keep Attention, the Name of the File (1. Position) and the Filename/Import Path (2nd Position) need not be the same !! Means, File can be named FileA but Filename/Importpath FileB was loaded !!**
 - if you have replaced all resized Files, same the Table/VPX-File.
