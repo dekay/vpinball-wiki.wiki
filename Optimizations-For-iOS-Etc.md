@@ -211,6 +211,7 @@ For this Example
 3. Extract VBS-File either using VPXTool or VisualPinball
 4. Open the VBS-File with an Editor of your Choice, iOS Users can edit it directly on the Device, Android-User have to use the Web-Server, in this Case you can edit on the Device with Remote or you edit on an external Device and transfer the ready VBS-Script. 
 Search the Script for 
+
       ` Option Explict
       Randomize `
 5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD
