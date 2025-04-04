@@ -213,6 +213,7 @@ For this Example
 Search the Script for 
 
       ` Option Explict
+
       Randomize `
 5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD
 
