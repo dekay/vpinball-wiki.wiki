@@ -314,7 +314,8 @@ Getting better results is doable but takes more work. Here is a high-level descr
 - Use VisualPinball build in Mediamanager (Windows only)
 ![image](https://github.com/user-attachments/assets/8933f911-9f2a-4221-b527-c5e74d01bd13)
 - select "sort by RAW-Size" biggest first
-- export the biggest RAW-Files using the [Export] Function.
+- export the biggest RAW-Files using the **[Export]** Function.
+  As our can select multiple Files at the same time. Except Bender generated EXR-Files, these have to be exported one by one.
 !!!**never resize/compress LUT-Files**!!!
 - when done, start GIMP, select "batch Manipulation"
 ![image](https://github.com/user-attachments/assets/953753d9-7263-4a47-9b9e-5ab8959d4366)
@@ -330,6 +331,6 @@ Getting better results is doable but takes more work. Here is a high-level descr
 - select WebP as compression/Filetype
 ![image](https://github.com/user-attachments/assets/40a41e93-fbc9-48df-a452-ffaf34b30141)
 - when done select the Files you want to resize and start the Process (keep Attention where Gimp stores the new Files)
-- when Gimp has finished, you can start replacing the Files using the build in Imagemanager from VisualPinball (Windows)
+- when Gimp has finished, you can start replacing the Files using the build in Imagemanager from VisualPinball (Windows) **[Reimport from]**
 - this can only done one by one. **Also here keep Attention, the Name of the File (1. Position) and the Filename/Import Path (2nd Position) need not be the same !!**
 - if you have replaced all resized Files, same the Table/VPX-File.
