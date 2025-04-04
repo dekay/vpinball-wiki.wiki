@@ -111,7 +111,7 @@ Now those files and directories need to be combined into a single file suitable 
 <img src="img/optimizations/L3SP4UL-EndResult.jpg" width="200">
 </p>
      
-## Generating Your Own Optimized Settings
+## Senario 3: Generating Your Own Optimized Settings
 
 In this scenario, you'll be extracting the Visual Basic `.vbs` script that controls how the table looks, sounds, and plays from the rest of its audio and video assets packed into the the `.vpx` file. It will also cover how to install a colorized version of the DMD graphics. This section assumes you have read over the prior one so it will be a bit less detailed than before.
 
