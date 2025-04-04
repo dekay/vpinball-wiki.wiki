@@ -212,9 +212,11 @@ For this Example
 4. Open the VBS-File with an Editor of your Choice, iOS Users can edit it directly on the Device, Android-User have to use the Web-Server, in this Case you can edit on the Device with Remote or you edit on an external Device and transfer the ready VBS-Script. 
 Search the Script for 
 
-      ` Option Explict
+```
+Option Explict
+Randomize
+```
 
-      Randomize `
 5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD
 
 ```
@@ -265,10 +267,14 @@ End Sub
 `
 
 ### Scenario 5: using FlexDMD as UltraDMD-Replacement
-UltraDMD is an old Version for rendering a DMD for original Tables. UltraDMD is "outdated" but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script the Folder isn't found.
+UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script the Folder isn't found.
 VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement.
  this Part is only copy & paste.
 Then the things described in Chapter 4 have to be done with these Scripts too (there are no additional "DIM FlexDMD" or "DIM UseFlexDMD"
+
+> [!IMPORTANT] VPX-STANDALONE-MOBILE can't handle WMV-Files for Animation, often used in UltraDMD-Animations. These Files have to be transformed from WMV -> animated GIV. 
+
+When this is done, search the Script for ".WMV" and replace with ".GIF"
 
 ## Image Resizing
 
