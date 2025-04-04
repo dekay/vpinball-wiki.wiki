@@ -256,9 +256,7 @@ End Sub
 5. search Script for "dim FlexDMD" -> uncomment additional one 
 6. search Script for "dim UseFlexDMD" -> uncomnent additional one (there can be one, but need not to be)
 7. sometimes a Part like this can be found ...
-
-`
-
+__
 ' Use FlexDMD if in FS mode
 Dim UseFlexDMD
 If Table1.ShowDT = True then
@@ -266,9 +264,7 @@ If Table1.ShowDT = True then
 Else
    UseFlexDMD = True
 End If
-
-`
-
+__
 ### Scenario 5: using FlexDMD as UltraDMD-Replacement
 UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" and no longer under development but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script, the Folder isn't found for example **diablo.UltraDMD**
 [Running an UltraDMD table with FlexDMD](https://github.com/vbousquet/flexdmd/blob/master/docs/UltraDMD.md)
