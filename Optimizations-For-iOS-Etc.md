@@ -258,14 +258,15 @@ End Sub
 7. sometimes a Part like this can be found ...
 
 `
-  ' Use FlexDMD if in FS mode
 
-   Dim UseFlexDMD
-   If Table1.ShowDT = True then
-       UseFlexDMD = false  '<- has to be changed -> True 
-   Else
-       UseFlexDMD = True
-   End If
+' Use FlexDMD if in FS mode
+Dim UseFlexDMD
+If Table1.ShowDT = True then
+   UseFlexDMD = false  '<- has to be changed -> True 
+Else
+   UseFlexDMD = True
+End If
+
 `
 
 ### Scenario 5: using FlexDMD as UltraDMD-Replacement
