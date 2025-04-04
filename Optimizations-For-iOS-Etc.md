@@ -320,6 +320,7 @@ Getting better results is doable but takes more work. Here is a high-level descr
 ![image](https://github.com/user-attachments/assets/953753d9-7263-4a47-9b9e-5ab8959d4366)
 - select Functions you want to execute
 - resize
+
 ![image](https://github.com/user-attachments/assets/de92918d-c2a3-4918-a1b4-8461761f4d0d)
 - select the Resizerate
 ![image](https://github.com/user-attachments/assets/5d725316-f9a8-4f89-8215-f784d9dff4a1)
