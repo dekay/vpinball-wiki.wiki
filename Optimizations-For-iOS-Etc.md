@@ -272,10 +272,12 @@ VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement
  this Part is only copy & paste.
 Then the things described in Chapter 4 have to be done with these Scripts too (there are no additional "DIM FlexDMD" or "DIM UseFlexDMD"
 
-> IMPORTANT VPX-STANDALONE-MOBILE can't handle WMV-Files for Animation, often used in UltraDMD-Animations. These Files have to be transformed from WMV -> animated GIV.
+> IMPORTANT VPX-STANDALONE-MOBILE can't handle WMV-Files for Animation, often used in UltraDMD-Animations. These Files have to be transformed from WMV -> animated GIF.
 ![image](https://github.com/user-attachments/assets/ac1d2d4a-a6e8-4379-addb-1dfe301861d6)
 
 When this is done, search the Script for ".WMV" and replace with ".GIF"
+
+... to be continued ...
 
 ## Image Resizing
 
