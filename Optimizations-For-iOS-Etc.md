@@ -205,39 +205,39 @@ End Sub
 
 ### Scenario 4: original Tables using FlexDMD, need some tweaks
 For this Example 
-1. Download Table -> [SOTN (Mephisto MOD)] (https://vpuniverse.com/files/file/11454-sotn-mephisto-mod/?fbclid=IwZXh0bgNhZW0CMTEAAR06bGJURj4Q7jDiCFV42AeTSKbioGtut1aavg7W4_J4cQfXGnd-BUTQpGU_aem_2IAvJsQ0E_-WnYUYt94scw)
+1. Download Table -> [SOTN (Mephisto MOD)](https://vpuniverse.com/files/file/11454-sotn-mephisto-mod/?fbclid=IwZXh0bgNhZW0CMTEAAR06bGJURj4Q7jDiCFV42AeTSKbioGtut1aavg7W4_J4cQfXGnd-BUTQpGU_aem_2IAvJsQ0E_-WnYUYt94scw)
 
 2. Install VPX-File - skip this Step if using Android, this is quick and dirty iOS-Style 😉
-3. Extract VBS-File
-4. Open the VBS-File with an Editor of your Choice
-   Search the Script for 
+3. Extract VBS-File either using VPXTool or VisualPinball
+4. Open the VBS-File with an Editor of your Choice, iOS Users can edit it directly on the Device, Android-User have to use the Web-Server, in this Case you can edit on the Device with Remote or you edit on an external Device and transfer the ready VBS-Script. 
+Search the Script for 
       ` Option Explict
       Randomize `
 5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD
 
 ```
 Dim FlexDMD, UseFlexDMD
-Sub ImplicitDMD_Init
+Sub ImplicitDMD_Init  'fixed FlexDMD
    Me.x = 200
    Me.y = 689
    Me.width = 600
    Me.height = 50
    Me.fontColor = RGB(255, 255, 255)
-   Me.visible = true
-   Me.intensityScale = 1.5
+   Me.visible = true 'can be set to false if not needed
+   Me.intensityScale = 1.5 
    Me.timerenabled = true
 End Sub
 
-Sub ImplicitDMD2_Init
+Sub ImplicitDMD2_Init  'fooating FlexDMD
    Me.x = 476          ' X-Position
    Me.y = 50           ' Y-Position
-   Me.height = 500     ' Hight above the Playfield
+   Me.height = 300     ' Hight above the Playfield
    Me.rotX = -90       ' X-Axis Rotation
    Me.rotY = 0         ' Y-Axis Rotation
    Me.rotZ = 0         ' Z-Axis Rotation
-   Me.color = RGB(255, 255, 255)
+   Me.color = RGB(255, 255, 255) 'if using full color 255 for RGB is needed
    Me.intensityScale = 1.5
-   Me.visible = true
+   Me.visible = true 'can be set to false if not needed
 End Sub
 
 Sub ImplicitDMD_Timer
@@ -249,9 +249,8 @@ Sub ImplicitDMD_Timer
    End If
 End Sub
 ```
-
-5. search Script for "dim FlexDMD" -> uncomment additional one
-6. search Script for "dim UseFlexDMD" -> uncomnent additional one
+5. search Script for "dim FlexDMD" -> uncomment additional one 
+6. search Script for "dim UseFlexDMD" -> uncomnent additional one (there can be one, but need not to be)
 7. sometimes a Part like this can be found ...
 `
    ' Use FlexDMD if in FS mode
@@ -263,6 +262,11 @@ End Sub
    End If
 `
 
+### Scenario 5: using FlexDMD as UltraDMD-Replacement
+UltraDMD is an old Version for rendering a DMD for original Tables. UltraDMD is "outdated" but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script the Folder isn't found.
+VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement.
+ this Part is only copy & paste.
+Then the things described in Chapter 4 have to be done with these Scripts too (there are no additional "DIM FlexDMD" or "DIM UseFlexDMD"
 
 ## Image Resizing
 
