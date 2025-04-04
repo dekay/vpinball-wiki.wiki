@@ -259,6 +259,7 @@ End Sub
 
 `
   ' Use FlexDMD if in FS mode
+
    Dim UseFlexDMD
    If Table1.ShowDT = True then
        UseFlexDMD = false  '<- has to be changed -> True 
