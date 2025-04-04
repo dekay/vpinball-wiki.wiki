@@ -317,7 +317,7 @@ Getting better results is doable but takes more work. Here is a high-level descr
 - export the biggest RAW-Files using the **[Export]** Function.
   You can select multiple Files at the same time. Except Bender generated EXR-Files, these have to be exported one by one.
 !!!**never resize/compress LUT-Files**!!!
-- when done, start GIMP, select "batch Manipulation"
+- when done, start [GIMP](https://www.gimp.org/downloads/), select [Batch Image Manipulation Plugin](https://alessandrofrancesconi.it/projects/bimp/)
 ![image](https://github.com/user-attachments/assets/953753d9-7263-4a47-9b9e-5ab8959d4366)
 - select Functions you want to execute
 - in this Case "resize" 
