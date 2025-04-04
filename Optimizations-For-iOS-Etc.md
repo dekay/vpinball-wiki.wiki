@@ -256,8 +256,9 @@ End Sub
 5. search Script for "dim FlexDMD" -> uncomment additional one 
 6. search Script for "dim UseFlexDMD" -> uncomnent additional one (there can be one, but need not to be)
 7. sometimes a Part like this can be found ...
+
 `
-   ' Use FlexDMD if in FS mode
+  ' Use FlexDMD if in FS mode
    Dim UseFlexDMD
    If Table1.ShowDT = True then
        UseFlexDMD = false  '<- has to be changed -> True 
