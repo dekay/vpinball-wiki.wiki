@@ -315,13 +315,12 @@ Getting better results is doable but takes more work. Here is a high-level descr
 ![image](https://github.com/user-attachments/assets/8933f911-9f2a-4221-b527-c5e74d01bd13)
 - select "sort by RAW-Size" biggest first
 - export the biggest RAW-Files using the **[Export]** Function.
-  As our can select multiple Files at the same time. Except Bender generated EXR-Files, these have to be exported one by one.
+  You can select multiple Files at the same time. Except Bender generated EXR-Files, these have to be exported one by one.
 !!!**never resize/compress LUT-Files**!!!
 - when done, start GIMP, select "batch Manipulation"
 ![image](https://github.com/user-attachments/assets/953753d9-7263-4a47-9b9e-5ab8959d4366)
 - select Functions you want to execute
-- resize
-
+- in this Case "resize" 
 ![image](https://github.com/user-attachments/assets/f4723a27-6078-4296-83b6-27fdc9375869)
 - select the Resizerate
 ![image](https://github.com/user-attachments/assets/5d725316-f9a8-4f89-8215-f784d9dff4a1)
