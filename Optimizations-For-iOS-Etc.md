@@ -210,6 +210,7 @@ For this Example
 2. Install VPX-File - skip this Step if using Android, this is quick and dirty iOS-Style 😉
 3. Extract VBS-File either using VPXTool or VisualPinball
 4. Open the VBS-File with an Editor of your Choice, iOS Users can edit it directly on the Device, Android-User have to use the Web-Server, in this Case you can edit on the Device with Remote-Access or you edit on an external Device and transfer the ready VBS-Script. 
+
 Search the Script for 
 
 ```
