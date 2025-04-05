@@ -120,6 +120,7 @@ In this scenario, you'll be extracting the Visual Basic `.vbs` script that contr
 
 > [!WARNING]
 > There are *many* different tables out there written over *many* years by *many* different authors. This is a generalized workflow that should work for many tables but there are always exceptions. If you have followed these instructions but can't get things to work, feel free to jump in to the [#vpx-standalone-mobile channel on Discord](https://discord.com/channels/652274650524418078/1323445406524248090) to ask for help.
+> If getting Script-Errors or other Errors, you might check if there are already Script-Patches available -> [JSM174 Standalone Script-Patches](https://github.com/jsm174/vpx-standalone-scripts)
 
 This scenario will use "24 (Stern 2009)_Bigus(MOD) 2.0" as its example.
 
