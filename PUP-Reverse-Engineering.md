@@ -121,7 +121,18 @@ The following functions called from the vbscript on the `pindisplay` object (Cre
 ### Screen z-order
 This is important for the order in which the screens lay on top of each other. There are screen options `ForceBack` (set it to the back), `ForceOn` (always on top, always visible) and `ForcePop` (always on top, but only shown if media is played). There are more. Standalone sometimes messes up what should be in front/back. The only workaround is to play with the different options in the screen definitions to try to get it in the correct order.
 
-Z-order in Visual Pinball Standalone is a bit counterintuitive. The z-order is more based on when videos start and stop, what goes into the background etc. In Windows, notice that you can move everything around separately and see that they are all physical windows. Standalone puts them all in the same window so there isn't all that overhead ([Reference](https://discord.com/channels/652274650524418078/1076655472846831667/1357311551148785705))
+Z-order in Visual Pinball Standalone is a bit counterintuitive. The z-order is more based on when videos start and stop, what goes into the background etc. In Windows, notice that you can move everything around separately and see that they are all physical windows. Standalone puts them all in the same window so there isn't all that overhead. ([Reference](https://discord.com/channels/652274650524418078/1076655472846831667/1357311551148785705))
+
+[From @nailbuster](https://github.com/vpinball/vpinball/issues/2300#issuecomment-2779923775)
+
+<a name="zordertransparency"></a>
+> *Some items: PuPShapes is a special playlist where the following bmp would reside.*
+>
+> *PuPShapes you put 24bit bmps files in there and the pixel color (0,0) will be used as a mask to make a see-through (transparent) shape.*
+>
+> *The order in `screens.pup` is more important than the `pupID (#)`. Screens are created in the order they appear in the csv file (not ordered by pupid#). But windows z-order/creation is different than how standalone is painting on one-canvas, so that needs to be looked at differently.*
+
+From follow-on discussion in that Github issue [between @tocatta10 and @francisdb](https://github.com/vpinball/vpinball/issues/2300#issuecomment-2780227549), it looks like standalone creates screens in the order of `#pupid` instead of the order they appear in the csv file. So instead of storing them in a map by id they should be stored in a vector in the order of the screens file (or both if further lookup is a bottleneck).
 
 @toccata10 goes into more details for other tables [here](https://discord.com/channels/652274650524418078/1076655472846831667/1252389764787863634) on this issue for four tables: Gilligan's Island, Cactus Canyon, Flintstones, and Addams Family.
 
@@ -203,7 +214,7 @@ in order to see some videos in the central part of the screen.
 
 ### Missing Alpha Support in Videos
 
-[The Flintstones PuP Pack](https://vpuniverse.com/files/file/6232-the-flintstones-cartoon-pup-pack/) is currently broken, apparently because of missing alpha support in some cases. [From @toccata10 in Discord](https://discord.com/channels/652274650524418078/1076655472846831667/1357248167896154216): *In the Flinstones puppack, "Animated_Text" videos are displayed in blue. Same goes for CactusCanyon "ShapesVideos_TEXT". I suppose the blue part should be rendered transparent ?"*
+[The Flintstones PuP Pack](https://vpuniverse.com/files/file/6232-the-flintstones-cartoon-pup-pack/) is currently broken, apparently because of missing alpha support in some cases. [From @toccata10 in Discord](https://discord.com/channels/652274650524418078/1076655472846831667/1357248167896154216): *In the Flinstones puppack, "Animated_Text" videos are displayed in blue. Same goes for CactusCanyon "ShapesVideos_TEXT". I suppose the blue part should be rendered transparent ?"*. **[@nailbuster has confirmed](#zordertransparency)** that the pixel color (0,0) in 24bit BMPs is used as a mask to make a see-through (transparent) shape.
 
 ![Flintstones - No Alpha](img/pup-reverse-eng/FlintstonesBlue.jpg)
 
@@ -500,8 +511,10 @@ PuPlayer.LabelNew pBackglass,"Play2score",numberfont,	5,0  ,0,0,1,55,85,1,0
 PuPlayer.B2SData "E"&EventNum,1  'send event to Pup-Pack
 ...
 ```
+> [!IMPORTANT]
+> Thanks to @NailBuster himself for providing us with [the latest PUPDMD framework documentation for v1.5](files/PUPDMD_Current_Library.txt) and allowing it inclusion on the wiki. *"v1.4 is the older framework that is a bit different as well for older pupdmds)"*
 
-Documentation for the various message types is provided in the subsections that follow.
+Earlier documentation for the various message types is provided in the subsections that follow.
 
 ### LabelNew
 

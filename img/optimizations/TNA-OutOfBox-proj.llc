@@ -1,0 +1,12 @@
+{
+  version: 2,
+  mediaFileName: 'TNA-OutOfBox.mov',
+  cutSegments: [
+    {
+      start: 12.233333,
+      end: 22.266667,
+      name: '',
+      selected: true,
+    },
+  ],
+}
