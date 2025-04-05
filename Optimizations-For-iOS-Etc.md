@@ -217,7 +217,7 @@ Option Explict
 Randomize
 ```
 
-5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD
+5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD. The one not needed, can be disabled.
 
 ```
 Dim FlexDMD, UseFlexDMD
