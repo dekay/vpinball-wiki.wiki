@@ -276,7 +276,7 @@ UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "out
 
 VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement.
 This Part is only copy & paste.
-Then the things described in Chapter 4 have to be done with these Scripts too (there are no additional "DIM FlexDMD" or "DIM UseFlexDMD"
+Then the steps described in Chapter 4 have to be done with these Scripts too.
 
 > IMPORTANT VPX-STANDALONE-MOBILE can't handle WMV-Files for Animation, often used in UltraDMD-Animations. These Files have to be transformed from WMV -> animated GIF.
 ![image](https://github.com/user-attachments/assets/ac1d2d4a-a6e8-4379-addb-1dfe301861d6)
@@ -326,14 +326,14 @@ Getting better results is doable but takes more work. Here is a high-level descr
 ![image](https://github.com/user-attachments/assets/953753d9-7263-4a47-9b9e-5ab8959d4366)
 - select Functions you want to execute
 - in this Case "resize" 
-![image](https://github.com/user-attachments/assets/f4723a27-6078-4296-83b6-27fdc9375869)
+- ![image](https://github.com/user-attachments/assets/f4723a27-6078-4296-83b6-27fdc9375869)
 - select the Resizerate
-![image](https://github.com/user-attachments/assets/5d725316-f9a8-4f89-8215-f784d9dff4a1)
+- ![image](https://github.com/user-attachments/assets/5d725316-f9a8-4f89-8215-f784d9dff4a1)
 - select 2nd Function 
 - change Compression/Filetype
-![image](https://github.com/user-attachments/assets/5421c9b0-2476-408e-9a1e-6878d79799d6)
+- ![image](https://github.com/user-attachments/assets/5421c9b0-2476-408e-9a1e-6878d79799d6)
 - select WebP as compression/Filetype
-![image](https://github.com/user-attachments/assets/40a41e93-fbc9-48df-a452-ffaf34b30141)
+- ![image](https://github.com/user-attachments/assets/40a41e93-fbc9-48df-a452-ffaf34b30141)
 - when done select the Files you want to resize and start the Process (keep Attention where Gimp stores the new Files)
 - when Gimp has finished, you can start replacing the Files using the build in Imagemanager from VisualPinball (Windows) **[Reimport from]**
 - this can only done one by one. **Also here keep Attention, the Name of the File (1. Position) and the Filename/Import Path (2nd Position) need not be the same !! Means, File can be named FileA but Filename/Importpath FileB was loaded !!**
