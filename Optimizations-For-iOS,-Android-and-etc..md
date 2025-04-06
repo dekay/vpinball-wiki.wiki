@@ -203,6 +203,7 @@ End Sub
 <p align="center">
 <img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
 </p>
+
 > **Syntax-Clarification**
 >
 > **fixed DMD** - a fixed DMD has the same Alignment and Level as the Table. With me.x and me.y the Position of the DMD relative to the top left Edge can be defined. With me.width and me.hight, the size of the DMD can be defined -> 
