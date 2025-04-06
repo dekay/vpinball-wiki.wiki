@@ -245,6 +245,12 @@ End Sub
 > floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = -45 ->
 ![image](https://github.com/user-attachments/assets/594fafd0-3512-49cf-b67d-231666fbe517)
 
+> floating DMD with me.hight = 500 ->
+![image](https://github.com/user-attachments/assets/68db1331-0fa2-4ffb-bff9-58e55fee0a7c)
+
+> floating DMD with me.hight = 50 ->
+![image](https://github.com/user-attachments/assets/b385feff-81f0-4db1-9e35-3e4f24c97926)
+ 
 
 ### Scenario 4: original Tables using FlexDMD, need some tweaks
 For this Example 
