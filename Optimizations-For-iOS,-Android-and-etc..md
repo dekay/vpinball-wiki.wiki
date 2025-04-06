@@ -15,7 +15,7 @@ The limited screen real estate on phones and tablets often requires tweaks to th
 - [Scenario 2: Using predefined optimized Setups](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-2-using-predefined-optimized-setups)
 - [Scenario 3: generating your own optimized Setting](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#senario-3-generating-your-own-optimized-settings)
 - [Scenario 4: original Tables using FlexDMD, need some Tweaks](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-4-original-tables-using-flexdmd-need-some-tweaks)
-- Scenario 5: using FlexDMD as UltraDMD-Replacement
+- [using FlexDMD as UltraDMD-Replacement](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-5-using-flexdmd-as-ultradmd-replacement)Scenario 5: using FlexDMD as UltraDMD-Replacement
 
 Along the way, you might find that a table needs to be patched to function *at all* on the Standalone version of Visual Pinball upon which the phone and tablet versions are based. You might alway want to play around with alternate DMD colorings or sound packages. All that and more will be covered in the three scenarios that follow. Given them all a read to learn all of the tips and tricks.
 
