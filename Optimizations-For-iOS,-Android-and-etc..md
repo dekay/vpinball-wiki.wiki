@@ -193,6 +193,17 @@ End Sub
 > **Syntax-Clarification**
 >
 > **fixed DMD** - a fixed DMD has the same Alignment and Level as the Table. With me.x and me.y the Position of the DMD relative to the top left Edge can be defined. With me.width and me.hight, the size of the DMD can be defined -> 
+```
+Sub ImplicitDMD_Init
+   Me.x = 10
+   Me.y = 670
+   Me.width = 999
+   Me.height = 64
+   Me.fontColor = RGB(255, 0, 0)
+   Me.visible = true
+   Me.intensityScale = 1.5
+End Sub
+```
 ![image](https://github.com/user-attachments/assets/851bf8ac-de9c-4f2a-826d-c8fde594cf3e)
 > A **floating DMD** is "floating" above the Table. The size of the DMD is "fixed", different Sizes result in the distance between Eye and DMD. The higher the DMD above the Playfield, the shorter the Distance to the Eye, the bigger the DMD.
 > floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = 0 -> 
