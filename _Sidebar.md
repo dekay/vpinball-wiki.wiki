@@ -7,7 +7,7 @@ Getting Started
   * [Running on macOS](Running-On-macOS)
   * [Running on iOS](Running-On-iOS)
   * [Running on Android](Running-On-Android)
-  * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
+  * [Optimizations for iOS, iPad, & Android](Optimizations for iOS, iPad, & Android)
   * [Fixing Broken Tables](Fixing-Broken-Tables)
   * [Research](Research)
     * [PUP Pack Reverse Engineering](PUP-Reverse-Engineering)
