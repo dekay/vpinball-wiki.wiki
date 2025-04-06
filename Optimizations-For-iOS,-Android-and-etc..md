@@ -13,7 +13,7 @@ The limited screen real estate on phones and tablets often requires tweaks to th
 
 - [Scenario 1: Good to go](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-1-good-to-go)
 - [Scenario 2: Using predefined optimized Setups](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-2-using-predefined-optimized-setups)
-- Scenario 3: Generating Your Own Optimized Settings
+- [Scenario 3: generating your own optimized Setting](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#senario-3-generating-your-own-optimized-settings)
 - Scenario 4: original Tables using FlexDMD, need some tweaks
 - Scenario 5: using FlexDMD as UltraDMD-Replacement
 
