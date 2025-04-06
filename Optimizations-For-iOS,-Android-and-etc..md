@@ -190,6 +190,10 @@ Sub ImplicitDMD2_Init
    Me.visible = true
 End Sub 
 ```
+
+> [!TIP]
+> The text after the ticks in the code above are interpreted as comments by the VBScript interpreter. Use those comments as a guide to tweaking the values to get the DMD in the best position for your display. This will take a bit of experimentation to find the values that look best to you.
+
 > **Syntax-Clarification**
 >
 > **fixed DMD** - a fixed DMD has the same Alignment and Level as the Table. With me.x and me.y the Position of the DMD relative to the top left Edge can be defined. With me.width and me.hight, the size of the DMD can be defined -> 
@@ -231,9 +235,6 @@ End Sub
 > floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = -45 ->
 ![image](https://github.com/user-attachments/assets/594fafd0-3512-49cf-b67d-231666fbe517)
 
-
-> [!TIP]
-> The text after the ticks in the code above are interpreted as comments by the VBScript interpreter. Use those comments as a guide to tweaking the values to get the DMD in the best position for your display. This will take a bit of experimentation to find the values that look best to you.
 
 > [!TIP]
 > Even though Apple users *can* make these script edits directly on their device, it might be easier to transfer the file to a desktop machine, make the edits, and transfer them back. The same methods that work for transferring the `.vpxz` file described in [Importing Tables](Running-On-iOS#importing-tables) will also work for the back and forth transfer of the `.vbs` file.
