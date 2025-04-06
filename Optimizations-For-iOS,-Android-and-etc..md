@@ -175,7 +175,7 @@ The following applies for either Apple or Android devices
 Dim UseVPMColoredDMD : UseVPMColoredDMD = True
 ```
 
-- Immediately following that code, add this snippet to the script file.
+- Immediately following that code, add this snippet to the script file (floating DMD).
 
 ```
 Sub ImplicitDMD2_Init
@@ -190,17 +190,19 @@ Sub ImplicitDMD2_Init
    Me.visible = true
 End Sub 
 ```
-> [Syntax-Clarification]
-> fixed DMD -> 
+> #Syntax-Clarification#
+> fixed DMD - a fixed DMD has the same Alignment and Level as the Table. With me.x and me.y the Position of the DMD relative to the top left Edge can be defined. With me.width and me.hight, the size of the DMD can be defined -> 
 ![image](https://github.com/user-attachments/assets/851bf8ac-de9c-4f2a-826d-c8fde594cf3e)
+> A floating DMD is "floating" above the Table. The size of the DMD is "fixed", different Sizes result in the distance between Eye and DMD. The higher the DMD above the Playfield, the shorter the Distance to the Eye, the bigger the DMD.
 > floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = 0 -> 
 ![image](https://github.com/user-attachments/assets/e3126321-b1e1-46bc-9897-4b6dd0929ac2)
+
 > floating DMD with me.rotx = -45, me.roty = 0 and me.rotz = 0 ->
 ![image](https://github.com/user-attachments/assets/f827be88-4169-44ac-b240-2d6162923d8b)
 
 > floating DMD with me.rotx = 0, me.roty = -45 and me.rotz = 0 ->
-![image](https://github.com/user-attachments/assets/f8792f53-57d0-4557-a3ad-4b43264b035c)
- 
+![image](https://github.com/user-attachments/assets/f8792f53-57d0-4557-a3ad-4b43264b035c) 
+
 > floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = -45 ->
 ![image](https://github.com/user-attachments/assets/594fafd0-3512-49cf-b67d-231666fbe517)
 
