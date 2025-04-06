@@ -206,6 +206,19 @@ End Sub
 ```
 ![image](https://github.com/user-attachments/assets/851bf8ac-de9c-4f2a-826d-c8fde594cf3e)
 > A **floating DMD** is "floating" above the Table. The size of the DMD is "fixed", different Sizes result in the distance between Eye and DMD. The higher the DMD above the Playfield, the shorter the Distance to the Eye, the bigger the DMD.
+```
+Sub ImplicitDMD2_Init
+   Me.x = 480
+   Me.y = 2120
+   Me.height = 400
+   Me.rotX = 0
+   Me.rotY = 0
+   Me.rotZ = 0
+   Me.color = RGB(255, 0, 0)
+   Me.intensityScale = 1.5
+   Me.visible = true
+End Sub 
+```
 > floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = 0 -> 
 ![image](https://github.com/user-attachments/assets/e3126321-b1e1-46bc-9897-4b6dd0929ac2)
 
