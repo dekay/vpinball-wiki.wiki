@@ -194,6 +194,15 @@ End Sub
 > [!TIP]
 > The text after the ticks in the code above are interpreted as comments by the VBScript interpreter. Use those comments as a guide to tweaking the values to get the DMD in the best position for your display. This will take a bit of experimentation to find the values that look best to you.
 
+> [!TIP]
+> Even though Apple users *can* make these script edits directly on their device, it might be easier to transfer the file to a desktop machine, make the edits, and transfer them back. The same methods that work for transferring the `.vpxz` file described in [Importing Tables](Running-On-iOS#importing-tables) will also work for the back and forth transfer of the `.vbs` file.
+
+- Save the changes you made to the script.
+- If you had to change the extension from `.vbs` to `.txt` to open it in your editor, change it back to the original `.vbs`.
+- Open the table in Visual Pinball once again. This time you should be able to enjoy playing "24" with a well positioned, colorized DMD display.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
+</p>
 > **Syntax-Clarification**
 >
 > **fixed DMD** - a fixed DMD has the same Alignment and Level as the Table. With me.x and me.y the Position of the DMD relative to the top left Edge can be defined. With me.width and me.hight, the size of the DMD can be defined -> 
@@ -235,17 +244,6 @@ End Sub
 > floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = -45 ->
 ![image](https://github.com/user-attachments/assets/594fafd0-3512-49cf-b67d-231666fbe517)
 
-
-> [!TIP]
-> Even though Apple users *can* make these script edits directly on their device, it might be easier to transfer the file to a desktop machine, make the edits, and transfer them back. The same methods that work for transferring the `.vpxz` file described in [Importing Tables](Running-On-iOS#importing-tables) will also work for the back and forth transfer of the `.vbs` file.
-
-- Save the changes you made to the script.
-- If you had to change the extension from `.vbs` to `.txt` to open it in your editor, change it back to the original `.vbs`.
-- Open the table in Visual Pinball once again. This time you should be able to enjoy playing "24" with a well positioned, colorized DMD display.
-
-<p align="center">
-<img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
-</p>
 
 ### Scenario 4: original Tables using FlexDMD, need some tweaks
 For this Example 
