@@ -12,7 +12,7 @@ VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is o
 The limited screen real estate on phones and tablets often requires tweaks to the Point of View and DMD Settings for the table to look its best. There are three scenarios you'll come across.
 
 - [Scenario 1: Good to go](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-1-good-to-go)
-- Scenario 2: Using Predefined Optimized Setups
+- [Scenario 2: Using predefined optimized Setups](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-2-using-predefined-optimized-setups)
 - Scenario 3: Generating Your Own Optimized Settings
 - Scenario 4: original Tables using FlexDMD, need some tweaks
 - Scenario 5: using FlexDMD as UltraDMD-Replacement
