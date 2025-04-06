@@ -7,7 +7,6 @@ Getting Started
   * [Running on macOS](Running-On-macOS)
   * [Running on iOS](Running-On-iOS)
   * [Running on Android](Running-On-Android)
-  * [Optimizations For iOS Etc](Optimizations-For-iOS-Etc)
   * [Optimizations for iOS, iPad, & Android](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.)
   * [Fixing Broken Tables](Fixing-Broken-Tables)
   * [Research](Research)
