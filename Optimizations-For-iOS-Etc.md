@@ -429,7 +429,7 @@ The Result should look like this
 ![image](https://github.com/user-attachments/assets/28c888f8-11ae-4085-82e3-8c5df39f03a4)
 
 
-Pinball Magic (Capcom) is an other Example. According who made or modded the Table, the Artefact is more or less visible.
+Pinball Magic (Capcom) is an other Example. According who made or modded the Table, the Artefact is more or less visible. To identify this Artefact, you can disable the different Layers using VPX-Editor (Windows) right side. When the Artefact is gone, enable the last disabled Layer and expand it. Then disable one piece after an other until the Artefact is identified.
 ![image](https://github.com/user-attachments/assets/d39cd360-092a-44f8-8daf-bbab854a57b2)
 This Artefact was identified as Primitive69, to remove just add
 
