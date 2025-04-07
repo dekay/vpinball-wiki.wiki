@@ -872,7 +872,7 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 
 ; Display physical setup
 
-The `Screen...` settings that follow are used by VPinball to more realistically render the playfield as if there is actually a real playfield inside the monitor or TV used to display it. Read the [Window Project writeup in Visual Pinball's View Setup guide](https://github.com/vpinball/vpinball/blob/master/docs/View%20Setup.md#window-projection) for more information.
+The `Screen...` settings that follow are used by VPinball to more realistically render the playfield as if there is actually a real playfield inside the monitor or TV used to display it. Read the [Window Projection writeup in Visual Pinball's View Setup guide](https://github.com/vpinball/vpinball/blob/master/docs/View%20Setup.md#window-projection) for more information.
 
 > [!TIP]
 >
