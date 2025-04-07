@@ -15,7 +15,7 @@ The limited screen real estate on phones and tablets often requires tweaks to th
 - [Scenario 1: Good To Go](#scenario-1-good-to-go)
 - [Scenario 2: Using Predefined Optimized Setups](#scenario-2-using-predefined-optimized-setups)
 - [Scenario 3: Generating Your Own Optimized Settings](#scenario-3-generating-your-own-optimized-settings)
-- [Intermission: DMD Types and Parameter Adjustments](#intermission-dmd-types-and parameter-adjustments]
+- [Intermission: DMD Types and Parameter Adjustments](#intermission-dmd-types-and parameter-adjustments)
 - [Scenario 4: Tweaking Original Tables That Use FlexDMD](#scenario-4-tweaking-original-tables-that-use-flexdmd)
 - [Scenario 5: Using FlexDMD as an UltraDMD Replacement](#scenario-5-using-flexdmd-as-an-ultradmd-replacement)
 
