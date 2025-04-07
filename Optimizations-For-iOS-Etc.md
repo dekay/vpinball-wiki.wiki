@@ -2,10 +2,11 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 # Optimizations for iOS, iPad, and Android
 
-VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is only recently with the advent of VPX Standalone that it became possible to run VPinball on a mobile phone or tablet. They can run VPinball surprisingly well on higher end devices, but they can look and run better when properly optimized. There are a couple things you can do here:
+VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is only recently with the advent of VPX Standalone that it became possible to run VPinball on a mobile phone or tablet. They can run VPinball surprisingly well on higher end devices, but they can look and run better when properly optimized. There are three things you can do here:
 
 - [DMD Display Tweaking](#table-packaging-and-dmd-display-tweaking)
 - [Image Resizing](#image-resizing)
+- [Fix Leftover Image Artifacts](#fix-leftover-image-artifacts)
 
 ## Table Packaging and DMD Display Tweaking
 
@@ -482,14 +483,23 @@ Getting better results is doable but takes more work. Here is a high-level descr
 
  - Once you have reimported all the modified images, save the table and load it on to your device for testing.
 
+## Fix Leftover Image Artifacts
 
-### fixing Artefacts in wrong Place
-![image](https://github.com/user-attachments/assets/43e1385d-6256-4c6b-8cd2-eb04dcde2e9d)
-Using [VPW Dr. Who](https://vpuniverse.com/files/file/9325-doctor-who-bally-1992-vpw-mod/) Table on a Mobile-Device, there are some Artefacts left over. These Lamps (Artefacts) are used for playing this Table in Desktopmode. To get rid of them, they have to be identified. Windows-User can load the Table into VPX and switch the View to Backglass (left side Pinball-Icon).
-![image](https://github.com/user-attachments/assets/339d11df-f5f1-40f5-9cde-7cfbdea5a971)
-To identify the Number/Name of the Item, you can click on it, the Name is shown on the right Side.
-This way the seven Lamps can be identified.
-Next Step, open the VBS-Script and set the identified Objects invisible
+Sometimes there are some spurious visual artifacts that show up on tables when played on mobile devices or tablets. [Doctor Who (Bally 1992) VPW Mod](https://vpuniverse.com/files/file/9325-doctor-who-bally-1992-vpw-mod/) shows an example of this.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/43e1385d-6256-4c6b-8cd2-eb04dcde2e9d" width="350">
+</p>
+
+These artifacts are lamps that are used when playing this table in Desktop mode. To hide them, they have to first be identified. Windows users can load the table into Visual Pinball and, within the Editor, switch the view to "Backglass" by clicking the Pinball icon on the left side of the Editor
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/339d11df-f5f1-40f5-9cde-7cfbdea5a971" width="350">
+</p>
+
+To identify the Number/Name of the item, just click on the problematic image. When you do, its name will be shown on the right side of the Editor. Going through this process one-by-one will identify the seven lamps on this table that are causing the issue. Note the names of each of them.
+
+To fix this, open the `.vbs` script and set the identified object's `visible` property to `0` in the code:
 
 ```
 l48bg.visible=0
@@ -500,13 +510,28 @@ l72bg.visible=0
 l23bg.visible=0
 l67bg.visible=0
 ```
-The Result should look like this
-![image](https://github.com/user-attachments/assets/28c888f8-11ae-4085-82e3-8c5df39f03a4)
 
+The result should look like this:
 
-Pinball Magic (Capcom) is an other Example. According who made or modded the Table, the Artefact is more or less visible. To identify this Artefact, you can disable the different Layers using VPX-Editor (Windows) right side. When the Artefact is gone, enable the last disabled Layer and expand it. Then disable one piece after an other until the Artefact is identified.
-![image](https://github.com/user-attachments/assets/d39cd360-092a-44f8-8daf-bbab854a57b2)
-This Artefact was identified as Primitive69, to remove just add
+<p align="center">
+<img src="https://github.com/user-attachments/assets/28c888f8-11ae-4085-82e3-8c5df39f03a4" width="350">
+</p>
+
+---
+
+Pinball Magic (Capcom) is an other example. Depending on who made or modified the table, the artifact will be more or less visible.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/d39cd360-092a-44f8-8daf-bbab854a57b2" width="350">
+</p>
+
+To identify this artifact, you can disable the different layers using the VPX Editor on Windows.
+
+<p align="center">
+<img src="img/optimizations/EditorLayers.jpg" width="350">
+</p>
+
+When the artifact disappears, enable the last disabled layer and expand it. Then disable one piece after another within that layer until the artifact is identified. This particular artifact was identified as `Primitive69`. To hide it, just set its `visible` property to `0` in the `.vbs` script like the hiding of the lamps in the previous example.
 
 ```
 Primitive69.visible=0
