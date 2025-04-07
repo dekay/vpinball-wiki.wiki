@@ -410,7 +410,7 @@ Getting better results is doable but takes more work. Here is a high-level descr
 
 ### fixing Artefacts in wrong Place
 ![image](https://github.com/user-attachments/assets/43e1385d-6256-4c6b-8cd2-eb04dcde2e9d)
-Using VPW-Dr.Who Table on a Mobile-Device, there are some Artefacts left over. These Lamps (Artefacts) are used for playing this Table in Desktopmode. To get rid of them, they have to be identified. Windows-User can load the Table into VPX and switch the View to Backglass (left side Pinball-Icon).
+Using [VPW Dr. Who](https://vpuniverse.com/files/file/9325-doctor-who-bally-1992-vpw-mod/) Table on a Mobile-Device, there are some Artefacts left over. These Lamps (Artefacts) are used for playing this Table in Desktopmode. To get rid of them, they have to be identified. Windows-User can load the Table into VPX and switch the View to Backglass (left side Pinball-Icon).
 ![image](https://github.com/user-attachments/assets/339d11df-f5f1-40f5-9cde-7cfbdea5a971)
 To identify the Number/Name of the Item, you can click on it, the Name is shown on the right Side.
 This way the seven Lamps can be identified.
