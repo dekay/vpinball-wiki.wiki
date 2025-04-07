@@ -7,7 +7,7 @@ Getting Started
   * [Running on macOS](Running-On-macOS)
   * [Running on iOS](Running-On-iOS)
   * [Running on Android](Running-On-Android)
-  * [Optimizations for iOS, iPad, & Android](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.)
+  * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
   * [Fixing Broken Tables](Fixing-Broken-Tables)
   * [Research](Research)
     * [PUP Pack Reverse Engineering](PUP-Reverse-Engineering)

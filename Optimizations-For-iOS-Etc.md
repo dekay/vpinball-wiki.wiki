@@ -42,9 +42,9 @@ Lets work through an example for "The Addams Family (Bally 1992)_Bigus(MOD) 2.1"
 - tap on the `A-B` link to display those tables in that alphabetical range
 
 <p align="center">
-<img src="img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20">
-<img src="img/optimizations/L3SP4UL-AB.jpg" width="250" hspace="20">
-<img src="img/optimizations/L3SP4UL-Addams.jpg" width="250" hspace="20">
+<img src="img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20" style="vertical-align: top;">
+<img src="img/optimizations/L3SP4UL-AB.jpg" width="250" hspace="20" style="vertical-align: top;">
+<img src="img/optimizations/L3SP4UL-Addams.jpg" width="250" hspace="20" style="vertical-align: top;">
 </p>
 
 Each table has a picture with an underlined text link below it. The Addams Family table we're interested in is shown outlined in red in the image above. Each entry consists of 2 different links.
@@ -169,7 +169,7 @@ The following applies for either Apple or Android devices
 - Rename the `.vbs` script to `.txt` so you can edit it as a text file. You can skip the renaming of the script if you use a text editor that can open files other than `.txt` directly.
 - Open the script in your text editor of choice
 - Search the script for a line starting with `LoadVPM`. 
-- If you want altcolor support, as we do in this example, then determine if the table script already has support for colored DMD's. Add this line of code if something like it doesn't already exist, putting it *infront* the line starting with `LoadVPM`.
+- If you want altcolor support, as we do in this example, then determine if the table script already has support for colored DMD's. Add this line of code if something like it doesn't already exist, putting it *before* the line starting with `LoadVPM`.
 
 ```
 Dim UseVPMColoredDMD : UseVPMColoredDMD = True
@@ -318,19 +318,21 @@ End If
 
 ```
 
-### Scenario 5: using FlexDMD as UltraDMD-Replacement
-UltraDMD is an old Version rendering a DMD for original Tables. UltraDMD is "outdated" and no longer under development but still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, Master of the Universe only to mention some. The UltraDMD Media is stored in a separate Folder next to the VPX-File. The Foldername is casesensitive, if not written exactly the same as in the Script, the Folder isn't found for example **diablo.UltraDMD**
+### Scenario 5: Using FlexDMD as UltraDMD-Replacement
+UltraDMD is an older method of rendering a DMD for original tables. UltraDMD is "outdated" and no longer under development but is still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, and Master of the Universe to mention a few. The UltraDMD files are stored in a separate folder next to the `.vpx` file. The folder name is also case sensitive: if not written exactly the same as in the script, the folder won't be found e.g.`diablo.UltraDMD`
 
 [Running an UltraDMD table with FlexDMD](https://github.com/vbousquet/flexdmd/blob/master/docs/UltraDMD.md)
 
 VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement.
 This Part is only copy & paste.
-Then the steps described in Chapter 4 have to be done with these Scripts too.
+Then the steps described in Section 4 have to be done with these scripts as well.
 
-> IMPORTANT VPX-STANDALONE-MOBILE can't handle WMV-Files for Animation, often used in UltraDMD-Animations. These Files have to be transformed from WMV -> animated GIF.
+> IMPORTANT VPX-STANDALONE-MOBILE can't handle the `.wmv` files for animation often used in UltraDMD animations. These files have to be converted from `.WMV` to animated `.GIF`.
+
 ![image](https://github.com/user-attachments/assets/ac1d2d4a-a6e8-4379-addb-1dfe301861d6)
 
-When this is done, search the Script for ".WMV" and replace all with ".GIF"
+Once those conversions are done, search the script for `.WMV` and replace every occurrence with `.GIF`.
+
 > IMPORTANT Check the Table1_exit Subroutine, UltraDMD is closed propperly, otherwise VPX-Standalone might crash and not close when you exit the Table.
 
 ... to be continued ...
@@ -360,30 +362,47 @@ and change the percentage as you wish. Values greater than 25% will compress the
 
 ### Advanced Image Resizing
 
+> [!NOTE]
+> The process described here currently requires access to a Windows PC with the Visual Pinball software installed - it requires the Image Manager built into that version's editor. This editor is not available on the Standalone version on which the mobile and tablet versions of VPX are based.
+
 If the table uses FlexDMD (e.g. [Daredevil and the Defenders 2.0](https://vpuniverse.com/files/file/18196-daredevil-and-the-defenders-2o/)), the  script will shrink the FlexDMD artwork too, breaking how it displays in the process. The script is also limited in that it can only replace compressed artwork of the same filetype as that already inside the `.vpx` file, meaning that it can't automatically switch to a compressed image format that might give better results for use on phones and tablets. The script can also backfire: some [V-Pin Workshop](https://www.vpinworkshop.com) tables can actually increase in size instead of decrease after running it. This might be caused by the original compression of the Blender-generated artwork being somehow lost in the conversion process.
 
-Getting better results is doable but takes more work. Here is a high-level description of one possible workflow for doing so for [Daredevil](https://vpuniverse.com/files/file/18196-daredevil-and-the-defenders-2o/):
+Getting better results is doable but takes more work. Here is a high-level description of one possible workflow for doing so for "Daredevil and the Defenders 2.0".
 
-- Download the file to your PC
-- Use VisualPinball build in Mediamanager (Windows only)
-![image](https://github.com/user-attachments/assets/8933f911-9f2a-4221-b527-c5e74d01bd13)
-- select "sort by RAW-Size" biggest first
-- export the biggest RAW-Files using the **[Export]** Function.
-  You can select multiple Files at the same time. Except Bender generated EXR-Files, these have to be exported one by one.
-!!!**never resize/compress LUT-Files**!!!
-- when done, start [GIMP](https://www.gimp.org/downloads/), select [Batch Image Manipulation](https://alessandrofrancesconi.it/projects/bimp/)
+- [Download the file](https://vpuniverse.com/files/file/18196-daredevil-and-the-defenders-2o) to your Windows PC with Visual Pinball installed and unzip it.
+- Load the table into Visual Pinball on Windows
+- Open Visual Pinball's Image Manager
+
+![Visual Pinball Image Manager](img/optimizations/ImageManager.jpg)
+
+- Click on the `Raw Size` column so that the largest files are shown at the top of the winow.
+- Export the largest files by clicking the `Export` button. You can select multiple files at the same time except for Blender generated EXR-files: these have to be exported one by one. **Never resize or compress LUT-Files**: they aren't compressible and will render VPinball unable to display the table properly.
+- When you've finished exporting the images you want to work on, start [GIMP](https://www.gimp.org/downloads/) and select [Batch Image Manipulation](https://alessandrofrancesconi.it/projects/bimp/)
+
 ![image](https://github.com/user-attachments/assets/953753d9-7263-4a47-9b9e-5ab8959d4366)
-- select Functions you want to execute
-- in this Case "resize" 
-- ![image](https://github.com/user-attachments/assets/f4723a27-6078-4296-83b6-27fdc9375869)
-- select the Resizerate
-- ![image](https://github.com/user-attachments/assets/5d725316-f9a8-4f89-8215-f784d9dff4a1)
-- select 2nd Function 
-- change Compression/Filetype
-- ![image](https://github.com/user-attachments/assets/5421c9b0-2476-408e-9a1e-6878d79799d6)
-- select WebP as compression/Filetype
-- ![image](https://github.com/user-attachments/assets/40a41e93-fbc9-48df-a452-ffaf34b30141)
-- when done select the Files you want to resize and start the Process (keep Attention where Gimp stores the new Files)
-- when Gimp has finished, you can start replacing the Files using the build in Imagemanager from VisualPinball (Windows) **[Reimport from]**
-- this can only done one by one. **Also here keep Attention, the Name of the File (1. Position) and the Filename/Import Path (2nd Position) need not be the same !! Means, File can be named FileA but Filename/Importpath FileB was loaded !!**
-- if you have replaced all resized Files, save the Table/VPX-File.
+
+- BIMP works on the idea of stacking image manipulation steps one after the other. To get started, click on the `Add` button to choose a function to execute. We'll start by resizing a batch of images so select `Resize` from the menu that pops up after clicking `Add`.
+
+![image](https://github.com/user-attachments/assets/f4723a27-6078-4296-83b6-27fdc9375869)
+
+- Fill in the horizontal and vertical resize ratios, using the same value for both to keep the aspect ratio the same. A ratio of 50% is shown in the example below. Click `OK` when done.
+
+![image](https://github.com/user-attachments/assets/5d725316-f9a8-4f89-8215-f784d9dff4a1)
+
+- Click `Add` again and choose the menu option to change the file format and compression type
+
+![image](https://github.com/user-attachments/assets/5421c9b0-2476-408e-9a1e-6878d79799d6)
+
+- Select `WebP` as the compression/filetype from the drop-down list. The suggested values shown below are a good starting point.
+
+![image](https://github.com/user-attachments/assets/40a41e93-fbc9-48df-a452-ffaf34b30141)
+
+- When done, select the files you want to resize / compress and start the process. Pay attention to where GIMP stores the new output files.
+- When GIMP has finished, start replacing the files using the Visual Pinball Image Manager once again. Use the `Reimport From` button in Image Manager so the path of the new file can be specified. Files have to be reimported one at a time.
+
+> [!NOTE]
+> In the image below, the `Name` given to the image in the first column does not have to be the same as the filename in the `Import Path` in the second column. The `Name` is just a quick shorthand way of referring to the image in other parts of the table. In case you are curious, these associations are kept within a file named `images.json` that you can inspect if you extract the table in a program like `vpxtool`.
+
+![Name Vs Import Path](img/optimizations/NameVsPath.jpg)
+
+ - Once you have reimported all the modified images, save the table and load it on to your device for testing.
