@@ -878,7 +878,7 @@ The `Screen...` settings that follow are used by VPinball to more realistically 
 >
 > You *really* want to set these values if you are playing on an actual virtual pinball cab. If they are not set, VPinball doesn't even try to calculate good default Point of View settings that can *signficantly* improve immersion.
 
-<a name="screenwidth"></a>**ScreenWidth**, <a name="screenheight"></a>**ScreenHeight**: Screen width and height are the physical dimensions of the *visible* display area of your playfield monitor. There are no default values for these parameter.
+<a name="screenwidth"></a>**ScreenWidth**, <a name="screenheight"></a>**ScreenHeight**: Screen width and height are the physical dimensions of the *visible* display area of your playfield monitor. There are no default values for these parameters.
 
 > [!IMPORTANT]
 > The width and height are in centimeters. 
