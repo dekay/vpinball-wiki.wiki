@@ -11,11 +11,12 @@ VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is o
 
 The limited screen real estate on phones and tablets often requires tweaks to the Point of View and DMD Settings for the table to look its best. There are five scenarios we'll cover here that should cover how to tweak most of the tables out there.
 
-- [Scenario 1: Good to go](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-1-good-to-go)
-- [Scenario 2: Using predefined optimized Setups](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-2-using-predefined-optimized-setups)
-- [Scenario 3: generating your own optimized Setting](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#senario-3-generating-your-own-optimized-settings)
-- [Scenario 4: original Tables using FlexDMD, need some Tweaks](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-4-original-tables-using-flexdmd-need-some-tweaks)
-- [Scenario 5: using FlexDMD as UltraDMD-Replacement](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-5-using-flexdmd-as-ultradmd-replacement)
+- [Scenario 1: Good To Go](#scenario-1-good-to-go)
+- [Scenario 2: Using Predefined Optimized Setups](#scenario-2-using-predefined-optimized-setups)
+- [Scenario 3: Generating Your Own Optimized Settings](#scenario-3-generating-your-own-optimized-settings)
+- [Intermission: DMD Types and Parameter Adjustments](#intermission-dmd-types-and parameter-adjustments]
+- [Scenario 4: Tweaking Original Tables That Use FlexDMD](#scenario-4-tweaking-original-tables-that-use-flexdmd)
+- [Scenario 5: Using FlexDMD as an UltraDMD Replacement](#scenario-5-using-flexdmd-as-an-ultradmd-replacement)
 
 Along the way, you might find that a table needs to be patched to function *at all* on the Standalone version of Visual Pinball upon which the phone and tablet versions are based. You might alway want to play around with alternate DMD colorings or sound packages. All that and more will be covered in the three scenarios that follow. Given them all a read to learn all of the tips and tricks.
 
@@ -146,13 +147,14 @@ pinmame
 
 Now it is time to get these files on your device.
 
+<a name="loadingthetable"></a>
 - Select all files and folders inside the folder you initially created and compress it to a `24 (Stern 2009)_Bigus(MOD) 2.0.zip` file
 - Change the extension of this file from `.vpx` to `.vpxz` so that Visual Pinball can automatically recognize it when you transfer it to your device. You should now have a file named `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
 - Start Visual Pinball, tap (+) and [install the just generated `.vpxz` file](Running-On-iOS#importing-tables)
 - Load the table and verify that it runs. Exit back into the Visual Pinball main screen after playing a bit.
 - Do a long press on the "24" table that was just installed.  A menu will pop up from which you'll select "Extract Script". Note that if the script has already been extracted, this option will instead read "View Script".
 
-These next steps are where it gets interesting. The extracted `.vbs` script will be modified to optimize the display of the DMD.
+<a name="extractingthevbs"></a>These next steps are where it gets interesting. The extracted `.vbs` script will be modified to optimize the display of the DMD.
 
 - If you are on an iPhone or iPad...
   - Open the Files App and choose "Sort By Date".
@@ -164,7 +166,7 @@ These next steps are where it gets interesting. The extracted `.vbs` script will
 <img src="img/optimizations/webserver.jpg" width="250">
 </p>
 
-The following applies for either Apple or Android devices
+<a name="editingthescript">The following applies for either Apple or Android devices
 
 - Rename the `.vbs` script to `.txt` so you can edit it as a text file. You can skip the renaming of the script if you use a text editor that can open files other than `.txt` directly.
 - Open the script in your text editor of choice
@@ -204,9 +206,11 @@ End Sub
 <img src="https://github.com/user-attachments/assets/7bb4233c-e43d-4c48-8fed-70975528c862" width="250">
 </p>
 
-> **Syntax-Clarification**
->
-> **fixed DMD** - a fixed DMD has the same Alignment and Level as the Table. With me.x and me.y the Position of the DMD relative to the top left Edge can be defined. With me.width and me.hight, the size of the DMD can be defined -> 
+### Intermission: DMD Types and Parameter Adjustments
+
+There are two DMD types supported by the FlexDMD used in VPinball Standalone: Fixed DMDs and Floating DMDs.
+
+A **Fixed DMD** has the same alignment and level as the table. With the `Me.x` and `Me.y` parameters shown in the snippet below, the *position* of the DMD relative to the top left edge of the screen can be defined. With `Me.width` and `Me.height`, the *size* of the DMD itself can be defined:
 ```
 Sub ImplicitDMD_Init
    Me.x = 10
@@ -218,8 +222,12 @@ Sub ImplicitDMD_Init
    Me.intensityScale = 1.5
 End Sub
 ```
-![image](https://github.com/user-attachments/assets/851bf8ac-de9c-4f2a-826d-c8fde594cf3e)
-> A **floating DMD** is "floating" above the Table. The size of the DMD is "fixed", different Sizes result in the distance between Eye and DMD. The higher the DMD above the Playfield, the shorter the Distance to the Eye, the bigger the DMD.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/851bf8ac-de9c-4f2a-826d-c8fde594cf3e" width="350">
+</p>
+
+A **Floating DMD** is "floating" above the table. The size of the DMD itself is "fixed" so there are no `Me.width` parameter in its initialization subroutine shown in the example snippet below. It *does* have `Me.height`, but here that parameter is used to make the DMD appear larger or smaller by adjusting the distance between the DMD and the eye: the higher the DMD above the playfield, the shorter the distance to the eye and the larger the DMD appears.
 ```
 Sub ImplicitDMD2_Init
    Me.x = 480
@@ -233,64 +241,96 @@ Sub ImplicitDMD2_Init
    Me.visible = true
 End Sub 
 ```
-> floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = 0 -> 
-![image](https://github.com/user-attachments/assets/e3126321-b1e1-46bc-9897-4b6dd0929ac2)
 
-> floating DMD with me.rotx = -45, me.roty = 0 and me.rotz = 0 ->
-![image](https://github.com/user-attachments/assets/f827be88-4169-44ac-b240-2d6162923d8b)
+Here are some examples that show the effect of changing the size and rotation parameters within the Floating DMD initialization routine.
 
-> floating DMD with me.rotx = 0, me.roty = -45 and me.rotz = 0 ->
-![image](https://github.com/user-attachments/assets/f8792f53-57d0-4557-a3ad-4b43264b035c) 
+Floating DMD with `Me.rotX = 0`, `Me.rotY = 0` and `Me.rotZ = 0`
 
-> floating DMD with me.rotx = 0, me.roty = 0 and me.rotz = -45 ->
-![image](https://github.com/user-attachments/assets/594fafd0-3512-49cf-b67d-231666fbe517)
+<p align="center">
+<img src="https://github.com/user-attachments/assets/e3126321-b1e1-46bc-9897-4b6dd0929ac2" width="350">
+</p>
 
-> floating DMD with me.hight = 500 ->
-![image](https://github.com/user-attachments/assets/68db1331-0fa2-4ffb-bff9-58e55fee0a7c)
+---
 
-> floating DMD with me.hight = 50 ->
-![image](https://github.com/user-attachments/assets/b385feff-81f0-4db1-9e35-3e4f24c97926)
- 
+Floating DMD with `Me.rotX = -45`, `Me.rotY = 0` and `Me.rotZ = 0`. Note that the DMD appears to have depth and gets smaller as it tilts downward toward the playfield.
 
-### Scenario 4: original Tables using FlexDMD, need some tweaks
-For this Example 
-1. Download Table -> [SOTN (Mephisto MOD)](https://vpuniverse.com/files/file/11454-sotn-mephisto-mod/?fbclid=IwZXh0bgNhZW0CMTEAAR06bGJURj4Q7jDiCFV42AeTSKbioGtut1aavg7W4_J4cQfXGnd-BUTQpGU_aem_2IAvJsQ0E_-WnYUYt94scw)
+<p align="center">
+<img src="https://github.com/user-attachments/assets/f827be88-4169-44ac-b240-2d6162923d8b" width="350">
+</p>
 
-2. Install VPX-File - skip this Step if using Android, this is quick and dirty iOS-Style 😉
-3. Extract VBS-File either using VPXTool or VisualPinball
-4. Open the VBS-File with an Editor of your Choice, iOS Users can edit it directly on the Device, Android-User have to use the Web-Server, in this Case you can edit on the Device with Remote-Access or you edit on an external Device and transfer the ready VBS-Script. 
-Search the Script for 
+---
+
+Floating DMD with `Me.rotX = 0`, `Me.rotY = -45` and `Me.rotZ = 0`
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/f8792f53-57d0-4557-a3ad-4b43264b035c" width="350">
+</p>
+
+---
+
+Floating DMD with `Me.rotX = 0`, `Me.rotY = 0` and `Me.rotZ = -45`
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/594fafd0-3512-49cf-b67d-231666fbe517" width="350">
+</p>
+
+---
+
+Floating DMD with `Me.height = 500`. The height of the DMD above the playfield makes it appear much larger.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/68db1331-0fa2-4ffb-bff9-58e55fee0a7c" width="350">
+</p>
+
+---
+
+Floating DMD with `Me.height = 50`. The DMD is now much closer to the playfield, making it appear much smaller.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/b385feff-81f0-4db1-9e35-3e4f24c97926" width="350">
+</p>
+
+### Scenario 4: Tweaking Original Tables That Use FlexDMD
+
+This scenario shows how a FlexDMD-based table can be tweaked to adjust the type, position, and size of the DMD. We'll be using "SOTN (Mephisto MOD)" for this example.
+
+- First off, [download the table from VPUniverse](https://vpuniverse.com/files/file/11454-sotn-mephisto-mod)
+- Next you want to set yourself up to edit the `.vbs` table script. We went over [loading the table on your device](#loadingthetable), [extracting the `.vbs` file](#extractingthevbs), and [loading the script into an editor](#editingthescript) in detail in Scenario 3 and won't repeat those instructions here.
+- Once you have the `.vbs` file loaded into an editor, search through the script for a piece of code that looks like this:
 
 ```
 Option Explict
 Randomize
 ```
 
-5. Paste in this Code - this Code enables a "floating" and a "fixed" FlexDMD. The one not needed, can be disabled.
+> [!TIP]
+> Generally speaking, Visual Basic is not case sensitive when it comes to keywords or variable names, so `Dim FlexDMD, UseFlexDMD` and `DIM FLEXDMD, USEFLEXDMD` are equivalent. One of the few exceptions is path & file names. That has already come up in earlier discussion on this page.
+
+- Paste in the following code snippet *after* the two lines above. It enables both a "floating" and a "fixed" FlexDMD. Only one of these is needed, and it is up to you to decide what works and looks the best. The DMD that is not needed should be disabled by setting `Me.visible = false` within the respective DMD's subroutine.
 
 ```
 Dim FlexDMD, UseFlexDMD
-Sub ImplicitDMD_Init  'fixed FlexDMD
-   Me.x = 200
-   Me.y = 689
-   Me.width = 600
-   Me.height = 50
+Sub ImplicitDMD_Init  ' This code for setting up Fixed FlexDMDs
+   Me.x = 200          ' X-Position
+   Me.y = 689          ' Y-Position
+   Me.width = 600      ' DMD Width
+   Me.height = 50      ' DMD Height
    Me.fontColor = RGB(255, 255, 255)
-   Me.visible = true 'can be set to false if not needed
+   Me.visible = true   ' Set this to false to disable this Fixed FlexDMD
    Me.intensityScale = 1.5 
    Me.timerenabled = true
 End Sub
 
-Sub ImplicitDMD2_Init  'fooating FlexDMD
+Sub ImplicitDMD2_Init  ' This code is for setting up Floating FlexDMDs
    Me.x = 476          ' X-Position
    Me.y = 50           ' Y-Position
-   Me.height = 300     ' Hight above the Playfield
+   Me.height = 300     ' Height above the Playfield
    Me.rotX = -90       ' X-Axis Rotation
    Me.rotY = 0         ' Y-Axis Rotation
    Me.rotZ = 0         ' Z-Axis Rotation
-   Me.color = RGB(255, 255, 255) 'if using full color, 255 for RGB is needed
+   Me.color = RGB(255, 255, 255) ' If using full color, 255 for RGB is needed
    Me.intensityScale = 1.5
-   Me.visible = true 'can be set to false if not needed
+   Me.visible = true   ' Set this to false to disable this Floating FlexDMD
 End Sub
 
 Sub ImplicitDMD_Timer
@@ -302,38 +342,73 @@ Sub ImplicitDMD_Timer
    End If
 End Sub
 ```
-5. search Script for "dim FlexDMD" -> uncomment additional one 
-6. search Script for "dim UseFlexDMD" -> uncomnent additional one (there can be one, but need not to be)
-7. sometimes a Part like this can be found ...
 
+When you are done you should have something that looks like this:
+```
+Option Explict
+Randomize
+
+Dim FlexDMD, UseFlexDMD
+Sub ImplicitDMD_Init   ' This code for setting up Fixed FlexDMDs
+   Me.x = 200          ' X-Position
+...
 ```
 
+- Next, search the script for `'Dim FlexDMD`. Note the tick mark (`'`) in front of `Dim`. The tick comments out that line of code but it is needed for our purposes, so it **must** to be removed. So this...
+```
+'Dim FlexDMD
+Dim DMDScene
+```
+
+... should end up looking like this:
+```
+Dim FlexDMD          '<-- Removed comment
+Dim DMDScene
+```
+
+- Next, search the script for `'Dim UseFlexDMD`. Again, note the tick mark (`'`) in front of `Dim`. It **must** to be removed as well. Note that not all tables have this chunk of code so don't worry if it isn't in there. But if it is, you'll see something like this...
+
+```
+' Use FlexDMD if in FS mode
+'Dim UseFlexDMD
+```
+- ... and you should change it to look like this
+```
+' Use FlexDMD if in FS mode
+Dim UseFlexDMD          '<-- Removed comment
+```
+
+- Sometimes a snippet of code like this can be found right after the code discussed above. If it exists, you **must** change the `UseFlexDMD = false` to `UseFlexDMD = True` for things to work.
+
+```
 ' Use FlexDMD if in FS mode
 Dim UseFlexDMD
 If Table1.ShowDT = True then
-   UseFlexDMD = false  '<- has to be changed -> True 
+   UseFlexDMD = false  '<- Must to be changed -> True 
 Else
    UseFlexDMD = True
 End If
-
 ```
 
-### Scenario 5: Using FlexDMD as UltraDMD-Replacement
-UltraDMD is an older method of rendering a DMD for original tables. UltraDMD is "outdated" and no longer under development but is still used in some cases, for Example Diablo, Kiss (Stern 2015), JAWS, and Master of the Universe to mention a few. The UltraDMD files are stored in a separate folder next to the `.vpx` file. The folder name is also case sensitive: if not written exactly the same as in the script, the folder won't be found e.g.`diablo.UltraDMD`
+- With all these changes made, transfer the updated table script to your device and test it out.
+
+### Scenario 5: Using FlexDMD as an UltraDMD Replacement
+
+UltraDMD is an older method of rendering a DMD for original tables. UltraDMD is "outdated" and no longer under development but is still used for some tables: Diablo, Kiss (Stern 2015), JAWS, and Master of the Universe to mention a few. The UltraDMD files are stored in a separate folder next to the `.vpx` file. The folder name is also case sensitive: if not written exactly the same as in the script, the folder won't be found e.g.`diablo.UltraDMD`
 
 [Running an UltraDMD table with FlexDMD](https://github.com/vbousquet/flexdmd/blob/master/docs/UltraDMD.md)
 
-VPX-Standalone-Mobile can't handle UltraDMD, so FlexDMD is needed as Replacement.
-This Part is only copy & paste.
-Then the steps described in Section 4 have to be done with these scripts as well.
+The mobile version of VPX Standalone doesn't support UltraDMD, so FlexDMD is needed as a replacement. This part only requires copy & pasting. Then the steps described in [Scenario 4](#scenario-4-tweaking-original-tables-that-use-flexdmd) have to be done as well.
 
-> IMPORTANT VPX-STANDALONE-MOBILE can't handle the `.wmv` files for animation often used in UltraDMD animations. These files have to be converted from `.WMV` to animated `.GIF`.
+> [!IMPORTANT]
+> The mobile version of VPX Standalone can't handle the `.wmv` files for animation often used in UltraDMD animations. These files have to be converted from `.WMV` to animated `.GIF`.
 
 ![image](https://github.com/user-attachments/assets/ac1d2d4a-a6e8-4379-addb-1dfe301861d6)
 
 Once those conversions are done, search the script for `.WMV` and replace every occurrence with `.GIF`.
 
-> IMPORTANT Check the Table1_exit Subroutine, UltraDMD is closed propperly, otherwise VPX-Standalone might crash and not close when you exit the Table.
+> [!IMPORTANT]
+> Check the Table1_exit Subroutine, UltraDMD is closed propperly, otherwise VPX-Standalone might crash and not close when you exit the Table.
 
 ... to be continued ...
 
