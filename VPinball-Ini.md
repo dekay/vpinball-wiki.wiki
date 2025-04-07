@@ -895,7 +895,7 @@ The `Screen...` settings that follow are used by VPinball to more realistically 
 
 In the image below, the window projection (green) is displayed on the screen (blue). The projection is parallel to the screen.
 
-![View SetupWindow]ViewSetupWindowDef.svg)
+![View Setup Window](img/vpinball-ini/ViewSetupWindowDef.svg)
 
 **BAMHeadTracking**: 
 
