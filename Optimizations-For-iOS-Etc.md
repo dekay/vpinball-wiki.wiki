@@ -431,7 +431,7 @@ The Result should look like this
 
 Pinball Magic (Capcom) is an other Example. According who made or modded the Table, the Artefact is more or less visible.
 ![image](https://github.com/user-attachments/assets/d39cd360-092a-44f8-8daf-bbab854a57b2)
-This Artefact was identified as Primitive69, to remove rust add
+This Artefact was identified as Primitive69, to remove just add
 
 ```
 Primitive69.visible=0
