@@ -9,7 +9,7 @@ VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is o
 
 ## Table Packaging and DMD Display Tweaking
 
-The limited screen real estate on phones and tablets often requires tweaks to the Point of View and DMD Settings for the table to look its best. There are three scenarios you'll come across.
+The limited screen real estate on phones and tablets often requires tweaks to the Point of View and DMD Settings for the table to look its best. There are five scenarios we'll cover here that should cover how to tweak most of the tables out there.
 
 - [Scenario 1: Good to go](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-1-good-to-go)
 - [Scenario 2: Using predefined optimized Setups](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS,-Android-and-etc.#scenario-2-using-predefined-optimized-setups)

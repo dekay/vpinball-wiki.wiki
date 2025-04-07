@@ -872,17 +872,30 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 
 ; Display physical setup
 
-**ScreenWidth**: 
+The `Screen...` settings that follow are used by VPinball to more realistically render the playfield as if there is actually a real playfield inside the monitor or TV used to display it. Read the [Window Project writeup in Visual Pinball's View Setup guide](https://github.com/vpinball/vpinball/blob/master/docs/View%20Setup.md#window-projection) for more information.
 
-**ScreenHeight**: 
+> [!TIP]
+>
+> You *really* want to set these values if you are playing on an actual virtual pinball cab. If they are not set, VPinball doesn't even try to calculate good default Point of View settings that can *signficantly* improve immersion.
 
-**ScreenInclination**: 
+<a name="screenwidth"></a>**ScreenWidth**, <a name="screenheight"></a>**ScreenHeight**: Screen width and height are the physical dimensions of the *visible* display area of your playfield monitor. There are no default values for these parameter.
+
+> [!IMPORTANT]
+> The width and height are in centimeters. 
+>
+> The width is *always* the longest edge of the screen and *not* the measurement of the playfield from left to right. It follows that `ScreenWidth` is *always* greater than `ScreenHeight`.
+
+**ScreenInclination**: Screen inclination is the angle in degrees between horizontal and the screen. A typical value will be around seven degrees. There is no default value for this parameter.
 
 **ScreenPlayerX**: 
 
 **ScreenPlayerY**: 
 
 **ScreenPlayerZ**: 
+
+In the image below, the window projection (green) is displayed on the screen (blue). The projection is parallel to the screen.
+
+![View SetupWindow]ViewSetupWindowDef.svg)
 
 **BAMHeadTracking**: 
 
