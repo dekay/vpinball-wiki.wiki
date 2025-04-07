@@ -406,3 +406,25 @@ Getting better results is doable but takes more work. Here is a high-level descr
 ![Name Vs Import Path](img/optimizations/NameVsPath.jpg)
 
  - Once you have reimported all the modified images, save the table and load it on to your device for testing.
+
+
+### fixing Artefacts in wrong Place
+![image](https://github.com/user-attachments/assets/43e1385d-6256-4c6b-8cd2-eb04dcde2e9d)
+Using VPW-Dr.Who Table on a Mobile-Device, there are some Artefacts left over. These Lamps (Artefacts) are used for playing this Table in Desktopmode. To get rid of them, they have to be identified. Windows-User can load the Table into VPX and switch the View to Backglass (left side Pinball-Icon).
+![image](https://github.com/user-attachments/assets/339d11df-f5f1-40f5-9cde-7cfbdea5a971)
+To identify the Number/Name of the Item, you can click on it, the Name is shown on the right Side.
+This way the seven Lamps can be identified.
+Next Step, open the VBS-Script and set the identified Objects invisible
+
+```
+l48bg.visible=0
+l36bg.visible=0
+l82bg.visible=0
+l71bg.visible=0
+l72bg.visible=0
+l23bg.visible=0
+l67bg.visible=0
+```
+The Result should look like this
+![image](https://github.com/user-attachments/assets/28c888f8-11ae-4085-82e3-8c5df39f03a4)
+
