@@ -519,7 +519,7 @@ The result should look like this:
 
 ---
 
-Pinball Magic (Capcom) is an other example. Depending on who made or modified the table, the artifact will be more or less visible.
+Pinball Magic (Capcom) is another example. Depending on who made or modified the table, the artifact will be more or less visible.
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/d39cd360-092a-44f8-8daf-bbab854a57b2" width="350">

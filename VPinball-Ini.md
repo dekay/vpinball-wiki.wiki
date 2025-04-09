@@ -187,45 +187,25 @@ TODO Show an example
 
 <a name="pupwindows"></a>**PUPWindows**: 
 
-<a name="puptopperscreen"></a>**PUPTopperScreen**: 
+<a name="puptopperscreen"></a>**PUPTopperScreen**:  This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
 
-<a name="puptopperwindow"></a>**PUPTopperWindow**: 
+<a name="puptopperwindow"></a>**PUPTopperWindow**, <a name="puptopperwindowx"></a>**PUPTopperWindowX**, <a name="puptopperwindowy"></a>**PUPTopperWindowY**, <a name="puptopperwindowwidth"></a>**PUPTopperWindowWidth**, <a name="puptopperwindowheight"></a>**PUPTopperWindowHeight**, <a name="puptopperwindowrotation"></a>**PUPTopperWindowRotation**: These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
 
-<a name="puptopperwindowx"></a>**PUPTopperWindowX**, **PUPTopperWindowY**, **PUPTopperWindowWidth**, **PUPTopperWindowHeight**: 
+<a name="pupbackglassscreen"></a>**PUPBackglassScreen**: This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
 
-<a name="puptopperwindowrotation"></a>**PUPTopperWindowRotation**: 
+<a name="pupbackglasswindow"></a>**PUPBackglassWindow**, <a name="pupbackglasswindowx"></a>**PUPBackglassWindowX**, <a name="pupbackglasswindowy"></a>**PUPBackglassWindowY**, <a name="pupbackglasswindowwidth"></a>**PUPBackglassWindowWidth**, <a name="pupbackglasswindowheight"></a>**PUPBackglassWindowHeight**, <a name="pupbackglasswindowrotation"></a>**PUPBackglassWindowRotation**: These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
 
-**PUPBackglassScreen**: 
+**PUPDMDScreen**: This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
 
-<a name="pupbackglasswindow"></a>**PUPBackglassWindow**: 
+<a name="pupdmdwindow"></a>**PUPDMDWindow**, <a name="pupdmdwindowx"></a>**PUPDMDWindowX**, <a name="pupdmdwindowy"></a>**PUPDMDWindowY**, <a name="pupdmdwindowwidth"></a>**PUPDMDWindowWidth**, <a name="pupdmdwindowheight"></a>**PUPDMDWindowHeight**:, <a name="pupdmdwindowrotation"></a>**PUPDMDWindowRotation**:  These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
 
-<a name="pupbackglasswindowx"></a>**PUPBackglassWindowX**, **PUPBackglassWindowY**, **PUPBackglassWindowWidth**, **PUPBackglassWindowHeight**: 
+**PUPPlayfieldScreen**:  This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
 
-**PUPBackglassWindowRotation**: 
+<a name="pupplayfieldwindow"></a>**PUPPlayfieldWindow**, <a name="pupplayfieldwindowx"></a>**PUPPlayfieldWindowX**, <a name="pupplayfieldwindowy"></a>**PUPPlayfieldWindowY**, <a name="pupplayfieldwindowwidth"></a>**PUPPlayfieldWindowWidth**, <a name="pupplayfieldwindowheight"></a>**PUPPlayfieldWindowHeight**, <a name="pupplayfieldwindowrotation"></a>**PUPPlayfieldWindowRotation**: These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
 
-**PUPDMDScreen**: 
+**PUPFullDMDScreen**: This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
 
-**PUPDMDWindow**: 
-
-<a name="pupdmdwindowx"></a>**PUPDMDWindowX**, **PUPDMDWindowY**, **PUPDMDWindowWidth**. **PUPDMDWindowHeight**: 
-
-**PUPDMDWindowRotation**: 
-
-**PUPPlayfieldScreen**: 
-
-<a name="pupplayfieldwindow"></a>**PUPPlayfieldWindow**: 
-
-<a name="pupplayfieldwindowx"></a>**PUPPlayfieldWindowX**, **PUPPlayfieldWindowY**, **PUPPlayfieldWindowWidth**, **PUPPlayfieldWindowHeight**: 
-
-**PUPPlayfieldWindowRotation**: 
-
-**PUPFullDMDScreen**: 
-
-<a name="pupfulldmdwindow"></a>**PUPFullDMDWindow**: 
-
-<a name="pupfulldmdwindowx"></a>**PUPFullDMDWindowX**, **PUPFullDMDWindowY**, **PUPFullDMDWindowWidth**, **PUPFullDMDWindowHeight**: 
-
-<a name="pupfulldmdwindowrotation"></a>**PUPFullDMDWindowRotation**: 
+<a name="pupfulldmdwindow"></a>**PUPFullDMDWindow**, <a name="pupfulldmdwindowx"></a>**PUPFullDMDWindowX**, <a name="pupfulldmdwindowy"></a>**PUPFullDMDWindowY**, <a name="pupfulldmdwindowwidth"></a>**PUPFullDMDWindowWidth**, <a name="pupfulldmdwindowheight"></a>**PUPFullDMDWindowHeight**, <a name="pupfulldmdwindowrotation"></a>**PUPFullDMDWindowRotation**: These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
 
 <a name="windowrendermode"></a>**DOFPlugin**: 
 
