@@ -181,11 +181,11 @@ TODO Show an example
 
 **B2SPlugins**: 
 
-<a name="pupcapture"></a>**PUPCapture**: 
+<a name="pupcapture"></a>**PUPCapture**: From the [PinUP Pinball System Wiki](https://www.nailbuster.com/wikipinup/doku.php?id=pup_capture), PUPCapture "*...when dealing with ROM based games... will scan the DMD in real time and find matching 'boxes' that can trigger video plays with PuPlayer! You simply create a set of 'trigger' screens that then translate to events that PinUP Player will react to.*" If you are playing ROM-based tables with PUP-Packs, you'll want to enable this feature by setting the value to `1`. Otherwise leave it blank or set it to `0`, the default.
 
-<a name="pupplugin"></a>**PUPPlugin**: 
+<a name="pupplugin"></a>**PUPPlugin**: A value of `1` (the default) tells VPinball Standalone to load the plugin that enables [PUP Pack support](PUP-Packs), while a value of `0` disables it.  You'll want this enabled along with [PUPWindows](#pupwindows) if you are playing any tables that use PUP.
 
-<a name="pupwindows"></a>**PUPWindows**: 
+<a name="pupwindows"></a>**PUPWindows**: A value of `1` (the default) enables [PUP window support](PUP-Packs), while a value of `0` disables it. You'll want this enabled along with [PUPPlugin](#pupplugin) if you are playing any tables that use PUP.
 
 <a name="puptopperscreen"></a>**PUPTopperScreen**:  This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
 
