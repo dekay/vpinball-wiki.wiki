@@ -149,7 +149,7 @@ TODO Show an example
 
 <a name="altsound"></a>**AltSound**: 
 
-<a name="altcolor"></a>**AltColor**: 
+<a name="altcolor"></a>**AltColor**: A value of `1` (the default) enables [Serum](glossary#serum) alternate color DMD support, while `0` disables this support. Altcolor files are distinguished by their `.cRZ` extension. Standalone will look for this `<rom.cRZ>` file in the table's `pinmame/altcolor/<romname>` directory. If that directory does not exist, it will also look for it in `$HOME/.pinmame/altcolor/<romname>`.
 
 <a name="flexdmdwindow"></a>**FlexDMDWindow**:
 
@@ -169,7 +169,7 @@ TODO Show an example
 
 <a name="b2swindows"></a>**B2SWindows**: 0 to hide all the B2S windows (grill, DMD frame, backglass), 1 to show them according to the other settings
 
-<a name="b2sbackglassx"></a>**B2SBackglassX**, **B2SBackglassY**, **B2SBackglassWidth**, **B2SBackglassHeight**: 
+<a name="b2sbackglassx"></a>**B2SBackglassX**, <a name="b2sbackglassy"></a>**B2SBackglassY**, <a name="b2sbackglasswidth"></a>**B2SBackglassWidth**, <a name="b2sbackglassheight"></a>**B2SBackglassHeight**: 
 
 <a name="b2sbackglassrotation"></a>**B2SBackglassRotation**: 
 
@@ -177,9 +177,9 @@ TODO Show an example
 
 <a name="b2sdmdrotation"></a>**B2SDMDRotation**: 
 
-**B2SDMDFlipY**: 
+<a name="b2sdmdflipy"></a>**B2SDMDFlipY**: 
 
-**B2SPlugins**: 
+<a name="b2splugins"></a>**B2SPlugins**: A value of `1` tells VPinball Standalone to load the plugin that enables [B2S Server support](glossary#b2sserver). The default value of `0` disables this support. You'll want to enable this if you are running VPinball on an actual pincab so it will make use of any `<tablename>.directb2s` files that simulate lamps behind the backglass.
 
 <a name="pupcapture"></a>**PUPCapture**: From the [PinUP Pinball System Wiki](https://www.nailbuster.com/wikipinup/doku.php?id=pup_capture), PUPCapture "*...when dealing with ROM based games... will scan the DMD in real time and find matching 'boxes' that can trigger video plays with PuPlayer! You simply create a set of 'trigger' screens that then translate to events that PinUP Player will react to.*" If you are playing ROM-based tables with PUP-Packs, you'll want to enable this feature by setting the value to `1`. Otherwise leave it blank or set it to `0`, the default.
 
