@@ -355,29 +355,9 @@ Sub ImplicitDMD_Init   ' This code for setting up Fixed FlexDMDs
 ...
 ```
 
-- Next, search the script for `'Dim FlexDMD`. Note the tick mark (`'`) in front of `Dim`. The tick comments out that line of code but it is needed for our purposes, so it **must** to be removed. So this...
-```
-'Dim FlexDMD
-Dim DMDScene
-```
+- The code pasted in above contains the statement `Dim FlexDMD`. This can appear *once and only once* in the script or it will it to crash. Search for a second occurrence of `Dim FlexDMD` within the script. If it exists, either comment the line out by putting a tick mark (`'`) at the start of the line, or delete the line entirely.
 
-... should end up looking like this:
-```
-Dim FlexDMD          '<-- Removed comment
-Dim DMDScene
-```
-
-- Next, search the script for `'Dim UseFlexDMD`. Again, note the tick mark (`'`) in front of `Dim`. It **must** to be removed as well. Note that not all tables have this chunk of code so don't worry if it isn't in there. But if it is, you'll see something like this...
-
-```
-' Use FlexDMD if in FS mode
-'Dim UseFlexDMD
-```
-- ... and you should change it to look like this
-```
-' Use FlexDMD if in FS mode
-Dim UseFlexDMD          '<-- Removed comment
-```
+- The code pasted in above also defines `UseFlexDMD` (`Dim FlexDMD, UseFlexDMD` is equivalent to `Dim FlexDMD` on one line and `Dim UseFlexDMD` on the next line). As is the case with `FlexDMD`, `UseFlexDMD` can appear *once and only once* in the script or it will cause it to crash. Search for a second occurrence of `Dim UseFlexDMD` within the script. If that exists, either comment the line out by putting a tick mark (`'`) at the start of the line, or delete the line entirely.
 
 - Sometimes a snippet of code like this can be found right after the code discussed above. If it exists, you **must** change the `UseFlexDMD = false` to `UseFlexDMD = True` for things to work.
 
