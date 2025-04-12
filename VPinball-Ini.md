@@ -285,7 +285,7 @@ Following the release of VPX 10.8, VPinball moved to a plugin-based system for c
 
 **Enable**: 
 
-**CRZFolder**: 
+<a name="crzfolder"></a>**CRZFolder**: VPinball's first place to look for `.cRZ` [Serum DMD colorizations](Glossary#serum) is within the `pinmame\altcolor\<romname>` directory. If that path is not found, it will look in the directory specified here as a fallback. This setting is useful if you want to save all of your Serum colorizations to their own directory and keep them all in one place. This setting is blank by default.
 
 ### [Plugin.DMDUtil] ###
 
