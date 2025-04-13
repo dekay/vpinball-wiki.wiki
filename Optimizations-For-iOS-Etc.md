@@ -8,6 +8,9 @@ VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is o
 - [Image Resizing](#image-resizing)
 - [Fix Leftover Image Artifacts](#fix-leftover-image-artifacts)
 
+> [!NOTE]
+> This page assumes you have the basics down: how to load a table onto your device, how to deal with the ROMs required by some tables, etc. If you are having problems with that type of thing, you're better off [on this page](Running-On-iOS#importing-tables). Those instructions are for iOS but Android is similar. Android-specific instructions will materialize at some point down the road.
+
 ## Table Packaging and DMD Display Tweaking
 
 The limited screen real estate on phones and tablets often requires tweaks to the Point of View and DMD Settings for the table to look its best. There are five scenarios we'll cover here that should cover how to tweak most of the tables out there.
