@@ -177,7 +177,7 @@ TODO Show an example
 
 <a name="b2sdmdrotation"></a>**B2SDMDRotation**: 
 
-<a name="b2sdmdflipy"></a>**B2SDMDFlipY**: 
+<a name="b2sdmdflipy"></a>**B2SDMDFlipY**: A value of `1` tells VPinball Standalone to flip the B2S DMD image upside down: that is, the bottom of the image is displayed at the top of the window and vice versa. The default value of `0` displays it right-side up.
 
 <a name="b2splugins"></a>**B2SPlugins**: A value of `1` tells VPinball Standalone to load the plugin that enables [B2S Server support](glossary#b2sserver). The default value of `0` disables this support. You'll want to enable this if you are running VPinball on an actual pincab so it will make use of any `<tablename>.directb2s` files that simulate lamps behind the backglass.
 
@@ -229,25 +229,25 @@ Default value is `zedmd-wifi.local`.
 
 <a name="pixelcadedevice"></a>**PixelcadeDevice**: 
 
-**DumpDMDTxt**: 
+<a name="dumpdmdtxt"></a>**DumpDMDTxt**: 
 
-**DumpDMDRaw**: 
+<a name="dumpdmdraw"></a>**DumpDMDRaw**: 
 
-**FindDisplays**: 
+<a name="finddisplays"></a>**FindDisplays**: 
 
-**DMDServer**: 
+<a name="dmdserver"></a>**DMDServer**: 
 
-**DMDServerAddr**: Default value is `localhost`.
+<a name="dmdserveraddr"></a>**DMDServerAddr**: Default value is `localhost`.
 
-**DMDServerPort**: Default value is `6789`.
+<a name="dmdserverport"></a>**DMDServerPort**: Default value is `6789`.
 
-**WebServer**: 
+<a name="webserver"></a>**WebServer**: 
 
-**WebServerAddr**: 
+<a name="webserveraddr"></a>**WebServerAddr**: 
 
-**WebServerPort**: 
+<a name="webserverport"></a>**WebServerPort**: 
 
-**WebServerDebug**: 
+<a name="webserverdebug"></a>**WebServerDebug**: 
 
 **RenderingModeOverride**: 
 
@@ -269,7 +269,8 @@ Default value is `zedmd-wifi.local`.
 
 ## Plugin settings ##
 
-Following the release of VPX 10.8, VPinball moved to a plugin-based system for components that were either separate from the main Windows version or had to be lumped in together with the Standalone version. The plugin system improves VPinball's cross-platform support and development. This section is likely to grow as more components are ported to the plugin system.
+> [!NOTE]
+> Following the release of VPX 10.8, VPinball moved to a plugin-based system for components that were either separate from the main Windows version or had to be lumped in together with the Standalone version. The plugin system improves VPinball's cross-platform support and development. This section is likely to grow as more components are ported to the plugin system.
 
 ### [Plugin.PinMAME] ###
 
