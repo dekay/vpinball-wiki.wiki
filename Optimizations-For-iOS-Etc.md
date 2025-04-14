@@ -47,8 +47,8 @@ Lets work through an example for "The Addams Family (Bally 1992)_Bigus(MOD) 2.1"
 - tap on the `A-B` link to display those tables in that alphabetical range
 
 <p align="center">
-<img src="img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20" style="vertical-align: top;">
-<img src="img/optimizations/L3SP4UL-AB.jpg" width="250" hspace="20" style="vertical-align: top;">
+<img src="./img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20" style="vertical-align: top;">
+<img src="./img/optimizations/L3SP4UL-AB.jpg" width="250" hspace="20" style="vertical-align: top;">
 <img src="img/optimizations/L3SP4UL-Addams.jpg" width="250" hspace="20" style="vertical-align: top;">
 </p>
 
