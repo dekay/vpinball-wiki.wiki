@@ -47,9 +47,9 @@ Lets work through an example for "The Addams Family (Bally 1992)_Bigus(MOD) 2.1"
 - tap on the `A-B` link to display those tables in that alphabetical range
 
 <p align="center">
-<img src="./img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20" style="vertical-align: top;">
+<img src="img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20" style="vertical-align: top;">
 <img src="./img/optimizations/L3SP4UL-AB.jpg" width="250" hspace="20" style="vertical-align: top;">
-<img src="img/optimizations/L3SP4UL-Addams.jpg" width="250" hspace="20" style="vertical-align: top;">
+<img src="https://github.com/dekay/vpinball-wiki/wiki/img/optimizations/L3SP4UL-Addams.jpg" width="250" hspace="20" style="vertical-align: top;">
 </p>
 
 Each table has a picture with an underlined text link below it. The Addams Family table we're interested in is shown outlined in red in the image above. Each entry consists of 2 different links.
