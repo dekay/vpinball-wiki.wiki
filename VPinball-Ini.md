@@ -410,15 +410,18 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 **AccelVelocityInput**: 
 
-; Tilt plumb
+---
 
-**TiltSensCB**: 
+> [!NOTE]
+> The three values that follow pertain to a "virtual" tilt bob - one whose function is derived from an accelerometer like that on the KL25Z-based [Pinscape controller](https://github.com/mjrgh/Pinscape_Controller) or from readings taken from game console joysticks [whether they have an accelerometer built in to them or not TBC]("pbwenabled"). These settings are unrelated to a [mechanical tilt bob](#mechtilt) which is essentially a weighted on-off switch built into some pincabs. "mjr" goes into great detail on the setup and differences between the two in the [Pinscape v2 Build Guide](http://mjrnet.org/pinscape/BuildGuideV2/BuildGuide.php?sid=tilt)
 
-**TiltSensValue**: 
+<a name="tiltsenscb"></a>**TiltSensCB**: Referring to the note above, setting this value to `1` tells VPinball to simulate a mechanical tilt bob based on readings from a pincab controller accelerometer or connected game console joystick. The default setting of `0` disables this simulation.
 
-**TiltInertia**: 
+<a name="tiltsensvalue"></a>**TiltSensValue**: This represents how sensitive the simulated tilt bob is before a nudge is interpreted as a tilt. Think of it as the space between the free-swinging pendulum and the the surrounding metal ring on a real tilt bob. Higher values than the default of `400` increase the sensitivity and vice versa. This setting is clamped within the range of `0` to `1000`. 
 
-; Plunger
+<a name="tiltinertia"></a>**TiltInertia**: This represents how much force is required to get the simulated tilt bob to move. Think of it as the weight of the pendulum on a real tilt bob. Higher values than the default of `100` are interpreted as a heavier pendulum and vice versa. This setting is also clamped within the range of `0` to `1000`.
+
+---
 
 **PlungerAxis**: 
 
@@ -442,76 +445,43 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 **DisableESC**: 
 
-VPinball supports key remapping by specifying a new keycode for a given action. The settings are based on DirectInput `DIK_` values as defined [here](https://gitlab.winehq.org/wine/wine/-/blob/master/include/dinput.h#L470-607). The VPX Standalone documentation provides [a much more readable version of these values](https://github.com/vpinball/vpinball/blob/standalone/standalone/README.md#keyboard) that you can use directly.
+<a name="keyboardinputmappingtable"></a>VPinball supports key remapping by specifying a new keycode for a given action. The settings are based on DirectInput `DIK_` values [as defined here](https://gitlab.winehq.org/wine/wine/-/blob/master/include/dinput.h#L470-607). The VPX Standalone documentation provides [a much more readable version of these values](https://github.com/vpinball/vpinball/blob/standalone/standalone/README.md#keyboard) that you can use directly.
 
 > [!NOTE]
-> VPinball *may* will switch to [SDL3 Keycodes](https://wiki.libsdl.org/SDL3/SDL_Keycode) at some point in the future to improve cross-platform support.
+> VPinball *may* switch to [SDL3 Keycodes](https://wiki.libsdl.org/SDL3/SDL_Keycode) at some point in the future to improve cross-platform support.
 
-See [here](https://github.com/vpinball/vpinball/blob/08e24521781b0ba11db632e788f55eb1478d8846/src/core/player.h#L24) for the code that defines what all these keys to.
+| <a name="keyboardinputmappingtable"></a>Name|Description|Default Keycode|Default Key|
+|-|-|-|-|
+| <a name="lflipkey"></a>**LFlipKey** | Left Flipper Button | 42 | `Left Shift` | 
+| <a name="rflipkey"></a>**RFlipKey** | Right Flipper Button | 54 | `Right Shift` | 
+| <a name="stagedlflipkey"></a>**StagedLFlipKey** | Left Staged Flipper Button | 219 | `Left Windows Key` | 
+| <a name="stagedrflipkey"></a>**StagedRFlipKey** | Right Staged Flipper Button | 184 | `Right Alt` | 
+| <a name="ltiltkey"></a>**LTiltKey** | Left Nudge | 44 | `Z` | 
+| <a name="rtiltkey"></a>**RTiltKey** | Right Nudge | 53 | `Main Keyboard /` | 
+| <a name="ctiltkey"></a>**CTiltKey** | Vertical Nudge | 57 | `Space` | 
+| <a name="plungerkey"></a>**PlungerKey** | Plunger – Hold to Pull Back | 28 | `Main Keyboard Return` | 
+| <a name="framecount"></a>**FrameCount** | Frame Counter / Performance Info | 87 | `F11` | 
+| <a name="debugballs"></a>**DebugBalls** | Debug – Draw Balls in Foreground | 24 | `O` | 
+| <a name="debugger"></a>**Debugger** | Toggle Debugger Window | 32 | `D` | 
+| <a name="addcreditkey"></a>**AddCreditKey** | Add Credits 1 | 6 | `5` | 
+| <a name="addcreditkey2"></a>**AddCreditKey2** | Add Credits 2 | 5 | `4` | 
+| <a name="startgamekey"></a>**StartGameKey** | Start Game | 2 | `1` | 
+| <a name="mechtilt"></a>**MechTilt** | Activate Tilt Sensor | 20 | `T` | 
+| <a name="rmagnasave"></a>**RMagnaSave** | Right Magnasave Button | 157 | `Right Control` | 
+| <a name="lmagnasave"></a>**LMagnaSave** | Left Magnasave Button | 29 | `Left Control` | 
+| <a name="exitgamekey"></a>**ExitGameKey** | Exit Game | 16 | `Q` | 
+| <a name="volumeup"></a>**VolumeUp** | Volume Up | 13 | `Main Keyboard =` | 
+| <a name="volumedown"></a>**VolumeDown** | Volume Down | 12 | `Main Keyboard -` | 
+| <a name="lockbarkey"></a>**LockbarKey** | Lockdown Bar Fire Button | 56 | `Left Alt` | 
+| <a name="enable3dkey"></a>**Enable3DKey** | Toggle 3D Modes | 68 | `F10` | 
+| <a name="tablerecenterkey"></a>**TableRecenterKey** | Recenter Table (VR Mode) | 76 | `Numpad 5` | 
+| <a name="tableupkey"></a>**TableUpKey** | Move Table Up (VR Mode) | 72 | `Numpad 8` | 
+| <a name="tabledownkey"></a>**TableDownKey** | Move Table Down (VR Mode) | 80 | `Numpad 2` | 
+| <a name="escapekey"></a>**EscapeKey** | Exit to LiveUI Menu | 1 | `Escape` | 
+| <a name="pausekey"></a>**PauseKey** | Pause Game | 25 | `P` | 
+| <a name="tweakkey"></a>**TweakKey** | Toggle Tweak Menu – Table Scale, etc. | 88 | `F12` | 
 
-**LFlipKey**: 
-
-**RFlipKey**: 
-
-**StagedLFlipKey**: 
-
-**StagedRFlipKey**: 
-
-**LTiltKey**: 
-
-**RTiltKey**: 
-
-**CTiltKey**: 
-
-**PlungerKey**: 
-
-**FrameCount**: 
-
-**DebugBalls**: 
-
-**Debugger**: 
-
-**AddCreditKey**: 
-
-**AddCreditKey2**: 
-
-**StartGameKey**: 
-
-**MechTilt**: 
-
-**RMagnaSave**: 
-
-**LMagnaSave**: 
-
-**ExitGameKey**: 
-
-**VolumeUp**: 
-
-**VolumeDown**: 
-
-**LockbarKey**: 
-
-**Enable3DKey**: 
-
-**TableRecenterKey**: 
-
-**TableUpKey**: 
-
-**TableDownKey**: 
-
-**EscapeKey**: 
-
-**PauseKey**: 
-
-**TweakKey**: 
-
-**JoyCustom1Key**: 
-
-**JoyCustom2Key**: 
-
-**JoyCustom3Key**: 
-
-**JoyCustom4Key**: 
+<a name="joycustom1key"></a>**JoyCustom1Key**, <a name="joycustom2key"></a>**JoyCustom2Key**, <a name="joycustom3key"></a>**JoyCustom3Key**, <a name="joycustom4key"></a>**JoyCustom4Key**: 
 
 ; Joystick input mappings
 
