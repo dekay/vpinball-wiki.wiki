@@ -251,11 +251,14 @@ Default value is `zedmd-wifi.local`.
 
 **RenderingModeOverride**: 
 
-; Mobile specific settings
+---
 
-**TableListMode**: 
+> [!NOTE]
+> The next seven values are used to save the state of the user interface between runs on the iOS and Android versions of VPinball. You won't need to mess with these values in the `.ini` file directly.
 
-**TableListSort**: 
+<a name="tablelistmode"></a>**TableListMode**: This setting stores how the list of tables are displayed to the user. A value of `0` represents a two column grid, `1` represents a three column grid, and `2` represents a list view.
+
+<a name="tablelistsort"></a>**TableListSort**: This setting stores how the list of tables are sorted when displayed to the user. A value of `1` sorts the tables in alphabetical order while `0` sorts them in reverse alphabetical.
 
 **Haptics**: 
 
@@ -266,6 +269,8 @@ Default value is `zedmd-wifi.local`.
 **TouchInstructions**: 
 
 **ResetLogOnPlay**: 
+
+---
 
 ## Plugin settings ##
 
@@ -371,13 +376,13 @@ This is a good use case for [per-table ini settings](#pertableini). The Music vo
 
 ; Nudge
 
-**LRAxis**: 
+<a name="lraxis"></a>**LRAxis**: 
 
-**LRAxisFlip**: 
+<a name="lraxisflip"></a>**LRAxisFlip**: 
 
-**UDAxis**: 
+<a name="udaxis"></a>**UDAxis**: 
 
-**UDAxisFlip**: 
+<a name="udaxisflip"></a>**UDAxisFlip**: 
 
 <a name="pbwenabled"></a>**PBWEnabled**: This enables analog nudging from hardware acceleration sensors, both from purpose-built controllers like the KL25Z-based [Pinscape](https://github.com/mjrgh/Pinscape_Controller) or from video game console controllers like the Playstation 4 Dualshock. Setting this to 0 disables the acceleration sensor, 1 enables it (the default). 
 
@@ -394,13 +399,13 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 **PBWRotationvalue**: 
 
-<a name="pbwaccelgainx"></a>**PBWAccelGainX**: This adjusts the accelerometer sensitivity on the X-axis representing left & right nudging expressed as a percentage in the range of 0 - 150%. The default value is the maximum of 150% (or multiply the value by 1.5x). Set this value to zero to disable the accelerometer along the X-axis entirely. The accelerometer reading may come from a purpose-built device like mjr's [Pinscape](https://github.com/mjrgh/Pinscape_Controller) or that built into a connected console controller like the PS4 Dualshock. Remember from the discussion of [`PBWEnabled`](#pbwenabled) that VPinball will by default map a console controller's analog joystick to the hardware accelerometer function for controllers like the XBox360's that don't have an accelerometer built in.
+<a name="pbwaccelgainx"></a>**PBWAccelGainX**: This adjusts the accelerometer sensitivity on the X-axis representing left & right nudging expressed as a percentage in the range of 0 - 150%. The default value is the maximum of 150% (or multiply the value by 1.5x). Set this value to `0` to disable the accelerometer along the X-axis entirely. The accelerometer reading may come from a purpose-built device like mjr's [Pinscape](https://github.com/mjrgh/Pinscape_Controller) or that built into a connected console controller like the PS4 Dualshock. Remember from the discussion of [`PBWEnabled`](#pbwenabled) that VPinball will by default map a console controller's analog joystick to the hardware accelerometer function for controllers like the XBox360's that don't have an accelerometer built in.
 
-<a name="pbwaccelgainy"></a>**PBWAccelGainY**: The accelerometer sensitivy on the Y-axis representing forward nudging. It is otherwise analogous to [`PBWAccelGainX`](#pbwaccelgainx). Setting this value to zero will disable forward nudging.
+<a name="pbwaccelgainy"></a>**PBWAccelGainY**: The accelerometer sensitivy on the Y-axis representing forward nudging / pushing. It is otherwise analogous to [`PBWAccelGainX`](#pbwaccelgainx). Setting this value to `0` will disable forward nudging.
 
-**PBWAccelMaxX**: 
+<a name="pbwaccelmaxx"></a>**PBWAccelMaxX**: This value sets the maximum acceleration on the X axis corresponding to left & right nudging. It effectively sets the maximum strength of the nudge on this axis. Setting this value to greater than the default value of `100` will allow stronger nudges and vice versa. Setting this value to `0` effectively disables left & right nudging.
 
-**PBWAccelMaxY**: 
+<a name="pbwaccelmaxy"></a>**PBWAccelMaxY**: This value sets the maximum acceleration on the Y axis corresponding to forward nudging / pushing. It is otherwise analogous to [`PBWAccelMaxX`](#pbwaccelmaxx). Setting this value to `0` effectively disables forward nudging / pushing.
 
 **EnableNudgeFilter**: 
 
@@ -685,7 +690,7 @@ Ambient occlusions are not rendered at a very high resolution in VPinball and ma
 
 <a name="aafactor"></a>**AAFactor**: sets the parameters for Supersampling anti-aliasing. Supersampling is similar to NVidia's Dynamic Super Resolution technique, which renders the game at a different resolution from your display. The default value of 1 means VPinball will render at your displays resolution, essentially disabling this feature. A value less than one will have it render at a lower resolution and then upsample to the resolution of your display. A value greater than one does the opposite, rendering at a higher resolution from your display and then downsampling. Values greater than one deliver very good quality but have a significant performance impact.
 
-VPinball uses values within the range of 0.5 to 2.0, corresponding to a range of 50% upsampling to 200% downsampling. Set `AAFactor` to one of the values below: VPinball will otherwise pick the closest value to one of these numbers anyway.
+VPinball uses values within the range of `0.5` to `2.0`, corresponding to a range of 50% upsampling to 200% downsampling. Set `AAFactor` to one of the values below: VPinball will otherwise pick the closest value to one of these numbers anyway.
   - 0.5, 0.75: VPinball will render at less than your display resolution and upscale
   - 1.0: Disable Supersampling anti-aliasing (Default)
   - 1.25, 1.33, 1.5, 1.75, 2.0: VPinball will render at greater than your display resolution and downscale to improve image quality.
