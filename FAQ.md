@@ -19,6 +19,41 @@ When using VPinball Standalone and storing tables + roms in a folder per table y
   rclone -v sync ~/vpinball/tables "GoogleDrive:vpin/tables"
 ```
 
+You can also use inotify to do a sync whenever a file has changed. A generic example below:
+
+```bash
+#!/bin/bash
+
+# Directory to monitor
+WATCH_DIR="/path/to/directory"
+
+# Ensure inotifywait is available
+if ! command -v inotifywait &> /dev/null; then
+    echo "inotify-tools is required but not installed."
+    exit 1
+fi
+
+echo "Watching for all file changes in $WATCH_DIR..."
+
+# Monitor multiple events: create, modify, delete, move
+inotifywait -m -r -e modify,create,delete,move "$WATCH_DIR" --format '%e %w%f' |
+while read EVENT FILE; do
+    echo "Event detected: $EVENT on $FILE"
+
+    # Example action depending on event
+    case "$EVENT" in
+        CREATE*) echo "File created: $FILE" ;;
+        MODIFY*) echo "File modified: $FILE" ;;
+        DELETE*) echo "File deleted: $FILE" ;;
+        MOVED_FROM*) echo "File moved from: $FILE" ;;
+        MOVED_TO*) echo "File moved to: $FILE" ;;
+        *) echo "Other event: $EVENT on $FILE" ;;
+    esac
+
+    # Your custom actions can go here
+done
+```
+
 ### How should I organize all the files for all my tables?
 
 > [!NOTE]
