@@ -153,7 +153,7 @@ Now it is time to get these files on your device.
 
 <a name="loadingthetable"></a>
 - Select all files and folders inside the folder you initially created and compress it to a `24 (Stern 2009)_Bigus(MOD) 2.0.zip` file
-- Change the extension of this file from `.vpx` to `.vpxz` so that Visual Pinball can automatically recognize it when you transfer it to your device. You should now have a file named `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
+- Change the extension of this file from `.zip` to `.vpxz` so that Visual Pinball can automatically recognize it when you transfer it to your device. You should now have a file named `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
 - Start Visual Pinball, tap (+) and [install the just generated `.vpxz` file](Running-On-iOS#importing-tables)
 - Load the table and verify that it runs. Exit back into the Visual Pinball main screen after playing a bit.
 - Do a long press on the "24" table that was just installed.  A menu will pop up from which you'll select "Extract Script". Note that if the script has already been extracted, this option will instead read "View Script".
@@ -212,7 +212,7 @@ End Sub
 
 ### Intermission: DMD Types and Parameter Adjustments
 
-There are two DMD types supported by the FlexDMD used in VPinball Standalone: Fixed DMDs and Floating DMDs.
+There are two DMD types supported by the DMD used in VPinball Standalone: Fixed DMDs and Floating DMDs.
 
 A **Fixed DMD** has the same alignment and level as the table. With the `Me.x` and `Me.y` parameters shown in the snippet below, the *position* of the DMD relative to the top left edge of the screen can be defined. With `Me.width` and `Me.height`, the *size* of the DMD itself can be defined:
 ```
