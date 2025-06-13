@@ -118,7 +118,7 @@ Now those files and directories need to be combined into a single file suitable 
 <img src="img/optimizations/L3SP4UL-EndResult.jpg" width="200">
 </p>
      
-## Senario 3: Generating Your Own Optimized Settings
+## Scenario 3: Generating Your Own Optimized Settings
 
 In this scenario, you'll be extracting the Visual Basic `.vbs` script that controls how the table looks, sounds, and plays from the rest of its audio and video assets packed into the the `.vpx` file. It will also cover how to install a colorized version of the DMD graphics. This section assumes you have read over the prior one so it will be a bit less detailed than before.
 
@@ -297,53 +297,134 @@ Floating DMD with `Me.height = 50`. The DMD is now much closer to the playfield,
 </p>
 
 ### Scenario 4: Table with DMD on Background Enabled
-From previous steps, you should know how to enable the DMD. There are Tables with DMD in "Desktopmode", not in the right Place. These DMDs can't moved to an other Position. They have a fixed Position defined in the VPX-Layout for Desktopmode.
-For this Example "Goldeneye Bigus-Mod" was taken.
-If you have installed the Table and the Rom in Position, the Table comes up like this.
-![image](https://github.com/user-attachments/assets/3a7d28bb-f5a3-4838-99a5-dfa10fb9a97e)
-With the Script used for "fixed" or "floating" DMD the Table looks like this (used the floating one)
-![image](https://github.com/user-attachments/assets/c903ef0d-47c8-4bc4-a7b5-889c8ecb18ea)
-As you can see, the "original" DMD is still in Position. The Name of this DMD has to be identified to disable it. 
-![image](https://github.com/user-attachments/assets/e81a611d-b3b3-42f2-89c5-26c61263d173)
-1. switch from Table-Layout to Desktopview
+
+Previous scenarios showed how to enable the DMD display. The next complication is those tables with the DMD in "Desktopmode". These DMDs can't be moved to an other position: their position is fixed as defined in the .vbs file for Desktopmode.
+
+Let's look at [Goldeneye (Sega 1996)_Bigus(MOD) 2.0](https://www.vpforums.org/index.php?app=downloads&showfile=16047). Install this table and its associated ROM file following the guidelines in previous scenarios. Run the table and it will come up looking like this, with the "Desktopmode" DMD displayed at the top right of the screen.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/3a7d28bb-f5a3-4838-99a5-dfa10fb9a97e" width="350">
+</p>
+
+With the script edited for a "floating" DMD (more on this below), the table looks like this.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c903ef0d-47c8-4bc4-a7b5-889c8ecb18ea" width="350">
+</p>
+
+
+As you can see, the original "Desktopmode" DMD is still there at the top right of the screen along with the new "floating" DMD shown in the middle of the display just above the playfield. Editing the script to use a "fixed" DMD would result in a similar issue with two DMD's.
+
+The solution is to disable the "Desktopmode" DMD so we can add a "Fixed" or "Floating" DMD in a location of our choice. To do this, the name of the Desktopmode DMD has to first be identified. One way to do this is to extract the table's `.vbs` file as explained in [Scenario 3](#scenario-3-generating-your-own-optimized-settings) and open that file in the VPinball Editor on Windows.
+
+Once you are in the editor, follow these steps using the image below as a guide.
+
+1. switch from Table Layout to Desktop view
 2. find the Position where the unneeded DMD is shown
-3. identify the Name of the "DMD"
+3. identify the Name of the "DMD" (actually a Textbox) that you want to get rid of. Here it is named `TextBox1`.
 
-The Name of the DMD may vary from Table to Table.
-Here it is "Textbox1", Indianapolis 500 Bigus Mod it's called "Textbox", Apollo13 Siggis Mod it's called "DMD". As you can see, everything is possible.
+![image](https://github.com/user-attachments/assets/e81a611d-b3b3-42f2-89c5-26c61263d173)
 
-You can disable the unneeded DMD in this case by adding 
-"Textbox1.visible = false" right after the GoldenEye_init
-![image](https://github.com/user-attachments/assets/ceb6033d-9d53-4b27-8a20-921d989af738)
+> [!NOTE]
+> The name of the DMD may vary from table to table. In [Indianapolis 500 (Bally 1995)_Bigus(MOD)[Visual Pinball X MOD]](https://www.vpforums.org/index.php?showtopic=54048), it is called `Textbox`. In [Apollo 13 (Sega 1995)_Bigus(MOD) 1.1](https://www.vpforums.org/index.php?app=downloads&showfile=18600), it is called `DMD`.
 
-Now the Background is still active.
-![image](https://github.com/user-attachments/assets/b7c8eeb1-1c63-4101-9862-065bd57d877d)
+You can disable the unneeded DMD for GoldenEye by adding `Textbox1.visible = false` right near the start of `GoldenEye_init` in the table's `.vbs` script.
 
-To disable the Background add an other Line to the Script
-![image](https://github.com/user-attachments/assets/bf1d64fe-c1f8-4c17-8fc6-bcf44108c090)
+```
+...
+Sub GoldenEye_Init
+	Vpminit me
+	Textbox1.visible=false    ' This line was added to disable the unneeded DMD
+	PinMAMETimer.Interval = PinMAMEInterval
+	PinMAMETimer.Enabled = 1
+	SatTop.IsDropped=1
+	SatTop1.IsDropped=1
+	SatTop2.IsDropped=1
+	On Error Resume Next
+...
+```
 
-Hint: If you disable the Background, you might get a grey Background not a black one 🤷‍♂️
+Save the file and upload it back to your device as explained in [Scenario 3](#scenario-3-generating-your-own-optimized-settings). Upon running the table, you'll find that the Desktopmode DMD is gone but its background (including an outline of the DMD that we've just hidden) is still active.
 
-![image](https://github.com/user-attachments/assets/dab0949c-c6dc-473c-89d9-00091155d6c8)
-All you have to do, is to position the Playfield as you like it.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/b7c8eeb1-1c63-4101-9862-065bd57d877d" width="350">
+</p>
 
-If you followed attentive, you might have noted, this Table is called "GoldenEye" others are simple called Table1. In this case it's not 'Goldeneye.BackdropImage_DT = ""' but 'Table1.BackdropImage_DT = ""'
+Let's now get rid of that background by adding the line `Goldeneye.BackdropImage_DT = ""` to the script. Note that the code above that line also shows how the Floating DMD is added to the table. 
+
+> [!NOTE]
+>  Change `Goldeneye.BackdropImage_DT = ""` as appropriate for the table you are editing. This table is called `GoldenEye` within the code so the change is `Goldeneye.BackdropImage_DT = ""`. If the table was referenced as `Table1` within the code, this line would be `Table1.BackdropImage_DT = ""`.
+
+```
+Option Explicit
+Randomize
+
+On Error Resume Next
+ExecuteGlobal GetTextFile("controller.vbs")
+If Err Then MsgBox "You need the controller.vbs in order to run this table, available in the vp10 package"
+On Error Goto 0
+
+Const BallSize = 51.8
+Const BallMass = 1.20
+
+'*********************************************************************************************************
+'***                                    to show dmd in desktop Mod                                     ***
+'*********************************************************************************************************
+
+Dim UseVPMDMD : UseVPMDMD = True
+'Dim UseVPMColoredDMD : UseVPMColoredDMD = True
+Sub ImplicitDMD2_Init
+   Me.x = 480
+   Me.y = 0
+   Me.height = 450
+   Me.rotX = -90
+   Me.rotY = 0
+   Me.rotZ = 0
+   Me.color = RGB(255, 255, 0)
+   Me.intensityScale = 1.5
+   Me.visible = true
+End Sub
+
+Goldeneye.BackdropImage_DT = ""    ' This line was added to disable the background
+ 
+LoadVPM "01200100","SEGA2.VBS",3.1
+...
+```
+
+Here is the result. On some tables, disabling the background might result in a grey background instead of a black one 🤷‍♂️. 
+All that is left to do at this point is to position the playfield as you like it per the guidance in other scenarios.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/dab0949c-c6dc-473c-89d9-00091155d6c8" width="350">
+</p>
 
 ### Scenario 5: Table with DMD on Backglass-Background enabled
-Most Steps needed here, are identical done before
-![image](https://github.com/user-attachments/assets/eba00570-4de9-4fa7-b3e4-270fa6159fd6)
-But as you can see the DMD is done in a totally different way. A "DMD.visible = false" doesn't work. Every Table started on VPX-Standalone is running in !! Desktopmode !!. The DMD on the Background is only shown in Desktopmode.
-Search the Script for an Expression `if Desktopmode` (this Expression is true -> running in Desktopmode)
+Most steps needed here are identical done before. Our example this time is [Dungeons & Dragons (Bally 1987) Siggis Mod](https://vpuniverse.com/files/file/19244-dungeons-dragons-bally-1987-siggis-mod/).
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/eba00570-4de9-4fa7-b3e4-270fa6159fd6" width="350">
+</p>
+
+The DMD here is done in a totally different way than the previous scenario. A `DMD.visible = false` doesn't work. That's because every table started on the mobile version of VPX-Standalone is running as if it were in Desktopmode, *and* the DMD on the background on tables like this one is *only* shown in Desktopmode.
+
+Search the Script for an expression `if Desktopmode`. This expression is always `true` when running on Standalone mobile because as just mentioned, Standalone always runs tables on mobile in Desktopmode.
+
 ![image](https://github.com/user-attachments/assets/4e82ab01-4ddb-4e50-99c4-d2884be2d7de)
-To disable the DMD the Expression has to be set `false`
 
-![image](https://github.com/user-attachments/assets/be94d32a-7836-477c-8d8a-70a394ba61b3)
+To disable the DMD the expression has to be changed to `false` as shown above. That will give this result:
 
-Next Step, disable the Background and reposition the Playfield
+<p align="center">
+<img src="https://github.com/user-attachments/assets/be94d32a-7836-477c-8d8a-70a394ba61b3" width="350">
+</p>
+
+The next step is to disable the background and reposition the playfield
 ![image](https://github.com/user-attachments/assets/b7f0c683-c9eb-410b-94c6-1eb3ab0283e7)
 
-![image](https://github.com/user-attachments/assets/83c4d3f9-ab44-4cfb-8f6b-833a904e726a)
+That will give this result:
 
+<p align="center">
+<img src="https://github.com/user-attachments/assets/83c4d3f9-ab44-4cfb-8f6b-833a904e726a" width="350">
+</p>
 
 ### Scenario 6: Tweaking Original Tables That Use FlexDMD
 
