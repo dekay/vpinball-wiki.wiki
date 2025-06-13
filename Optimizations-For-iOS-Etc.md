@@ -333,9 +333,9 @@ If you followed attentive, you might have noted, this Table is called "GoldenEye
 Most Steps needed here, are identical done before
 ![image](https://github.com/user-attachments/assets/eba00570-4de9-4fa7-b3e4-270fa6159fd6)
 But as you can see the DMD is done in a totally different way. A "DMD.visible = false" doesn't work. Every Table started on VPX-Standalone is running in !! Desktopmode !!. The DMD on the Background is only shown in Desktopmode.
-Search the Script for an Expression "if Desktopmode" (this Expression is true -> running in Desktopmode)
+Search the Script for an Expression `if Desktopmode` (this Expression is true -> running in Desktopmode)
 ![image](https://github.com/user-attachments/assets/4e82ab01-4ddb-4e50-99c4-d2884be2d7de)
-To disable the DMD the Expression has to be set "false"
+To disable the DMD the Expression has to be set `false`
 
 ![image](https://github.com/user-attachments/assets/be94d32a-7836-477c-8d8a-70a394ba61b3)
 
