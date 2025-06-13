@@ -294,7 +294,20 @@ Floating DMD with `Me.height = 50`. The DMD is now much closer to the playfield,
 <img src="https://github.com/user-attachments/assets/b385feff-81f0-4db1-9e35-3e4f24c97926" width="350">
 </p>
 
-### Scenario 4: Tweaking Original Tables That Use FlexDMD
+### Scenario 4: Table with DMD on Background enabled
+![image](https://github.com/user-attachments/assets/58246c38-c556-41da-af85-5730a8bc4a0e)
+
+
+
+### Scenario 5: Table with DMD on Backglass-Background enabled
+![image](https://github.com/user-attachments/assets/eba00570-4de9-4fa7-b3e4-270fa6159fd6)
+
+![image](https://github.com/user-attachments/assets/be94d32a-7836-477c-8d8a-70a394ba61b3)
+
+![image](https://github.com/user-attachments/assets/83c4d3f9-ab44-4cfb-8f6b-833a904e726a)
+
+
+### Scenario 6: Tweaking Original Tables That Use FlexDMD
 
 This scenario shows how a FlexDMD-based table can be tweaked to adjust the type, position, and size of the DMD. We'll be using "SOTN (Mephisto MOD)" for this example.
 
@@ -376,7 +389,7 @@ End If
 
 - With all these changes made, transfer the updated table script to your device and test it out.
 
-### Scenario 5: Using FlexDMD as an UltraDMD Replacement
+### Scenario 7: Using FlexDMD as an UltraDMD Replacement
 
 UltraDMD is an older method of rendering a DMD for original tables. UltraDMD is "outdated" and no longer under development but is still used for some tables: Diablo, Kiss (Stern 2015), JAWS, and Master of the Universe to mention a few. The UltraDMD files are stored in a separate folder next to the `.vpx` file. The folder name is also case sensitive: if not written exactly the same as in the script, the folder won't be found e.g.`diablo.UltraDMD`
 
