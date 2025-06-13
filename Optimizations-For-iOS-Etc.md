@@ -295,9 +295,37 @@ Floating DMD with `Me.height = 50`. The DMD is now much closer to the playfield,
 </p>
 
 ### Scenario 4: Table with DMD on Background enabled
-![image](https://github.com/user-attachments/assets/58246c38-c556-41da-af85-5730a8bc4a0e)
+From previous steps, you should know how to enable the DMD. There are Tables with DMD in "Desktopmode", not in the right Place. These DMDs can't moved to an other Position. They have a fixed Position defined in the VPX-Layout for Desktopmode.
+For this Example "Goldeneye Bigus-Mod" was taken.
+If you have installed the Table and the Rom in Position, the Table comes up like this.
+![image](https://github.com/user-attachments/assets/3a7d28bb-f5a3-4838-99a5-dfa10fb9a97e)
+With the Script used for "fixed" or "floating" DMD the Table looks like this (used the floating one)
+![image](https://github.com/user-attachments/assets/c903ef0d-47c8-4bc4-a7b5-889c8ecb18ea)
+As you can see, the "original" DMD is still in Position. The Name of this DMD has to be identified to disable it. 
+![image](https://github.com/user-attachments/assets/e81a611d-b3b3-42f2-89c5-26c61263d173)
+1. switch from Table-Layout to Desktopview
+2. find the Position where the unneeded DMD is shown
+3. identify the Name of the "DMD"
 
+The Name of the DMD may vary from Table to Table.
+Here it is "Textbox1", Indianapolis 500 Bigus Mod it's called "Textbox", Apollo13 Siggis Mod it's called "DMD". As you can see, everything is possible.
 
+You can disable the unneeded DMD in this case by adding 
+"Textbox1.visible = false" right after the GoldenEye_init
+![image](https://github.com/user-attachments/assets/ceb6033d-9d53-4b27-8a20-921d989af738)
+
+Now the Background is still active.
+![image](https://github.com/user-attachments/assets/b7c8eeb1-1c63-4101-9862-065bd57d877d)
+
+To disable the Background add an other Line to the Script
+![image](https://github.com/user-attachments/assets/bf1d64fe-c1f8-4c17-8fc6-bcf44108c090)
+
+Hint: If you disable the Background, you might get a grey Background not a black one 🤷‍♂️
+
+![image](https://github.com/user-attachments/assets/dab0949c-c6dc-473c-89d9-00091155d6c8)
+All you have to do, is to position the Playfield as you like it.
+
+If you followed attentive, you might have noted, this Table is called "GoldenEye" others are simple called Table1. In this case it's not 'Goldeneye.BackdropImage_DT = ""' but 'Table1.BackdropImage_DT = ""'
 
 ### Scenario 5: Table with DMD on Backglass-Background enabled
 ![image](https://github.com/user-attachments/assets/eba00570-4de9-4fa7-b3e4-270fa6159fd6)
