@@ -409,7 +409,25 @@ The DMD here is done in a totally different way than the previous scenario. A `D
 
 Search the Script for an expression `if Desktopmode`. This expression is always `true` when running on Standalone mobile because as just mentioned, Standalone always runs tables on mobile in Desktopmode.
 
-![image](https://github.com/user-attachments/assets/4e82ab01-4ddb-4e50-99c4-d2884be2d7de)
+`
+Sub DisplayTimer_Timer()
+    Dim chgLED, ii, num, chg, stat, obj
+	chgLED = Controller.ChangedLEDs(&Hffffffff, &Hffffffff)
+	If Not IsEmpty(chgLED) Then
+		If DesktopMode = false Then '<- changed from ... If Desktopmode then ...
+			For ii = 0 To UBound(chgLED)
+				num = chgLED(ii, 0) : chg = chgLED(ii, 1) : stat = chgLED(ii, 2)
+				if (num < 32) then
+					For Each obj In Digits(num)
+						If chg And 1 Then obj.State = stat And 1
+						chg = chg\2 : stat = stat\2
+					Next
+				End If
+			Next
+		End If
+    End If
+End Sub
+` 
 
 To disable the DMD the expression has to be changed to `false` as shown above. That will give this result:
 
