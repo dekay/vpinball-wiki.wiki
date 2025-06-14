@@ -407,7 +407,7 @@ Most steps needed here are identical done before. Our example this time is [Dung
 
 The DMD here is done in a totally different way than the previous scenario. A `DMD.visible = false` doesn't work. That's because every table started on the mobile version of VPX-Standalone is running as if it were in Desktopmode, *and* the DMD on the background on tables like this one is *only* shown in Desktopmode.
 
-Search the Script for an expression `if Desktopmode`. This expression is always `true` when running on Standalone mobile because as just mentioned, Standalone always runs tables on mobile in Desktopmode.
+Search the Script for an expression `if Desktopmode then`. This expression is the same as `if Desktopmode = true then`. In this case Desktopmode is `true` when running on Standalone mobile because as just mentioned, Standalone always runs tables on mobile in Desktopmode. To get rid of the build in DMD Desktopmode has to become `false`. That's done here, a `if Desktopmode then ...` has to be modified to `if Desktopmode = false then ... `. Of course, there are other Possibilities to get rid of the DMD, but this kind is the easiest and can be reversed with a little effort if necessary.
 
 ```
 Sub DisplayTimer_Timer()
