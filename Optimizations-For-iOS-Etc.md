@@ -326,7 +326,7 @@ Once you are in the editor, follow these steps using the image below as a guide.
 ![image](https://github.com/user-attachments/assets/e81a611d-b3b3-42f2-89c5-26c61263d173)
 
 > [!NOTE]
-> The name of the DMD may vary from table to table. In [Indianapolis 500 (Bally 1995)_Bigus(MOD)[Visual Pinball X MOD]](https://www.vpforums.org/index.php?showtopic=54048), it is called `Textbox`. In [Apollo 13 (Sega 1995)_Bigus(MOD) 1.1](https://www.vpforums.org/index.php?app=downloads&showfile=18600), it is called `DMD`.
+> The name of the DMD may vary from table to table. In [Indianapolis 500 (Bally 1995)_Bigus(MOD)[Visual Pinball X MOD]](https://www.vpforums.org/index.php?showtopic=54048), it is called `Textbox`. In [Apollo 13 (Sega 1995) 1.62](https://www.vpforums.org/index.php?app=downloads&showfile=14766), it is called `DMD`.
 
 You can disable the unneeded DMD for GoldenEye by adding `Textbox1.visible = false` right near the start of `GoldenEye_init` in the table's `.vbs` script.
 
