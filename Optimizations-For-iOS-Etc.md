@@ -436,7 +436,23 @@ To disable the DMD the expression has to be changed to `false` as shown above. T
 </p>
 
 The next step is to disable the background and reposition the playfield
-![image](https://github.com/user-attachments/assets/b7f0c683-c9eb-410b-94c6-1eb3ab0283e7)
+```
+
+Sub ImplicitDMD2_Init
+   Me.x = 480
+   Me.y = 0
+   Me.height = 300
+   Me.rotX = -90
+   Me.rotY = 0
+   Me.rotZ = 0
+   Me.color = RGB(255, 0, 0)
+   Me.intensityScale = 1.5
+   Me.visible = true
+End Sub
+
+table1.BackdropImage_DT = ""
+```
+
 
 That will give this result:
 
