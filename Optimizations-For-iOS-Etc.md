@@ -410,7 +410,6 @@ The DMD here is done in a totally different way than the previous scenario. A `D
 Search the Script for an expression `if Desktopmode`. This expression is always `true` when running on Standalone mobile because as just mentioned, Standalone always runs tables on mobile in Desktopmode.
 
 ```
-...
 Sub DisplayTimer_Timer()
     Dim chgLED, ii, num, chg, stat, obj
 	chgLED = Controller.ChangedLEDs(&Hffffffff, &Hffffffff)
