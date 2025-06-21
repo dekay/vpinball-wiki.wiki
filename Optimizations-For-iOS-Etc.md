@@ -633,7 +633,7 @@ Getting better results is doable but takes more work. Here is a high-level descr
  - Once you have reimported all the modified images, save the table and load it on to your device for testing.
 
 > [!NOTE]
-> if using GIMP 3.xx BIMP Plugin does not work.
+> if using GIMP 3.xx , BIMP Plugin does not work.
 > [Batcher](https://kamilburda.github.io/batcher/) can used instead
 
 ## Fix Leftover Image Artifacts
