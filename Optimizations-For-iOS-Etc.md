@@ -632,6 +632,10 @@ Getting better results is doable but takes more work. Here is a high-level descr
 
  - Once you have reimported all the modified images, save the table and load it on to your device for testing.
 
+> [!NOTE]
+> if using GIMP 3.xx BIMP Plugin does not work.
+> [Batcher](https://kamilburda.github.io/batcher/) can used instead
+
 ## Fix Leftover Image Artifacts
 
 Sometimes there are some spurious visual artifacts that show up on tables when played on mobile devices or tablets. [Doctor Who (Bally 1992) VPW Mod](https://vpuniverse.com/files/file/9325-doctor-who-bally-1992-vpw-mod/) shows an example of this.
