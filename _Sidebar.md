@@ -19,6 +19,7 @@ Getting Started
 
 Features & Add-Ons
 ---
+* [Addressable LEDs & Matrices](AddressableLED)
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
