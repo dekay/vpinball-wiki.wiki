@@ -54,7 +54,7 @@ download_artifact()
 #
 
 download_artifact "vpinball/vpinball" "$PAT" "master" "vpinball" "linux-x64-Release"
-#download_artifact "jsm174/vpinball" "$PAT" "dof-start" "vpinball" "linux-x64-Release"
+#download_artifact "jsm174/vpinball" "$PAT" "dof-start" "vpinball" "Release-linux-x64"
 
 #
 # Install symlink
