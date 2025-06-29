@@ -1,13 +1,66 @@
-# Addressable LED Setup in VPinball
-## Introduction
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
-## Hardware
+# Addressable LED Setup in VPinball
+## Controllers
+
 The control of Addressable LEDs is offloaded from the primary pincab controllers (Pinscape, Pinscape Pico, Dudescab, etc) to inexpensive microcontrollers loaded with firmware dedicated to the task. These include:
-- the PJRC Teensy
-- Wemos D1 Mini
+- the Wemos D1 Mini: lowest price. Performs well but animations on HD LED Matrices may lag.
+- the Wemos S2 Mini: a fraction more expensive than the D1 Mini but 3x the performance. This controller is reportedly as fast as the Teensy ([Reference](https://discord.com/channels/652274650524418078/652363626547642420/1237104882155257957)).
+- the PJRC Teensy: most expensive. This and the S2 Mini should be preferred for Pincabs using HD LED Matrices.
+
+You'll find these microcontrollers built into products from [PJRC](https://www.pjrc.com/store/octo28_adaptor.html), [Cleveland Software Designs](https://www.clevelandsoftwaredesign.com) and [the Arnoz Shop](https://shop.arnoz.com/en/) if you'd prefer somebody else do all the soldering.
+
+### Wemos D1 Mini
+
+The Wemos D1 Mini has been produced in a number of versions over the years. There are also many clones of it available built with different components, colors, flash memory sizes, and silkscreen markings. The V4 version is the newest one at time of writing and features a USB-C port. The previous V3 version with its micro USB port is still readily available if that is your preference. The important thing to know is that they are all based on the ESP8266 microcontroller and their pinouts are all compatible. The extra memory and external antenna features provided by the Wemos D1 mini Pro are unnecessary in this application: a standard Wemos D1 mini with 4MB of flash and on-board antenna will do the job just fine and will do it cheaper.
 
 The LED string connections to a bare D1 Mini are shown in this modified image from [Random Nerd Tutorials](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/). Beware of incorrect pinouts like [this one at microcontrollerslab.com](https://microcontrollerslab.com/esp8266-pinout-reference-gpio-pins/) that show the `WAKE`, `SCLK`, etc pins shifted up a row starting at `ADC0`.
 
 <p align="center">
 <img src="img/dof/WemosD1Connections.jpg" width="600">
 </p>
+
+The Wemos D1 Mini can drive up to eight separate LED strings. The mapping of each string to physical Wemos D1 Pin to  DOF Port number is shown in the table below. Note the following:
+- "DOF Port Number" is the Port number label in the [DOF Config Tool](https://configtool.vpuniverse.com/app/home). The numbers increment by three because each LED string logically uses one port per R, G, and B channel.
+- the LED String #'s and the Wemos Pin #'s are not in order
+- The D0 output on the Wemos is *not* used for driving LEDs
+
+| LED String # | Wemos Pin | DOF Port Number |
+| :---: | :---: | :---: |
+| 1 | D5 | 1 |
+| 2 | D6 | 4 |
+| 3 | D7 | 7 |
+| 4 | D8 | 10 |
+| 5 | D1 | 13 |
+| 6 | D2 | 16 |
+| 7 | D3 | 19 |
+| 8 | D4 | 22 |
+
+### Wemos S2 Mini
+
+TODO
+
+### PJRC Teensy
+
+TODO
+
+## Configuration
+
+The [website for the DOF Config Tool](https://configtool.vpuniverse.com/app/home) provides numerous references on how DOF works, as well as Downloads & Links to other key files and resources. They aren't listed there, but these Way of the Wrench videos do an *excellent* job of describing the setup of addressable LEDs and should be considered Must Watches
+- [How to make a cabinet.xml file and install the teensy strip controller](https://www.youtube.com/watch?v=aLG98s1qqsU)
+- [How to install Direct Output Framework](https://www.youtube.com/watch?v=zMZ1PhkxwbM).
+
+Other videos in his [Virtual Pinball Cabinet playlist](https://www.youtube.com/watch?v=zMZ1PhkxwbM) cover the installation and testing of addressable LEDs are also well worth a watch.
+
+The LED configuration and DOF support is spread across various `.xml` and `.ini` files. You'll need these four files to get LEDs working under DOF:
+- `GlobalConfig_B2SServer.xml`
+- `directoutputconfig51.ini`
+- `directoutputconfig30.ini`
+- `CabinetConfig.xml`: the output from tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/))
+
+TODO Provide samples of the above files and describe in brief what each does.
+
+**Windows**: These files go in TODO.
+
+**Linux/Mac**: These four files go into the directory `.vpinball/directoutputconfig/`. Create this directory if need be. File names are case sensitive.
