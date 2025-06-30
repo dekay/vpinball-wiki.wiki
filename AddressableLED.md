@@ -6,7 +6,7 @@
 
 The control of Addressable LEDs is offloaded from the primary pincab controllers (Pinscape, Pinscape Pico, Dudescab, etc) to inexpensive microcontrollers loaded with firmware dedicated to the task. These include:
 - the Wemos D1 Mini: lowest price. Performs well but animations on HD LED Matrices may lag.
-- the Wemos S2 Mini: a fraction more expensive than the D1 Mini but 3x the performance. This controller is reportedly as fast as the Teensy ([Reference](https://discord.com/channels/652274650524418078/652363626547642420/1237104882155257957)).
+- the Wemos S2 Mini: a fraction more expensive than the D1 Mini but has higher performance. This controller is reportedly as fast as the Teensy ([Reference](https://discord.com/channels/652274650524418078/652363626547642420/1237104882155257957)).
 - the PJRC Teensy: most expensive. This and the S2 Mini should be preferred for Pincabs using HD LED Matrices.
 
 You'll find these microcontrollers built into products from [PJRC](https://www.pjrc.com/store/octo28_adaptor.html), [Cleveland Software Designs](https://www.clevelandsoftwaredesign.com) and [the Arnoz Shop](https://shop.arnoz.com/en/) if you'd prefer somebody else do all the soldering.
@@ -51,16 +51,43 @@ The [website for the DOF Config Tool](https://configtool.vpuniverse.com/app/home
 - [How to make a cabinet.xml file and install the teensy strip controller](https://www.youtube.com/watch?v=aLG98s1qqsU)
 - [How to install Direct Output Framework](https://www.youtube.com/watch?v=zMZ1PhkxwbM).
 
-Other videos in his [Virtual Pinball Cabinet playlist](https://www.youtube.com/watch?v=zMZ1PhkxwbM) cover the installation and testing of addressable LEDs are also well worth a watch.
+Other videos in his [Virtual Pinball Cabinet playlist](https://www.youtube.com/watch?v=zMZ1PhkxwbM) covering the installation and testing of addressable LEDs are also well worth a watch.
 
-The LED configuration and DOF support is spread across various `.xml` and `.ini` files. You'll need these four files to get LEDs working under DOF:
-- `GlobalConfig_B2SServer.xml`
-- `directoutputconfig51.ini`
-- `directoutputconfig30.ini`
-- `CabinetConfig.xml`: the output from tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/))
+The LED configuration and DOF support is spread across various `.xml` and `.ini` files. You'll need these three files to get LEDs working under DOF:
 
-TODO Provide samples of the above files and describe in brief what each does.
+- `directoutputconfig30.ini` contains color definitions, macros, and LED effects *per table*. If LED effects are working on some tables but not others, it might be that the non-working tables are not listed in this configuration file.
+- `CabinetConfig.xml` / `config.xml` / `whatever.xml`: the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). You can call this file whatever you like, but the name **must** match that defined in `GlobalConfig_B2SServer.xml`
+- `GlobalConfig_B2SServer.xml` contains several settings for logging that you can set to either `true` or `false`. But perhaps more importantly, it also contains the name of the config file describing the detailed LED configuration mentioned above. A line like that below in `GlobalConfig_B2SServer.xml` will result in DOF looking for a cabinet config file named `CabinetConfig.xml`.
 
-**Windows**: These files go in TODO.
+`<CabinetConfigFilePattern>{GlobalConfigDirectory}/CabinetConfig.xml</CabinetConfigFilePattern>`
 
-**Linux/Mac**: These four files go into the directory `.vpinball/directoutputconfig/`. Create this directory if need be. File names are case sensitive.
+> [!NOTE]
+You will also need a `directoutputconfig51.ini` file when using DOF in general, but strictly speaking it is not required for getting addressable LED strips alone to work.
+
+TODO Provide samples of the above files
+
+### OS Specific Details
+
+#### Windows
+
+TODO.
+
+#### Linux / Mac
+
+- Place the config files listed above in the directory `.vpinball/directoutputconfig/`. Create this directory if need be. File names are case sensitive.
+- Edit the `VPinballX.ini` file in your `$HOME/.vpinball` directory and make sure that these two items are enabled within the `[Standalone]` section of the file
+
+```
+B2SPlugins = 1
+DOFPlugin = 1
+```
+
+## Testing on Linux / Mac
+
+You've got your `.ini` and `.xml` files in place, your LEDs are all hooked up, but you want to try a simple test to make sure everything is connected and configured properly before trying to test on an actual table. If you've [compiled VPinball yourself](https://github.com/vpinball/vpinball/blob/master/make/README.md), you'll have access to a program called `dof_test`. From within the directory containing all of the VPinball files, do:
+
+```
+$ ./external/linux-x64/Release/libdof/libdof/build/dof_test  ij_l7
+```
+
+The program will print an extensive set of debugging messages that will let you know if it has been able to find and connect to your LED controller, etc. When it gets to the `S10` test, the LEDs will come on for a few seconds solid and then fade in & out for a few more seconds.  If you see this, congratulations! You are ready to try your setup out with a real VPX table. If you don't see this, scroll back through the debug output for clues on what might be wrong.
