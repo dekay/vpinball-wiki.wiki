@@ -55,16 +55,14 @@ Other videos in his [Virtual Pinball Cabinet playlist](https://www.youtube.com/w
 
 The LED configuration and DOF support is spread across various `.xml` and `.ini` files. You'll need these three files to get LEDs working under DOF:
 
-- `directoutputconfig30.ini` contains color definitions, macros, and LED effects *per table*. If LED effects are working on some tables but not others, it might be that the non-working tables are not listed in this configuration file.
-- `CabinetConfig.xml` / `config.xml` / `whatever.xml`: the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). You can call this file whatever you like, but the name **must** match that defined in `GlobalConfig_B2SServer.xml`
-- `GlobalConfig_B2SServer.xml` contains several settings for logging that you can set to either `true` or `false`. But perhaps more importantly, it also contains the name of the config file describing the detailed LED configuration mentioned above. A line like that below in `GlobalConfig_B2SServer.xml` will result in DOF looking for a cabinet config file named `CabinetConfig.xml`.
+- `directoutputconfig30.ini` contains color definitions, macros, and LED effects *per table*. If LED effects are working on some tables but not others, it might be that the non-working tables are not listed in this configuration file. [Here is a sample file to get you started](files/directoutputconfig30.ini).
+- `CabinetConfig.xml` / `config.xml` / `whatever.xml`: the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). You can call this file whatever you like, but the name **must** match that defined in `GlobalConfig_B2SServer.xml`. No sample file provided here because there is such wide variation in hardware and setups.
+- `GlobalConfig_B2SServer.xml` contains several settings for logging that you can set to either `true` or `false`. But perhaps more importantly, it also contains the name of the config file describing the detailed LED configuration mentioned above. A line like that below in `GlobalConfig_B2SServer.xml` will result in DOF looking for a cabinet config file named `CabinetConfig.xml`. [Here is a sample file to get you started](files/GlobalConfig_B2SServer.xml).
 
 `<CabinetConfigFilePattern>{GlobalConfigDirectory}/CabinetConfig.xml</CabinetConfigFilePattern>`
 
 > [!NOTE]
-You will also need a `directoutputconfig51.ini` file when using DOF in general, but strictly speaking it is not required for getting addressable LED strips alone to work.
-
-TODO Provide samples of the above files
+You will also need a `directoutputconfig51.ini` file when using DOF in general, but strictly speaking it is not required for getting addressable LED strips alone to work. [Here is a sample file to get you started](files/directoutputconfig51.ini).
 
 ### OS Specific Details
 
