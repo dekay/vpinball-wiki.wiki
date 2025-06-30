@@ -68,9 +68,53 @@ You will also need a `directoutputconfig51.ini` file when using DOF in general, 
 
 #### Windows
 
-TODO.
+Windows users have it pretty easy. Install DOF and put your config files in `c:\DirectOutput\Config`.
+
+But... can't connect to your Wemos-based controller for some unknown reason? If you see an error message something like this in your `directoutput.log` file...
+
+```
+EXCEPTION: Could not put the controller on com-port 'COM3' into the commandmode. Will not send data to the controller.
+```
+then you are likely running into [this issue](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/) discussed on the VPUniverse forums. There are two possible solutions for this.
+
+First, [ensure your Wemos driver is updated](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/#findComment-84922) and that you disable Modem Handshake on the port used by the Wemos. (Image credit: [The Arnoz Shop](https://shop.arnoz.com/en/adressable-led/89-wemos-d1-mini-v300-welded-and-flashed.html))
+<p align="center">
+<img src="img/dof/WemosPortConfig.png">
+</p>
+
+If the problem persists, try [disabling any addressable LED strips](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/#findComment-79388) on your motherboard and disabling Windows Dynamic Lighting. Apparently, this service can hijack a com port or the Wemos when initialized.
 
 #### Linux / Mac
+
+DOF capability is built-in to the 10.8.1 Standalone version of VPinball that runs on Linux and Mac since late June, 2025. There are no additional plugins that are separately downloaded and installed. However, there is more setup that you're going to need to do.
+
+The online tools out there that generate the `CabinetConfig.xml` file assume you are running Windows and that means they'll assume your microcontroller is hooked up to a COM port like `COM3`. There will be a line in the file that looks like this:
+
+`<ComPortName>COM3</ComPortName>`
+
+Linux and Mac will set up a port somewhere in the `/dev` directory. Find out which one by plugging in your controller and running `sudo dmesg`. In the example shown below for a Wemos D1 mini, `dmesg` reports that the device is attached to `ttyUSB0`.
+
+```
+$ sudo dmesg
+<snip>
+[ 6152.514481] usb 1-2.2: new full-speed USB device number 12 using xhci_hcd
+[ 6152.756412] usb 1-2.2: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice= 2.64
+[ 6152.756420] usb 1-2.2: New USB device strings: Mfr=0, Product=2, SerialNumber=0
+[ 6152.756421] usb 1-2.2: Product: USB Serial
+[ 6152.787503] ch341 1-2.2:1.0: ch341-uart converter detected
+[ 6152.788034] usb 1-2.2: ch341-uart converter now attached to ttyUSB0
+```
+The full path to the device is `/dev` + `ttyUSB0` to give `/dev/ttyUSB0`. The corresponding update to the `ComPortName` in the `CabinetConfig.xml` file would look like this:
+
+```
+<ComPortName>/dev/ttyUSB0</ComPortName>
+```
+
+Note that this example is for Linux. A Mac user might see something a little more complicated, like `/dev/cu.usbserial-02G5PBVF`. The entry in the `CabinetConfig.xml` file would then look like this:
+
+```
+<ComPortName>/dev/cu.usbserial-02G5PBVF</ComPortName>
+```
 
 TODO Document setting up permissions so a regular user can access the microcontroller. It will look [something like this](https://discord.com/channels/652274650524418078/1076655472846831667/1384849767342936095)
 
@@ -91,3 +135,9 @@ $ ./external/linux-x64/Release/libdof/libdof/build/dof_test  ij_l7
 ```
 
 The program will print an extensive set of debugging messages that will let you know if it has been able to find and connect to your LED controller, etc. When it gets to the `S10` test, the LEDs will come on for a few seconds solid and then fade in & out for a few more seconds.  If you see this, congratulations! You are ready to try your setup out with a real VPX table. If you don't see this, scroll back through the debug output for clues on what might be wrong.
+
+## Tips and Tricks
+
+### Speeding Up Startup
+
+The usual default in the `CabinetConfig.xml` file has the `AutoConfigEnabled` parameter set to `true`. That setting is necessary for PinOne devices but isn't for Teensy or Wemos devices. Try setting this parameter to `false` for faster startup time whenever a table is started.
