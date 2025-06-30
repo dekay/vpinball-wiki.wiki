@@ -72,7 +72,9 @@ TODO.
 
 #### Linux / Mac
 
-- Place the config files listed above in the directory `.vpinball/directoutputconfig/`. Create this directory if need be. File names are case sensitive.
+TODO Document setting up permissions so a regular user can access the microcontroller. It will look [something like this](https://discord.com/channels/652274650524418078/1076655472846831667/1384849767342936095)
+
+- Place the three (or four counting `directoutputconfig51.ini`) config files listed above in the directory `.vpinball/directoutputconfig/`. Create this directory if need be. File names are case sensitive.
 - Edit the `VPinballX.ini` file in your `$HOME/.vpinball` directory and make sure that these two items are enabled within the `[Standalone]` section of the file
 
 ```
