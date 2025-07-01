@@ -1,4 +1,4 @@
-# Welcome to the Unofficial Visual Pinball Wiki
+# Welcome
 
 Visual Pinball (VPX) is an open-source pinball simulator that brings the joy of real and original pinball machines to your PC or virtual pinball cabinet. Originally created by Randy Davis and open-sourced in 2010, Visual Pinball is actively maintained by the Visual Pinball development team and supported by a passionate community. VPX is supported only on Windows, while VPX Standalone runs on other operating systems such as MacOS, Linux and Android.
 
