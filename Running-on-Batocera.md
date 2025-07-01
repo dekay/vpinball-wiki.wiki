@@ -140,6 +140,15 @@ Height = physical height
 
 ---
 
+## Installing VPXBCT
+
+[VPXBCT](https://github.com/jsm174/vpxbct) is a utility for capturing backglass and playfield images and videos from your Visual Pinball X (VPX) Standalone cabinet running Batocera 42.
+
+For detailed instructions and the project files, visit the GitHub repository:  
+https://github.com/jsm174/vpxbct
+
+---
+
 ## Tables Not Loading or Crashing?
 
 If tables exit to menu or fail to load:
