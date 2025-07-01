@@ -93,19 +93,28 @@ Example using *Jurassic Park (Data East 1993)*:
 
 ```
 Roms/VPinball/
-├── Jurassic Park/
-│   ├── Jurassic Park (Data East 1993) VPW 1.0.vpx
-│   ├── Jurassic Park (Data East 1993) VPW 1.0.directb2s
-│   ├── Jurassic Park (Data East 1993) VPW 1.0.ini
-│   └── pinmame/
-│       ├── altcolor/
-│       ├── altsound/
-│       ├── cfg/
-│       ├── ini/
-│       ├── nvram/
-│       └── roms/
+└── Jurassic Park/
+    ├── Jurassic Park (Data East 1993) VPW 1.0.vpx
+    ├── Jurassic Park (Data East 1993) VPW 1.0.vbs         # (optional)
+    ├── Jurassic Park (Data East 1993) VPW 1.0.ini         # (optional, table-specific settings)
+    ├── Jurassic Park (Data East 1993) VPW 1.0.directb2s   # (optional, backglass)
+    ├── music/                                             # (if the table uses music)
+    │   └── *.mp3 / *.ogg / etc.
+    ├── pupvideos/                                         # (if using PuP-Pack videos)
+    │   └── *
+    └── pinmame/
+        ├── roms/
+        │   └── jpark_l5.zip                               # ROM file
+        ├── altcolor/
+        │   └── jpark/
+        │       └── jpark.cRZ                              # (optional, color DMD)
+        ├── altsound/
+        │   └── jpark/
+        │       └── *                                      # (optional, alternate sound packs)
+        ├── nvram/
+        ├── ini/
+        ├── cfg/                                           
 ```
-
 ---
 
 ## ROMs
