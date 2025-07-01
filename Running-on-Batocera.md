@@ -127,7 +127,7 @@ Width = physical width of the TV or monitor (not cabinet)
 Height = physical height
 ```
 
-## Installing VPXBCT
+## Installing VPXBCT (Optional)
 
 [VPXBCT](https://github.com/jsm174/vpxbct) is a utility for capturing backglass and playfield images and videos from your Visual Pinball X (VPX) Standalone cabinet running Batocera 42.
 
