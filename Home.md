@@ -1,18 +1,28 @@
-# Welcome to the Visual Pinball Wiki!
+# Welcome to the Unofficial Visual Pinball Wiki
 
-Visual Pinball is an open-source, cross-platform pinball simulator. The Windows version also provides table editor support.
+Visual Pinball (VPX) is an open-source pinball simulator that brings the joy of real and original pinball machines to your PC or virtual pinball cabinet. Originally created by Randy Davis and open-sourced in 2010, Visual Pinball is actively maintained by the Visual Pinball development team and supported by a passionate community. VPX is supported only on Windows, while VPX Standalone runs on other operating systems such as MacOS, Linux and Android.
 
-This project was started by Randy Davis who open sourced the code in 2010. The Visual Pinball Team has continued its development with a steady stream of new features.
+This wiki is a work in progress, but will include:
 
-## Features
+- Setup support for both VPX and VPX Standalone, including on Batocera
+- Cabinet-specific workflows (DMD, backglass, 3-screen)
+- Recommended folder structures, tools, and community scripts
+- Ongoing community tips as features evolve
 
-- Simulates pinball table physics and offers hardware accelerated rendering
-- Simple editor to (re-)create any kind of electo-mechanical or electronic pinball table, as well as live editing in the rendered viewport (Windows only)
-- Table logic and game rules can be controlled via Visual Basic Script
-- Over 1050 real/unique pinball machines from ~100 manufacturers, plus over 550 original creations were rebuilt/designed using the Visual Pinball X editor (over 3000 if one counts all released tables, including MODs and different variants), and even more when including its predecessor versions (Visual Pinball 9.X)
-- Emulates real pinball machines via [Visual PinMAME](https://github.com/vpinball/pinmame) or custom tables with completely original graphics, sound, and gameplay
-- Supports configurable camera views (e.g. to allow for correct display in virtual pinball cabinets)
-- Support for Tablet/Touch input or specialized pinball controllers
-- Support for Stereo3D output
-- Support for Head tracking via BAM
-- Support for VR HMD rendering (including [PUP](https://www.nailbuster.com/wikipinup), [B2S](https://github.com/vpinball/b2s-backglass) backglass and DMD output support)
+Get started by exploring the links on the right hand side of the page. 
+
+---
+
+## Want to Contribute?
+
+> This is a community-maintained space — feel free to contribute fixes, improvements, or guides.
+
+Help us support Visual Pinball beyond just Windows and make this wiki the go-to resource for VPX on **all** devices.
+Be sure to read the [Contribution Guidelines](https://github.com/dekay/vpinball-wiki/wiki/Contribution-Guidelines)
+
+---
+## Credits
+
+This project would not exist without Randy Davis, who released Visual Pinball to the world, and the current Visual Pinball Team who have continuously evolved the platform into the incredible ecosystem it is today. Special thanks also to jsm174 for the Standalone project and the work you have done.
+
+---
