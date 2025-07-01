@@ -3,6 +3,7 @@ Getting Started
 ---
 * [Running on Windows](Windows)
 * [Running on Other OS's](Running-On-Other-OSs)
+  * [Running on Batocera](Running-On-Batocera)
   * [Running on Linux](Running-On-Linux)
   * [Running on macOS](Running-On-macOS)
   * [Running on iOS](Running-On-iOS)
