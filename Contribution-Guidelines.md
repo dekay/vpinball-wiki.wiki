@@ -1,40 +1,57 @@
-We'd welcome your contribution to make this wiki better! Here's how.
+# Contribution Guidelines
 
-# Editing an Existing Page
+We welcome your help to improve this wiki. Whether you are fixing typos, expanding documentation, or writing a new guide, every contribution helps.
 
-Editing an existing page is easy.
-* First, familiarize yourself with the wiki's [Tips and Conventions](#tips-and-conventions).
-* You'll find an "Edit" button at the top right corner of this page. Click on that to open Github's built-in editor filled with the page's content.
-* Make your changes. We ask that you use the default [Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for consistency with the rest of the content.
-* When you are done, fill in some kind of "Edit message" like "Added link to YouTube video" or "Fixed a typo", and then click "Save page"
+### Conventions
+<a name="tips-and-conventions"></a>
+- Use **VPX** instead of "vpinball", "Visual Pinball", or other variations.
+- Avoid using hyphens in file names. GitHub can convert them into special characters. Instead, use capitalized words separated by spaces, e.g., `Fix Broken Tables`.
 
-# Creating a New Page
+### Formatting Guidelines
+Use [standard GitHub Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for all edits.
 
-If you are thinking of creating a new page of content, take a second to ask yourself if your contribution might fit in with some of the existing pages. We'd like to have fewer pages with related content in them than a large number of pages with only bits of info in each.
+Keep formatting clean and minimal. Follow these style practices:
 
-Creating a new page is a little more involved than a simple page edit.
-* First, familiarize yourself with the wiki's [Tips and Conventions](#tips-and-conventions)
-* In the top right corner of the wiki, you should see a red "New Page" button. Click that and you should get to "Create new page".
+- Avoid horizontal lines (`---`, `***`)
+- Use bold and italic text sparingly
+- Write in a clear, neutral tone. Informative and helpful is the goal
+
+### Changes
+If you want to follow changes to this wiki via RSS, use this URL in your feed reader:  
+`https://github.com/dekay/vpinball-wiki/wiki.atom`  
+(For example, [Feedbro](https://addons.mozilla.org/en-CA/firefox/addon/feedbroreader/) for Firefox.)
+
+
+## Editing an Existing Page
+
+1. Navigate to the page you want to edit.
+2. Click the **Edit** button at the top right.
+3. Make your changes in the built-in GitHub editor.
+4. Use the **Preview** tab to check formatting before saving.
+5. Add a short description in the edit message field, such as `Fixed typos` or `Added folder layout`, then click **Save page**.
+
+## Creating a New Page
+
+If your content does not fit within an existing page:
+
+1. Click the **New Page** button in the top right of the wiki.
+2. Give the page a short, descriptive title such as `Table Setup Guide`. Capitalize each word.
+3. GitHub will replace any spaces with hyphens in the page name, so `Table Setup Guide` becomes `Table-Setup-Guide`.
+4. Write your content using Markdown, checking it in the **Preview** tab.
+5. Add a brief edit message like `Initial draft` or `Added cabinet notes`, then click **Save page**.
+
 > [!IMPORTANT]
 > Don't save this page you're looking at right now under a new name and edit its contents or you'll wipe it out.
-* Give the page an appropriate title of a few words so it will fit into the sidebar. Our standard format is to capitalize each word in the title. 
-  * Behind the scenes, Github will replace any spaces in the title with hyphens, so "Help Wanted" becomes "Help-Wanted". The latter name will be used when we get to adding the page to the sidebar later
-  * Even further behind the scenes, Github will add a ".md" extension to the file name. You'll only see this if you clone this repo and work on it locally. Normally you won't need to worry about this.
-* Add your content, flipping back and forth between the editor's `Write` and `Preview` tabs to get the formatting right. Again, we ask that you use the default [Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for consistency with the rest of the content.
-* When you are done, fill in some kind of "Edit message" like "Initial page creation" or "Fixed a typo", and then click "Save page"
 
-You've created a page. Good job! It should show up if you expand the "Pages" button near the top right side of the wiki.
+## Adding a New Page to the Sidebar
 
-# Adding the New Page to the Sidebar
+This wiki uses a custom sidebar instead of GitHub’s automatic alphabetical list.
 
-This wiki uses a custom sidebar to organize the information rather than Github's default of showing the list in alphabetical order. To add your new page to the sidebar...
-- Click the pencil icon to the right of the "Visual Pinball Wiki" on the wiki sidebar.
-- Add your page to an appropriate spot within the sidebar using Markdown syntax. It will look something like `[My Page Title](My-Page-Title)` (remember how Github replaces spaces in file names with hyphens?). If you aren't sure what the file name is, you can hover your cursor over the file that shows up under the "Pages" button.
-- Flip back and forth between the "Write" and "Preview" buttons to get things looking right.
-- Finally, add an appropriate "Edit Message" and click "Save Page".
+To add your page:
 
-# Tips & Conventions
-<a name="tips-and-conventions"></a>
-- Unless it is some introductory text, we try to stick with using "VPX" instead of "vpinball" or "visual pinball" or whatever.
-- Don't use hyphenation in your file names when creating a new file. That tends to mess things up because Github seems to replace those hyphens with Unicode instead. A title like "Fix Broken Tables" is better than "Fix Non-Working Tables"
-- Interested in following the changes to this wiki? Github doesn't advertise this but you can do that with `https://github.com/dekay/vpinball-wiki/wiki.atom` in your favorite RSS reader (e.g. [Feedbro](https://addons.mozilla.org/en-CA/firefox/addon/feedbroreader/) in Firefox).
+1. Click the pencil icon next to **Visual Pinball Wiki** in the sidebar.
+2. Insert a link to your new page using this format:  
+   `[Page Title](Page_Title)`  
+   For example, `[Table Setup Guide](Table_Setup_Guide)`
+3. Use the **Preview** tab to check formatting.
+4. Add an edit message and click **Save page**.
