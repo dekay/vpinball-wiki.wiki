@@ -1,4 +1,5 @@
-# Running Visual Pinball X (VPX) on Batocera (Beta v42)
+# Batocera  
+*Written for Beta version 42*
 
 > [!Note] 
 >While there is an [official Batocera Visual Pinball wiki page](https://wiki.batocera.org/systems:vpinball), much of VPX Standalone is still in beta. This guide provides practical steps to get VPX working *today*.
