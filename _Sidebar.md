@@ -9,12 +9,12 @@ Overview
 Getting Started
 ---
 * [Windows](Windows)
-* [Other OS's](Running-On-Other-OSs)
-  * [Batocera](Running-On-Batocera)
-  * [Linux](Running-On-Linux)
-  * [macOS](Running-On-macOS)
-  * [iOS](Running-On-iOS)
-  * [Android](Running-On-Android)
+* [Other Operating Systems](Running-On-Other-OSs)
+  * [Batocera](Batocera)
+  * [Linux](Linux)
+  * [macOS](macOS)
+  * [iOS](iOS)
+  * [Android](Android)
 
 Advanced
 ---
