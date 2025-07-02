@@ -5,6 +5,7 @@
 - [Build Guides](#build-guides)
 - [GitHub Resources](#github-resources)
 - [Hardware](#hardware)
+- [Youtube](#youtube-channels)
 
 ### Community
 
@@ -35,6 +36,12 @@ To help explore all the available tables, check out the [Virtual Pinball Spreads
 ### Hardware
 
 - [L'atelier d'Arnoz](https://shop.arnoz.com/en/) — custom PCBs and encoder boards for virtual pinball setups, including accelerometer modules, LED drivers, and button interfaces  
+
+### YouTube Channels
+
+- [Way of the Wrench](https://www.youtube.com/@WayOfTheWrench) — cabinet builds, setup help, and tools  
+- [MajorFrenchy](https://www.youtube.com/@MajorFrenchy) — guides, table showcases, and updates  
+- [TerryRed](https://www.youtube.com/@TerryRed) — cabinet effects, DOF setup, and demos  
 
 
 &nbsp;
