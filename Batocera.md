@@ -151,40 +151,64 @@ These patches resolve compatibility issues in Batocera for certain tables.
 
 You can use a convenient script created by @jsm174 that automatically downloads and installs the latest Visual Pinball build straight from the "master" branch on GitHub. This means you can keep your setup up to date without having to manually compile the program or hunt for official releases. Since many new features are still in beta (as discussed on Discord), using this script gives you early access to the latest improvements and fixes.
 
-1. Get a GitHub account 
-   If you don’t already have one, you’ll need to create a free account at [github.com](https://github.com/join).
+### 1. Get a GitHub account
 
-2. Create a GitHub Personal Access Token (PAT)  
-   This token allows the script to securely access the Visual Pinball repository on GitHub.  
-   - Follow [GitHub's official instructions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic) to create a new PAT.  
-   - When creating the token, **make sure to select the `repo` scope** to allow the script to access the repository.  
-   - Copy the generated token — you’ll need to paste it into the script in the next steps.
+If you don’t already have one, you’ll need to create a free account at [github.com](https://github.com/join).
 
-3. Download the update script  
-   Save the [`batocera-vpx-upgrade.sh`](https://github.com/dekay/vpinball-wiki/wiki/files/batocera-vpx-upgrade.sh) script to a convenient location on your Batocera system. We recommend placing it in `/userdata/system/configs/vpinball/` to keep all your VPX-related files organized.
+### 2. Create a GitHub Personal Access Token (PAT)
 
-4. Edit the script to add your PAT  
-Open the script file to edit it. If you’re comfortable with the terminal, you can use a simple text editor like `nano` on Linux or Batocera by running:
+This token allows the script to securely access the Visual Pinball repository on GitHub.
 
-```bash 
-nano /system/configs/vpinball/batocera-vpx-upgrade.sh
+Follow [GitHub's official instructions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic) to create a new PAT.
+
+**Important:** When creating the token, **make sure to select the `repo` scope** to allow the script to access the repository.
+
+Copy the generated token — you’ll need to paste it into the script in the next steps.
+
+### 3. Download the update script
+
+Save the [`batocera-vpx-upgrade.sh`](https://github.com/dekay/vpinball-wiki/wiki/files/batocera-vpx-upgrade.sh) script to a convenient location on your Batocera system. We recommend placing it in:
+
+```
+/userdata/system/configs/vpinball/
 ```
 
-Find **line 3** where it says:  
+to keep all your VPX-related files organized.
+
+### 4. Edit the script to add your PAT
+
+Open the script file to edit it. If you’re comfortable with the terminal, you can use a simple text editor like `nano` on Linux or Batocera by running:
+
+```bash
+nano /userdata/system/configs/vpinball/batocera-vpx-upgrade.sh
+```
+
+Find **line 3** where it says:
+
 ```bash
 GITHUB_PAT=""
-```  
-Paste your GitHub PAT between the quotes, so it looks like this example:  
+```
+
+Paste your GitHub PAT between the quotes, so it looks like this example:
+
 ```bash
 GITHUB_PAT="abcdef123456"
 ```
 
-5. (Optional) Change the version branch or rendering backend
-   - By default, the script downloads the **OpenGL (GL)** version of VPX from the master branch.  
-   - If you want the **BGFX** (modern graphics backend) version instead, edit **line 56** and replace `contains("GL")` with `contains("BGFX")`.  
-   - If you want to install from a different GitHub branch, you can also change that on line 56.
+### 5. (Optional) Change the version branch or rendering backend
 
-6. Make the script executable 
-   Before you can run the script, you need to give it execute permission. Open a terminal on your Batocera system or ssh into Batocera and run:  
-   ```bash
-   chmod +x /system/configs/vpinball/batocera-vpx-upgrade.sh
+By default, the script downloads the **OpenGL (GL)** version of VPX from the master branch.
+
+If you want the **BGFX** (modern graphics backend) version instead, edit **line 56** and replace `contains("GL")` with `contains("BGFX")`.
+
+You can also specify a different GitHub branch to install by modifying the same line.
+
+For more details about the different VPX flavors and rendering backends, see the [About Visual Pinball — VPX Flavors](https://github.com/dekay/vpinball-wiki/wiki/About-Visual-Pinball#vpx-flavors) page.
+
+### 6. Make the script executable
+
+Before you can run the script, you need to give it execute permission. Open a terminal on your Batocera system or ssh into Batocera and run:
+
+```bash
+chmod +x /userdata/system/configs/vpinball/batocera-vpx-upgrade.sh
+```
