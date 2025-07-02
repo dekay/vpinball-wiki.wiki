@@ -1,5 +1,3 @@
-# About Visual Pinball X (VPX)
-
 Visual Pinball X (VPX) is a free and open-source pinball simulator and table editor. It lets you play and create virtual pinball machines with realistic physics, detailed graphics, and customizable gameplay.
 
 The project started with Randy Davis and was open-sourced in 2010. Since then, it's grown with the help of a dedicated development team and a passionate community. VPX supports modern features like multi-screen output, cabinet controls, and built-in scripting, making it great for both desktop use and full cabinet setups.
