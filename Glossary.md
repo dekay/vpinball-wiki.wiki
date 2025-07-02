@@ -1,27 +1,74 @@
-Virtual Pinball is filled with strange and unusual terms. This is your secret decoder ring to making sense of it all. Some of the entries will link to their associated channel on the Virtual Pinball Chat Discord. [Join up](https://discord.gg/XcdAv6XgE2) if you aren't already.
-
 > [!NOTE]
 > This page focuses on virtual pinball terms. Check out Wikipedia for [a comprehensive glossary of general pinball terms](https://en.wikipedia.org/wiki/Glossary_of_pinball_terms).
 
-> [!NOTE]
-> This page is just getting started and a huge number of terms are missing. Feel free to add to it.
+Virtual Pinball is packed with unique terms that might seem puzzling at first. Consider this your secret decoder ring to understand the lingo and get the most out of your experience. Many entries also link to helpful channels on the [Virtual Pinball Chat Discord](https://discord.gg/XcdAv6XgE2) — join the community if you haven’t yet!
 
-<a name="altsound"></a>**AltSound**: As its name implies, AltSound enables alternate sound sample support for ROM-based tables in VPinball. Support is provided by the [libaltsound library](https://github.com/vpinball/libaltsound?tab=readme-ov-file) that is built directly into [VPinMame(https://github.com/vpinball/pinmame).
+<a name="altsound"></a>  
+### AltSound  
+AltSound enables alternate sound sample support for ROM-based tables in Visual Pinball. Support is provided by the [libaltsound library](https://github.com/vpinball/libaltsound?tab=readme-ov-file) that is built directly into [VPinMame](https://github.com/vpinball/pinmame). This lets tables play different sound samples than the default ones, adding audio variety and realism.
 
-<a name="b2sserver"></a>**B2S Server**: From [the b2s-backglass wiki](https://github.com/vpinball/b2s-backglass/wiki), *"When a pinball table is run through Visual Pinball (VPX), the VBS script (included in the table) calls the B2S server... and displays the backglass specifically made for the selected pinball table. The backglass file (`tablename.directb2s`) is an XML file with images and instructions on when to display certain smaller images that simulate lamps behind the backglass. The trigger can come either from a pinball rom via VPinMame or directly from commands in the table VB script."* This is a [separate plugin on the Windows version of VPinball](https://vpuniverse.com/files/category/41-b2s-install-support-files), whereas it is automatically included in the Standalone version that runs on Linux, Mac, and mobile.
+<a name="b2sserver"></a>  
+### B2S Server  
+From [the b2s-backglass wiki](https://github.com/vpinball/b2s-backglass/wiki):  
+*"When a pinball table is run through Visual Pinball (VPX), the VBS script (included in the table) calls the B2S server... and displays the backglass specifically made for the selected pinball table. The backglass file (`tablename.directb2s`) is an XML file with images and instructions on when to display certain smaller images that simulate lamps behind the backglass. The trigger can come either from a pinball ROM via VPinMame or directly from commands in the table VB script."*  
 
-<a name="dof"></a>**DOF**: Direct Output Framework. This is a software framework designed to control external hardware via some kind of controller connected to a PC running Visual Pinball. Examples include a string of addressable LEDs driven by a Teensy or ESP32 microcontroller, a gear motor connected by a Sainsmart relay board, etc. Use the [DOF Config Tool](http://configtool.vpuniverse.com/login.php) to tailor a configuration file to your particular hardware setup. [Official Docs](http://pinball.weilenmann.net/docu/DirectOutputWIP/index.html), [Discord Channel](https://discord.com/channels/652274650524418078/652350081378549780), [Way of the Wrench YouTube Tutorial](https://www.youtube.com/watch?v=zMZ1PhkxwbM).
+- On Windows, B2S Server is a separate plugin ([more info and downloads](https://vpuniverse.com/files/category/41-b2s-install-support-files)).  
+- On Linux, macOS, and mobile standalone builds, it’s included automatically.  
 
-<a name="fleep"></a>**Fleep sounds**: Fleep is a developer that put together a set of sounds from a real pinball machine: ball rolling, flippers, rubber being hit by the ball, slings, pop bumpers, etc. There are multiple samples of each sound so when the ball hits, say, a sling, you might hear any of a half dozen slightly different recordings of a real sling. What sample gets triggered is randomized, and we perceive that as more realistic gameplay. Fleep also built sound routines with positionality to enable SSF. [Reference](https://www.reddit.com/r/virtualpinball/comments/12k3y35/vpin_terms/), [YouTube Developer Tutorial](https://www.youtube.com/watch?v=rG35JVHxtx4&list=PL7LobSysM9um1nCSMyd6k6g456qooCN1Z&index=3&t=18s)
+Learn more on the [b2s-backglass wiki](https://github.com/vpinball/b2s-backglass/wiki).
 
-<a name="fss"></a>**FSS**: Full Single Screen. A table that simulates the main playfield plus DMD plus Backglass on a single display. [Reference](https://discord.com/channels/652274650524418078/652669460821573661/1322365596393799831)
+<a name="dof"></a>  
+### DOF (Direct Output Framework)  
+DOF is a software framework that lets you control **external hardware devices** (like LEDs, motors, or solenoids) from Visual Pinball. It works through a controller connected to your PC running VPX. For example, it can drive addressable LEDs via a Teensy or ESP32 microcontroller or activate relays for motors.  
 
-<a name="nfozzy"></a>**nFozzy Physics**: nFozzy is a developer that has come up with what many would consider the best foundation to start from for Visual Pinball physics. This is what VPW uses as a standard. Physics may be tweeked per game but it's a starting point that most would argue is the closest we have to a real pinball machine. [Reference](https://www.reddit.com/r/virtualpinball/comments/12k3y35/vpin_terms/), [Whitepaper](https://paper.dropbox.com/doc/nFozzy-Physics-0jlNkdISml010vH1fVae0), [YouTube Developer Tutorial](https://www.youtube.com/watch?v=AXX3aen06FM&list=PL7LobSysM9um1nCSMyd6k6g456qooCN1Z&index=5&pp=iAQB)
+Use the [DOF Config Tool](http://configtool.vpuniverse.com/login.php) to customize your hardware setup.  
+- Official docs: [DirectOutputWIP](http://pinball.weilenmann.net/docu/DirectOutputWIP/index.html)  
+- Join the discussion: [DOF Discord Channel](https://discord.com/channels/652274650524418078/652350081378549780)  
+- Learn from the pros: [Way of the Wrench YouTube Tutorial](https://www.youtube.com/watch?v=zMZ1PhkxwbM)
 
-<a name="serum"></a>**Serum**: [Serum](https://github.com/zesinger/libserum) is an open-source colorization format for pinball ROMS. Note that this is the only colorization format supported by the Standalone version of VPinball.
+<a name="fleep"></a>  
+### Fleep Sounds  
+**Fleep** is a developer who recorded multiple real pinball machine sound samples — things like ball rolling, flippers, slingshots, and bumpers. Multiple versions of each sound are randomized during gameplay for a natural, realistic audio experience. Fleep also added positional audio support, enabling Surround Sound Feedback (SSF).  
 
-<a name="sff"></a>**SSF**: Surround Sound Feedback is a surround sound driven, tactile feedback system for Visual Pinball that can work alongside a mechanical-based feedback system or run as an alternative to it. It can simulate the rumble of a ball rolling around on the playfield, the thump from flippers and slingshots, the sensation of gear & shaker motors, etc. Instead of conventional audio speakers, bass shakers ([example](https://www.daytonaudio.com/product/1245/bst-1-high-power-pro-tactile-bass-shaker-50-watts)) and exciters ([example](https://www.daytonaudio.com/product/1119/hdn-8-weatherproof-sound-exciter-transducer)) conduct vibration directly into the cabinet body. A typical SSF configuration is based on a 7.1 channel USB external sound card, two bass shakers, four exciters, and a couple of 2.1 channel audio amplifiers. [Reference](https://www.facebook.com/groups/SSFeedback/), [Discord Channel](https://discord.com/channels/652274650524418078/653783397755518978)
+- Discussion: [Reddit VP Terms](https://www.reddit.com/r/virtualpinball/comments/12k3y35/vpin_terms/)  
+- Tutorial: [Fleep YouTube Series](https://www.youtube.com/watch?v=rG35JVHxtx4&list=PL7LobSysM9um1nCSMyd6k6g456qooCN1Z&index=3&t=18s)
 
-<a name="vpx"></a>**VPX**: [Visual Pinball Version 10](https://github.com/vpinball/vpinball).
+<a name="fss"></a>  
+### FSS (Full Single Screen)  
+A table configuration that shows the **playfield**, **DMD (Dot Matrix Display)**, and **Backglass** all together on a single screen. Great for setups with only one monitor or device.  
 
-<a name="vr"></a>**VR**: Virtual Reality(!). Yes, VPX supports playing pinball in Virtual Reality. At one time, the VR version was maintained as a separate build from VPX, but VR support was officially folded in to VPX as of Version 10.8.  You can play any VPX table in VR but if the table does not have a "VR Room" (i.e. hasn't been optimized for VR) then you could be missing the backglass, cabinet and/or the DMD. VR tables can also be used when playing VPinball on iOS, iPad, or Android to bring those different display elements together on one screen.
+Reference: [Discord discussion](https://discord.com/channels/652274650524418078/652669460821573661/1322365596393799831)
+
+<a name="nfozzy"></a>  
+### nFozzy Physics  
+**nFozzy** is a developer who created a physics model widely considered the best starting point for Visual Pinball tables. This model powers VPW’s default physics and closely simulates real pinball ball movement and interactions.  
+
+- Read the [whitepaper](https://paper.dropbox.com/doc/nFozzy-Physics-0jlNkdISml010vH1fVae0)  
+- Reddit discussion: [VP Terms](https://www.reddit.com/r/virtualpinball/comments/12k3y35/vpin_terms/)  
+- Developer tutorial: [YouTube](https://www.youtube.com/watch?v=AXX3aen06FM&list=PL7LobSysM9um1nCSMyd6k6g456qooCN1Z&index=5&pp=iAQB)
+
+<a name="serum"></a>  
+### Serum  
+[Serum](https://github.com/zesinger/libserum) is an open-source **colorization format** for pinball ROMs. It’s the only colorization format supported by the Standalone version of Visual Pinball.
+
+<a name="ssf"></a>  
+### SSF (Surround Sound Feedback)  
+SSF is a tactile feedback system that simulates physical sensations in your pinball cabinet using **bass shakers** and **exciters**. It works alongside or as an alternative to mechanical feedback like motors and solenoids.  
+
+By using specialized audio hardware (7.1 channel sound cards, bass shakers, exciters, amplifiers), SSF can mimic the feel of a ball rolling, flipper hits, and other table effects through vibration.
+
+- Facebook Group: [SSFeedback](https://www.facebook.com/groups/SSFeedback/)  
+- Discord Channel: [SSF Discussion](https://discord.com/channels/652274650524418078/653783397755518978)
+
+<a name="vpx"></a>  
+### VPX  
+**VPX** is the shorthand for **Visual Pinball Version 10**, the modern version of the pinball simulator. See the [VPX GitHub repository](https://github.com/vpinball/vpinball) for the latest source and releases.
+
+<a name="vr"></a>  
+### VR (Virtual Reality)  
+VPX supports Virtual Reality gameplay! Originally maintained as a separate build, VR is now integrated into VPX (since version 10.8). You can play any VPX table in VR, though tables optimized for VR (with a “VR Room”) will give a better experience, including backglass, cabinet, and DMD display.  
+
+VR mode is also useful on mobile devices (iOS, iPad, Android) to combine multiple display elements on one screen.
+
+> **Note:** This page is a work in progress with many terms still to add.  
+> Feel free to contribute!
