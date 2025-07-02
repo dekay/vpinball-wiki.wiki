@@ -1,4 +1,11 @@
 ## Visual Pinball Wiki ##
+
+Overview
+---
+* [About VPX](About-Visual-Pinball)
+* [Glossary](Glossary)
+* [FAQ](FAQ)
+
 Getting Started
 ---
 * [Running on Windows](Windows)
@@ -8,15 +15,14 @@ Getting Started
   * [Running on macOS](Running-On-macOS)
   * [Running on iOS](Running-On-iOS)
   * [Running on Android](Running-On-Android)
+
+Advanced
+---
   * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
   * [Fixing Broken Tables](Fixing-Broken-Tables)
   * [Research](Research)
     * [PUP Pack Reverse Engineering](PUP-Reverse-Engineering)
 * [The VPX .ini file](VPinball-Ini)
-* [Additional Resources](Additional-Resources)
-* [Glossary](Glossary)
-* [FAQ](FAQ)
-* [Contribution Guidelines](Contribution-Guidelines)
 
 Features & Add-Ons
 ---
@@ -24,3 +30,8 @@ Features & Add-Ons
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
+
+Contributing & Resources
+---
+* [Contribution Guidelines](Contribution-Guidelines)
+* [Additional Resources](Additional-Resources)
