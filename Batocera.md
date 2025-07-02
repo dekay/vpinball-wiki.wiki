@@ -1,4 +1,3 @@
-# Batocera  
 *Written for Beta version 42*
 
 > [!Note] 
