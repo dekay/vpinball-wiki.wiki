@@ -1,7 +1,3 @@
-<!-- Note to self: Github markdown supports comments -->
-<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
-# Visual Pinball for iOS
-
 > [!NOTE]
 > This page builds upon the excellent set of instructions for running VPinball on iOS that you can find [here on Github](https://github.com/vpinball/vpinball/blob/master/standalone/docs/ios/README.md) written by @jsm174. That page will also have the latest and greatest information on the iOS version of Visual Pinball, so check that out if something seems like it is missing here.
 
