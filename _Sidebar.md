@@ -22,7 +22,8 @@ Advanced
   * [Fixing Broken Tables](Fixing-Broken-Tables)
   * [Research](Research)
     * [PUP Pack Reverse Engineering](PUP-Reverse-Engineering)
-* [The VPX .ini file](VPinball-Ini)
+  * [The VPX .ini file](VPinball-Ini)
+  * [Backing Up](Backing-Up)
 
 Features & Add-Ons
 ---
