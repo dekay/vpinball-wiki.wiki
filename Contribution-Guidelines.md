@@ -1,5 +1,3 @@
-# Contribution Guidelines
-
 We welcome your help to improve this wiki. Whether you are fixing typos, expanding documentation, or writing a new guide, every contribution helps.
 
 ### Conventions
