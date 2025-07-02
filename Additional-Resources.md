@@ -1,13 +1,44 @@
-If you can't find what you are looking for here, there's lots of other resources available to help you out.
+## Table of Contents
 
-**Community**
+- [Community](#community)
+- [Tables](#tables)
+- [Build Guides](#build-guides)
+- [GitHub Resources](#github-resources)
+- [Hardware](#hardware)
 
-Our [Discord server](https://discord.gg/hxGUkVt2mN) is very active and filled with newcomers to the hobby, long-time enthusiasts, core developers, and creators. You'll also want to check out sites like [VP Universe](https://vpuniverse.com) and [VP Forums](https://www.vpforums.org/) for the latest news, discussion forums, and (most of all) the virtual pinball tables that are the heart of Visual Pinball. There is also the [/r/virtualpinball subreddit](https://www.reddit.com/r/virtualpinball/) that is quite active as well.
+### Community
 
-**Tables**
+The [Discord server](https://discord.gg/hxGUkVt2mN) is very active, with newcomers, enthusiasts, core developers, and creators all contributing daily. You’ll also want to check out:
 
-Your first stop should be the [files section of VP Universe](https://vpuniverse.com/files) and [VP Forums](https://www.vpforums.org/index.php?app=downloads&showcat=50). Each of these sites hosts literally *thousands* of files to feed your virtual pinball habit. Navigate that sea of choices with the amazing [Virtual Pinball Spreadsheet](https://virtual-pinball-spreadsheet.web.app/) to see all of the tables available for Visual Pinball and other virtual pinball programs.
+- [VP Universe](https://vpuniverse.com) – news, forums, and virtual pinball tables  
+- [VP Forums](https://www.vpforums.org/) – discussion and downloads  
+- [/r/virtualpinball subreddit](https://www.reddit.com/r/virtualpinball/) – active community threads  
 
-**Suppliers**
+### Tables
 
-Todo
+Your best starting points for downloading tables are:
+
+- [VP Universe Files](https://vpuniverse.com/files)  
+- [VP Forums Downloads](https://www.vpforums.org/index.php?app=downloads&showcat=50)  
+
+To help explore all the available tables, check out the [Virtual Pinball Spreadsheet](https://virtual-pinball-spreadsheet.web.app/), which catalogs thousands of tables across Visual Pinball and other platforms.
+
+### Build Guides
+
+- [MrJnet Pinscape Build Guide](https://mrjnet.github.io/pinscape-build-guide/) — a complete guide to building virtual pinball cabinets  
+
+### GitHub Resources
+
+- [Visual Pinball Official GitHub](https://github.com/vpinball) — source code, documentation, and release builds  
+- [Pinscape Controller GitHub](https://github.com/mjrnet/pinscape) — firmware and setup tools for Pinscape hardware  
+
+### Hardware
+
+- [L'atelier d'Arnoz](https://shop.arnoz.com/en/) — custom PCBs and encoder boards for virtual pinball setups, including accelerometer modules, LED drivers, and button interfaces  
+
+
+&nbsp;
+
+> **Did we miss something?**  
+>  
+> **Contribute now** by adding your info to this page.
