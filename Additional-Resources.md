@@ -42,7 +42,7 @@ To help explore all the available tables, check out the [Virtual Pinball Spreads
 - [Way of the Wrench](https://www.youtube.com/@WayOfTheWrench) — cabinet builds, setup help, and tools  
 - [MajorFrenchy](https://www.youtube.com/@MajorFrenchy) — guides, table showcases, and updates  
 - [TerryRed](https://www.youtube.com/@TerryRed) — cabinet effects, DOF setup, and demos  
-
+- [PinStratsDan](https://www.youtube.com/@PinStratsDan) — gameplay tips, table highlights, and tutorials  
 
 &nbsp;
 
