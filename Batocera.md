@@ -212,3 +212,20 @@ Before you can run the script, you need to give it execute permission. Open a te
 ```bash
 chmod +x /userdata/system/configs/vpinball/batocera-vpx-upgrade.sh
 ```
+
+### 7. Run the script
+
+Run the script by entering this command in the terminal (assuming you are in the directory where the script is located):
+
+```bash
+./batocera-vpx-upgrade.sh
+After it runs successfully, you will see the new version folder created inside:
+
+```bash
+/system/configs/vpinball
+```
+
+> ⚠️ **Troubleshooting:**  
+> If your tables fail to launch after running the script:  
+> 1. Make sure Batocera is running the latest **beta** version (v42 or newer).  
+> 2. Delete your `VPinballX.ini` file — it will regenerate automatically the next time you launch VPX.
