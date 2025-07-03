@@ -9,6 +9,7 @@ Overview
 Getting Started
 ---
 * [Windows](Windows)
+* [Windows - Baller Installer](Windows-Baller-Installer)
 * [Other Operating Systems](Running-On-Other-OSs)
   * [Batocera](Batocera)
   * [Linux](Linux)
