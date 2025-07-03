@@ -31,7 +31,7 @@ Depending on your selections, the Baller Installer can automatically install and
 - FlexDMD and required .NET runtimes
 - DOF (Direct Output Framework) for feedback devices (optional)
 
-Everything is placed in the correct folder structure for you — no manual unzipping or copying required.
+Everything is placed in the correct folder structure for you. No manual unzipping or copying required.
 
 ## Download Baller Installer
 
