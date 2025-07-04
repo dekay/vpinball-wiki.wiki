@@ -136,6 +136,12 @@ $ ./external/linux-x64/Release/libdof/libdof/build/dof_test  ij_l7
 
 The program will print an extensive set of debugging messages that will let you know if it has been able to find and connect to your LED controller, etc. When it gets to the `S10` test, the LEDs will come on for a few seconds solid and then fade in & out for a few more seconds.  If you see this, congratulations! You are ready to try your setup out with a real VPX table. If you don't see this, scroll back through the debug output for clues on what might be wrong.
 
+## HD Matrix Considerations
+
+Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8x8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) for factor arranged in grids of 16x16 or 16x32. To take advantage of these higher resolutions, it turns out that there is a lot more to taking advantage of this higher resolution than specifying it in your `CabinetConfig.xml` file, although you definitely need to do that too.
+
+TODO Finish.
+
 ## Tips and Tricks
 
 ### Speeding Up Startup
