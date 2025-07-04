@@ -20,4 +20,4 @@ Be sure to read the [Contribution Guidelines](https://github.com/dekay/vpinball-
 
 ## Credits
 
-This project would not exist without Randy Davis, who released Visual Pinball to the world, and the current Visual Pinball Team who have continuously evolved the platform into the incredible ecosystem it is today. Special thanks also to jsm174 for the Standalone project and the work you have done.
+This project would not exist without Randy Davis, who released Visual Pinball to the world, and the current Visual Pinball Team who have continuously evolved the platform into the incredible ecosystem it is today.
