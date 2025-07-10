@@ -130,6 +130,9 @@ Time to get into the nitty gritty of each setting.
 
 The settings in this section are specific to the Standalone version of VPinball that runs on Linux, Mac, and mobile phones.
 
+> [!IMPORTANT]
+> External windows in Standalone were replaced with ScoreView, Backglass, and Topper windows and this resulted in a lot of changes to this section. [See this writeup for full details](https://github.com/vpinball/vpinball/pull/2284#issuecomment-2906308905). These changes need to get written up below.
+
 <a name="launchtable"></a>**LaunchTable**: Fill in this value with the path to the table you would like to run by default. It will otherwise default to VPinball's example table `assets/exampleTable.vpx` if left blank. This setting will automatically revert to the default value when running under iOS, tvOS, and Android if another value is filled in here and the table fails to launch for some reason.
 
 TODO Show an example
