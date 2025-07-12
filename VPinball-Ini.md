@@ -109,14 +109,14 @@ Height = 1080
 
 With HiDPI screens on macOS, you have the native panel resolution and the "logical" resolution. The logical resolution is the native resolution divided by the scale. For the example of a 2x HiDPI display, the backglass width and height of 640x480 phyical pixels would be configured on macOS with logical pixels like this:
 ```
-B2SBackglassWidth = 320
-B2SBackglassHeight = 240
+BackglassWidth = 320
+BackglassHeight = 240
 ```
 
 Think Different indeed. Linux and Windows make actual sense and use actual physical pixel values. For the example above, you would use this:
 ```
-B2SBackglassWidth = 640
-B2SBackglassHeight = 480
+BackglassWidth = 640
+BackglassHeight = 480
 ```
 
 ## Ini File Documentation ##
