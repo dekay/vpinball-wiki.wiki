@@ -404,8 +404,23 @@ Note the following:
 - in the event that VPinball cannot find your sound device, you'll see a message like `No sound device by that name found in VPinball.ini.  Using Default` in your `vpinball.log` file.
 - if the name is left blank, VPinball will use whatever the default audio device is on your system.
 
-> [!NOTE]
-> Some onboard audio (e.g. HDA Intel PCH - Realtek ALC897) may not be recognized as 7.1 capable on some Linux distributions, including Batocera. If you have this problem, try running `alsamixer`. You might find that by default only 2 channels are enabled. Manually setting the audio to six channels with `alsamixer` may solve the problem.
+Some onboard audio (e.g. HDA Intel PCH - Realtek ALC897) may not be recognized as 7.1 capable on some Linux distributions, including Batocera. If you have this problem, try running `alsamixer`. You might find that by default only 2 channels are enabled. Manually setting the audio to six channels with `alsamixer` may solve the problem.
+
+Some Batocera users have reported that they've run `alsamixer` and were able to set up six channels, but upon going back in to `alsamixer` the settings were not stored and the card settings were reset to the default sound card. If this happens to you, there are a couple things you can try:
+- Create a file `/etc/asound.conf` [per this link](http://www.alsa-project.org/main/index.php/Asoundrc) that will look something like this ([Discord reference](https://discord.com/channels/652274650524418078/1076655472846831667/1388955281379168367)):
+
+```
+pcm.!default {
+        type hw
+        card 1
+}
+
+ctl.!default {
+        type hw
+        card 1
+}
+```
+- Run `sudo alsactl store` after setting up the `alsamixer` channels, and then do [something like this](https://wiki.archlinux.org/title/Advanced_Linux_Sound_Architecture#ALSA_and_systemd) to restore the settings on boot.
 
 <a name="sounddevicebg"></a>**SoundDeviceBG**: This is the text name of the main sound device that will be used by VPinball for Music and Backglass sounds, including those from PUP packs and PinMAME (Table sounds are handled according to the `SoundDevice` parameter discussed previously). The ini file documents this setting with `"Optional secondary sound device for backglass. Use "VPinballX -listsnd" to get the id's."` However at time of writing, only one audio device is supported because of mixer limitations. If you set `SoundDevice` to a non-default value and leave this setting blank (to use the default), that effectively tells VPinball to use two different devices and that isn't supported. So either both `SoundDevice` and `SoundDeviceBG` should both be left blank to use your system's default, or they should both be set to exactly the same value. To go with the example for `SoundDevice` above:
 ```
