@@ -126,7 +126,8 @@ Time to get into the nitty gritty of each setting.
 > [!TIP]
 > Every setting documented below has an associated html anchor attached to it. The anchor name is the setting name in all lower case. So a link of `https://github.com/dekay/vpinball-wiki/wiki/VPinball-Ini#syncmode` will take you directly to a description of the `SyncMode` parameter. This can be handy when passing on a direct link to help somebody out.
 
-### Standalone-Specific Settings - [Standalone] ###
+<a name="standalone"></a>
+### [Standalone] ###
 
 The settings in this section are specific to the Standalone version of VPinball that runs on Linux, Mac, and mobile phones.
 
@@ -172,7 +173,7 @@ The settings in this section are specific to the Standalone version of VPinball 
 
 <a name="pupdmdwindow"></a>**PUPDMDWindow**:
 
-<a name="pupplayfieldscreen"></a>***PUPPlayfieldScreen**:
+<a name="pupplayfieldscreen"></a>**PUPPlayfieldScreen**:
 
 <a name="pupplayfieldwindow"></a>**PUPPlayfieldWindow**:
 
@@ -248,12 +249,15 @@ Default value is `zedmd-wifi.local`.
 > [!NOTE]
 > Following the release of VPX 10.8, VPinball moved to a plugin-based system for components that were either separate from the main Windows version or had to be lumped in together with the Standalone version. The plugin system improves VPinball's cross-platform support and development. This section is likely to grow as more components are ported to the plugin system.
 
+<a name="pluginalphadmd"></a>
 ### [Plugin.AlphaDMD] ###
 Enable = 
 
+<a name="pluginb2s"></a>
 [Plugin.B2S]
 Enable = 
 
+<a name="plugindmdutil"></a>
 ### [Plugin.DMDUtil] ###
 
 **Enable**: 
@@ -292,10 +296,12 @@ Enable =
 
 **DMDServerPort**: 
 
+<a name="plugindof"></a>
 ### [Plugin.DOF] ###
 
 **Enable**: 
 
+<a name="pluginflexdmd"></a>
 ### [Plugin.FlexDMD] ###
 
 **Enable**: 
@@ -306,24 +312,29 @@ Enable =
 
 **PinMAMEPath**: 
 
+<a name="pluginpup"></a>
 ### [Plugin.PUP] ###
 
-**Enable**: 
+**Enable**:
 
+<a name="pluginremotecontrol"></a>
 ### [Plugin.RemoteControl] ###
 
 **Enable**: 
 
+<a name="pluginserum"></a>
 ### [Plugin.Serum] ###
 
 **Enable**: 
 
 <a name="crzfolder"></a>**CRZFolder**: VPinball's first place to look for `.cRZ` [Serum DMD colorizations](Glossary#serum) is within the `pinmame\altcolor\<romname>` directory. If that path is not found, it will look in the directory specified here as a fallback. This setting is useful if you want to save all of your Serum colorizations to their own directory and keep them all in one place. This setting is blank by default.
 
+<a name="pluginscoreview"></a>
 ### [Plugin.Scoreview] ###
 
 **Enable**: 
 
+<a name="backglass"></a>
 ### [Backglass] ###
 
 <a name="backglassdisplay"></a>**BackglassDisplay**: 
@@ -348,21 +359,26 @@ Enable =
 
 <a name="backglassheight"></a>**BackglassHeight**: 
 
+<a name="scoreview"></a>
 ### [ScoreView] ###
+
+The `ScoreView` window settings takes the place of what used to be separate settings for the `FlexDMDWindow`, `PinMAMEWindow`, `B2SDMD`, `PUPDMDWindow`, and `PUPFullDMDWindow` in earlier versions of the software. If multiple windows access the same ancillary window, you should disable the window that is not needed. For example, if a PUP Backglass is preferred over a B2S Backglass, you will want to specify these settings:
+
+TODO Finish this section (and change backglass example to DMD window for something. Also mention that fullscreen can by faked by setting x,y,width,height appropriately)
+
+```
+B2SBackglass=0
+PUPBackglassWindow=1
+```
 
 <a name="scoreviewdisplay"></a>**ScoreViewDisplay**: 
 
-**ScoreViewFullScreen**: 
+<a name="scoreviewfullscreen"></a>**ScoreViewFullScreen**: This setting does not really work well on MacOS or Linux ([Reference](https://github.com/vpinball/vpinball/pull/2284#issuecomment-2906308905)), so a value of `0` is recommended here on those systems.
 
 <a name="scoreviewoutput"></a>**ScoreViewOutput**: 
-
-; Output mode
-
-; 0 - Disabled
-
-; 1 - Embedded in another output
-
-; 2 - Native system window (maybe a window, exclusive fullscreen, VR headset,...)
+- 0 - Disabled. Don't display a ScoreView (the default).
+- 1 - Embed the Scoreview in another output. Use this value on mobile if you want a ScoreView displayed.
+- 2 - Display the Scoreview in a native system window (may be a window, exclusive fullscreen, VR headset, etc). Use this setting if you want a ScoreView displayed and aren't on mobile.
 
 <a name="scoreviewwndx"></a>**ScoreViewWndX**: 
 
@@ -372,6 +388,7 @@ Enable =
 
 <a name="scoreviewwndheight"></a>**ScoreViewHeight**: 
 
+<a name="player"></a>
 ### [Player] ###
 
 <a name="sound3d"></a>**Sound3D**: This is an integer value that selects how VPinball generates its audio. Six options are available.
@@ -979,7 +996,7 @@ In the image below, the window projection (green) is displayed on the screen (bl
 
 **ToneMapper**:
 
-**Exposure =
+**Exposure**:
 
 ; Desktop POV
 
@@ -1239,7 +1256,7 @@ In the image below, the window projection (green) is displayed on the screen (bl
 
 **CodeViewPosHeight**: 
 
-**; Search/Select window
+; Search/Select window
 
 **SearchSelectPosX**: 
 
@@ -1481,7 +1498,7 @@ In the image below, the window projection (green) is displayed on the screen (bl
 
 **TableFileName7**: 
 
-**; # User custom defaults for parts
+; # User custom defaults for parts
 
 ### [DefaultProps\Bumper] ###
 
