@@ -212,20 +212,12 @@ Default value is `zedmd-wifi.local`.
 
 <a name="dmdserverport"></a>**DMDServerPort**: Default value is `6789`.
 
-<a name="webserver"></a>**WebServer**: 
-
-<a name="webserveraddr"></a>**WebServerAddr**: 
-
-<a name="webserverport"></a>**WebServerPort**: 
-
-<a name="webserverdebug"></a>**WebServerDebug**: 
-
 **RenderingModeOverride**: 
 
 ---
 
 > [!NOTE]
-> The next seven values are used to save the state of the user interface between runs on the iOS and Android versions of VPinball. You won't need to mess with these values in the `.ini` file directly.
+> The next eleven values are used to save the state of the user interface between runs on the iOS and Android versions of VPinball. You won't need to mess with these values in the `.ini` file directly.
 
 <a name="tablelistmode"></a>**TableListMode**: This setting stores how the list of tables are displayed to the user. A value of `0` represents a two column grid, `1` represents a three column grid, and `2` represents a list view.
 
@@ -240,6 +232,14 @@ Default value is `zedmd-wifi.local`.
 **TouchInstructions**: 
 
 **ResetLogOnPlay**: 
+
+<a name="webserver"></a>**WebServer**: 
+
+<a name="webserveraddr"></a>**WebServerAddr**: 
+
+<a name="webserverport"></a>**WebServerPort**: 
+
+<a name="webserverdebug"></a>**WebServerDebug**: 
 
 ---
 
@@ -783,6 +783,7 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
     - `OpenGLES` on Android
     - `Metal` on Apple devices
     - `Vulkan` for all other platforms
+  - Direct3D11 and Direct3D12 are Windows only, Metal is macOS and iOS only
 
 ; Stereo rendering (VR have its own dedicated section)
 
@@ -872,6 +873,11 @@ The aafactor is applied both to width and height, so a value of 2.0 increases pi
 ; Use cache to limit stutters and speedup loading
 
 **CacheMode**: 
+
+<a name="showfps"></a>**ShowFPS**: The display mode of the performance overly, saved here to remember the user's selection between runs. The three possible values are represented as follows:
+- 0 - Disabled
+- 1 - FPS display only
+- 2 - Full performance overlay
 
 ; Display physical setup
 
@@ -1133,6 +1139,10 @@ In the image below, the window projection (green) is displayed on the screen (bl
 **DOFDroptargets**: 
 
 ### [Editor] ###
+
+; Security
+
+**DisableHash**:
 
 ; Behavior
 
