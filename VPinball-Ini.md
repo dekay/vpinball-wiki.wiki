@@ -130,35 +130,13 @@ Time to get into the nitty gritty of each setting.
 
 The settings in this section are specific to the Standalone version of VPinball that runs on Linux, Mac, and mobile phones.
 
-> [!IMPORTANT]
-> External windows in Standalone were replaced with ScoreView, Backglass, and Topper windows and this resulted in a lot of changes to this section. [See this writeup for full details](https://github.com/vpinball/vpinball/pull/2284#issuecomment-2906308905). These changes need to get written up below.
-
-<a name="launchtable"></a>**LaunchTable**: Fill in this value with the path to the table you would like to run by default. It will otherwise default to VPinball's example table `assets/exampleTable.vpx` if left blank. This setting will automatically revert to the default value when running under iOS, tvOS, and Android if another value is filled in here and the table fails to launch for some reason.
-
-TODO Show an example
-
 <a name="vpregpath"></a>**VPRegPath**: This can be used to override the VPinball table settings directory location. If set to `./`, the current table path will be used.
 
 <a name="pinmamepath"></a>**PinMAMEPath**: Defines the path to the PinMAME folder. It is only used if no `pinmame` folder exists in the current table directory. The default is `~/.pinmame)`.
 
-> [!CAUTION]
-> [@jsm174 is considering getting rid of pinmame and flexdmd ini's completely](https://discord.com/channels/652274650524418078/1076655472846831667/1332799542524903475) now that 10.8.1 has the ability to have its own dmd window rendering. Some of the setting below might disappear in the future.
-
-<a name="pinmamewindow"></a>**PinMAMEWindow**: 0 turns DMD window off, 1 turns DMD window on (Default is 1)
-
-<a name="pinmamewindowx"></a><a name="pinmamewindowy"></a><a name="pinmamewindowwidth"></a><a name="pinmamewindowheight"></a>**PinMAMEWindowX**, **PinMAMEWindowY**, **PinMAMEWindowWidth**, **PinMAMEWindowHeight**: The x, y, width, height screen coordinates of the window used by PinMAME.
-
-<a name="pinmamewindowrotation"></a>**PinMAMEWindowRotation**: 
-
 <a name="altsound"></a>**AltSound**: 
 
 <a name="altcolor"></a>**AltColor**: A value of `1` (the default) enables [Serum](glossary#serum) alternate color DMD support, while `0` disables this support. Altcolor files are distinguished by their `.cRZ` extension. Standalone will look for this `<rom.cRZ>` file in the table's `pinmame/altcolor/<romname>` directory. If that directory does not exist, it will also look for it in `$HOME/.pinmame/altcolor/<romname>`.
-
-<a name="flexdmdwindow"></a>**FlexDMDWindow**:
-
-<a name="flexdmdwindowx"></a>**FlexDMDWindowX**, **FlexDMDWindowY**, **FlexDMDWindowWidth**, **FlexDMDWindowHeight**: 
-
-<a name="flexdmdwindowrotation"></a>**FlexDMDWindowRotation**: 
 
 <a name="b2shidegrill"></a>**B2SHideGrill**: 0 to show grill (if it exists), 1 to hide grill
 
@@ -172,14 +150,6 @@ TODO Show an example
 
 <a name="b2swindows"></a>**B2SWindows**: 0 to hide all the B2S windows (grill, DMD frame, backglass), 1 to show them according to the other settings
 
-<a name="b2sbackglassx"></a>**B2SBackglassX**, <a name="b2sbackglassy"></a>**B2SBackglassY**, <a name="b2sbackglasswidth"></a>**B2SBackglassWidth**, <a name="b2sbackglassheight"></a>**B2SBackglassHeight**: 
-
-<a name="b2sbackglassrotation"></a>**B2SBackglassRotation**: 
-
-<a name="b2sdmdx"></a>**B2SDMDX**,**B2SDMDY**, **B2SDMDWidth**, **B2SDMDHeight**: 
-
-<a name="b2sdmdrotation"></a>**B2SDMDRotation**: 
-
 <a name="b2sdmdflipy"></a>**B2SDMDFlipY**: A value of `1` tells VPinball Standalone to flip the B2S DMD image upside down: that is, the bottom of the image is displayed at the top of the window and vice versa. The default value of `0` displays it right-side up.
 
 <a name="b2splugins"></a>**B2SPlugins**: A value of `1` tells VPinball Standalone to load the plugin that enables [B2S Server support](glossary#b2sserver). The default value of `0` disables this support. You'll want to enable this if you are running VPinball on an actual pincab so it will make use of any `<tablename>.directb2s` files that simulate lamps behind the backglass.
@@ -190,29 +160,27 @@ TODO Show an example
 
 <a name="pupwindows"></a>**PUPWindows**: A value of `1` (the default) enables [PUP window support](PUP-Packs), while a value of `0` disables it. You'll want this enabled along with [PUPPlugin](#pupplugin) if you are playing any tables that use PUP.
 
-<a name="puptopperscreen"></a>**PUPTopperScreen**:  This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
+<a name="puptopperscreen"></a>**PUPTopperScreen**:
 
-<a name="puptopperwindow"></a>**PUPTopperWindow**, <a name="puptopperwindowx"></a>**PUPTopperWindowX**, <a name="puptopperwindowy"></a>**PUPTopperWindowY**, <a name="puptopperwindowwidth"></a>**PUPTopperWindowWidth**, <a name="puptopperwindowheight"></a>**PUPTopperWindowHeight**, <a name="puptopperwindowrotation"></a>**PUPTopperWindowRotation**: These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
+<a name="puptopperwindow"></a>**PUPTopperWindow**:
 
-<a name="pupbackglassscreen"></a>**PUPBackglassScreen**: This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
+<a name="pupbackglassscreen"></a>**PUPBackglassScreen**:
 
-<a name="pupbackglasswindow"></a>**PUPBackglassWindow**, <a name="pupbackglasswindowx"></a>**PUPBackglassWindowX**, <a name="pupbackglasswindowy"></a>**PUPBackglassWindowY**, <a name="pupbackglasswindowwidth"></a>**PUPBackglassWindowWidth**, <a name="pupbackglasswindowheight"></a>**PUPBackglassWindowHeight**, <a name="pupbackglasswindowrotation"></a>**PUPBackglassWindowRotation**: These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
+<a name="pupbackglasswindow"></a>**PUPBackglassWindow**:
 
-**PUPDMDScreen**: This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
+<a name="pupdmdscreen"></a>**PUPDMDScreen**: 
 
-<a name="pupdmdwindow"></a>**PUPDMDWindow**, <a name="pupdmdwindowx"></a>**PUPDMDWindowX**, <a name="pupdmdwindowy"></a>**PUPDMDWindowY**, <a name="pupdmdwindowwidth"></a>**PUPDMDWindowWidth**, <a name="pupdmdwindowheight"></a>**PUPDMDWindowHeight**:, <a name="pupdmdwindowrotation"></a>**PUPDMDWindowRotation**:  These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
+<a name="pupdmdwindow"></a>**PUPDMDWindow**:
 
-**PUPPlayfieldScreen**:  This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
+<a name="pupplayfieldscreen"></a>***PUPPlayfieldScreen**:
 
-<a name="pupplayfieldwindow"></a>**PUPPlayfieldWindow**, <a name="pupplayfieldwindowx"></a>**PUPPlayfieldWindowX**, <a name="pupplayfieldwindowy"></a>**PUPPlayfieldWindowY**, <a name="pupplayfieldwindowwidth"></a>**PUPPlayfieldWindowWidth**, <a name="pupplayfieldwindowheight"></a>**PUPPlayfieldWindowHeight**, <a name="pupplayfieldwindowrotation"></a>**PUPPlayfieldWindowRotation**: These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
+<a name="pupplayfieldwindow"></a>**PUPPlayfieldWindow**:
 
-**PUPFullDMDScreen**: This Standalone-specific `.ini` values is simply a placeholder at time of writing and is not referenced within the code. Putting a value in for this setting will have no effect.
+<a name="pupfulldmdscreen"></a>**PUPFullDMDScreen**:
 
-<a name="pupfulldmdwindow"></a>**PUPFullDMDWindow**, <a name="pupfulldmdwindowx"></a>**PUPFullDMDWindowX**, <a name="pupfulldmdwindowy"></a>**PUPFullDMDWindowY**, <a name="pupfulldmdwindowwidth"></a>**PUPFullDMDWindowWidth**, <a name="pupfulldmdwindowheight"></a>**PUPFullDMDWindowHeight**, <a name="pupfulldmdwindowrotation"></a>**PUPFullDMDWindowRotation**: These Standalone-specific `.ini` values are simply placeholders at time of writing and are not referenced within the code. Putting values in for these settings will have no effect.
+<a name="pupfulldmdwindow"></a>**PUPFullDMDWindow**:
 
-<a name="windowrendermode"></a>**DOFPlugin**: 
-
-<a name=""></a>**WindowRenderMode**: 
+<a name="dofplugin"></a>**DOFPlugin**: 
 
 <a name="zedmd"></a>**ZeDMD**: 
 
@@ -280,21 +248,11 @@ Default value is `zedmd-wifi.local`.
 > [!NOTE]
 > Following the release of VPX 10.8, VPinball moved to a plugin-based system for components that were either separate from the main Windows version or had to be lumped in together with the Standalone version. The plugin system improves VPinball's cross-platform support and development. This section is likely to grow as more components are ported to the plugin system.
 
-### [Plugin.PinMAME] ###
+### [Plugin.AlphaDMD] ###
+Enable = 
 
-**Enable**: 
-
-**PinMAMEPath**: 
-
-### [Plugin.FlexDMD] ###
-
-**Enable**: 
-
-### [Plugin.Serum] ###
-
-**Enable**: 
-
-<a name="crzfolder"></a>**CRZFolder**: VPinball's first place to look for `.cRZ` [Serum DMD colorizations](Glossary#serum) is within the `pinmame\altcolor\<romname>` directory. If that path is not found, it will look in the directory specified here as a fallback. This setting is useful if you want to save all of your Serum colorizations to their own directory and keep them all in one place. This setting is blank by default.
+[Plugin.B2S]
+Enable = 
 
 ### [Plugin.DMDUtil] ###
 
@@ -306,9 +264,71 @@ Default value is `zedmd-wifi.local`.
 
 **LumTintB**: 
 
-### [DMD] ###
+**ZeDMD**: 
 
-**DMDFullScreen**: 
+**ZeDMDDevice**: 
+
+**ZeDMDDebug**: 
+
+**ZeDMDBrightness**: 
+
+**ZeDMDWiFi**: 
+
+**ZeDMDWiFiAddr**: 
+
+**Pixelcade**: 
+
+**PixelcadeDevice**: 
+
+**DumpDMDTxt**: 
+
+**DumpDMDRaw**: 
+
+**FindDisplays**: 
+
+**DMDServer**: 
+
+**DMDServerAddr**: 
+
+**DMDServerPort**: 
+
+### [Plugin.DOF] ###
+
+**Enable**: 
+
+### [Plugin.FlexDMD] ###
+
+**Enable**: 
+
+### [Plugin.PinMAME] ###
+
+**Enable**: 
+
+**PinMAMEPath**: 
+
+### [Plugin.PUP] ###
+
+**Enable**: 
+
+### [Plugin.RemoteControl] ###
+
+**Enable**: 
+
+### [Plugin.Serum] ###
+
+**Enable**: 
+
+<a name="crzfolder"></a>**CRZFolder**: VPinball's first place to look for `.cRZ` [Serum DMD colorizations](Glossary#serum) is within the `pinmame\altcolor\<romname>` directory. If that path is not found, it will look in the directory specified here as a fallback. This setting is useful if you want to save all of your Serum colorizations to their own directory and keep them all in one place. This setting is blank by default.
+
+### [Plugin.Scoreview] ###
+
+**Enable**: 
+
+### [Backglass] ###
+
+<a name="backglassdisplay"></a>**BackglassDisplay**: 
+
+<a name="backglassfullscreen"></a>**BackglassFullScreen**: 
 
 ; Output mode
 
@@ -318,15 +338,39 @@ Default value is `zedmd-wifi.local`.
 
 ; 2 - Native system window (maybe a window, exclusive fullscreen, VR headset,...)
 
-**DMDOutput**: 
+<a name="backglassoutput"></a>**BackglassOutput**: 
 
-**DMDWndX**: 
+<a name="backglasswndx"></a>**BackglassWndX**: 
 
-**DMDWndY**: 
+<a name="backglasswndy"></a>**BackglassWndY**: 
 
-**DMDWidth**: 
+<a name="backglasswidth"></a>**BackglassWidth**: 
 
-**DMDHeight**: 
+<a name="backglassheight"></a>**BackglassHeight**: 
+
+### [ScoreView] ###
+
+<a name="scoreviewdisplay"></a>**ScoreViewDisplay**: 
+
+**ScoreViewFullScreen**: 
+
+<a name="scoreviewoutput"></a>**ScoreViewOutput**: 
+
+; Output mode
+
+; 0 - Disabled
+
+; 1 - Embedded in another output
+
+; 2 - Native system window (maybe a window, exclusive fullscreen, VR headset,...)
+
+<a name="scoreviewwndx"></a>**ScoreViewWndX**: 
+
+<a name="scoreviewwndy"></a>**ScoreViewWndY**: 
+
+<a name="scoreviewwndwidth"></a>**ScoreViewWidth**: 
+
+<a name="scoreviewwndheight"></a>**ScoreViewHeight**: 
 
 ### [Player] ###
 
