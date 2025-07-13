@@ -362,31 +362,20 @@ Enable =
 <a name="scoreview"></a>
 ### [ScoreView] ###
 
-The `ScoreView` window settings takes the place of what used to be separate settings for the `FlexDMDWindow`, `PinMAMEWindow`, `B2SDMD`, `PUPDMDWindow`, and `PUPFullDMDWindow` in earlier versions of the software. If multiple windows access the same ancillary window, you should disable the window that is not needed. For example, if a PUP Backglass is preferred over a B2S Backglass, you will want to specify these settings:
+The `ScoreView` window settings takes the place of what used to be separate settings for `FlexDMDWindow`, `PinMAMEWindow`, `B2SDMD`, `PUPDMDWindow`, and `PUPFullDMDWindow` in earlier versions of the software.
 
-TODO Finish this section (and change backglass example to DMD window for something. Also mention that fullscreen can by faked by setting x,y,width,height appropriately)
-
-```
-B2SBackglass=0
-PUPBackglassWindow=1
-```
+TODO Need to finish this section but having trouble figuring it all out. Also mention that fullscreen can by faked by setting x,y,width,height appropriately
 
 <a name="scoreviewdisplay"></a>**ScoreViewDisplay**: 
 
 <a name="scoreviewfullscreen"></a>**ScoreViewFullScreen**: This setting does not really work well on MacOS or Linux ([Reference](https://github.com/vpinball/vpinball/pull/2284#issuecomment-2906308905)), so a value of `0` is recommended here on those systems.
 
-<a name="scoreviewoutput"></a>**ScoreViewOutput**: 
+<a name="scoreviewoutput"></a>**ScoreViewOutput**: This has three possible settings that determine how the ScoreView window is created, if at all.
 - 0 - Disabled. Don't display a ScoreView (the default).
 - 1 - Embed the Scoreview in another output. Use this value on mobile if you want a ScoreView displayed.
 - 2 - Display the Scoreview in a native system window (may be a window, exclusive fullscreen, VR headset, etc). Use this setting if you want a ScoreView displayed and aren't on mobile.
 
-<a name="scoreviewwndx"></a>**ScoreViewWndX**: 
-
-<a name="scoreviewwndy"></a>**ScoreViewWndY**: 
-
-<a name="scoreviewwndwidth"></a>**ScoreViewWidth**: 
-
-<a name="scoreviewwndheight"></a>**ScoreViewHeight**: 
+<a name="scoreviewwndx"></a>**ScoreViewWndX**, <a name="scoreviewwndy"></a>**ScoreViewWndY**, <a name="scoreviewwndwidth"></a>**ScoreViewWidth**, <a name="scoreviewwndheight"></a>**ScoreViewHeight**: The x-position, y-position, window width, and window height of the ScoreView window.
 
 <a name="player"></a>
 ### [Player] ###
