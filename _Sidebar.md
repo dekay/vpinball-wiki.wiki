@@ -29,6 +29,7 @@ Advanced
 Features & Add-Ons
 ---
 * [Addressable LEDs & Matrices](AddressableLED)
+* [DOF - Direct Output Framework](DOF)
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
