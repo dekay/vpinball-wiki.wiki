@@ -56,13 +56,20 @@ Other videos in his [Virtual Pinball Cabinet playlist](https://www.youtube.com/w
 The LED configuration and DOF support is spread across various `.xml` and `.ini` files. You'll need these three files to get LEDs working under DOF:
 
 - `directoutputconfig30.ini` contains color definitions, macros, and LED effects *per table*. If LED effects are working on some tables but not others, it might be that the non-working tables are not listed in this configuration file. [Here is a sample file to get you started](files/directoutputconfig30.ini).
-- `CabinetConfig.xml` / `config.xml` / `whatever.xml`: the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). This file defines things like the connection settings to your microcontroller and the specific details of the LED strings and matrices you have connected to it. You can call this file whatever you like but the name **must** match that defined in `GlobalConfig_B2SServer.xml`. No sample file provided here because there is such wide variation in hardware and setups.
-- `GlobalConfig_B2SServer.xml` contains several settings for logging that you can set to either `true` or `false`. But perhaps more importantly, it also contains the name of the config file describing the detailed LED configuration mentioned above. A line like that below in `GlobalConfig_B2SServer.xml` will result in DOF looking for a cabinet config file named `CabinetConfig.xml`. [Here is a sample file to get you started](files/GlobalConfig_B2SServer.xml).
+- `cabinet.xml` / `CabinetConfig.xml` / `whatever.xml`: the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). This file defines things like the connection settings to your microcontroller and the specific details of the LED strings and matrices you have connected to it. You can call this file whatever you like but the name **must** match that defined in `GlobalConfig_B2SServer.xml` discussed next. No sample file provided here because there is such wide variation in hardware and setups.
+- `GlobalConfig_B2SServer.xml` contains several settings for logging that you can set to either `true` or `false`. But perhaps more importantly, it also contains the name of the config file describing the detailed LED configuration mentioned above, so these two things need to match. A sample `GlobalConfig_B2SServer.xml` file is provided below. It tells DOF that you've named the file detailing your LED setup discussed previously in a config file named `cabinet.xml`.
 
-`<CabinetConfigFilePattern>{GlobalConfigDirectory}/CabinetConfig.xml</CabinetConfigFilePattern>`
-
-> [!NOTE]
-You will also need a `directoutputconfig51.ini` file when using DOF in general, but strictly speaking it is not required for getting addressable LED strips alone to work. [Here is a sample file to get you started](files/directoutputconfig51.ini).
+```
+<?xml version="1.0" encoding="utf-8"?>
+<GlobalConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <DOFPath />
+  <CabinetConfigFilePattern>{GlobalConfigDirectory}/cabinet.xml</CabinetConfigFilePattern>
+  <EnableLogging>true</EnableLogging>
+  <LoggingEnabled>true</LoggingEnabled>
+  <ClearLogOnSessionStart>true</ClearLogOnSessionStart>
+  <LogLevel>0</LogLevel>
+</GlobalConfig>
+```
 
 ### OS Specific Details
 
@@ -87,7 +94,7 @@ If the problem persists, try [disabling any addressable LED strips](https://vpun
 #### Linux / Mac
 
 DOF capability is built-in to the 10.8.1 Standalone version of VPinball that runs on Linux and Mac since late June, 2025. There are no additional plugins that are separately downloaded and installed. However, there is more setup that you're going to need to do.
-Some of the online tools out there that generate the `CabinetConfig.xml` file assume you are running Windows and that means they'll assume your microcontroller is hooked up to a COM port like `COM3`. There will be a line in the file that looks like this:
+Some of the online tools out there that generate the `cabinet.xml` file assume you are running Windows and that means they'll assume your microcontroller is hooked up to a COM port like `COM3`. There will be a line in the file that looks like this:
 
 `<ComPortName>COM3</ComPortName>`
 
@@ -103,20 +110,20 @@ $ sudo dmesg
 [ 6152.787503] ch341 1-2.2:1.0: ch341-uart converter detected
 [ 6152.788034] usb 1-2.2: ch341-uart converter now attached to ttyUSB0
 ```
-The full path to the device is `/dev` + `ttyUSB0` to give `/dev/ttyUSB0`. The corresponding update to the `ComPortName` in the `CabinetConfig.xml` file would look like this:
+The full path to the device is `/dev` + `ttyUSB0` to give `/dev/ttyUSB0`. The corresponding update to the `ComPortName` in the `cabinet.xml` file would look like this:
 
 ```
 <ComPortName>/dev/ttyUSB0</ComPortName>
 ```
 
-Note that this example is for Linux. A Mac user might see something a little more complicated, like `/dev/cu.usbserial-02G5PBVF`. The entry in the `CabinetConfig.xml` file would then look like this:
+Note that this example is for Linux. A Mac user might see something a little more complicated, like `/dev/cu.usbserial-02G5PBVF`. The entry in the `cabinet.xml` file would then look like this:
 
 ```
 <ComPortName>/dev/cu.usbserial-02G5PBVF</ComPortName>
 ```
 
 
-There is an equivalent problem for Linux / Mac users to the one that Windows have that is documented above: the Wemos may fail to connect even if the `ComPortName` is set properly. The equivalent solution is to add the line `<ComPortDtrEnable>true</ComPortDtrEnable>` within the `<WemosD1MPStripController>` section of the `CabinetConfig.xml` file. In other words...
+There is an equivalent problem for Linux / Mac users to the one that Windows have that is documented above: the Wemos may fail to connect even if the `ComPortName` is set properly. The equivalent solution is to add the line `<ComPortDtrEnable>true</ComPortDtrEnable>` within the `<WemosD1MPStripController>` section of the `cabinet.xml` file. In other words...
 
 ```
     <WemosD1MPStripController>
@@ -158,7 +165,7 @@ DOF depends on these files for animating LED Matrix displays so you'll want thes
 
 ## HD Matrix Considerations
 
-Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8x8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) for factor arranged in grids of 16x16 or 16x32. To take advantage of these higher resolutions, it turns out that there is a lot more to taking advantage of this higher resolution than specifying it in your `CabinetConfig.xml` file, although you definitely need to do that too.
+Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8x8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) for factor arranged in grids of 16x16 or 16x32. To take advantage of these higher resolutions, it turns out that there is a lot more to taking advantage of this higher resolution than specifying it in your `cabinet.xml` file, although you definitely need to do that too.
 
 First off, the DOF Config Tool has special fields for HD matrix effects named `PF Back Effects MX HD` and `PF Back Flashers MX HD`. If you think that you'd need to ensure these fields are filled in to take advantage of your HD matrix display, you'd be wrong. The problem is that a table needs to be specifically coded to take advantage of these fields, and very few are. Just because the HD fields are filled in in DOF doesn't mean its being used by the table unless the table script actually makes the call. It is best to forget about the MX HD fields in DOF: there was a project in 2024 that copied a lot of code to the HD fields but it fizzled out and was never completed.
 
@@ -171,9 +178,27 @@ DOF supports the ideas of "combos", where the same toy (in our case, an HD matri
 - `PF Back Flashers MX`
 - `Custom MX 1`
 
-That combo can be named whatever you like, but that is the name that you will want to use when setting up DOF's Port Assignments for your Teensy or Wemos LED controller in the DOF Config Tool. It is strongly recommended that you *don't include* `PF Back Strobe MX` or `PF Back Beacon MX` into this combo as they tend to interfere with other HD effects.
+In the DOF Config tool, that combo setup would look like the one outlined in red below.
 
-The HD effects created by the [Virtual Pinball Custom LED Effects (VPCLE)](https://www.facebook.com/groups/515014447452704/) group are now available from within the DOF Config Tool and by looking at the files in the `mx.rar` archive, you can see this in action. Here is an example from Cactus Canyon
+<p align="center">
+<img src="img/dof/PlayfieldMXCombos.jpg" width="600">
+</p>
+
+That combo can be named whatever you like, but that is the name that you will want to use when setting up DOF's Port Assignments for your Teensy or Wemos LED controller in the DOF Config Tool. It is strongly recommended that you *don't include* `PF Back Strobe MX` or `PF Back Beacon MX` into this combo as they tend to interfere with other HD effects (more on this in a bit).
+
+Once you've got the combo defined, it can be used within the DOF Config Tool from the port assignments menu. This example shows three combos mapped to the first three outputs of a WS2811 device (in actual fact a Wemos D1 Mini).
+
+<p align="center">
+<img src="img/dof/ComboPortAssignments.jpg" width="600">
+</p>
+
+The HD effects created by the [Virtual Pinball Custom LED Effects (VPCLE)](https://www.facebook.com/groups/515014447452704/) group are now available from within the DOF Config Tool that you'll want to download by clicking on the link shown here.
+
+<p align="center">
+<img src="img/dof/MXEffectsLink.jpg">
+</p>
+
+By looking at the files in the `mx.rar` archive, you can get an idea of the approach taken by the VPCLE group in setting up these effects. Here is an example from Cactus Canyon
 
 ```
 {	
@@ -210,4 +235,4 @@ You'll notice that they update the standard density "MX" effects rather than pop
 
 ### Speeding Up Startup
 
-The usual default in the `CabinetConfig.xml` file has the `AutoConfigEnabled` parameter set to `true`. That setting is necessary for PinOne devices but isn't for Teensy or Wemos devices. Try setting this parameter to `false` for faster startup time whenever a table is started.
+The usual default in the `cabinet.xml` file has the `AutoConfigEnabled` parameter set to `true`. That setting is necessary for PinOne devices but isn't for Teensy or Wemos devices. Try setting this parameter to `false` for faster startup time whenever a table is started.
