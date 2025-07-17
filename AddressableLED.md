@@ -87,7 +87,6 @@ If the problem persists, try [disabling any addressable LED strips](https://vpun
 #### Linux / Mac
 
 DOF capability is built-in to the 10.8.1 Standalone version of VPinball that runs on Linux and Mac since late June, 2025. There are no additional plugins that are separately downloaded and installed. However, there is more setup that you're going to need to do.
-
 Some of the online tools out there that generate the `CabinetConfig.xml` file assume you are running Windows and that means they'll assume your microcontroller is hooked up to a COM port like `COM3`. There will be a line in the file that looks like this:
 
 `<ComPortName>COM3</ComPortName>`
@@ -114,6 +113,17 @@ Note that this example is for Linux. A Mac user might see something a little mor
 
 ```
 <ComPortName>/dev/cu.usbserial-02G5PBVF</ComPortName>
+```
+
+
+There is an equivalent problem for Linux / Mac users to the one that Windows have that is documented above: the Wemos may fail to connect even if the `ComPortName` is set properly. The equivalent solution is to add the line `<ComPortDtrEnable>true</ComPortDtrEnable>` within the `<WemosD1MPStripController>` section of the `CabinetConfig.xml` file. In other words...
+
+```
+    <WemosD1MPStripController>
+      <snip>
+      <ComPortDtrEnable>true</ComPortDtrEnable>
+      <snip>
+    </WemosD1MPStripController>
 ```
 
 TODO Document setting up permissions so a regular user can access the microcontroller. It will look [something like this](https://discord.com/channels/652274650524418078/1076655472846831667/1384849767342936095)
