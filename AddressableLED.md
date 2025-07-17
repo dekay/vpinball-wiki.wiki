@@ -160,7 +160,51 @@ DOF depends on these files for animating LED Matrix displays so you'll want thes
 
 Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8x8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) for factor arranged in grids of 16x16 or 16x32. To take advantage of these higher resolutions, it turns out that there is a lot more to taking advantage of this higher resolution than specifying it in your `CabinetConfig.xml` file, although you definitely need to do that too.
 
+First off, the DOF Config Tool has special fields for HD matrix effects named `PF Back Effects MX HD` and `PF Back Flashers MX HD`. If you think that you'd need to ensure these fields are filled in to take advantage of your HD matrix display, you'd be wrong. The problem is that a table needs to be specifically coded to take advantage of these fields, and very few are. Just because the HD fields are filled in in DOF doesn't mean its being used by the table unless the table script actually makes the call. It is best to forget about the MX HD fields in DOF: there was a project in 2024 that copied a lot of code to the HD fields but it fizzled out and was never completed.
+
+Instead, HD matrix support works using custom DOF code to replace the regular `PF Back Effects MX
+
 TODO Finish.
+
+DOF supports the ideas of "combos", where the same toy (in our case, an HD matrix) can be used for multiple things. If you have an HD Matrix, the following combo is recommended:
+- `PF Back Effects MX`
+- `PF Back Flashers MX`
+- `Custom MX 1`
+
+That combo can be named whatever you like, but that is the name that you will want to use when setting up DOF's Port Assignments for your Teensy or Wemos LED controller in the DOF Config Tool. It is strongly recommended that you *don't include* `PF Back Strobe MX` or `PF Back Beacon MX` into this combo as they tend to interfere with other HD effects.
+
+The HD effects created by the [Virtual Pinball Custom LED Effects (VPCLE)](https://www.facebook.com/groups/515014447452704/) group are now available from within the DOF Config Tool and by looking at the files in the `mx.rar` archive, you can see this in action. Here is an example from Cactus Canyon
+
+```
+{	
+    "table": "Cactus Canyon",	
+    "type": "table_config",	
+    "rom": "cc",	
+    "rom_aliases": "",	
+    "config": {	
+        "74": {	
+           "toy": "PF Left Flashers MX",	
+           "user": "S28 Red AT10 AH10 L1 "	
+        },	
+        "80": {	
+           "toy": "PF Left Effects MX",	
+           "user": "W13 Golden_rod 2000 AFDEN30 AFMIN100 AFMAX150\/W18 Golden_rod AT80 AH20 APCRed\/W67 Golden_rod 250 AT0 AH50 ADU AS250\/W67 Golden_rod 250 AT50 AH50 ADD AS250\/W51 Golden_rod 250 AT60 AH40\/W16 Orange_red 250 AT80 AH20 ADD AS200\/W35 Red 250 W250 FD250 AT0 AH100 ADD AS400\/W86|W87 Golden_rod 250 AT60 AH20\/W46 Dark_orange 250 AT40 AH10\/W85 Turquoise 250 AT20 AH80 ADD AS250\/S6 Sienna 250 AT0 AH30 ADU AS250\/W82 Golden_rod Blink 490 BPW15 W250 AT0 AH100 ADD AS200"	
+        },	
+        "76": {	
+           "toy": "PF Back Flashers MX",	
+           "user": ""	
+        },	
+        "83": {	
+           "toy": "PF Back Effects MX",	
+           "user": "W13 White 500 F500 ABL0 ABW44 ABT0 ABH11 L20\/W13 White 1000 W500 F500 ABL0 ABW44 ABT11 ABH11 L19\/
+           ...
+           <snip>
+        }	
+   }	
+}	
+
+```
+You'll notice that they update the standard density "MX" effects rather than populate the "HD" effects. You'll also see that they deliberately blank out the `PF Back Flashers MX` field: the back flashers tend to interfere with HD DOF effects created by this group.
 
 ## Tips and Tricks
 
