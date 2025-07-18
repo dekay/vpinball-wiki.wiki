@@ -202,10 +202,16 @@ Once you've got the combo defined, it can be used within the DOF Config Tool fro
 <img src="img/dof/ComboPortAssignments.jpg" width="600">
 </p>
 
-The HD effects created by the [Virtual Pinball Custom LED Effects (VPCLE)](https://www.facebook.com/groups/515014447452704/) group are now available from within the DOF Config Tool that you'll want to download by clicking on the link shown here.
+The HD effects created by the [Virtual Pinball Custom LED Effects (VPCLE)](https://www.facebook.com/groups/515014447452704/) group are now available from within the DOF Config Tool that you'll want to download by clicking the link shown below on the DOF home page to get `mx.rar`. This is a `.rar` archive of all the HD effects. You can also get it directly [at this link](https://configtool.vpuniverse.com/storage/mx.rar).
 
 <p align="center">
 <img src="img/dof/MXEffectsLink.jpg">
+</p>
+
+The DOF Config Tool now supports automatically updating all supported tables to HD effects at the click of the button in the image shown below. There is also a filter in the DOF Config tool that lets you show only those tables that have HD effects. This is a real time saver, but note that you'll still need to download the `mx.rar` file linked above if you use this feature. The archive includes all of the `.png` and `.gif` files that represent the HD effects that you'll need to save to your PC. The "Apply MX Configuration to All Tables" only copies over the text strings that detail how the HD effects are applied.
+
+<p align="center">
+<img src="img/dof/ApplyMXToAll.jpg">
 </p>
 
 By looking at the files in the `mx.rar` archive, you can get an idea of the approach taken by the VPCLE group in setting up these effects. Here is an example from Cactus Canyon
