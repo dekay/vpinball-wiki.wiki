@@ -165,7 +165,17 @@ DOF depends on these files for animating LED Matrix displays so you'll want thes
 
 ## HD Matrix Considerations
 
-Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8x8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) for factor arranged in grids of 16x16 or 16x32. To take advantage of these higher resolutions, it turns out that there is a lot more to taking advantage of this higher resolution than specifying it in your `cabinet.xml` file, although you definitely need to do that too.
+Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8x8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) form factor arranged in grids of 16x16 or 16x32. The current recommended HD matrix from the creators of the HD effects that run on them are these units available from AliExpress. 
+
+<p align="center">
+<img src="img/dof/HD-LED-Matrix.jpg">
+</p>
+
+These 16x32 displays are 80mm high x 160mm wide and are also available in 16x16 sizes that are 80mm x 80mm. The LEDs are mounted on a stiff PCB substrate that makes for easier mounting in a pincab vs. a flexible display. The separation between the LEDs makes for a taller display that looks a little more "matrix-y" than if the LEDs were packed tighter.
+
+AliExpress vendors come and go, but the "WS2812 full color LED screen RGB color dot matrix 16 * 32 dot matrix SPI protocol 2020 small light beads" display from [YiFei LED Store](<https://www.aliexpress.com/item/4000939714620.html>) is a reputable vendor with good pricing that gets better as quantities go up. If you can't find an AliExpress vendor that will ship to your region or you'd prefer the LEDs more tightly packed, consider the displays from [L'atelier d'Arnoz](https://shop.arnoz.com/en/adressable-led/112-backboard-hd-16x16-hard-panel.html) or [Cleveland Software Design](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-panel).
+
+To take advantage of these higher resolutions, it turns out that there is a lot more to taking advantage of this higher resolution than specifying it in your `cabinet.xml` file, although you definitely need to do that too.
 
 First off, the DOF Config Tool has special fields for HD matrix effects named `PF Back Effects MX HD` and `PF Back Flashers MX HD`. If you think that you'd need to ensure these fields are filled in to take advantage of your HD matrix display, you'd be wrong. The problem is that a table needs to be specifically coded to take advantage of these fields, and very few are. Just because the HD fields are filled in in DOF doesn't mean its being used by the table unless the table script actually makes the call. It is best to forget about the MX HD fields in DOF: there was a project in 2024 that copied a lot of code to the HD fields but it fizzled out and was never completed.
 
