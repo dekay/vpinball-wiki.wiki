@@ -184,11 +184,9 @@ AliExpress vendors come and go, but the "WS2812 full color LED screen RGB color 
 
 To take advantage of these higher resolutions, it turns out that there is a lot more to taking advantage of this higher resolution than specifying it in your `cabinet.xml` file, although you definitely need to do that too.
 
-First off, the DOF Config Tool has special fields for HD matrix effects named `PF Back Effects MX HD` and `PF Back Flashers MX HD`. If you think that you'd need to ensure these fields are filled in to take advantage of your HD matrix display, you'd be wrong. The problem is that a table needs to be specifically coded to take advantage of these fields, and very few are. Just because the HD fields are filled in in DOF doesn't mean its being used by the table unless the table script actually makes the call. It is best to forget about the MX HD fields in DOF: there was a project in 2024 that copied a lot of code to the HD fields but it fizzled out and was never completed.
+First off, the DOF Config Tool has special fields for HD matrix effects named `PF Back Effects MX HD` and `PF Back Flashers MX HD`. If you think that you'd need to ensure these fields are filled in to take advantage of your HD matrix display, you'd be wrong. The problem is that a table needs to be specifically coded to take advantage of these fields, and very few are. Just because the HD fields are filled in in DOF doesn't mean its being used by the table unless the table script actually makes the call. It is best to forget about the MX HD fields in DOF: [there was a project in 2024 that copied a lot of code to the HD fields](https://vpuniverse.com/forums/topic/9319-populating-new-hd-sections-with-non-hd-mx-codes/) but that fizzled out and was never completed.
 
-Instead, HD matrix support works using custom DOF code to replace the regular `PF Back Effects MX
-
-TODO Finish.
+Instead, HD matrix support works using custom DOF code to replace the regular `PF Back Effects MX`... TODO Finish.
 
 DOF supports the ideas of "combos", where the same toy (in our case, an HD matrix) can be used for multiple things. If you have an HD Matrix, the following combo is recommended:
 - `PF Back Effects MX`
