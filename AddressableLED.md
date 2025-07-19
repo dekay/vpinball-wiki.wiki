@@ -2,6 +2,10 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
 # Addressable LED Setup in VPinball
+
+> [!IMPORTANT]
+> Addressable WS2812-based "RGB" LEDs are actually commanded in "GRB" order. Whenever you are using these LEDs and have a choice between RGB and GBR (e.g. Arnoz Tiny Tools firmware selection, Arnoz Tiny Tools Cacabinet Configurator), be sure to select "GRB". Otherwise things won't work. WOTW has more on this [here](https://www.youtube.com/watch?v=aLG98s1qqsU&t=470s).
+
 ## Controllers
 
 The control of Addressable LEDs is offloaded from the primary pincab controllers (Pinscape, Pinscape Pico, Dudescab, etc) to inexpensive microcontrollers loaded with firmware dedicated to the task. These include:
