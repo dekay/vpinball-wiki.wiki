@@ -15,6 +15,9 @@ The control of Addressable LEDs is offloaded from the primary pincab controllers
 
 You'll find these microcontrollers built into products from [PJRC](https://www.pjrc.com/store/octo28_adaptor.html), [Cleveland Software Designs](https://www.clevelandsoftwaredesign.com) and [the Arnoz Shop](https://shop.arnoz.com/en/) if you'd prefer somebody else do all the soldering.
 
+> [!WARNING]
+> Just because a device is advertised as being able to control LED's doesn't necessarily mean that it can control *addressable* LEDs. For example, devices like [Cleveland Software Design's PinOne](https://www.clevelandsoftwaredesign.com/pinball-parts/p/pinone-control-board), [GroovyGameGear's LED-Wiz](https://groovygamegear.com/webstore/index.php?main_page=product_info&products_id=239), and mjr's [PinScape Pico](https://github.com/mjrgh/PinscapePico) are able to drive individual LEDs only.
+
 ### Wemos D1 Mini
 
 The Wemos D1 Mini has been produced in a number of versions over the years. There are also many clones of it available built with different components, colors, flash memory sizes, and silkscreen markings. The V4 version is the newest one at time of writing and features a USB-C port. The previous V3 version with its micro USB port is still readily available if that is your preference. The important thing to know is that they are all based on the ESP8266 microcontroller and their pinouts are all compatible. The extra memory and external antenna features provided by the Wemos D1 mini Pro are unnecessary in this application: a standard Wemos D1 mini with 4MB of flash and on-board antenna will do the job just fine and will do it cheaper.
