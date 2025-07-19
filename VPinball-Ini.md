@@ -442,6 +442,8 @@ This is a good use case for [per-table ini settings](#pertableini). The Music vo
 
 <a name="soundvolume"></a>**SoundVolume**: an integer number in the range of 0 - 100 for the Table mechanical sounds as defined above. The default value is 100 (full volume)
 
+---
+
 ; Nudge
 
 <a name="lraxis"></a>**LRAxis**: 
@@ -459,13 +461,13 @@ This is a good use case for [per-table ini settings](#pertableini). The Music vo
 
 Historical note: PBW is apparently an abbreviation for the [Pinball Wizard controller](https://www.nanotechgaming.com/pinball-wizard.php) that dates back to at least 2009 and is still available for sale today. It was likely one of the first controllers with a built-in accelerometer to sense nudging
 
-**PBWNormalMount**: 
+<a name="pbwnormalmount"></a>**PBWNormalMount**: 
 
-**PBWDefaultLayout**: 
+<a name="pbwdefaultlayout"></a>**PBWDefaultLayout**: 
 
-**PBWRotationCB**: 
+<a name="pbwrotationcb"></a>**PBWRotationCB**: 
 
-**PBWRotationvalue**: 
+<a name="pbwrotationvalue"></a>**PBWRotationvalue**: 
 
 <a name="pbwaccelgainx"></a>**PBWAccelGainX**: This adjusts the accelerometer sensitivity on the X-axis representing left & right nudging expressed as a percentage in the range of 0 - 150%. The default value is the maximum of 150% (or multiply the value by 1.5x). Set this value to `0` to disable the accelerometer along the X-axis entirely. The accelerometer reading may come from a purpose-built device like mjr's [Pinscape](https://github.com/mjrgh/Pinscape_Controller) or that built into a connected console controller like the PS4 Dualshock. Remember from the discussion of [`PBWEnabled`](#pbwenabled) that VPinball will by default map a console controller's analog joystick to the hardware accelerometer function for controllers like the XBox360's that don't have an accelerometer built in.
 
@@ -475,13 +477,13 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 <a name="pbwaccelmaxy"></a>**PBWAccelMaxY**: This value sets the maximum acceleration on the Y axis corresponding to forward nudging / pushing. It is otherwise analogous to [`PBWAccelMaxX`](#pbwaccelmaxx). Setting this value to `0` effectively disables forward nudging / pushing.
 
-**EnableNudgeFilter**: 
+<a name="enablenudgefilter"></a>**EnableNudgeFilter**: 
 
-**EnableLegacyNudge**: 
+<a name="enablelegacynudge"></a>**EnableLegacyNudge**: 
 
-**LegacyNudgeStrength**: 
+<a name="legacynudgestrength"></a>**LegacyNudgeStrength**: 
 
-**AccelVelocityInput**: 
+<a name="accelvelocityinput"></a>**AccelVelocityInput**: 
 
 ---
 
@@ -496,19 +498,23 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 ---
 
-**PlungerAxis**: 
+<a name="plungeraxis"></a>****PlungerAxis**: 
 
-**ReversePlungerAxis**: 
+<a name="reverseplungeraxis"></a>****ReversePlungerAxis**: 
 
-**DeadZone**: 
+<a name="deadzone"></a>**DeadZone**: 
 
-**PlungerRetract**: 
+<a name="plungerretract"></a>**PlungerRetract**:
+
+---
 
 ; Behavior while playing
 
 **EnableMouseInPlayer**: 
 
 **EnableCameraModeFlyAround**: 
+
+---
 
 ; Main Input API
 
