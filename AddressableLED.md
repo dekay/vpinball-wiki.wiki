@@ -63,7 +63,7 @@ Other videos in his [Virtual Pinball Cabinet playlist](https://www.youtube.com/w
 The LED configuration and DOF support is spread across various `.xml` and `.ini` files. You'll need these three files at a bare minimum to get addressable LED strips working under DOF ([you'll need two more](#led-matrix-considerations) if you are using a LED Matrix as well):
 
 - `directoutputconfig30.ini` contains color definitions, macros, and LED effects *per table*. If LED effects are working on some tables but not others, it might be that the non-working tables are not listed in this configuration file. [Here is a sample file to get you started](files/directoutputconfig30.ini).
-- `cabinet.xml` / `CabinetConfig.xml` / `whatever.xml`: the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). This file defines things like the connection settings to your microcontroller and the specific details of the LED strings and matrices you have connected to it. You can call this file whatever you like but the name **must** match that defined in `GlobalConfig_B2SServer.xml` discussed next. No sample file provided here because there is such wide variation in hardware and setups.
+- `cabinet.xml` / `CabinetConfig.xml` / `whatever.xml`: the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). This file defines things like the connection settings to your microcontroller and the specific details of the LED strings and matrices you have connected to it. You can call this file whatever you like (we'll use `cabinet.xml` througout this page) but the name **must** match that defined in `GlobalConfig_B2SServer.xml` discussed next. No sample file provided here because there is such wide variation in hardware and setups.
 - `GlobalConfig_B2SServer.xml` contains several settings for logging that you can set to either `true` or `false`. But perhaps more importantly, it also contains the name of the config file describing the detailed LED configuration mentioned above, so these two things need to match. A sample `GlobalConfig_B2SServer.xml` file is provided below. It tells DOF that you've named the file detailing your LED setup discussed previously in a config file named `cabinet.xml`.
 
 ```
@@ -175,13 +175,13 @@ DOF depends on these files for animating LED Matrix displays so you'll want thes
 
 ### HD vs Standard Density Matrices
 
-Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8x8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) form factor arranged in grids of 16x16 or 16x32. The current recommended HD matrix from the creators of the HD effects that run on them are these units available from AliExpress. 
+Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8 * 8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) form factor arranged in grids of 16x16 or 16x32. The current recommended HD matrix from the creators of the HD effects that run on them are these units available from AliExpress. 
 
 <p align="center">
 <img src="img/dof/HD-LED-Matrix.jpg">
 </p>
 
-These 16x32 displays are 80mm high x 160mm wide and are also available in 16x16 sizes that are 80mm x 80mm. The LEDs are mounted on a stiff PCB substrate that makes for easier mounting in a pincab vs. a flexible display. The separation between the LEDs makes for a taller display that looks a little more "matrix-y" than if the LEDs were packed tighter.
+These 16 * 32 displays are 80mm high x 160mm wide and are also available in 16 * 16 sizes that are 80mm x 80mm. The LEDs are mounted on a stiff PCB substrate that makes for easier mounting in a pincab vs. a flexible display. The separation between the LEDs makes for a taller display that looks a little more "matrix-y" than if the LEDs were packed tighter.
 
 AliExpress vendors come and go, but the "WS2812 full color LED screen RGB color dot matrix 16 * 32 dot matrix SPI protocol 2020 small light beads" display from [YiFei LED Store](<https://www.aliexpress.com/item/4000939714620.html>) is a reputable vendor with good pricing that gets better as quantities go up. If you can't find an AliExpress vendor that will ship to your region or you'd prefer the LEDs more tightly packed, consider the displays from [L'atelier d'Arnoz](https://shop.arnoz.com/en/adressable-led/112-backboard-hd-16x16-hard-panel.html) or [Cleveland Software Design](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-panel).
 
@@ -265,7 +265,46 @@ You'll notice that they update the standard density "MX" effects rather than pop
 
 ### Setting Up HD Matrices in Your `cabinet.xml` File
 
-TODO Talk about split config
+You're using an HD Matrix built up from multiple HD panels and so you're going to want them to update as fast as possible. The problem is that the addressable LED's are commanded in a serial bitstream at a fixed data rate, so the more LEDs in your matrix, the longer it takes for the last LED in the line to be commanded and the slower the update rate.
+
+The solution is to break up the serial addressing of the entire display into pieces by connecting the Data In connection of each panel to its own port on the LED controller. Each LED on each panel is still commanded in series, but each of the panels can be commanded in parallel. This makes the entire display built up from multiple panels update about as fast as a single panel can be updated. Nice.
+
+Getting this to work is straightforward. Individual panels each connected to a different LED Controller output that have the same names will be combined into one. [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) does this for you automatically in their preconfigured setups.
+
+<p align="center">
+<img src="img/dof/ClevelandHDConfig.jpg">
+</p>
+
+In Arnoz Tiny Tools Cacabinet Generator, you need to set the names to be the same yourself.
+
+<p align="center">
+<img src="img/dof/ArnozHDConfig.jpg">
+</p>
+
+For either tool, each LED controller output will still need its own set of three port assignments (one each for R, G, and B) in the `cabinet.xml` file that lines up with what you specify in the DOF config tool. So a display made up of four HD panels will require 4 * 3 = 12 port assignments in DOF *with the same name given to each*. Again, the [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) does this for you automatically in their preconfigured setups. A snippet of its output is below. Note how the `OutputName`'s are the same but the `OutputNumber`'s increment by three. And again, you'll need to increment by three manually in the Arnoz tool.
+
+```
+        <LedWizEquivalentOutput>
+          <OutputName>Back Panel</OutputName>
+          <LedWizEquivalentOutputNumber>7</LedWizEquivalentOutputNumber>
+        </LedWizEquivalentOutput>
+        <LedWizEquivalentOutput>
+          <OutputName>Back Panel</OutputName>
+          <LedWizEquivalentOutputNumber>10</LedWizEquivalentOutputNumber>
+        </LedWizEquivalentOutput>
+        <LedWizEquivalentOutput>
+          <OutputName>Back Panel</OutputName>
+          <LedWizEquivalentOutputNumber>13</LedWizEquivalentOutputNumber>
+          <snip>
+```
+
+**Example**: I have a pincab with a left playfield LED strip, a right playfield LED strip, and an HD matrix built up from four 16 * 32 panels. Each are built up from combo's already set up in DOF named `PF Left Combo`, `PF Right Combo`, and `PF Back Combo` respectively. The Port Assignments set up in DOF for my addressable LED controller would be as follows:
+- `P:001: PF Left Combo`
+- `P:004: PF Right Combo`
+- `P:007: PF Back Combo`
+- `P:010: PF Back Combo`
+- `P:013: PF Back Combo`
+- `P:016: PF Back Combo`
 
 ## Troubleshooting
 
