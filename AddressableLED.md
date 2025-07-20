@@ -3,9 +3,6 @@
 
 # Addressable LED Setup in VPinball
 
-> [!IMPORTANT]
-> Addressable WS2812-based "RGB" LEDs are actually commanded in "GRB" order. Whenever you are using these LEDs and have a choice between RGB and GBR (e.g. Arnoz Tiny Tools firmware selection, Arnoz Tiny Tools Cacabinet Configurator), be sure to select "GRB". Otherwise things won't work. WOTW has more on this [here](https://www.youtube.com/watch?v=aLG98s1qqsU&t=470s).
-
 ## Controllers
 
 The control of Addressable LEDs is offloaded from the primary pincab controllers (Pinscape, Pinscape Pico, Dudescab, etc) to inexpensive microcontrollers loaded with firmware dedicated to the task. These include:
@@ -44,13 +41,24 @@ The Wemos D1 Mini can drive up to eight separate LED strings. The mapping of eac
 | 7 | D3 | 19 |
 | 8 | D4 | 22 |
 
+The firmware for the Wemos D1 controller is open source and [available on Github](https://github.com/Vroonsh/PincabLedStrip) if your are interested in checking it out or want to flash the firmware directly using the Arduino toolchain.
+
 ### Wemos S2 Mini
 
-TODO
+TODO Finish
+
+There are two firmwares that are used on the Wemos S2 Mini. If you are using [Cleveland Software Design's Addressable LED Controller](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-controller), it comes preflashed with their custom firmware. If not, the firmware for the [Wemos D1 controller](https://github.com/Vroonsh/PincabLedStrip) will also work on the S2.
 
 ### PJRC Teensy
 
-TODO
+> [!IMPORTANT]
+> The Teensy firmware is set for `RGB` color ordering internally, and because the WS2812/13/15 used in addressable LED strips and matrices are `GRB` chipsets, it has to be setup correctly in the cabinet. That means that whenever you are using a Teensy with these LEDs and have a choice between `RGB` and `GBR` (e.g. Arnoz Tiny Tools firmware selection, Arnoz Tiny Tools Cacabinet Configurator), be sure to select `GRB`. Otherwise things won't work. WOTW has more on this [here](https://www.youtube.com/watch?v=aLG98s1qqsU&t=470s).
+>
+> The WeMos firmwares don't have this restriction. They are compiled with the correct internal color ordering for each version of LED chipset, so `RGB` can be be specified in firmware selection and configuration tools if you like. Just be consistent with the ordering between the two (e.g. use `RGB` firmware and specify `RGB` in the `cabinet.xml` configuration tools.
+
+TODO Finish
+
+The firmware for the Teensy controller is open source and [available on Github](https://github.com/DirectOutput/TeensyStripController) if your are interested in checking it out or [want to flash the firmware directly using the Arduino toolchain](https://www.youtube.com/watch?v=aLG98s1qqsU&t=1680s).
 
 ## Configuration
 
@@ -269,17 +277,67 @@ You're using an HD Matrix built up from multiple HD panels and so you're going t
 
 The solution is to break up the serial addressing of the entire display into pieces by connecting the Data In connection of each panel to its own port on the LED controller. Each LED on each panel is still commanded in series, but each of the panels can be commanded in parallel. This makes the entire display built up from multiple panels update about as fast as a single panel can be updated. Nice.
 
-Getting this to work is straightforward. Individual panels each connected to a different LED Controller output that have the same names will be combined into one. [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) does this for you automatically in their preconfigured setups.
+Getting this to work is straightforward. The key is that **individual panels each connected to a different LED Controller output that have the same names will be combined into one**. The Cleveland Software Design's Cabinet File Generator and the Arnoz Tiny Tools Cacabinet Generator (not a typo BTW) take different approaches and create different XML files, but the result is the same in the end. Let's look at each in turn.
+
+#### Cleveland Software Design's Cabinet File Generator
+
+[Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) sets the same name for each output to the matrix automatically for you in their preconfigured setups.
 
 <p align="center">
 <img src="img/dof/ClevelandHDConfig.jpg">
 </p>
 
-In Arnoz Tiny Tools Cacabinet Generator, you need to set the names to be the same yourself.
+A snippet of its output is below. Note that the size of the entire Back Panel matrix gets specified as the size of the individual 64 * 16 HD panel that they sell. Note also how the `OutputName`'s for each output to the matrix has the same name. That is the key that tells DOF to combine each of the individual 64 * 16 panels into one display. The `OutputNumber`'s corresponding to the DOF Port Assignments increment automatically by three in the predefined setup as well. This is different from the Arnoz approach as we'll see later but the end result is the same.
+
+```
+    <LedStrip>
+      <Name>Back Panel</Name>
+      <Width>64</Width>
+      <Height>16</Height>
+      ...
+    </LedStrip>
+    <LedWizEquivalent>
+      <Name>LedWizEquivalent 30</Name>
+      <LedWizNumber>30</LedWizNumber>
+      <Outputs>
+        ...
+        <LedWizEquivalentOutput>
+          <OutputName>Back Panel</OutputName>
+          <LedWizEquivalentOutputNumber>7</LedWizEquivalentOutputNumber>
+        </LedWizEquivalentOutput>
+        <LedWizEquivalentOutput>
+          <OutputName>Back Panel</OutputName>
+          <LedWizEquivalentOutputNumber>10</LedWizEquivalentOutputNumber>
+        </LedWizEquivalentOutput>
+        <LedWizEquivalentOutput>
+          <OutputName>Back Panel</OutputName>
+          <LedWizEquivalentOutputNumber>13</LedWizEquivalentOutputNumber>
+          ...
+```
+
+Each LED controller output in the `cabinet.xml` file will need its own set of three port assignments (one each for R, G, and B) in the DOF config tool. So a display made up of four HD panels will require 4 * 3 = 12 port assignments in DOF *with the same name given to each*. 
+Here's an example of how you'd then set this up in the DOF Config tool.
+
+**Example**: I am using the Cleveland Software Design Cabinet File Generator and have a pincab with a left playfield LED strip, a right playfield LED strip, and an HD matrix built up from four 16 * 64 panels. Each are built up from combo's already set up in DOF named `PF Left Combo`, `PF Right Combo`, and `PF Back Combo` respectively. The Port Assignments set up in DOF for my addressable LED controller would be as follows:
+- `P:001: PF Left Combo`
+- `P:004: PF Right Combo`
+- `P:007: PF Back Combo`
+
+TODO. Not sure if the three outputs that follow need to be setup up in the online config tool. Need to verify somehow.
+
+- `P:010: PF Back Combo`
+- `P:013: PF Back Combo`
+- `P:016: PF Back Combo`
+
+#### Arnoz Tiny Tools Cacabinet Generator
+
+In the Arnoz Tiny Tools Cacabinet Generator, you need to set the names to be the same yourself. There is a great video on the L'atelier d'Arnoz YouTube channel [that shows exactly how to do this](https://www.youtube.com/watch?v=TgOQpDubZ7A&t=120s). The trick with it is to use the "Split" field and increment the number in that field by one for each output driving the matrix.
 
 <p align="center">
 <img src="img/dof/ArnozHDConfig.jpg">
 </p>
+
+TODO Finish
 
 For either tool, each LED controller output will still need its own set of three port assignments (one each for R, G, and B) in the `cabinet.xml` file that lines up with what you specify in the DOF config tool. So a display made up of four HD panels will require 4 * 3 = 12 port assignments in DOF *with the same name given to each*. Again, the [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) does this for you automatically in their preconfigured setups. A snippet of its output is below. Note how the `OutputName`'s are the same but the `OutputNumber`'s increment by three. And again, you'll need to increment by three manually in the Arnoz tool.
 
@@ -297,14 +355,12 @@ For either tool, each LED controller output will still need its own set of three
           <LedWizEquivalentOutputNumber>13</LedWizEquivalentOutputNumber>
           <snip>
 ```
+Here's an example of how you'd then set this up in the DOF Config tool.
 
-**Example**: I have a pincab with a left playfield LED strip, a right playfield LED strip, and an HD matrix built up from four 16 * 32 panels. Each are built up from combo's already set up in DOF named `PF Left Combo`, `PF Right Combo`, and `PF Back Combo` respectively. The Port Assignments set up in DOF for my addressable LED controller would be as follows:
+**Example**: I am using the Arnoz Cacabinet Generator and have a pincab with a left playfield LED strip, a right playfield LED strip, and an HD matrix built up from four 16 * 32 panels. Each are built up from combo's already set up in DOF named `PF Left Combo`, `PF Right Combo`, and `PF Back Combo` respectively. The Port Assignments set up in DOF for my addressable LED controller would be as follows:
 - `P:001: PF Left Combo`
 - `P:004: PF Right Combo`
 - `P:007: PF Back Combo`
-- `P:010: PF Back Combo`
-- `P:013: PF Back Combo`
-- `P:016: PF Back Combo`
 
 ## Troubleshooting
 
