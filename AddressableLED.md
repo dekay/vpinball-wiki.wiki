@@ -7,8 +7,8 @@
 
 The control of Addressable LEDs is offloaded from the primary pincab controllers (Pinscape, Pinscape Pico, Dudescab, etc) to inexpensive microcontrollers loaded with firmware dedicated to the task. These include:
 - the Wemos D1 Mini: lowest price. Performs well but animations on HD LED Matrices may lag.
-- the Wemos S2 Mini: a fraction more expensive than the D1 Mini but has higher performance. This controller is reportedly as fast as the Teensy ([Reference](https://discord.com/channels/652274650524418078/652363626547642420/1237104882155257957)).
-- the PJRC Teensy: most expensive. This and the S2 Mini should be preferred for Pincabs using HD LED Matrices.
+- the Wemos S2 Mini: a fraction more expensive than the D1 Mini but has higher performance ([Reference](https://discord.com/channels/652274650524418078/652363626547642420/1396541977071456386)).
+- the PJRC Teensy: most expensive but highest performance. This and the S2 Mini should be preferred for Pincabs using HD LED Matrices.
 
 You'll find these microcontrollers built into products from [PJRC](https://www.pjrc.com/store/octo28_adaptor.html), [Cleveland Software Designs](https://www.clevelandsoftwaredesign.com) and [the Arnoz Shop](https://shop.arnoz.com/en/) if you'd prefer somebody else do all the soldering.
 
