@@ -272,6 +272,8 @@ By looking at the files in the `mx.rar` archive, you can get an idea of the appr
 ```
 You'll notice that they update the standard density "MX" effects rather than populate the "HD" effects. You'll also see that they deliberately blank out the `PF Back Flashers MX` field: the back flashers tend to interfere with HD DOF effects created by this group.
 
+TODO Write up that the images in `mx.rar` need to be extracted. I *think* they'd go into the directoutput config directory but need to confirm.
+
 ### Setting Up HD Matrices in Your `cabinet.xml` File
 
 You're using an HD Matrix built up from multiple HD panels and so you're going to want them to update as fast as possible. The problem is that the addressable LED's are commanded in a serial bitstream at a fixed data rate, so the more LEDs in your matrix, the longer it takes for the last LED in the line to be commanded and the slower the update rate.
