@@ -9,7 +9,7 @@ VPinball was written with PC Desktops and real Pinball Cabinets in mind. It is o
 - [Fix Leftover Image Artifacts](#fix-leftover-image-artifacts)
 
 > [!NOTE]
-> This page assumes you have the basics down: how to load a table onto your device, how to deal with the ROMs required by some tables, etc. If you are having problems with that type of thing, you're better off [on this page](Running-On-iOS#importing-tables). Those instructions are for iOS but Android is similar. Android-specific instructions will materialize at some point down the road.
+> This page assumes you have the basics down: how to load a table onto your device, how to deal with the ROMs required by some tables, etc. If you are having problems with that type of thing, you're better off [on this page](iOS#importing-tables). Those instructions are for iOS but Android is similar. Android-specific instructions will materialize at some point down the road.
 
 ## Table Packaging and DMD Display Tweaking
 
@@ -28,7 +28,7 @@ Along the way, you might find that a table needs to be patched to function *at a
 
 ### Scenario 1: Good To Go
 
-Some tables will display their DMD on iOS, iPad or Android more or less "out of the box". Most of the time, these are tables that support a [VR](Glossary#vr) or [FSS](Glossary#fss) mode. [Total Nuclear Annihilation (Spooky 2017) VPW](https://vpuniverse.com/files/file/14359-total-nuclear-annihilation-spooky-2017-vpw/) (TNA) is a good example of this. Import the table into Visual Pinball [as described here](Running-On-iOS#importing-tables) and you're ready to play.
+Some tables will display their DMD on iOS, iPad or Android more or less "out of the box". Most of the time, these are tables that support a [VR](Glossary#vr) or [FSS](Glossary#fss) mode. [Total Nuclear Annihilation (Spooky 2017) VPW](https://vpuniverse.com/files/file/14359-total-nuclear-annihilation-spooky-2017-vpw/) (TNA) is a good example of this. Import the table into Visual Pinball [as described here](iOS#importing-tables) and you're ready to play.
 
 [Click here to see it in action!](img/optimizations/TNA-OutOfBox.mov)
 
@@ -80,7 +80,7 @@ Const cGameName = "TAF_L7"
 Sub Table1_Init()
 ...
 ```
-The second way is by [importing the table into VPinball](Running-On-iOS#importing-tables) and running it. The table will either fail to load or freeze up. You can then view the `vpinball.log` in *Settings* to get detailed error information. This will contain the name of the ROM it was looking for and failed to find. Again, the name of that ROM would be `TAF_L7` for our example.
+The second way is by [importing the table into VPinball](iOS#importing-tables) and running it. The table will either fail to load or freeze up. You can then view the `vpinball.log` in *Settings* to get detailed error information. This will contain the name of the ROM it was looking for and failed to find. Again, the name of that ROM would be `TAF_L7` for our example.
 
 So `TAF_L7` is the needed ROM. ROMs are protected by copyright and generally aren't distributed with the tables themselves so you'll have to search them out. Google will help you to find what you need. Good places to look include [archive.org](https://ia802301.us.archive.org/view_archive.php?archive=/30/items/vpinmame/roms/roms.zip), [VPUniverse.com](https://vpuniverse.com/), [VPForums.org](https://www.vpforums.org/), and [PinballNirvana.com](https://pinballnirvana.com/forums/). The last three of these four sites will require you to set up a free account before you can download anything.
 
@@ -112,7 +112,7 @@ The Addams Family (Bally 1992)_Bigus(MOD)2.1.vpx
 > [!TIP]
 > Some tables support alternate colored DMD displays and alternate sounds. If you might be interested in trying those out at some point, create two additional directories named `altcolor` and `altsound` inside the `pinmame` directory.
 
-Now those files and directories need to be combined into a single file suitable for transferring to your phone or tablet [as described here](Running-On-iOS#importing-tables). When the table is run on your phone or tablet, the patched `.vbs` file will take priority over the one stored within the `.vpx` file downloaded from VPForums. In addition, the settings in the `.ini` file will be picked up to optimize the view settings for the device. The end result should look like this.
+Now those files and directories need to be combined into a single file suitable for transferring to your phone or tablet [as described here](iOS#importing-tables). When the table is run on your phone or tablet, the patched `.vbs` file will take priority over the one stored within the `.vpx` file downloaded from VPForums. In addition, the settings in the `.ini` file will be picked up to optimize the view settings for the device. The end result should look like this.
 
 <p align="center">
 <img src="img/optimizations/L3SP4UL-EndResult.jpg" width="200">
@@ -156,7 +156,7 @@ Now it is time to get these files on your device.
 <a name="loadingthetable"></a>
 - Select all files and folders inside the folder you initially created and compress it to a `24 (Stern 2009)_Bigus(MOD) 2.0.zip` file
 - Change the extension of this file from `.zip` to `.vpxz` so that Visual Pinball can automatically recognize it when you transfer it to your device. You should now have a file named `24 (Stern 2009)_Bigus(MOD) 2.0.vpxz`
-- Start Visual Pinball, tap (+) and [install the just generated `.vpxz` file](Running-On-iOS#importing-tables)
+- Start Visual Pinball, tap (+) and [install the just generated `.vpxz` file](iOS#importing-tables)
 - Load the table and verify that it runs. Exit back into the Visual Pinball main screen after playing a bit.
 - Do a long press on the "24" table that was just installed.  A menu will pop up from which you'll select "Extract Script". Note that if the script has already been extracted, this option will instead read "View Script".
 
@@ -203,7 +203,7 @@ End Sub
 > The text after the ticks in the code above are interpreted as comments by the VBScript interpreter. Use those comments as a guide to tweaking the values to get the DMD in the best position for your display. This will take a bit of experimentation to find the values that look best to you.
 
 > [!TIP]
-> Even though Apple users *can* make these script edits directly on their device, it might be easier to transfer the file to a desktop machine, make the edits, and transfer them back. The same methods that work for transferring the `.vpxz` file described in [Importing Tables](Running-On-iOS#importing-tables) will also work for the back and forth transfer of the `.vbs` file.
+> Even though Apple users *can* make these script edits directly on their device, it might be easier to transfer the file to a desktop machine, make the edits, and transfer them back. The same methods that work for transferring the `.vpxz` file described in [Importing Tables](iOS#importing-tables) will also work for the back and forth transfer of the `.vbs` file.
 
 - Save the changes you made to the script.
 - If you had to change the extension from `.vbs` to `.txt` to open it in your editor, change it back to the original `.vbs`.
