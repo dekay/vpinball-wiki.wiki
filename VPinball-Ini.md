@@ -131,6 +131,9 @@ Time to get into the nitty gritty of each setting.
 
 The settings in this section are specific to the Standalone version of VPinball that runs on Linux, Mac, and mobile phones.
 
+> [!IMPORTANT]
+> The Standalone section of the ini will be removed in the near future. Standalone will transition to using the mainline settings scattered throughout the rest of the file, just as the Windows version already does.
+
 <a name="vpregpath"></a>**VPRegPath**: This can be used to override the VPinball table settings directory location. If set to `./`, the current table path will be used.
 
 <a name="pinmamepath"></a>**PinMAMEPath**: Defines the path to the PinMAME folder. It is only used if no `pinmame` folder exists in the current table directory. The default is `~/.pinmame)`.
@@ -299,7 +302,7 @@ Enable =
 <a name="plugindof"></a>
 ### [Plugin.DOF] ###
 
-**Enable**: 
+**Enable**: Setting this value to `1` will enable the Directoutput Framework plugin, allowing VPinball to interface and interact with "toys" like addressable LEDs, relay boards, etc. The default value of `0` disables the DOF plugin.
 
 <a name="pluginflexdmd"></a>
 ### [Plugin.FlexDMD] ###
