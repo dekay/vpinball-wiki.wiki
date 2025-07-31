@@ -1212,13 +1212,13 @@ In the image below, the window projection (green) is displayed on the screen (bl
 
 ; Debug tools
 
-**ThrowBallsAlwaysOn**: 
+<a name="throwballsalwayson"></a>**ThrowBallsAlwaysOn**: 
 
 **ThrowBallSize**: 
 
 **ThrowBallMass**: 
 
-**BallControlAlwaysOn**: 
+<a name="ballcontrolalwayson"></a>**BallControlAlwaysOn**: Setting this to `1` enables ball control, the ability to use your mouse to control the position of the ball on the playfield. Start a game and then move your mouse with the left mouse button held down to have the ball follow the mouse on the playfield. For a quick move or to get around obstacles, double click somewhere on the playfield to have the ball teleport to that new location. This feature is useful for table script debugging, DOF testing, etc. The default value of `0` disables ball control for normal play. Note that [`ThrowBallsAlwaysOn`](#ThrowBallsAlwaysOn) must be set to `0` for ball control to work ([Reference](https://github.com/vpinball/vpinball/pull/1436)).
 
 **EnableLog**: 
 
