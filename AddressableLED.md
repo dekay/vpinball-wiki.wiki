@@ -99,6 +99,31 @@ The LED configuration and DOF support is spread across various `.xml` and `.ini`
 ```
 On Windows, place all config files in the directory `C:\DirectOutput\config`. On Linux / Mac, they go into `~/.vpinball/directoutputconfig`. Create the directory if need be. Remember that directory names on Linux / Mac are case sensitive.
 
+The bulleted list above links to the tools provided by both the Arnoz Shop and Cleveland Software Design for generating the `cabinet.xml` file. The process is relatively straightforward for addressable LED strips, but one thing you need to know is how to specify the dimensions of the strip. This is especially the case for the Arnoz tool that does not depend on a predefined template but requires you to explicitly provide the width and height of the strip. Here it helps to keep in mind that an addressable LED strip is really a simplified LED matrix that, when mounted vertically on your pincab on either side of the playfield, is only a single column wide. This image by SwissLizard shows you all the names supported in the `cabinet.xml` file for the `<LedStripArrangement>` parameter.
+
+<a name="ledstriparrangement"></a>
+<p align="center">
+<img src="img/dof/LedStripArrangement.jpg" width="600">
+</p>
+
+If the addressable LED strips are being mounted on either side of the playfield, you'll want to specify an arrangement that starts with either `TopDown` or `BottomUp`. It then becomes obvious that the `width` value you specify to the configuration tool is `1` and the `height` value is the number of LEDs on a given strip.
+
+> [!IMPORTANT]
+> Get the above backwards and it will mess up some effects but not all, making the error rather subtle and difficult to track down.
+
+A snippet from a `cabinet.xml` file for an addressable LED Strip on the left side of the playfield connected to a Wemos microcontroller would then look something like this.
+
+```
+    ...
+    <LedStrip>
+      <Name>Left</Name>
+      <Width>1</Width>
+      <Height>141</Height>
+      <LedStripArrangement>TopDownLeftRight</LedStripArrangement>
+      <ColorOrder>RGB</ColorOrder>
+      ...
+```
+
 ### OS Specific Details
 
 #### Windows
@@ -190,11 +215,11 @@ Using a LED matrix on your cab, either standard density or HD? If so, there are 
 
 DOF depends on these files for animating LED Matrix displays so you'll want these files in place if you have one. Remember that on Windows, they go in `C:\DirectOutput\config`. On Linux / Mac, they go into `~/.vpinball/directoutputconfig`.
 
-One thing of critical importance when setting up your LED strip or matrix is specifying the correct LED arrangement. How the individual LEDs in the matrix are connected with each other varies on whether your matrix is DIY or assembled from purchased modules, the vendor of those modules, how you've installed the matrix in your pincab, etc. This image by SwissLizard shows you all the names supported in the `cabinet.xml` file for the `<LedStripArrangement>` parameter.
+One thing of critical importance when setting up your LED strip or matrix is specifying the correct LED arrangement. How the individual LEDs in the matrix are connected with each other varies on whether your matrix is DIY or assembled from purchased modules, the vendor of those modules, how you've installed the matrix in your pincab, etc. Let's look again at the SwissLizard image showing all the names supported in the `cabinet.xml` file for the `<LedStripArrangement>` parameter.
 
 <a name="ledstriparrangement"></a>
 <p align="center">
-<img src="img/dof/LedStripArrangement.jpg">
+<img src="img/dof/LedStripArrangement.jpg" width="600">
 </p>
 
 A snippet from a `cabinet.xml` file for a LED Matrix made of four 8 * 16 modules in a `TopDownAlternateLeftRight` arrangement connected to a Wemos microcontroller would then look something like this.
