@@ -190,6 +190,26 @@ Using a LED matrix on your cab, either standard density or HD? If so, there are 
 
 DOF depends on these files for animating LED Matrix displays so you'll want these files in place if you have one. Remember that on Windows, they go in `C:\DirectOutput\config`. On Linux / Mac, they go into `~/.vpinball/directoutputconfig`.
 
+One thing of critical importance when setting up your LED strip or matrix is specifying the correct LED arrangement. How the individual LEDs in the matrix are connected with each other varies on whether your matrix is DIY or assembled from purchased modules, the vendor of those modules, how you've installed the matrix in your pincab, etc. This image by SwissLizard shows you all the names supported in the `cabinet.xml` file for the `<LedStripArrangement>` parameter.
+
+<a name="ledstriparrangement"></a>
+<p align="center">
+<img src="img/dof/LedStripArrangement.jpg">
+</p>
+
+A snippet from a `cabinet.xml` file for a LED Matrix made of four 8 * 16 modules in a `TopDownAlternateLeftRight` arrangement connected to a Wemos microcontroller would then look something like this.
+
+```
+    ...
+    <LedStrip>
+      <Name>Matrix</Name>
+      <Width>64</Width>
+      <Height>8</Height>
+      <LedStripArrangement>TopDownAlternateLeftRight</LedStripArrangement>
+      <ColorOrder>RGB</ColorOrder>
+      ...
+```
+
 ### Setting up LED Matrices in the DOF Config Tool
 
 <a name="combosetup"></a>
