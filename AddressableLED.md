@@ -28,7 +28,8 @@ The LED string connections to a bare D1 Mini are shown in this modified image fr
 The Wemos D1 Mini can drive up to eight separate LED strings. The mapping of each string to physical Wemos D1 Pin to  DOF Port number is shown in the table below. Note the following:
 - "DOF Port Number" is the Port number label in the [DOF Config Tool](https://configtool.vpuniverse.com/app/home). The numbers increment by three because each LED string logically uses one port per R, G, and B channel.
 - the LED String #'s and the Wemos Pin #'s are not in order
-- The D0 output on the Wemos is *not* used for driving LEDs
+- The D0 output on the Wemos is *not* used for driving LEDs. It is used for the test button input from the [PINMOS from the Arnoz shop](https://shop.arnoz.com/en/adressable-led/2-pinmos.html)
+- TODO Mention D4 activity LED
 
 | LED String # | Wemos Pin | DOF Port Number |
 | :---: | :---: | :---: |
@@ -41,13 +42,17 @@ The Wemos D1 Mini can drive up to eight separate LED strings. The mapping of eac
 | 7 | D3 | 19 |
 | 8 | D4 | 22 |
 
-The firmware for the Wemos D1 controller is open source and [available on Github](https://github.com/Vroonsh/PincabLedStrip) if your are interested in checking it out or want to flash the firmware directly using the Arduino toolchain.
+The firmware for the Wemos D1 controller is open source and [available on Github](https://github.com/Vroonsh/PincabLedStrip) if your are interested in checking it out or want to flash the firmware directly using the Arduino toolchain. Pay particular attention to [these settings](https://github.com/Vroonsh/PincabLedStrip/blob/master/wemos%20arduino%20settings.jpeg) when flashing the firmware.
 
 ### Wemos S2 Mini
 
-TODO Finish
+There are two firmwares that are used on the Wemos S2 Mini. If you are using [Cleveland Software Design's Addressable LED Controller](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-controller), it comes preflashed with their custom firmware. If you need to update that firmware or if you got your Wemos S2 Mini from somewhere else, you can use [their updater tool](https://github.com/philipellisis/wemos-configurator/releases) available on Github.
 
-There are two firmwares that are used on the Wemos S2 Mini. If you are using [Cleveland Software Design's Addressable LED Controller](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-controller), it comes preflashed with their custom firmware. If not, the firmware for the [Wemos D1 controller](https://github.com/Vroonsh/PincabLedStrip) will also work on the S2.
+The firmware for the [Wemos D1 controller](https://github.com/Vroonsh/PincabLedStrip) *should* also work on the S2 but that has not been well tested as of yet [Reference](https://discord.com/channels/652274650524418078/652363626547642420/1397235463546470471).
+
+TBD Not sure if the Arnoz Configurator and the CSD Configurator are interchangeable with the two different firmwares.
+
+TODO Finish
 
 ### PJRC Teensy
 
@@ -56,9 +61,15 @@ There are two firmwares that are used on the Wemos S2 Mini. If you are using [Cl
 >
 > The WeMos firmwares don't have this restriction. They are compiled with the correct internal color ordering for each version of LED chipset, so `RGB` can be be specified in firmware selection and configuration tools if you like. Just be consistent with the ordering between the two (e.g. use `RGB` firmware and specify `RGB` in the `cabinet.xml` configuration tools.
 
-TODO Finish
+The firmware for Teensy Versions 3.1 and 3.2 is open source and available on Github if you are interested in checking it out or [want to flash the firmware directly using the Arduino toolchain](https://www.youtube.com/watch?v=aLG98s1qqsU&t=1680s). You have two versions to choose from.
+- The [mainline Teensy controller code](https://github.com/DirectOutput/TeensyStripController) contained within the DirectOutput repo.
+- (Recommended) [@Vroonsh's fork](https://github.com/Vroonsh/TeensyStripController) that improves the LED communication timing and allows for more LEDs per line (from 1100 to 2100 LEDs). This code is likely to be merged into the mainline repo at some point down the road.
 
-The firmware for the Teensy controller is open source and [available on Github](https://github.com/DirectOutput/TeensyStripController) if your are interested in checking it out or [want to flash the firmware directly using the Arduino toolchain](https://www.youtube.com/watch?v=aLG98s1qqsU&t=1680s).
+The firmware for the [Wemos D1 controller](https://github.com/Vroonsh/PincabLedStrip) *should* also work on the Teensy but again, that has not been well tested as of yet [Reference](https://discord.com/channels/652274650524418078/652363626547642420/1397235463546470471).
+
+If you happen to have a Teensy LC, [@jsm174 ](https://github.com/jsm174) has your back with [this firmware fork](https://github.com/jsm174/TeensyStripController).
+
+TODO Finish
 
 ## Configuration
 
@@ -92,9 +103,7 @@ On Windows, place all config files in the directory `C:\DirectOutput\config`. On
 
 #### Windows
 
-Windows users have it pretty easy. Install DOF and put your config files in `c:\DirectOutput\Config`.
-
-But... can't connect to your Wemos-based controller for some unknown reason? If you see an error message something like this in your `directoutput.log` file...
+Windows users generally have it pretty easy. Install DOF and put your config files in `c:\DirectOutput\Config`. But if you can't connect to your Wemos-based controller and see an error message something like this in your `directoutput.log` file...
 
 ```
 EXCEPTION: Could not put the controller on com-port 'COM3' into the commandmode. Will not send data to the controller.
@@ -111,7 +120,8 @@ If the problem persists, try [disabling any addressable LED strips](https://vpun
 #### Linux / Mac
 
 DOF capability is built-in to the 10.8.1 Standalone version of VPinball that runs on Linux and Mac since late June, 2025. There are no additional plugins that are separately downloaded and installed. However, there is more setup that you're going to need to do.
-Some of the online tools out there that generate the `cabinet.xml` file assume you are running Windows and that means they'll assume your microcontroller is hooked up to a COM port like `COM3`. There will be a line in the file that looks like this:
+
+First off, some of the online tools out there that generate the `cabinet.xml` file assume you are running Windows and that means they'll assume your microcontroller is hooked up to a COM port like `COM3`. There will be a line in the file that looks like this:
 
 `<ComPortName>COM3</ComPortName>`
 
@@ -180,6 +190,26 @@ Using a LED matrix on your cab, either standard density or HD? If so, there are 
 
 DOF depends on these files for animating LED Matrix displays so you'll want these files in place if you have one. Remember that on Windows, they go in `C:\DirectOutput\config`. On Linux / Mac, they go into `~/.vpinball/directoutputconfig`.
 
+### Setting up LED Matrices in the DOF Config Tool
+
+<a name="combosetup"></a>
+DOF supports the ideas of "combos", where the same toy (a LED matrix in our case) can be used for multiple things. If you have an LED Matrix (either standard or HD), the following combo is recommended:
+- `PF Back Effects MX`
+- `PF Back Flashers MX`
+- `Custom MX 1`
+
+In the DOF Config tool, that combo setup would look like the one outlined in red below.
+
+<p align="center">
+<img src="img/dof/PlayfieldMXCombos.jpg" width="600">
+</p>
+
+That combo can be named whatever you like, but that is the name that you will want to use when setting up DOF's Port Assignments for your Teensy or Wemos LED controller in the DOF Config Tool. Once you've got the combo defined, it can be used within the DOF Config Tool from the port assignments menu. This example shows three combos mapped to the first three outputs of a WS2811 device (in actual fact a Wemos D1 Mini).
+
+<p align="center">
+<img src="img/dof/ComboPortAssignments.jpg" width="600">
+</p>
+
 ## HD Matrix Considerations
 
 ### HD vs Standard Density Matrices
@@ -204,28 +234,9 @@ To take advantage of these higher resolutions, it turns out that there is a lot 
 
 ### Setting up HD Matrices in the DOF Config Tool
 
-First off, the DOF Config Tool has special fields for HD matrix effects named `PF Back Effects MX HD` and `PF Back Flashers MX HD`. If you think that you'd need to ensure these fields are filled in to take advantage of your HD matrix display, you'd be wrong. The problem is that a table needs to be specifically coded to take advantage of these fields, and very few are. Just because the HD fields are filled in in DOF doesn't mean its being used by the table unless the table script actually makes the call. It is best to forget about the MX HD fields in DOF: [there was a project in 2024 that copied a lot of code to the HD fields](https://vpuniverse.com/forums/topic/9319-populating-new-hd-sections-with-non-hd-mx-codes/) but that fizzled out and was never completed.
+First off, the DOF Config Tool has special fields for HD matrix effects named `PF Back Effects MX HD` and `PF Back Flashers MX HD`. If you think that you'd need to ensure these fields are filled in to take advantage of your HD matrix display, you'd be wrong. The problem is that a table needs to be specifically coded to take advantage of these fields, and very few are. Just because the HD fields are filled in in DOF doesn't mean its being used by the table unless the table script actually makes the call. It is best to forget about the MX HD fields in DOF: [there was a project in 2024 that copied a lot of code to the HD fields](https://vpuniverse.com/forums/topic/9319-populating-new-hd-sections-with-non-hd-mx-codes/) but that fizzled out and was never completed. Instead, HD matrix support works using custom DOF code to replace the regular `PF Back Effects MX` SD matrix code.
 
-Instead, HD matrix support works using custom DOF code to replace the regular `PF Back Effects MX`... TODO Finish.
-
-DOF supports the ideas of "combos", where the same toy (in our case, an HD matrix) can be used for multiple things. If you have an HD Matrix, the following combo is recommended:
-- `PF Back Effects MX`
-- `PF Back Flashers MX`
-- `Custom MX 1`
-
-In the DOF Config tool, that combo setup would look like the one outlined in red below.
-
-<p align="center">
-<img src="img/dof/PlayfieldMXCombos.jpg" width="600">
-</p>
-
-That combo can be named whatever you like, but that is the name that you will want to use when setting up DOF's Port Assignments for your Teensy or Wemos LED controller in the DOF Config Tool. It is strongly recommended that you *don't include* `PF Back Strobe MX` or `PF Back Beacon MX` into this combo as they tend to interfere with other HD effects (more on this in a bit).
-
-Once you've got the combo defined, it can be used within the DOF Config Tool from the port assignments menu. This example shows three combos mapped to the first three outputs of a WS2811 device (in actual fact a Wemos D1 Mini).
-
-<p align="center">
-<img src="img/dof/ComboPortAssignments.jpg" width="600">
-</p>
+> It is strongly recommended that you *don't include* `PF Back Strobe MX` or `PF Back Beacon MX` when you are [setting up your combos](#combosetup) for HD matrices as they tend to interfere with other HD effects.
 
 The HD effects created by the [Virtual Pinball Custom LED Effects (VPCLE)](https://www.facebook.com/groups/515014447452704/) group are now available from within the DOF Config Tool that you'll want to download by clicking the link shown below on the DOF home page to get `mx.rar`. This is a `.rar` archive of all the HD effects. You can also get it directly [at this link](https://configtool.vpuniverse.com/storage/mx.rar).
 
@@ -233,7 +244,7 @@ The HD effects created by the [Virtual Pinball Custom LED Effects (VPCLE)](https
 <img src="img/dof/MXEffectsLink.jpg">
 </p>
 
-The DOF Config Tool now supports automatically updating all supported tables to HD effects at the click of the button in the image shown below. There is also a filter in the DOF Config tool that lets you show only those tables that have HD effects. This is a real time saver, but note that you'll still need to download the `mx.rar` file linked above if you use this feature. The archive includes all of the `.png` and `.gif` files that represent the HD effects that you'll need to save to your PC. The "Apply MX Configuration to All Tables" only copies over the text strings that detail how the HD effects are applied.
+The DOF Config Tool now supports automatically updating all supported tables to HD effects at the click of the button in the image shown below. There is also a filter in the DOF Config tool that lets you show only those tables that have HD effects. This is a real time saver, but note that **you'll still need to download the `mx.rar` file linked above if you use this feature**. The archive includes all of the `.png` and `.gif` files that represent the HD effects that you'll need to save to your PC. The "Apply MX Configuration to All Tables" only copies over the text strings that detail how the HD effects are applied.
 
 <p align="center">
 <img src="img/dof/ApplyMXToAll.jpg">
@@ -379,12 +390,17 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 ## Troubleshooting
 
 ##### My LED controller is not recognized
-- The COM port (Windows) or device (Linux / Windows) is incorrect
-- (Wemos devices) You haven't checked the "Disable Modem Handshake" on that COM port (Windows) or you don't have the line `<ComPortDtrEnable>true</ComPortDtrEnable>` in your `cabinet.xml` file (Linux / Mac)
+- Make sure the COM port (Windows) or device (Linux / Windows) is correctly specified
+- If you have a Wemos devices
+  - Windows: make sure that you have the "Disable Modem Handshake" checkbox on that COM port checked
+  - Linux / Mac: make sure you have the line `<ComPortDtrEnable>true</ComPortDtrEnable>` in your `cabinet.xml` file
+
+##### The LED effects work fine on some tables but are missing on others
+- Make sure you have `DOFContactors = 2` specified in your `VPinballX.ini` file. This should happen automatically on Windows but needs to be done manually on Linux / Mac.
 
 ##### The effects on my LED strips work fine but I get no images / scrambled images on my matrix
-- You forgot to put `DirectOutputShapes.png` and `DirectOutputShapes.xml` in the config directory
-- You've specified the wrong LED order in your configuration tool. [These are the valid arrangements](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator/#led-arrangements-thanks-to-swisslizard)
+- Make sure you have `DirectOutputShapes.png` and `DirectOutputShapes.xml` in the config directory
+- Make sure you've specified the correct LED arrangement in your configuration tool [These are the valid arrangements](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator/#led-arrangements-thanks-to-swisslizard)
 
 ## Tips and Tricks
 
