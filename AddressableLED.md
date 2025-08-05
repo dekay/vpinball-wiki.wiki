@@ -13,7 +13,7 @@ The control of Addressable LEDs is offloaded from the primary pincab controllers
 You'll find these microcontrollers built into products from [PJRC](https://www.pjrc.com/store/octo28_adaptor.html), [Cleveland Software Designs](https://www.clevelandsoftwaredesign.com) and [the Arnoz Shop](https://shop.arnoz.com/en/) if you'd prefer somebody else do all the soldering.
 
 > [!IMPORTANT]
-> Just because a device is advertised as being able to control LED's doesn't necessarily mean that it can control *addressable* LEDs. For example, devices like [Cleveland Software Design's PinOne](https://www.clevelandsoftwaredesign.com/pinball-parts/p/pinone-control-board), [GroovyGameGear's LED-Wiz](https://groovygamegear.com/webstore/index.php?main_page=product_info&products_id=239), and mjr's [PinScape Pico](https://github.com/mjrgh/PinscapePico) are able to drive individual LEDs only.
+> Just because a device is advertised as being able to control LED's doesn't necessarily mean that it can control *addressable* LEDs. For example, devices like [Cleveland Software Design's PinOne](https://www.clevelandsoftwaredesign.com/pinball-parts/p/pinone-control-board), [GroovyGameGear's LED-Wiz](https://groovygamegear.com/webstore/index.php?main_page=product_info&products_id=239), [mjr's PinScape Pico](https://github.com/mjrgh/PinscapePico), and [Dudes Cab + Walter / Moslight from the Arnoz shop](https://shop.arnoz.com/en/3-vpin) are able to drive individual LEDs only.
 
 ### Wemos D1 Mini
 
@@ -46,9 +46,9 @@ The firmware for the Wemos D1 controller is open source and [available on Github
 
 ### Wemos S2 Mini
 
-There are two firmwares that are used on the Wemos S2 Mini. If you are using [Cleveland Software Design's Addressable LED Controller](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-controller), it comes preflashed with their custom firmware. If you need to update that firmware or if you got your Wemos S2 Mini from somewhere else, you can use [their updater tool](https://github.com/philipellisis/wemos-configurator/releases) available on Github.
+There are two possible firmwares that can be used on the Wemos S2 Mini. If you are using [Cleveland Software Design's Addressable LED Controller](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-controller), it comes preflashed with their custom firmware. If you need to update that firmware or if you got your Wemos S2 Mini from somewhere else, you can use [their updater tool](https://github.com/philipellisis/wemos-configurator/releases) available on Github.
 
-The firmware for the [Wemos D1 controller](https://github.com/Vroonsh/PincabLedStrip) *should* also work on the S2 but that has not been well tested as of yet [Reference](https://discord.com/channels/652274650524418078/652363626547642420/1397235463546470471).
+The firmware for the [Wemos D1 controller](https://github.com/Vroonsh/PincabLedStrip) *should* also work on the S2 but that has not been well tested as of yet ([Reference](https://discord.com/channels/652274650524418078/652363626547642420/1397235463546470471)).
 
 TBD Not sure if the Arnoz Configurator and the CSD Configurator are interchangeable with the two different firmwares.
 
@@ -65,7 +65,7 @@ The firmware for Teensy Versions 3.1 and 3.2 is open source and available on Git
 - The [mainline Teensy controller code](https://github.com/DirectOutput/TeensyStripController) contained within the DirectOutput repo.
 - (Recommended) [@Vroonsh's fork](https://github.com/Vroonsh/TeensyStripController) that improves the LED communication timing and allows for more LEDs per line (from 1100 to 2100 LEDs). This code is likely to be merged into the mainline repo at some point down the road.
 
-The firmware for the [Wemos D1 controller](https://github.com/Vroonsh/PincabLedStrip) *should* also work on the Teensy but again, that has not been well tested as of yet [Reference](https://discord.com/channels/652274650524418078/652363626547642420/1397235463546470471).
+The firmware for the [Wemos D1 controller](https://github.com/Vroonsh/PincabLedStrip) *should* also work on the Teensy but again, that has not been well tested as of yet ([Reference](https://discord.com/channels/652274650524418078/652363626547642420/1397235463546470471)).
 
 If you happen to have a Teensy LC, [@jsm174 ](https://github.com/jsm174) has your back with [this firmware fork](https://github.com/jsm174/TeensyStripController).
 
@@ -124,6 +124,10 @@ A snippet from a `cabinet.xml` file for an addressable LED Strip on the left sid
       ...
 ```
 
+Something else you'll probably want to do is set up combos within the [DOF Config Tool](https://configtool.vpuniverse.com/app/home) for the addressable LED strips on the left and right sides of your playfield. Setting up combos is discussed in detail [further down this page](#combosetup) but in short, you'll probably want to create a couple of combos like these:
+- `PF Left Combo`: `PF Left Effects MX` + ` PF Left Flashers Mx`
+- `PF Right Combo` `PF Right Effects MX` + ` PF Right Flashers Mx`
+
 ### Windows Specific Configuration Details
 
 Windows users generally have it pretty easy. Install DOF and put your config files in `c:\DirectOutput\Config`. But if you can't connect to your Wemos-based controller and see an error message something like this in your `directoutput.log` file...
@@ -131,9 +135,7 @@ Windows users generally have it pretty easy. Install DOF and put your config fil
 ```
 EXCEPTION: Could not put the controller on com-port 'COM3' into the commandmode. Will not send data to the controller.
 ```
-then you are likely running into [this issue](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/) discussed on the VPUniverse forums. There are a couple things you can try to fix this.
-
-First, [ensure your Wemos driver is updated](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/#findComment-84922) and that you disable Modem Handshake on the port used by the Wemos. (Image credit: [The Arnoz Shop](https://shop.arnoz.com/en/adressable-led/89-wemos-d1-mini-v300-welded-and-flashed.html))
+then you are likely running into [this issue](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/) discussed on the VPUniverse forums. There are a couple things you can try to fix this. First, [ensure your Wemos driver is updated](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/#findComment-84922) and that you disable Modem Handshake on the port used by the Wemos. (Image credit: [The Arnoz Shop](https://shop.arnoz.com/en/adressable-led/89-wemos-d1-mini-v300-welded-and-flashed.html))
 <p align="center">
 <img src="img/dof/WemosPortConfig.png">
 </p>
@@ -192,16 +194,15 @@ VPX tables are coded a couple different ways. Some code their DOF effects direct
 ```
     DOF 104, DOFPulse
 ```
-Other tables contain code like this where what happens depends on the value of `DOFContactors`.
+Other tables contain code like this where what happens depends on the value of a variable like `DOFContactors` that happens to be defined within your `VPinballX.ini` file.
 
 ```
     PlaySoundAt SoundFX("CannoShot", DOFContactors),light41
 ```
 
-It turns out that when DOF is installed on Windows, it makes changes to the `VPinballX.ini` file behind the scenes.
+It turns out that on the first launch of a table using `Controller.vbs`, [it will write these values into the `ini` file behind the scenes](https://github.com/vpinball/vpinball/blob/753f688b1c68008c0c64c603f4b190860a0dcec9/scripts/controller.vbs#L9) *but only on Windows*.
 
 ```
-'At the first launch of a table using Controller.vbs, it will write into the registry with these default values
 'ForceDisableB2S= 0
 'DOFContactors    = 2
 'DOFKnocker        = 2
@@ -217,7 +218,6 @@ It turns out that when DOF is installed on Windows, it makes changes to the `VPi
 ```
 
 You'll need to make these same changes manually within your `VPinballX.ini` file in your `$HOME/.vpinball` directory or you'll end up missing out on various effects that are tied to sound and other events on some tables. For example, hitting the slingshots in Total Nuclear Annihilation will only activate Playfield addressable LED effects if `DOFContactors = 2`. Note that empty placeholder values will exist within the `[Controller]` section of the file; you'll only need to add the `2`'s.
-
 
 > [!WARNING]
 > At time of writing, there is a lot of churn in the VPinball codebase as it moves toward a plugin-based architecture that in turn affects these settings. Ask on Discord if you're having trouble.
@@ -303,7 +303,10 @@ Conventional LED Matrices used in VPinball are built from individual WS2812B LED
 
 These 16 * 32 displays are 80mm high x 160mm wide and are also available in 16 * 16 sizes that are 80mm x 80mm. The LEDs are mounted on a stiff PCB substrate that makes for easier mounting in a pincab vs. a flexible display. The separation between the LEDs makes for a taller display that looks a little more "matrix-y" than if the LEDs were packed tighter.
 
-AliExpress vendors come and go, but the "WS2812 full color LED screen RGB color dot matrix 16 * 32 dot matrix SPI protocol 2020 small light beads" display from [YiFei LED Store](<https://www.aliexpress.com/item/4000939714620.html>) is a reputable vendor with good pricing that gets better as quantities go up. If you can't find an AliExpress vendor that will ship to your region or you'd prefer the LEDs more tightly packed, consider the displays from [L'atelier d'Arnoz](https://shop.arnoz.com/en/adressable-led/112-backboard-hd-16x16-hard-panel.html) or [Cleveland Software Design](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-panel).
+> [!TIP]
+> The LEDs on these displays are interconnected in an alternating TopDown / BottomUp arrangement from left to right. They can actually be trimmed to width if you want to make use of every last bit of space across the width of your cabinet. All it takes is a little bravery and a sharp sidecutter or scoring tool to cut between two columns of LEDs. The usable piece will be on the left corresponding to the Data Input side of the matrix.
+
+AliExpress vendors come and go, but the "WS2812 full color LED screen RGB color dot matrix 16 * 32 dot matrix SPI protocol 2020 small light beads" display from [YiFei LED Store](<https://www.aliexpress.com/item/4000939714620.html>) is a reputable vendor with good pricing that gets better as quantities go up. If you can't find an AliExpress vendor that will ship to your region or you'd prefer the LEDs more tightly packed, consider the displays from [L'atelier d'Arnoz](https://shop.arnoz.com/en/adressable-led/112-backboard-hd-16x16-hard-panel.html) or [Cleveland Software Design](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-panel). Wherever you get them from, these displays are surprisingly bright: most people run them at around 40% of full brightness.
 
 You might be wondering if the standard density matrix effects will display properly on HD LED Matrices and the answer is definitely Yes. [As the DirectOutput documentation explains](https://directoutput.github.io/DirectOutput/inifiles.html#inifiles_bitmapeffectpara)...
 
@@ -472,7 +475,7 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 
 ##### My LED controller is not recognized
 - Make sure the COM port (Windows) or device (Linux / Windows) is correctly specified
-- If you have a Wemos devices
+- If you have a Wemos device
   - Windows: make sure that you have the "Disable Modem Handshake" checkbox on that COM port checked
   - Linux / Mac: make sure you have the line `<ComPortDtrEnable>true</ComPortDtrEnable>` in your `cabinet.xml` file
 
@@ -481,7 +484,7 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 
 ##### The effects on my LED strips work fine but I get no images / scrambled images on my matrix
 - Make sure you have `DirectOutputShapes.png` and `DirectOutputShapes.xml` in the config directory
-- Make sure you've specified the correct LED arrangement in your configuration tool [These are the valid arrangements](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator/#led-arrangements-thanks-to-swisslizard)
+- Make sure you've specified the correct LED arrangement in your configuration tool [based on the SwissLizard diagram](#ledstriparrangement)
 
 ## Tips and Tricks
 
