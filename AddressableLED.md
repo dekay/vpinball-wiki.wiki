@@ -124,25 +124,25 @@ A snippet from a `cabinet.xml` file for an addressable LED Strip on the left sid
       ...
 ```
 
-### OS Specific Details
-
-#### Windows
+### Windows Specific Configuration Details
 
 Windows users generally have it pretty easy. Install DOF and put your config files in `c:\DirectOutput\Config`. But if you can't connect to your Wemos-based controller and see an error message something like this in your `directoutput.log` file...
 
 ```
 EXCEPTION: Could not put the controller on com-port 'COM3' into the commandmode. Will not send data to the controller.
 ```
-then you are likely running into [this issue](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/) discussed on the VPUniverse forums. There are two possible solutions for this.
+then you are likely running into [this issue](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/) discussed on the VPUniverse forums. There are a couple things you can try to fix this.
 
 First, [ensure your Wemos driver is updated](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/#findComment-84922) and that you disable Modem Handshake on the port used by the Wemos. (Image credit: [The Arnoz Shop](https://shop.arnoz.com/en/adressable-led/89-wemos-d1-mini-v300-welded-and-flashed.html))
 <p align="center">
 <img src="img/dof/WemosPortConfig.png">
 </p>
 
-If the problem persists, try [disabling any addressable LED strips](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/#findComment-79388) on your motherboard and disabling Windows Dynamic Lighting. Apparently, this service can hijack a com port or the Wemos when initialized.
+If the problem persists, try [disabling any addressable LED strips](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/#findComment-79388) on your motherboard and disabling Windows Dynamic Lighting. Apparently, this service can hijack a com port on the Wemos when initialized.
 
-#### Linux / Mac
+### Linux / Mac Specific Configuration Issues
+
+#### Setting up ComPortName
 
 DOF capability is built-in to the 10.8.1 Standalone version of VPinball that runs on Linux and Mac since late June, 2025. There are no additional plugins that are separately downloaded and installed. However, there is more setup that you're going to need to do.
 
@@ -186,14 +186,50 @@ There is an equivalent problem for Linux / Mac users to the one that Windows hav
 
 TODO Document setting up permissions so a regular user can access the microcontroller. It will look [something like this](https://discord.com/channels/652274650524418078/1076655472846831667/1384849767342936095)
 
-Edit the `VPinballX.ini` file in your `$HOME/.vpinball` directory and make sure that these two items are enabled within the `[Standalone]` section of the file
+#### Setting Up the VPinballX.ini File
+
+VPX tables are coded a couple different ways. Some code their DOF effects directly so they will always activate regardless of other settings, like this example from Total Nuclear Annihilation.
+```
+    DOF 104, DOFPulse
+```
+Other tables contain code like this where what happens depends on the value of `DOFContactors`.
+
+```
+    PlaySoundAt SoundFX("CannoShot", DOFContactors),light41
+```
+
+It turns out that when DOF is installed on Windows, it makes changes to the `VPinballX.ini` file behind the scenes.
+
+```
+'At the first launch of a table using Controller.vbs, it will write into the registry with these default values
+'ForceDisableB2S= 0
+'DOFContactors    = 2
+'DOFKnocker        = 2
+'DOFChimes        = 2
+'DOFBell        = 2
+'DOFGear        = 2
+'DOFShaker        = 2
+'DOFFlippers    = 2
+'DOFTargets        = 2
+'DOFDropTargets    = 2
+'
+'Note that the value can be 0,1 or 2 (0 enables only digital sound, 1 only DOF and 2 both)
+```
+
+You'll need to make these same changes manually within your `VPinballX.ini` file in your `$HOME/.vpinball` directory or you'll end up missing out on various effects that are tied to sound and other events on some tables. For example, hitting the slingshots in Total Nuclear Annihilation will only activate Playfield addressable LED effects if `DOFContactors = 2`. Note that empty placeholder values will exist within the `[Controller]` section of the file; you'll only need to add the `2`'s.
+
+
+> [!WARNING]
+> At time of writing, there is a lot of churn in the VPinball codebase as it moves toward a plugin-based architecture that in turn affects these settings. Ask on Discord if you're having trouble.
+
+In addition, edit the `VPinballX.ini` file  and make sure that these two items are enabled within the `[Standalone]` section of the file
 
 ```
 B2SPlugins = 1
 DOFPlugin = 1
 ```
 
-## Testing on Linux / Mac
+#### Testing on Linux / Mac
 
 You've got your `.ini` and `.xml` files in place, your LEDs are all hooked up, but you want to try a simple test to make sure everything is connected and configured properly before trying to test on an actual table. If you've [compiled VPinball yourself](https://github.com/vpinball/vpinball/blob/master/make/README.md), you'll have access to a program called `dof_test`. From within the directory containing all of the VPinball files, do:
 
