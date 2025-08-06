@@ -3,7 +3,25 @@
 
 # Addressable LED Setup in VPinball
 
-## Controllers
+## Table of Contents
+- [Addressable LED Controllers](#controllers)
+  - [Wemos D1 Mini](#wemosd1)
+  - [Wemos S2 Mini](#wemoss2)
+  - [PJRC Teensy](#teensy)
+- [Addressable LED Configuration](#aledconfig)
+  - [DOF Config Tool](#dofconfigtool)
+  - [Windows Specific Configuration Details](#windowsspecific)
+  - [Linux / Mac Specific Configuration Issues](#linuxmacspecific)
+- [SD LED Matrix Setup](#sdmatrixsetup)
+  - [Setting up LED Matrices in the DOF Config Tool](#sdmatrixsetupindof)
+- [HD LED Matrix Setup](#hdmatrixsetup)
+  - [HD vs Standard Density Matrices](#hdvsstandard)
+  - [Setting Up HD Matrices in Your `cabinet.xml` File](#hdmatrixincabxml)
+- [Troubleshooting](#troubleshooting)
+- [Tips and Tricks](#tipsandtricks)
+
+<a name="controllers"></a>
+## Addressable LED Controllers
 
 The control of Addressable LEDs is offloaded from the primary pincab controllers (Pinscape, Pinscape Pico, Dudescab, etc) to inexpensive microcontrollers loaded with firmware dedicated to the task. These include:
 - the Wemos D1 Mini: lowest price. Performs well but animations on HD LED Matrices may lag.
@@ -15,6 +33,7 @@ You'll find these microcontrollers built into products from [PJRC](https://www.p
 > [!IMPORTANT]
 > Just because a device is advertised as being able to control LED's doesn't necessarily mean that it can control *addressable* LEDs. For example, devices like [Cleveland Software Design's PinOne](https://www.clevelandsoftwaredesign.com/pinball-parts/p/pinone-control-board), [GroovyGameGear's LED-Wiz](https://groovygamegear.com/webstore/index.php?main_page=product_info&products_id=239), [mjr's PinScape Pico](https://github.com/mjrgh/PinscapePico), and [Dudes Cab + Walter / Moslight from the Arnoz shop](https://shop.arnoz.com/en/3-vpin) are able to drive individual LEDs only.
 
+<a name="wemosd1"></a>
 ### Wemos D1 Mini
 
 The Wemos D1 Mini has been produced in a number of versions over the years. There are also many clones of it available built with different components, colors, flash memory sizes, and silkscreen markings. The V4 version is the newest one at time of writing and features a USB-C port. The previous V3 version with its micro USB port is still readily available if that is your preference. The important thing to know is that they are all based on the ESP8266 microcontroller and their pinouts are all compatible. The extra memory and external antenna features provided by the Wemos D1 mini Pro are unnecessary in this application: a standard Wemos D1 mini with 4MB of flash and on-board antenna will do the job just fine and will do it cheaper.
@@ -44,6 +63,7 @@ The Wemos D1 Mini can drive up to eight separate LED strings. The mapping of eac
 
 The firmware for the Wemos D1 controller is open source and [available on Github](https://github.com/Vroonsh/PincabLedStrip) if your are interested in checking it out or want to flash the firmware directly using the Arduino toolchain. Pay particular attention to [these settings](https://github.com/Vroonsh/PincabLedStrip/blob/master/wemos%20arduino%20settings.jpeg) when flashing the firmware.
 
+<a name="wemoss2"></a>
 ### Wemos S2 Mini
 
 There are two possible firmwares that can be used on the Wemos S2 Mini. If you are using [Cleveland Software Design's Addressable LED Controller](https://www.clevelandsoftwaredesign.com/pinball-parts/p/addressable-led-controller), it comes preflashed with their custom firmware. If you need to update that firmware or if you got your Wemos S2 Mini from somewhere else, you can use [their updater tool](https://github.com/philipellisis/wemos-configurator/releases) available on Github.
@@ -54,6 +74,7 @@ TBD Not sure if the Arnoz Configurator and the CSD Configurator are interchangea
 
 TODO Finish
 
+<a name="teensy"></a>
 ### PJRC Teensy
 
 > [!IMPORTANT]
@@ -71,15 +92,18 @@ If you happen to have a Teensy LC, [@jsm174 ](https://github.com/jsm174) has you
 
 TODO Finish
 
-## Configuration
+<a name="aledconfig"></a>
+## Addressable LED Configuration
 
+<a name="configfiles"></a>
+### Configuration Files
 The [website for the DOF Config Tool](https://configtool.vpuniverse.com/app/home) provides numerous references on how DOF works, as well as Downloads & Links to other key files and resources. They aren't listed there, but these Way of the Wrench videos do an *excellent* job of describing the setup of addressable LEDs and should be considered Must Watches
 - [How to make a cabinet.xml file and install the teensy strip controller](https://www.youtube.com/watch?v=aLG98s1qqsU)
 - [How to install Direct Output Framework](https://www.youtube.com/watch?v=zMZ1PhkxwbM).
 
 Other videos in his [Virtual Pinball Cabinet playlist](https://www.youtube.com/watch?v=zMZ1PhkxwbM) covering the installation and testing of addressable LEDs are also well worth a watch.
 
-The LED configuration and DOF support is spread across various `.xml` and `.ini` files. You'll need these four files at a bare minimum to get addressable LED strips working under DOF ([you'll need two more](#led-matrix-considerations) if you are using a LED Matrix as well):
+The LED configuration and DOF support is spread across various `.xml` and `.ini` files. You'll need these four files at a bare minimum to get addressable LED strips working under DOF ([you'll need two more](#sdmatrixsetup) if you are using a LED Matrix as well):
 
 - `tablemappings.xml` contains a mapping between the full text name of a table (e.g. "Tales of the Arabian Nights") to the abbreviated `RomName` of that table (e.g. "totan"). It is generated by the online [DOF Config Tool](https://configtool.vpuniverse.com/app/home) every time you select "Generate config". It seems that not all tables need this file for addressable LED effects to work properly, but some of them do so there is no point to skipping it. 
 - `directoutputconfig30.ini` contains color definitions, macros, and LED effects *per table*. If LED effects are working on some tables but not others, it might be that the non-working tables are not listed in this configuration file. [Here is a sample file to get you started](files/directoutputconfig30.ini), though beware that it will become stale over time as it won't contain new tables or fixes. It is better to use the fresh file that is generated every time "Generate config" is selected from the online [DOF Config Tool](https://configtool.vpuniverse.com/app/home).
@@ -128,6 +152,7 @@ Something else you'll probably want to do is set up combos within the [DOF Confi
 - `PF Left Combo`: `PF Left Effects MX` + ` PF Left Flashers Mx`
 - `PF Right Combo` `PF Right Effects MX` + ` PF Right Flashers Mx`
 
+<a name="windowsspecific"></a>
 ### Windows Specific Configuration Details
 
 Windows users generally have it pretty easy. Install DOF and put your config files in `c:\DirectOutput\Config`. But if you can't connect to your Wemos-based controller and see an error message something like this in your `directoutput.log` file...
@@ -142,6 +167,7 @@ then you are likely running into [this issue](https://vpuniverse.com/forums/topi
 
 If the problem persists, try [disabling any addressable LED strips](https://vpuniverse.com/forums/topic/7295-wemo-d1-mini-pro-not-working-with-pinballx-or-vpx/#findComment-79388) on your motherboard and disabling Windows Dynamic Lighting. Apparently, this service can hijack a com port on the Wemos when initialized.
 
+<a name="linuxmacspecific"></a>
 ### Linux / Mac Specific Configuration Issues
 
 #### Setting up ComPortName
@@ -239,7 +265,8 @@ $ ./external/linux-x64/Release/libdof/libdof/build/dof_test  ij_l7
 
 The program will print an extensive set of debugging messages that will let you know if it has been able to find and connect to your LED controller, etc. When it gets to the `S10` test, the LEDs will come on for a few seconds solid and then fade in & out for a few more seconds.  If you see this, congratulations! You are ready to try your setup out with a real VPX table. If you don't see this, scroll back through the debug output for clues on what might be wrong.
 
-## LED Matrix Considerations
+<a name="sdmatrixsetup"></a>
+## SD LED Matrix Setup
 
 Using a LED matrix on your cab, either standard density or HD? If so, there are a couple of other files generated by the [DOF Config Tool](https://configtool.vpuniverse.com/app/home) that you need to know about: `DirectOutputShapes.png` & `DirectOutputShapes.xml`. [TerryRed explains these two files in detail](https://www.youtube.com/watch?v=y3DdNzrrmQ8&t=455s) but basically:
 - The `DirectOutputShapes.png` file is an array of small images that are basic building blocks for animations like sparkle effects and flashers, as well as three sets of letters and numbers in different sizes and weights.
@@ -271,6 +298,7 @@ A snippet from a `cabinet.xml` file for a LED Matrix made of four 8 * 16 modules
       ...
 ```
 
+<a name="sdmatrixsetupindof"></a>
 ### Setting up LED Matrices in the DOF Config Tool
 
 <a name="combosetup"></a>
@@ -291,8 +319,10 @@ That combo can be named whatever you like, but that is the name that you will wa
 <img src="img/dof/ComboPortAssignments.jpg" width="600">
 </p>
 
-## HD Matrix Considerations
+<a name="hdmatrixsetup"></a>
+## HD LED Matrix Setup
 
+<a name="hdvsstandard"></a>
 ### HD vs Standard Density Matrices
 
 Conventional LED Matrices used in VPinball are built from individual WS2812B LEDs that are in the "5050" form factor (5.0mm x 5.0mm) arranged in grids of 8 * 8 or 8x16. HD LED Matrices also use WS2812B LEDs but in the "2020" (2.0mm x 2.0mm) form factor arranged in grids of 16x16 or 16x32. The current recommended HD matrix from the creators of the HD effects that run on them are these units available from AliExpress. 
@@ -316,6 +346,7 @@ In addition, other matrix effects [are positioned and sized as a percentage of t
 
 To take advantage of these higher resolutions, it turns out that there is a lot more to do than just specifying a higher resolution in your `cabinet.xml` file, although you definitely need to do that too.
 
+<a name="hdmatrixindof"></a>
 ### Setting up HD Matrices in the DOF Config Tool
 
 First off, the DOF Config Tool has special fields for HD matrix effects named `PF Back Effects MX HD` and `PF Back Flashers MX HD`. If you think that you'd need to ensure these fields are filled in to take advantage of your HD matrix display, you'd be wrong. The problem is that a table needs to be specifically coded to take advantage of these fields, and very few are. Just because the HD fields are filled in in DOF doesn't mean its being used by the table unless the table script actually makes the call. It is best to forget about the MX HD fields in DOF: [there was a project in 2024 that copied a lot of code to the HD fields](https://vpuniverse.com/forums/topic/9319-populating-new-hd-sections-with-non-hd-mx-codes/) but that fizzled out and was never completed. Instead, HD matrix support works using custom DOF code to replace the regular `PF Back Effects MX` SD matrix code.
@@ -369,6 +400,7 @@ You'll notice that they update the standard density "MX" effects rather than pop
 
 TODO Write up that the images in `mx.rar` need to be extracted. I *think* they'd go into the directoutput config directory but need to confirm.
 
+<a name="hdmatrixincabxml"></a>
 ### Setting Up HD Matrices in Your `cabinet.xml` File
 
 You're using an HD Matrix built up from multiple HD panels and so you're going to want them to update as fast as possible. The problem is that the addressable LED's are commanded in a serial bitstream at a fixed data rate, so the more LEDs in your matrix, the longer it takes for the last LED in the line to be commanded and the slower the update rate.
@@ -471,6 +503,7 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 - `P:004: PF Right Combo`
 - `P:007: PF Back Combo`
 
+<a name="troubleshooting"></a>
 ## Troubleshooting
 
 ##### My LED controller is not recognized
@@ -486,6 +519,7 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 - Make sure you have `DirectOutputShapes.png` and `DirectOutputShapes.xml` in the config directory
 - Make sure you've specified the correct LED arrangement in your configuration tool [based on the SwissLizard diagram](#ledstriparrangement)
 
+<a name="tipsandtricks"></a>
 ## Tips and Tricks
 
 ### Speeding Up Startup
