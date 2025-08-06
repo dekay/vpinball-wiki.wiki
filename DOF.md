@@ -6,7 +6,7 @@
 > [!NOTE]
 > This page is just getting off the ground
 
-The DirectOutput Framework (DOF) is an add-in for Visual Pinball and other programs that provides software control over external feedback devices in a virtual pinball cabinet. The official DirectOutput Framework documentation [is here for version R3](https://mjrgh.github.io/DirectOutput/) (beware links out there that take you to the older R2 version). The official docs go *deep* into DOF's inner workings and it can be hard to glean from them what you as a user needs to know. That's what this page is for.
+The DirectOutput Framework (DOF) is an add-in for Visual Pinball and other programs that provides software control over external feedback devices in a virtual pinball cabinet. The official DirectOutput Framework documentation [is here for version R3](https://mjrgh.github.io/DirectOutput/) (beware links to the older R2 version) and the source code is [here on Github](https://github.com/DirectOutput/DirectOutput). The official docs go *deep* into DOF's inner workings and it can be hard to glean from them what you as a user needs to know. That's what this page is for.
 
 ## Supported Hardware and Their `ini` Files
 
