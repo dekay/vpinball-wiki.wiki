@@ -515,6 +515,7 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 
 ##### My LED controller is not recognized
 - Make sure the COM port (Windows) or device (Linux / Windows) is correctly specified
+- Make sure your USB cable is a data cable that allows for communication between devices, not just a power cable meant only for charging devices. Even if you are sure it is a data cable, test it to verify that it can communicate properly with another device. These cables fail from time to time.
 - If you have a Wemos device
   - Windows: make sure that you have the "Disable Modem Handshake" checkbox on that COM port checked
   - Linux / Mac: make sure you have the line `<ComPortDtrEnable>true</ComPortDtrEnable>` in your `cabinet.xml` file
