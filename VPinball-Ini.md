@@ -687,7 +687,7 @@ Historical note: PBW is apparently an abbreviation for the [Pinball Wizard contr
 
 **PreviewRefreshRate**: 
 
-**BGSet**: Defines the view mode used when running a table
+<a name="bgset"></a>**BGSet**: Defines the view mode used when running a table
 
   - 0 - Desktop (default)
   - 1 - Fullscreen: Gives you a top-down view on the playfield when playing on an actual virtual pinball cabinet. You can also use Fullscreen in a multi-window setup on your desktop.
