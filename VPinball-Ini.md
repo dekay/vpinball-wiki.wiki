@@ -136,8 +136,6 @@ The settings in this section are specific to the Standalone version of VPinball 
 
 <a name="vpregpath"></a>**VPRegPath**: This can be used to override the VPinball table settings directory location. If set to `./`, the current table path will be used.
 
-<a name="pinmamepath"></a>**PinMAMEPath**: Defines the path to the PinMAME folder. It is only used if no `pinmame` folder exists in the current table directory. The default is `~/.pinmame)`.
-
 <a name="altsound"></a>**AltSound**: 
 
 <a name="altcolor"></a>**AltColor**: A value of `1` (the default) enables [Serum](glossary#serum) alternate color DMD support, while `0` disables this support. Altcolor files are distinguished by their `.cRZ` extension. Standalone will look for this `<rom.cRZ>` file in the table's `pinmame/altcolor/<romname>` directory. If that directory does not exist, it will also look for it in `$HOME/.pinmame/altcolor/<romname>`.
@@ -309,11 +307,55 @@ Enable =
 
 **Enable**: 
 
+<a name="pluginpinmame"></a>
 ### [Plugin.PinMAME] ###
 
-**Enable**: 
+<a name="pinmameenable"></a>**Enable**: Enables the PinMAME plugin. Most people will want to set this to `1` to enable it, as almost all tables that are recreations of real tables require it. The default setting of `0` disables this plugin.
 
-**PinMAMEPath**: 
+<a name="pinmamepath"></a>**PinMAMEPath**: Defines the path to the folder used by PinMAME. PinMAME will look in this folder for the `roms` folder (amongst others) used by many games. If this field is left empty, ie:
+
+```
+[Plugin.PinMAME]
+Enable = 1
+PinMAMEPath =
+```
+
+it will first look for a `pinmame` folder next to the table, so:
+
+```
+/Users/jmillard/tables/apollo13/Apollo 13 (Sega 1995) w VR Room v2.1.4.vpx
+/Users/jmillard/tables/apollo13/pinmame
+/Users/jmillard/tables/apollo13/pinmame/roms/
+/Users/jmillard/tables/apollo13/pinmame/roms/apollo13.zip
+```
+
+If that `pinmame` folder does not exist next to the table, it will fall back to looking for a `.pinmame` folder in the user's home directory, i.e.
+
+```
+/Users/jmillard/tables/apollo13/Apollo 13 (Sega 1995) w VR Room v2.1.4.vpx
+/Users/jmillard/.pinmame
+/Users/jmillard/.pinmame/roms/
+/Users/jmillard/.pinmame/roms/apollo13.zip
+```
+
+If you do put something in the `PinMAMEPath =`, and DO NOT have a `pinmame` folder next to the table, ie:
+
+```
+[Plugin.PinMAME]
+Enable = 1
+PinMAMEPath = /Users/jmillard/pinmame
+```
+
+then PinMAME will look for a `roms` directory in that folder that would have all ROMs for all tables i.e.
+
+```
+/Users/jmillard/tables/apollo13/Apollo 13 (Sega 1995) w VR Room v2.1.4.vpx
+/Users/jmillard/pinmame
+/Users/jmillard/pinmame/roms/
+/Users/jmillard/pinmame/roms/apollo13.zip
+```
+
+Note that the path separators follow the conventions of your operation system, so `/` for Linux / Mac and `\` for Windows.
 
 <a name="pluginpup"></a>
 ### [Plugin.PUP] ###
