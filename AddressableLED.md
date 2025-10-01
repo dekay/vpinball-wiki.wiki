@@ -403,7 +403,7 @@ By looking at the files in the `mx.rar` archive, you can get an idea of the appr
 ```
 You'll notice that they update the standard density "MX" effects rather than populate the "HD" effects. You'll also see that they deliberately blank out the `PF Back Flashers MX` field: the back flashers tend to interfere with HD DOF effects created by this group.
 
-TODO Write up that the images in `mx.rar` need to be extracted. I *think* they'd go into the directoutput config directory but need to confirm.
+TODO Write up that the images in `mx.rar` need to be extracted. They go into the directoutput config directory.
 
 <a name="hdmatrixincabxml"></a>
 ### Setting Up HD Matrices in Your `cabinet.xml` File
