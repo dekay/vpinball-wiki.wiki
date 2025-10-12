@@ -511,12 +511,18 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 <a name="troubleshooting"></a>
 ## Troubleshooting
 
-##### My LED controller is not recognized
+##### My LED controller is not recognized or repeatedly disconnects and reconnects
 - Make sure the COM port (Windows) or device (Linux / Windows) is correctly specified
 - Make sure your USB cable is a data cable that allows for communication between devices, not just a power cable meant only for charging devices. Even if you are sure it is a data cable, test it to verify that it can communicate properly with another device. These cables fail from time to time.
+- Try a new USB cable. More than one person has been burned by a USB cable gone bad.
 - If you have a Wemos device
   - Windows: make sure that you have the "Disable Modem Handshake" checkbox on that COM port checked
   - Linux / Mac: make sure you have the line `<ComPortDtrEnable>true</ComPortDtrEnable>` in your `cabinet.xml` file
+  - Linux: Check if you are on glibc version 2.42 with `ldd --version`. It has some changes under the hood that [break libserialport](https://sourceware.org/bugzilla/show_bug.cgi?id=33340#c15), the library used on Linux for communication to devices like the Wemos that have a USB to Serial converter chip onboard. If you are on version 2.42 (TBC or newer), there is a workaround you can try: assuming your Wemos is on `ttyUSB0`, type this on the command line and see if things start working again.
+
+```
+stty -D /dev/ttyUSB0 2000000
+```
 
 ##### The LED effects work fine on some tables but are missing on others
 - Make sure you have `DOFContactors = 2` specified in your `VPinballX.ini` file. This should happen automatically on Windows but needs to be done manually on Linux / Mac.
@@ -524,6 +530,19 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 ##### The effects on my LED strips work fine but I get no images / scrambled images on my matrix
 - Make sure you have `DirectOutputShapes.png` and `DirectOutputShapes.xml` in the config directory
 - Make sure you've specified the correct LED arrangement in your configuration tool [based on the SwissLizard diagram](#ledstriparrangement)
+
+##### The colors on my HD LED matrixes look bad, especially blues and whites.
+- The LEDs in these matrices seem to have poor color reproduction at low brightness values. Try to  increase the brightness in your `cabinet.xml` file to at least 30% e.g.
+
+```
+<Brightness>30</Brightness>
+```
+
+The image below [courtesy of Maniv on Discord](https://discord.com/channels/652274650524418078/652363626547642420/1426708762621644892) shows that image quality increases as the brightness value approaches 30%, above which the image just gets brighter and brighter.
+
+<p align="center">
+<img src="img/dof/MatrixBrightnessEffect.jpg" width="600">
+</p>
 
 <a name="tipsandtricks"></a>
 ## Tips and Tricks
