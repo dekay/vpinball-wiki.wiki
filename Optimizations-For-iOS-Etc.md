@@ -49,8 +49,8 @@ Lets work through an example for "The Addams Family (Bally 1992)_Bigus(MOD) 2.1"
 - tap on the `A-B` link to display those tables in that alphabetical range
 
 <p align="center">
-<img src="img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20" style="vertical-align: top;">
-<img src="./img/optimizations/L3SP4UL-AB.jpg" width="250" hspace="20" style="vertical-align: top;">
+<img src="https://github.com/dekay/vpinball-wiki/wiki/img/optimizations/L3SP4ULMenu.jpg" width="250" hspace="20" style="vertical-align: top;">
+<img src="https://github.com/dekay/vpinball-wiki/wiki/img/optimizations/L3SP4UL-AB.jpg" width="250" hspace="20" style="vertical-align: top;">
 <img src="https://github.com/dekay/vpinball-wiki/wiki/img/optimizations/L3SP4UL-Addams.jpg" width="250" hspace="20" style="vertical-align: top;">
 </p>
 
@@ -60,7 +60,7 @@ Each table has a picture with an underlined text link below it. The Addams Famil
 - Tapping the image (shown within the green box in the image above) will open another new browser tab that takes you to the optimized settings for that table. For our example, that is [this Google Drive link](https://drive.google.com/file/d/1qpL6VChOv8qrd8WHQ6dvxUGJuYXUX7R1/view?usp=drive_link). You'll see a window like that show below displaying a number of files, but these are the contents of a single .zip file `The Addams Family (Bally 1992)_Bigus(MOD)2.1.zip` that you can get by clicking the icon at the top of the window. Download this file as well.
 
 <p align="center">
-<img src="img/optimizations/SettingsOnGoogleDrive.jpg" width="450">
+<img src="https://github.com/dekay/vpinball-wiki/wiki/img/optimizations/SettingsOnGoogleDrive.jpg" width="450">
 </p>
 
 Now we have two zip files. How do we put them together? First off...
