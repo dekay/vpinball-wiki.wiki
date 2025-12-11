@@ -9,7 +9,10 @@ This wiki is a work in progress, but will include:
 - Recommended folder structures, tools, and community scripts
 - Ongoing community tips as features evolve
 
-Get started by exploring the links on the right hand side of the page. 
+Get started by exploring the links on the right hand side of the page.
+
+> [!TIP]
+> Github doesn't offer a convenient way to search for text within a given wiki. Fix this by installing the [Github Wiki Search plugin](https://github.com/tannerhodges/github-wiki-search) for your browser of choice. It will add a small "Search Wiki" box to the top of the right sidebar. It's available for Firefox, Chrome, & Safari and works great.
 
 ## Want to Contribute?
 
