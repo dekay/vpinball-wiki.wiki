@@ -1,7 +1,10 @@
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
+
 *Written for Beta version 42*
 
 > [!Note] 
->While there is an [official Batocera Visual Pinball wiki page](https://wiki.batocera.org/systems:vpinball), much of VPX Standalone is still in beta. This guide provides practical steps to get VPX working *today*.
+> While there is an [official Batocera Visual Pinball wiki page](https://wiki.batocera.org/systems:vpinball), much of VPX Standalone is still in beta. This guide provides practical steps to get VPX working *today*.
 
 ## Resources
 
@@ -225,7 +228,135 @@ After it runs successfully, you will see the new version folder created inside:
 /system/configs/vpinball
 ```
 
-> ⚠️ **Troubleshooting:**  
+> [!Note] 
 > If your tables fail to launch after running the script:  
-> 1. Make sure Batocera is running the latest **beta** version (v42 or newer).  
-> 2. Delete your `VPinballX.ini` file — it will regenerate automatically the next time you launch VPX.
+> - Make sure Batocera is running the latest **beta** version (v42 or newer).  
+> - Delete your `VPinballX.ini` file — it will regenerate automatically the next time you launch VPX.
+
+<a name="troubleshooting"></a>
+## Troubleshooting
+
+##### I'm trying to make changes in Batocera's *Advanced per Emulator Settings* for Visual Pinball but the values don't seem to "stick" between reboots.
+
+When Batocera starts up, the very first thing it does is read the Advanced Settings values from `batocera.conf` and put them into the `VPinballX.ini` file using their [configgen](https://github.com/batocera-linux/batocera.linux/tree/master/package/batocera/core/batocera-configgen/configgen/configgen/generators/vpinball) tool. That `.ini` file is in turn read by Visual Pinball when it starts up. The `batocera.conf` entries for Visual Pinball will look something like this:
+
+```
+# ------------ User-generated Configurations ----------- #
+system.cpu.governor=performance
+ScrollLoadMedias=0
+global.videooutput2=DP-4
+global.videooutput3=DP-3
+vpinball.tdp=100.000000
+vpinball.vpinball_b2sgrill=0
+vpinball.vpinball_screenheight=61.183998
+vpinball.vpinball_screenwidth=106.846001
+vpinball.vpinball_screeninclination=14.000000
+vpinball.vpinball_screenplayery=0.000000
+vpinball.vpinball_screenplayerz=70.000000
+vpinball.vpinball_vsync=0
+backglass.theme=backglass-boxart
+global.netplay.nickname=BATOCERA Player
+vpinball.vpinball_b2sdmd=0
+es.resolution3=1360x768.60.02
+vpinball.vpinball_flexdmd=manual
+vpinball.vpinball_pinmame=manual
+global.exithotkeyonly=0
+vpinball.vpinball_customphysicalsetup=1
+```
+
+Note the last line above. If `vpinball.vpinball_customphysicalsetup` is not present or not set `=1`, the Advanced Configuration settings will be reset each time.  There seems to be a bug somewhere in the `configgen` script that causes this line to not be included. Manually add this line to the file and see if that solves the problem (Reference: [Discord discussion](https://discord.com/channels/652274650524418078/1076655472846831667/1449227211935846541))
+
+<a name="controllerinputs"></a>
+##### I'm having difficulty getting EmulationStation and Batocera to treat my controller inputs the same way. How can I fix this?
+
+You've probably sunk a lot of time messing with SDL Game Controller and `gamecontrollerdb`. An easier way is to set things up for joystick controls. To do that...
+
+- Set `GamepadOverride = 0` in your `VPinballX.ini` file
+- Use joystick values for all settings (retrieve by doing `sdl2-jstest -t 0` and adding `+1` to each value) and set them in your `VPinballX.ini` file. You might end up with something that looks like this:
+
+```
+JoyLFlipKey = 2        (these values are +1 from whatever button sdl2-jstest reports)
+JoyRFlipKey = 7
+JoyStagedLFlipKey = 
+JoyStagedRFlipKey = 
+JoyPlungerKey = 6
+JoyAddCreditKey = 0
+JoyAddCredit2Key = 9
+JoyLMagnaSave = 1
+JoyRMagnaSave = 8
+JoyStartGameKey = 3
+JoyExitGameKey = 4
+```
+
+- Create a script that, on the launch of every game, wipes out the `evmap` trickery that Batocera does behind the scenes. The script can be named whatever you like.
+
+```
+#!/bin/bash
+
+case $1 in
+    gameStart)
+        echo '{}' | tee /usr/share/evmapy/vpinball.keys > /dev/null
+        echo '{}' | tee /userdata/system/configs/evmapy/vpinball.keys > /dev/null
+    ;;
+
+esac
+```
+
+- Save that file to Batocera's `/userdata/system/scripts` directory, making sure to make it executable by running `chmod +x <scriptname>` once it has been copied over. (Reference: [Discord discussion](https://discord.com/channels/652274650524418078/1076655472846831667/1423698181035790467)).
+
+<a name="tips-and-tricks"></a>
+## Tips and Tricks
+
+##### How can I configure my joystick to send keyboard events?
+
+[evsieve](https://wiki.batocera.org/evsieve) to the rescue!
+
+This example is courtesy of [@jsm174](https://github.com/jsm174) from [this Discord post](https://discord.com/channels/652274650524418078/1076655472846831667/1417582800227401910) that maps the hat on an XBox360 joystick to keyboard input. Note that it includes wiping out the `evmap` trickery that Batocera does behind the scenes as discussed in the [Troubleshooting section](#controllerinputs).
+
+```
+#!/bin/bash
+
+logfile=/tmp/vpinball-evsieve.log
+pidfile=/tmp/evsieve-vpinball.pid
+
+case $1 in
+    gameStart)
+        echo '{}' | tee /usr/share/evmapy/vpinball.keys > /dev/null
+        echo '{}' | tee /userdata/system/configs/evmapy/vpinball.keys > /dev/null
+
+        echo "$(date): Game starting - System: $2, Emulator: $3, Core: $4, ROM: $5" >> $logfile
+        
+        if [ "$2" = "vpinball" ]; then
+            echo "$(date): Starting evsieve for VPinball system, ROM: $5" >> $logfile
+            
+            evsieve --input /dev/input/by-id/*Microsoft_Controller_*-event-joystick* \
+                    --map abs:hat0y:-1 key:1:1 \
+                    --map abs:hat0y:0 key:1:0 \
+                    --map abs:hat0x:1 key:f4:1 \
+                    --map abs:hat0x:0 key:f4:0 \
+                    --output key create-link=/dev/input/evsieve-keyboard name="Virtual Keyboard" &
+            
+            echo $! > $pidfile
+            echo "$(date): Evsieve started with PID: $!" >> $logfile
+        fi
+        ;;
+        
+    gameStop)
+        echo "$(date): Game stopping - System: $2" >> $logfile
+        
+        if [ -f $pidfile ]; then
+            PID=$(cat $pidfile)
+            echo "$(date): Stopping evsieve (PID: $PID)" >> $logfile
+            
+            kill $PID 2>/dev/null
+            
+            rm -f $pidfile
+            rm -f /dev/input/evsieve-keyboard
+            
+            echo "$(date): Evsieve stopped and cleaned up" >> $logfile
+        fi
+        ;;
+esac
+```
+
+This scripts only runs when a Visual Pinball game starts and ends (thanks to the check `if [ "$2" = "vpinball" ]`). This way the hat generates keyboard events only in Visual Pinball and not in EmulationStation.
