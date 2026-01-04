@@ -49,17 +49,17 @@ Some Words to the Settings (Gear Wheel top left)
 In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, you'll never Play them all. Install the Tables you want to play. You might try other Tables and export/share them on an external Drive. Once you want to play one of these Tables again, you might simple install the VPXZ-FILE from your external Device int the internal Memory.
 ![Screenshot_2026-01-04-12-34-47-90_5734e8eb49b4234b62f913f831715b0f](https://github.com/user-attachments/assets/b282339c-aef6-42ee-b4d5-817c2e48ff5f)
 
-* Display * Desktop/FSS Desktop and FullSingleScreen (default)
-          * Cabinet
-          * Desktop
+* Display > Desktop/FSS Desktop and FullSingleScreen (default)
+          > Cabinet
+          > Desktop
 * Max. Texture Dimensions -> DetailLevel during Gameplay, the highter, the more
-* DMD Type * none -> no external DMD connected
-           * DMD Server -> ???
-           * ZeDMD WiFi -> Hardware DMD connected over WiFi
+* DMD Type > none -> no external DMD connected
+           > DMD Server -> ???
+           > ZeDMD WiFi -> Hardware DMD connected over WiFi
 
 
-![Messenger_creation_CE32C009-60A3-4B75-A8C4-B17A79430AFE](https://github.com/user-attachments/assets/4cf05ba4-95f0-4313-b6c0-264ba2331b81)
+!(https://github.com/user-attachments/assets/4cf05ba4-95f0-4313-b6c0-264ba2331b81)
 
-https://github.com/user-attachments/assets/1e8e1c42-8cde-4520-b581-4e12ed6e7272
+!(https://github.com/user-attachments/assets/1e8e1c42-8cde-4520-b581-4e12ed6e7272)
 
-![IMG_20260104_125907](https://github.com/user-attachments/assets/b7f05099-b8fc-4c92-8e99-46ce259b26d9)
+!(https://github.com/user-attachments/assets/b7f05099-b8fc-4c92-8e99-46ce259b26d9)
