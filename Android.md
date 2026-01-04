@@ -18,9 +18,9 @@ For your Android Mobile Device you need a VPinball-Mobile Version
 ![IMG_20260104_103357](https://github.com/user-attachments/assets/138257b6-c62e-49c1-a340-0536ace68b89)
 
 Select it and the next Windows will Open, right now there are three Downloads available, iOS, Android and Android Quest.
-* iOS is for iPhones and iPads, but you'll need access to an Altstore to install it on your Device.
-* Android-Quest is a Version for VR-Glasses
-* Android is what's needed for Android-Mobile or Pad
+> * iOS is for iPhones and iPads, but you'll need access to an Altstore to install it on your Device.
+> * Android-Quest is a Version for VR-Glasses
+> * Android is what's needed for Android-Mobile or Pad
 
 ![IMG_20260104_103452](https://github.com/user-attachments/assets/0102d107-af05-4b16-a250-4d4bbb354564)
 
