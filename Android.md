@@ -5,4 +5,4 @@ Some Information about, where to get and how to install "VisualPinball Standalon
 
 ![IMG_20260104_103243](https://github.com/user-attachments/assets/306afe08-307e-40c4-99a7-152b93d44e04)
 
-1. [GitHub](https://github.com/vpinball/)
+1. [GitHub](https://github.com/vpinball/vpinball/)
