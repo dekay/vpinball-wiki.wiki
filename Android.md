@@ -29,8 +29,8 @@ It might be necessary to enable/trust "unknown Sources" because your Download do
 ![IMG_20260104_103915](https://github.com/user-attachments/assets/21b34480-894e-4dab-a26a-3cde39d9f9dc)
 
 > [!NOTE]
-> not every Version listed under Actions is working. It's a continous Development. In some cases they > fix one Thing and break an other. Also it may take a while if broken Things are fixed again.
-> For Example the last Version OpenGLES was working Rev.4315 (12/13/2025), then it was broken for > > > round about two weeks, until it was fixed again with Rev.4385 (01/04/2026). Also they are working > > on all Versions/Plattforms the same time. Not all Changes might have an effect on the Mobile Version.
+> not every Version listed under Actions is working. It's a continous Development. In some cases they fix one Thing and break an other. Also it may take a while if broken Things are fixed again.
+> For Example the last Version OpenGLES was working Rev.4315 (12/13/2025), then it was broken for round about two weeks, until it was fixed again with Rev.4385 (01/04/2026). Also they are working on all Versions/Plattforms the same time. Not all Changes might have an effect on the Mobile Version.
 
 Once VisualPinball is installed You can start adding Tables 
 ![IMG_20260104_104108](https://github.com/user-attachments/assets/52b29bc8-9aaa-444a-9fd9-82c5a50729ea)
