@@ -55,9 +55,11 @@ In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, yo
  Desktop
 * Max. Texture Dimensions -> DetailLevel during Gameplay, the highter, the more
 * DMD Type 
-> none -> no external DMD connected
- DMD Server -> ???
- ZeDMD WiFi -> Hardware DMD connected over WiFi
+> * none -> no external DMD connected
+* DMD Server -> ???
+* ZeDMD WiFi -> Hardware DMD connected over WiFi
+
+
 * Test
 
 
