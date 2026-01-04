@@ -8,7 +8,7 @@ Some Information about, where to get and how to install "VisualPinball Standalon
 
 ![IMG_20260104_103243](https://github.com/user-attachments/assets/306afe08-307e-40c4-99a7-152b93d44e04)
 
-1. [GitHub](https://github.com/vpinball/vpinball/)
+1. Open the VisualPinball Page on [GitHub](https://github.com/vpinball/vpinball/)
 2. If you want to get Access to the Downloads, you need a free Account and need to be logged in
 3. Because the Standalone Versions are still BETA-RELEASESES, they are not listed with the released VisualPinball Version. What you are looking for, can be found under [Actions](https://github.com/vpinball/vpinball/actions)
 
@@ -23,3 +23,7 @@ Select it and the next Windows will Open, right now there are three Downloads av
 * Android is what's needed for Android-Mobile or Pad
 
 ![IMG_20260104_103452](https://github.com/user-attachments/assets/0102d107-af05-4b16-a250-4d4bbb354564)
+
+Once you have downloaded the Zip-File, extract it and install the APK-File.
+It might be necessary to enable/trust "unknown Sources" because your Download doesn't come from the Play Store.
+![IMG_20260104_103915](https://github.com/user-attachments/assets/21b34480-894e-4dab-a26a-3cde39d9f9dc)
