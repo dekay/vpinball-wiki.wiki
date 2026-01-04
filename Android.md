@@ -10,7 +10,7 @@ Some Information about, where to get and how to install "VisualPinball Standalon
 
 1. Open the VisualPinball Page on [GitHub](https://github.com/vpinball/vpinball/)
 2. If you want to get Access to the Downloads, you need a free Account and need to be logged in
-3. Because the Standalone Versions are still BETA-RELEASESES, they are not listed with the released VisualPinball Version. What you are looking for, can be found under [Actions](https://github.com/vpinball/vpinball/actions)
+3. Because the Standalone Versions are still BETA-RELEASES, they are not listed with the released VisualPinball Version. What you are looking for, can be found under [Actions](https://github.com/vpinball/vpinball/actions)
 
 Under the [Actions](https://github.com/vpinball/vpinball/actions) Tab you will find all Kind of generated Versions. Main Goal behind this Project is a Plattform independent Software, running on different OS-Versions like Windows, Linux, MacOS, iOS and so on.
 For your Android Mobile Device you need a VPinball-Mobile Version
