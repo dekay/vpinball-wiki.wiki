@@ -70,7 +70,7 @@ In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, yo
 > if WebServer is enabled and you are connected to a WiFi-Network, you can access from  external Device your internal VisualPinball Installation using the given IP-Adress.
 > Something different to iOS - on Android you can access the internal VisualPinball Installation from the Device itself.
 > Example: installing VPX-File, accessing Installation Folder, creating needed Folders and copying Rom and NVRam into Destination.
-> Copying the NVRam might be necessary, because pinmame Plugin crashed on Exit and the NVRam can't be written.
+> Copying the NVRam might be necessary, because pinmame Plugin crashed on Exit and the NVRam can't written.
 [Example](https://youtu.be/eb9xWCSvwFs?si=lvfeLdutNdhU2v0B)
 
 
