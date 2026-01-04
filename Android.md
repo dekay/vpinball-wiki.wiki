@@ -78,7 +78,7 @@ In my Opinion, there is no need to install 100 or 1000 Tables on your Device, yo
 
 * Update/Install new Version:
 
-You'll never know what they have changed or fixed. Sometimes new Options come up and new INI Settings are necessary. Not having the right Settings in the INI-File might lead to a Crash of VisualPinball. It might be usefull to delete the existing Installation and do a fresh new one. Also i noticed each installed and deleted Table left some allocated Memory behind. A fresh installed VisualPinball uses round about 200MB. After installing 100+ Tables and deleting them, the VisualPinball Installation occupied more than 10GB.
+You'll never know what they have changed or fixed. Sometimes new Options come up and new INI Settings are necessary. Not having the right Settings in the INI-File might lead to a Crash of VisualPinball. It might be usefull to delete the existing Installation and do a fresh new one. Also i noticed each installed and deleted Table left some allocated Memory behind. A fresh installed VisualPinball uses round about 200MB. After installing 100+ Tables and deleting them, the VisualPinball Installation, without any Table installed, occupied more than 10GB.
 
 
 
