@@ -51,7 +51,7 @@ Some Words to the Settings (Gear Wheel top left)
 > here you can choose between OpenGLES and Vulkan as Render Device, which one works better for you, it's your decision.
 * Storage
 > here you can select if you use the internal Memory, or a Custom Folder, or an external Device. I recommend to use the internal Memory, because using a Custom Folder or an external Device, the Table is temporary copied to the internal Memory and deleted after Exit the Table. Depending on the Size of the VPXZ-FILE this process will take minutes for only one Table to start. Using the internal (default) Memory the same Table is started within Seconds.
-In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, you'll never Play them all. Install the Tables you want to play. You might try other Tables and export/share them on an external Drive. Once you want to play one of these Tables again, you might simple install the VPXZ-FILE from your external Device int the internal Memory.
+In my Opinion, there is no need to install 100 or 1000 Tables on you Device, you'll never Play them all. Install the Tables you want to play. You might try other Tables and export/share them on an external Drive. Once you want to play one of these Tables again, you might simple install the VPXZ-FILE from your external Device int the internal Memory.
 ![Screenshot_2026-01-04-12-34-47-90_5734e8eb49b4234b62f913f831715b0f](https://github.com/user-attachments/assets/b282339c-aef6-42ee-b4d5-817c2e48ff5f)
 
 * Display
