@@ -71,7 +71,7 @@ In my Opinion, there is no need to install 100 or 1000 Tables on your Device, yo
 > Something different to iOS - on Android you can access the internal VisualPinball Installation from the Device itself.
 
 > Example: installing VPX-File, accessing Installation Folder, creating needed Folders and copying Rom and NVRam into Destination.
-> Copying the NVRam might be necessary, because pinmame Plugin crashed on Exit and the NVRam can't written.
+> Copying the NVRam might be necessary, because pinmame Plugin crashed sometimes on Exit and the NVRam can't written.
 [Example](https://youtu.be/eb9xWCSvwFs?si=lvfeLdutNdhU2v0B)
 
 
