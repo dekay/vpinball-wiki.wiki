@@ -42,11 +42,15 @@ Some Words to the Settings (Gear Wheel top left)
 
 ![Screenshot_2026-01-04-12-14-03-57_ae968820d7d0f83f0eedfe1fafbbfe0d](https://github.com/user-attachments/assets/68d7e123-1265-46c9-bb5f-f41f0b1563cd)
 
-* Haptics -> tactile Feedback
-* Force VR Rendering Mode -> if activated and using a VPX-Table-FILE containing a VR-Room, the whole Cab can be shown.
+* Haptics
+> tactile Feedback
+* Force VR Rendering Mode
+> if activated and using a VPX-Table-FILE containing a VR-Room, the whole Cab can be shown.
 ![Screenshot_2026-01-04-12-19-39-66_ae968820d7d0f83f0eedfe1fafbbfe0d](https://github.com/user-attachments/assets/947eab97-3e0e-4c72-b6c0-4486df91d10d)
-* Graphics Backend -> here you can choose between OpenGLES and Vulkan as Render Device, which one works better for you, it's your decision.
-* Storage -> here you can select if you use the internal Memory, or a Custom Folder, or an external Device. I recommend to use the internal Memory, because using a Custom Folder or an external Device, the Table is temporary copied to the internal Memory and deleted after Exit the Table. Depending on the Size of the VPXZ-FILE this process will take minutes for only one Table to start. Using the internal (default) Memory the same Table is started within Seconds.
+* Graphics Backend
+> here you can choose between OpenGLES and Vulkan as Render Device, which one works better for you, it's your decision.
+* Storage
+> here you can select if you use the internal Memory, or a Custom Folder, or an external Device. I recommend to use the internal Memory, because using a Custom Folder or an external Device, the Table is temporary copied to the internal Memory and deleted after Exit the Table. Depending on the Size of the VPXZ-FILE this process will take minutes for only one Table to start. Using the internal (default) Memory the same Table is started within Seconds.
 In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, you'll never Play them all. Install the Tables you want to play. You might try other Tables and export/share them on an external Drive. Once you want to play one of these Tables again, you might simple install the VPXZ-FILE from your external Device int the internal Memory.
 ![Screenshot_2026-01-04-12-34-47-90_5734e8eb49b4234b62f913f831715b0f](https://github.com/user-attachments/assets/b282339c-aef6-42ee-b4d5-817c2e48ff5f)
 
