@@ -58,7 +58,8 @@ In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, yo
 > - Desktop/FSS Desktop and FullSingleScreen (default)
 > - Cabinet
 > - Desktop
-* Max. Texture Dimensions -> DetailLevel during Gameplay, the highter, the more
+* Max. Texture Dimensions
+> Detail Level during Gameplay, the highter, the more Details are shown. Depending on the internal Memory (RAM) of your Device, it might be necessary to reduce the Level to avoid crashing because of running out of Memory.
 * DMD Type 
 > - none -> no external DMD connected
 > - DMD Server -> ???
