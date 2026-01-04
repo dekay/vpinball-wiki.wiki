@@ -34,4 +34,4 @@ For Example the last Version OpenGLES was working Rev.4315 (12/13/2025), then it
 Once VisualPinball is installed You can start adding Tables 
 ![IMG_20260104_104108](https://github.com/user-attachments/assets/52b29bc8-9aaa-444a-9fd9-82c5a50729ea)
 
-Here i might Link you to the iOS Section how to do that. On Android it's done the same way.
+Here i might [Link](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS-Etc#optimizations-for-ios-ipad-and-android) you to the iOS Section how to do that. On Android it's done the same way.
