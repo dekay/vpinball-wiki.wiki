@@ -60,8 +60,11 @@ In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, yo
 > - ZeDMD WiFi -> Hardware DMD connected over WiFi
 > ![ZeDMD Esp32 128x32](https://github.com/user-attachments/assets/70f68b0e-af2a-4a46-a349-dd656941c95e)
 > ![LilyGo Esp32S3](https://github.com/user-attachments/assets/0c5fef7e-5c18-4846-9f5f-acd74417f11f)
-* Webserver -> once WebServer is enabled and you are connected to a WiFi-Network, you can access from  external Device your internal VisualPinball Installation. Here something different to iOS - on Android you can access the internal VisualPinball Installation from the Device itself.
-[YouTube](https://youtu.be/eb9xWCSvwFs?si=lvfeLdutNdhU2v0B)
+* Webserver -> once WebServer is enabled and you are connected to a WiFi-Network, you can access from  external Device your internal VisualPinball Installation. 
+Here something different to iOS - on Android you can access the internal VisualPinball Installation from the Device itself.
+Here an Example: installing VPX-File, accessing Installation Folder, creating needed Folders and copying Rom and NVRam into Destination.
+Copying the NVRam might be necessary, because pinmame Plugin crashed on Exit and the NVRam can't be written.
+[Example](https://youtu.be/eb9xWCSvwFs?si=lvfeLdutNdhU2v0B)
 
 
 
