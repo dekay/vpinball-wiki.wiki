@@ -35,3 +35,31 @@ Once VisualPinball is installed You can start adding Tables
 ![IMG_20260104_104108](https://github.com/user-attachments/assets/52b29bc8-9aaa-444a-9fd9-82c5a50729ea)
 
 Here i might [Link](https://github.com/dekay/vpinball-wiki/wiki/Optimizations-For-iOS-Etc#optimizations-for-ios-ipad-and-android) you to the iOS Section how to do that. On Android it's done the same way.
+
+
+Some Words to the Settings (Gear Wheel top left)
+
+![Screenshot_2026-01-04-12-14-03-57_ae968820d7d0f83f0eedfe1fafbbfe0d](https://github.com/user-attachments/assets/68d7e123-1265-46c9-bb5f-f41f0b1563cd)
+
+* Haptics -> tactile Feedback
+* Force VR Rendering Mode -> if activated and using a VPX-Table-FILE containing a VR-Room, the whole Cab can be shown.
+![Screenshot_2026-01-04-12-19-39-66_ae968820d7d0f83f0eedfe1fafbbfe0d](https://github.com/user-attachments/assets/947eab97-3e0e-4c72-b6c0-4486df91d10d)
+* Graphics Backend -> here you can choose between OpenGLES and Vulkan as Render Device, which one works better for you, it's your decision.
+* Storage -> here you can select if you use the internal Memory, or a Custom Folder, or an external Device. I recommend to use the internal Memory, because using a Custom Folder or an external Device, the Table is temporary copied to the internal Memory and deleted after Exit the Table. Depending on the Size of the VPXZ-FILE this process will take minutes for only one Table to start. Using the internal (default) Memory the same Table is started within Seconds.
+In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, you'll never Play them all. Install the Tables you want to play. You might try other Tables and export/share them on an external Drive. Once you want to play one of these Tables again, you might simple install the VPXZ-FILE from your external Device int the internal Memory.
+![Screenshot_2026-01-04-12-34-47-90_5734e8eb49b4234b62f913f831715b0f](https://github.com/user-attachments/assets/b282339c-aef6-42ee-b4d5-817c2e48ff5f)
+
+* Display * Desktop/FSS Desktop and FullSingleScreen (default)
+          * Cabinet
+          * Desktop
+* Max. Texture Dimensions -> DetailLevel during Gameplay, the highter, the more
+* DMD Type * none -> no external DMD connected
+           * DMD Server -> ???
+           * ZeDMD WiFi -> Hardware DMD connected over WiFi
+
+
+![Messenger_creation_CE32C009-60A3-4B75-A8C4-B17A79430AFE](https://github.com/user-attachments/assets/4cf05ba4-95f0-4313-b6c0-264ba2331b81)
+
+https://github.com/user-attachments/assets/1e8e1c42-8cde-4520-b581-4e12ed6e7272
+
+![IMG_20260104_125907](https://github.com/user-attachments/assets/b7f05099-b8fc-4c92-8e99-46ce259b26d9)
