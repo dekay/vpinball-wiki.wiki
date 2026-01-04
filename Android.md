@@ -50,14 +50,17 @@ In my Opinion, there is nö need to install 100 or 1000 Tables on you Device, yo
 ![Screenshot_2026-01-04-12-34-47-90_5734e8eb49b4234b62f913f831715b0f](https://github.com/user-attachments/assets/b282339c-aef6-42ee-b4d5-817c2e48ff5f)
 
 * Display
-> Desktop/FSS Desktop and FullSingleScreen (default)
- Cabinet
- Desktop
+- Desktop/FSS Desktop and FullSingleScreen (default)
+- Cabinet
+- Desktop
 * Max. Texture Dimensions -> DetailLevel during Gameplay, the highter, the more
 * DMD Type 
-> * none -> no external DMD connected
-* DMD Server -> ???
-* ZeDMD WiFi -> Hardware DMD connected over WiFi
+- none -> no external DMD connected
+- DMD Server -> ???
+- ZeDMD WiFi -> Hardware DMD connected over WiFi
+![IMG_20260104_125907](https://github.com/user-attachments/assets/70f68b0e-af2a-4a46-a349-dd656941c95e)
+![Messenger_creation_CE32C009-60A3-4B75-A8C4-B17A79430AFE](https://github.com/user-attachments/assets/0c5fef7e-5c18-4846-9f5f-acd74417f11f)
+
 
 
 * Test
