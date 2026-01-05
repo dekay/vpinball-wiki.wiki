@@ -288,7 +288,7 @@ JoyStartGameKey = 3
 JoyExitGameKey = 4
 ```
 
-- Create a script that, on the launch of every game, wipes out the `evmap` trickery that Batocera does behind the scenes. The script can be named whatever you like.
+- Create a script that, on the launch of every game, wipes out the `evmap` trickery that Batocera does behind the scenes. The script can be named whatever you like but it *must* have a filename extension of `.sh`.
 
 ```
 #!/bin/bash
@@ -302,7 +302,7 @@ case $1 in
 esac
 ```
 
-- Save that file to Batocera's `/userdata/system/scripts` directory, making sure to make it executable by running `chmod +x <scriptname>` once it has been copied over. (Reference: [Discord discussion](https://discord.com/channels/652274650524418078/1076655472846831667/1423698181035790467)).
+- Save that file to Batocera's `/userdata/system/scripts` directory, making sure to make it executable by running `chmod +x <scriptname.sh>` once it has been copied over. (Reference: [Discord discussion](https://discord.com/channels/652274650524418078/1076655472846831667/1423698181035790467)).
 
 <a name="tips-and-tricks"></a>
 ## Tips and Tricks
@@ -311,7 +311,7 @@ esac
 
 [evsieve](https://wiki.batocera.org/evsieve) to the rescue!
 
-This example is courtesy of [@jsm174](https://github.com/jsm174) from [this Discord post](https://discord.com/channels/652274650524418078/1076655472846831667/1417582800227401910) that maps the hat on an XBox360 joystick to keyboard input. Note that it includes wiping out the `evmap` trickery that Batocera does behind the scenes as discussed in the [Troubleshooting section](#controllerinputs).
+This example is courtesy of [@jsm174](https://github.com/jsm174) from [this Discord post](https://discord.com/channels/652274650524418078/1076655472846831667/1417582800227401910) that maps the hat on an XBox360 joystick to keyboard input. Note that it includes wiping out the `evmap` trickery that Batocera does behind the scenes as discussed in the [Troubleshooting section](#controllerinputs). Like the example above, the file can be named whatever you like but it will require the `.sh` extension and must be made executable with `chmod +x <scriptname.sh>`.
 
 ```
 #!/bin/bash
@@ -359,4 +359,4 @@ case $1 in
 esac
 ```
 
-This scripts only runs when a Visual Pinball game starts and ends (thanks to the check `if [ "$2" = "vpinball" ]`). This way the hat generates keyboard events only in Visual Pinball and not in EmulationStation.
+This script only runs when a Visual Pinball game starts and ends (thanks to the check `if [ "$2" = "vpinball" ]`). This way the hat generates keyboard events only in Visual Pinball and not in EmulationStation.
