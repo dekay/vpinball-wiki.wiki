@@ -68,7 +68,8 @@ In my Opinion, there is no need to install 100 or 1000 Tables on your Device, yo
 > ![LilyGo Esp32S3](https://github.com/user-attachments/assets/0c5fef7e-5c18-4846-9f5f-acd74417f11f)
 * Webserver
 > if WebServer is enabled and you are connected to a WiFi-Network, you can access from  external Device your internal VisualPinball Installation using the given IP-Adress.
-> Something different to iOS - on Android you can access the internal VisualPinball Installation from the Device itself.
+> Something different to iOS - on Android you can access the internal VisualPinball Installation from the Device itself. Tap the shown IP-Address and the Browser will open your Installation.
+> If you enter theses Settings, Webserver enabled and no IP is shown, check you are connected to a WiFi. If Connection is established and still no IP, toggle Webserver-Switch once. This may happen if you close VisualPinball or VisualPinball crashed and you restart it.
 
 > Example: installing VPX-File, accessing Installation Folder, creating needed Folders and copying Rom and NVRam into Destination.
 > Copying the NVRam might be necessary, because pinmame Plugin crashed sometimes on Exit and the NVRam can't written.
