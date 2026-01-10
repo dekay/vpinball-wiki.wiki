@@ -5,7 +5,11 @@
 > [!WARNING]
 > This page is very much a work in progress! Much more is not documented than documented, but ya gotta start somewhere.
 
-`VPinballX.ini` is the Visual Pinball X settings file introduced in Version 10.8. Previous to 10.8, the settings were stored in the Windows registry. If you are upgrading from a pre-10.8 version on Windows, this file will be automatically created and initialized from existing settings in the registry. On Windows, the file is in the standard Windows location for application data: `%AppData%/VPinballX/`. On Linux, it is located in `~/.vpinball`. The location can be changed in the INI/Editor/UI preferences to be located in the same folder as the executable if you wish.
+`VPinballX.ini` is the Visual Pinball X settings file introduced in Version 10.8. Previous to 10.8, the settings were stored in the Windows registry. If you are upgrading from a pre-10.8 version on Windows, this file will be automatically created and initialized from existing settings in the registry.
+
+<a name="inilocation"></a>
+> [!IMPORTANT]
+> The location of the `VPinballX.ini` file on Linux changed in January 2026 during the 10.8.1 development cycle. It is now stored in `~/.local/share/VPinballX/VPinballX.ini` whereas earlier versions stored it in `~/.vpinball`. On Mac, the location is TODO IDK. On Windows, the file is in the standard Windows location for application data: `%AppData%/VPinballX/`.
 
 The old method of storing the settings in the registry created a number of issues. The new approach
 
