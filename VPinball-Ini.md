@@ -9,7 +9,7 @@
 
 <a name="inilocation"></a>
 > [!IMPORTANT]
-> The location of the `VPinballX.ini` file on Linux changed in January 2026 during the 10.8.1 development cycle. It is now stored in `~/.local/share/VPinballX/VPinballX.ini` whereas earlier versions stored it in `~/.vpinball`. On Mac, the location is TODO IDK. On Windows, the file is in the standard Windows location for application data: `%AppData%/VPinballX/`.
+> The location of the `VPinballX.ini` file on Linux changed in January 2026 during the 10.8.1 development cycle. It is now stored in the `~/.local/share/VPinballX` directory whereas earlier versions stored it in the `~/.vpinball` directory. On Mac, the new directory location is `~/Library/Application Support/VPinballX`. On Windows, the file is in the standard Windows directory for application data: `%AppData%/VPinballX`.
 
 The old method of storing the settings in the registry created a number of issues. The new approach
 
