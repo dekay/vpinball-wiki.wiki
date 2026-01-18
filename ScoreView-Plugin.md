@@ -28,6 +28,8 @@ save either for this Table only or global as Default for all Tables.
 
 The apperance of the DMD can be modifyed by putting a SCV File into the Tables Folder.
 The SCV File contains Information about how the DMD is rendered, such as DotSize or Glass-Characteristics infront of the DMD.
+On an Android Device you'll find the SCV Files in MyDrive/plugins/scoreview/layouts
+On an iOS Device, you might download them from [GitHub](https://github.com/vpinball/vpinball/tree/master/plugins/scoreview/layouts)
 <img width="820" height="1180" alt="image" src="https://github.com/user-attachments/assets/34cac79b-3fa9-43d0-802c-4e57b9aebec3" />
 
 ![image](https://github.com/user-attachments/assets/a41400b1-c710-4b0b-8c9b-d5c3c9aaf7b9)
