@@ -28,7 +28,7 @@ Advanced
 
 Plugins
 ---
-  * [ScoreView Plugin](ScoreView Plugin)
+  * [ScoreView Plugin](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin)
 
 Features & Add-Ons
 ---
