@@ -22,6 +22,7 @@ to get the best results, it's recommend to stay with the original Formfaktor.
 Usual DMDs are 4:1 -> 128x32, hires 256x64 or Sega 3:1 -> 192x64
 Select one of these presets, resize the DMD you like it, move it to Position and save.
 Either for this Table only or global as Default for all Tables.
+![image](https://github.com/user-attachments/assets/544a1821-6f8a-44d9-9d4a-b27d77393909)
 
 
 
