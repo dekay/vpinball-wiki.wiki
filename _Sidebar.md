@@ -26,6 +26,10 @@ Advanced
   * [The VPX .ini file](VPinball-Ini)
   * [Backing Up](Backing-Up)
 
+Plugins
+---
+  * [ScoreView Plugin](ScoreView Plugin)
+
 Features & Add-Ons
 ---
 * [Addressable LEDs & Matrices](AddressableLED)
