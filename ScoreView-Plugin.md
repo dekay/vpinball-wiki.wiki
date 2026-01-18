@@ -3,5 +3,8 @@ To use this Plugin, some default Settings should be made.
 ![image](https://github.com/user-attachments/assets/9cb653e6-edc6-4df1-9036-b62079a7dcae)
 
 Once these Default Settings are made, you can load the Table. If the Table is loaded, open the Options Menu by tapping the top left Edge.
-Select Table Options/Settings
+Select Table Options & Settings
+![image](https://github.com/user-attachments/assets/6c067848-11d0-4cda-a6e4-b35e8eb97d9e)
+
+
 
