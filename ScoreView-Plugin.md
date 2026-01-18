@@ -9,7 +9,10 @@ Select Table Options & Settings
 select Display Settings 
 ![image](https://github.com/user-attachments/assets/b9ac5a96-6503-427b-a9f7-cfec4b6952f7)
 
-select ScoreView
+select ScoreView Display
+![image](https://github.com/user-attachments/assets/bd6f63c3-e022-4bff-9d35-8f7563229175)
+
+
 
 
 
