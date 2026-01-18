@@ -31,6 +31,8 @@ The SCV File contains Information about how the DMD is rendered, sich as DotSize
 
 ![image](https://github.com/user-attachments/assets/a41400b1-c710-4b0b-8c9b-d5c3c9aaf7b9)
 
+![image](https://github.com/user-attachments/assets/59eda44f-ecd8-4602-a345-d0f863e11b3d)
+
 
 
 
