@@ -6,5 +6,7 @@ Once these Default Settings are made, you can load the Table. If the Table is lo
 Select Table Options & Settings
 ![image](https://github.com/user-attachments/assets/6c067848-11d0-4cda-a6e4-b35e8eb97d9e)
 
+Next select
+
 
 
