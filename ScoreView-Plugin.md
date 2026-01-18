@@ -23,6 +23,8 @@ Usual DMDs are 4:1 -> 128x32, hires 256x64 or Sega 3:1 -> 192x64
 Select one of these presets, resize the DMD you like it, move it to Position and save.
 Either for this Table only or global as Default for all Tables.
 ![image](https://github.com/user-attachments/assets/544a1821-6f8a-44d9-9d4a-b27d77393909)
+![image](https://github.com/user-attachments/assets/846b62c8-0b91-4faa-a178-ad96746575c9)
+
 
 
 
