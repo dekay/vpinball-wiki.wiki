@@ -1,0 +1,3 @@
+The ScoreView Plugin is used to Display the DMD without the need to modify the Script.
+To use this Plugin, some default Settings should be made.
+![image](https://github.com/user-attachments/assets/9cb653e6-edc6-4df1-9036-b62079a7dcae)
