@@ -29,6 +29,8 @@ The apperance of the DMD can be modifyed by putting a SCV File into the Tables F
 The SCV File contains Information about how the DMD is rendered, sich as DotSize or Glass-Characteristics infront of the DMD.
 <img width="820" height="1180" alt="image" src="https://github.com/user-attachments/assets/34cac79b-3fa9-43d0-802c-4e57b9aebec3" />
 
+![image](https://github.com/user-attachments/assets/a41400b1-c710-4b0b-8c9b-d5c3c9aaf7b9)
+
 
 
 
