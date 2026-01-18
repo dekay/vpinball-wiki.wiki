@@ -27,6 +27,7 @@ Either for this Table only or global as Default for all Tables.
 
 The apperance of the DMD can be modifyed by putting a SCV File into the Tables Folder.
 The SCV File contains Information about how the DMD is rendered, sich as DotSize or Glass-Characteristics infront of the DMD.
+<img width="820" height="1180" alt="image" src="https://github.com/user-attachments/assets/34cac79b-3fa9-43d0-802c-4e57b9aebec3" />
 
 
 
