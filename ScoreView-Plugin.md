@@ -13,6 +13,9 @@ select ScoreView Display
 ![image](https://github.com/user-attachments/assets/bd6f63c3-e022-4bff-9d35-8f7563229175)
 
 
+![image](https://github.com/user-attachments/assets/768659c1-239e-4af3-bc06-2fc935cce65d)
+
+
 
 
 
