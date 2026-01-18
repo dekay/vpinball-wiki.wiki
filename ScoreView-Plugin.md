@@ -16,6 +16,12 @@ enable ScoreView
 ![image](https://github.com/user-attachments/assets/768659c1-239e-4af3-bc06-2fc935cce65d)
 
 if active the ScoreView Display is free sizeable and movable in the Screen.
+![image](https://github.com/user-attachments/assets/4be0dc90-3e9f-4153-a031-2b20083dcd38)
+
+to get the best results, it's recommend to stay with the original Formfaktor.
+Usual DMDs are 4:1 -> 128x32, hires 256x64 or Sega 3:1 -> 192x64
+Select one of these presets, resize the DMD you like it, move it to Position and save.
+Either for this Table only or global as Default for all Tables.
 
 
 
