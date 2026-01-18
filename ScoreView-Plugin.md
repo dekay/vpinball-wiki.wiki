@@ -6,7 +6,10 @@ Once these Default Settings are made, you can load the Table. If the Table is lo
 Select Table Options & Settings
 ![image](https://github.com/user-attachments/assets/6c067848-11d0-4cda-a6e4-b35e8eb97d9e)
 
-Next select
+select Display Settings 
+![image](https://github.com/user-attachments/assets/b9ac5a96-6503-427b-a9f7-cfec4b6952f7)
+
+select ScoreView
 
 
 
