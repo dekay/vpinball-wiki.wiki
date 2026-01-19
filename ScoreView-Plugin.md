@@ -15,7 +15,7 @@ select ScoreView Display
 enable ScoreView
 ![image](https://github.com/user-attachments/assets/768659c1-239e-4af3-bc06-2fc935cce65d)
 
-if active the ScoreView Display is free sizeable and movable in the Screen.
+if active the ScoreView Display is free sizeable and movable on the Screen.
 ![image](https://github.com/user-attachments/assets/4be0dc90-3e9f-4153-a031-2b20083dcd38)
 
 to get the best results, it's recommend to stay with the original Formfaktor.
