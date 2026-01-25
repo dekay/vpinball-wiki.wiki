@@ -226,24 +226,25 @@ Other tables contain code like this where what happens depends on the value of a
     PlaySoundAt SoundFX("CannoShot", DOFContactors),light41
 ```
 
-It turns out that on the first launch of a table using `Controller.vbs`, [it will write these values into the `ini` file behind the scenes](https://github.com/vpinball/vpinball/blob/753f688b1c68008c0c64c603f4b190860a0dcec9/scripts/controller.vbs#L9) *but only on Windows*.
+It turns out that on the first launch of a table using `Controller.vbs`, [it will add these values](https://github.com/vpinball/vpinball/blob/753f688b1c68008c0c64c603f4b190860a0dcec9/scripts/controller.vbs#L9) to the `Controller` section of the `VPinballX.ini` file behind the scenes *but only on Windows*.
 
 ```
-'ForceDisableB2S= 0
-'DOFContactors    = 2
-'DOFKnocker        = 2
-'DOFChimes        = 2
-'DOFBell        = 2
-'DOFGear        = 2
-'DOFShaker        = 2
-'DOFFlippers    = 2
-'DOFTargets        = 2
-'DOFDropTargets    = 2
-'
-'Note that the value can be 0,1 or 2 (0 enables only digital sound, 1 only DOF and 2 both)
+[Controller]
+ForceDisableB2S= 0
+DOFContactors    = 2
+DOFKnocker        = 2
+DOFChimes        = 2
+DOFBell        = 2
+DOFGear        = 2
+DOFShaker        = 2
+DOFFlippers    = 2
+DOFTargets        = 2
+DOFDropTargets    = 2
 ```
 
-You'll need to make these same changes manually within your `VPinballX.ini` file in your `$HOME/.vpinball` directory or you'll end up missing out on various effects that are tied to sound and other events on some tables. For example, hitting the slingshots in Total Nuclear Annihilation will only activate Playfield addressable LED effects if `DOFContactors = 2`. Note that empty placeholder values will exist within the `[Controller]` section of the file; you'll only need to add the `2`'s.
+Note that the value can be `0`, `1`, or `2`. `0` enables only digital sound, `1` only DOF, and `2` both.
+
+You'll need to make these same changes manually within your `VPinballX.ini` file or you'll end up missing out on various effects that are tied to sound and other events on some tables. For example, hitting the slingshots in Total Nuclear Annihilation will only activate Playfield addressable LED effects if `DOFContactors = 2`. Note that empty placeholder values will exist within the `[Controller]` section of the file; you'll only need to add the `2`'s.
 
 > [!WARNING]
 > At time of writing, there is a lot of churn in the VPinball codebase as it moves toward a plugin-based architecture that in turn affects these settings. Ask on Discord if you're having trouble.
