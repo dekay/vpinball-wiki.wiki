@@ -37,7 +37,7 @@ Features & Add-Ons
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
-* [map external Gamecontroller](url)
+* [map external Gamecontroller](https://github.com/dekay/vpinball-wiki/wiki/map-external-Gamecontroller)
 
 Contributing & Resources
 ---
