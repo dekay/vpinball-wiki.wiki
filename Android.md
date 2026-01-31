@@ -4,7 +4,7 @@ At the time of writing, there are no specific instructions for running Visual Pi
 
 
 
-Some Information about, where to get and how to install "VisualPinball Standalone Mobile" for Android. Actual working Version [Rev.4555](https://github.com/vpinball/vpinball/actions/runs/21448806482)]
+Some Information about, where to get and how to install "VisualPinball Standalone Mobile" for Android. Actual working Version [Rev.4555](https://github.com/vpinball/vpinball/actions/runs/21448806482)
 
 ![IMG_20260104_103243](https://github.com/user-attachments/assets/306afe08-307e-40c4-99a7-152b93d44e04)
 
