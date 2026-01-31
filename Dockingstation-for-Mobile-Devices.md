@@ -18,7 +18,7 @@ So a Bluetooth Connection is established with the Pad and ready to go.
 For this i took an ESP32S3 Microcontroller, already working in the ZeDMD.
 Soldered some Parts together and programmed the Controller.
 ![image](https://github.com/user-attachments/assets/a43b182f-983b-494b-81ad-ea7d696adc33)
-`//#define USE_NIMBLE
+    //#define USE_NIMBLE
 #include <BleKeyboard.h>
 
 BleKeyboard bleKeyboard("BT ESP32 S3 PinDock");
