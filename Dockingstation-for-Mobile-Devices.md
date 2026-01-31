@@ -110,7 +110,8 @@ Once running, connect the new Bluetooth Device with your mobile Device.
 ![image](https://github.com/user-attachments/assets/fc2f674a-e9d9-46ea-96c5-8e20cb7f8e61)
 
 I know it's not perfekt, it's just a Prototype, let's call it "Proof of Concept".
-For Example to connect this Dockingstation with my Samsung Galaxy S24+ i had to install an additional App. [nRF Connect](https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp&pcampaignid=web_share)
+For Example to connect this Dockingstation with my Samsung Galaxy S24+ i had to install an additional App. Also here i googled a lot. I found several placed where this App was mentioned. [nRF Connect](https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp&pcampaignid=web_share) 
+It might be an unsupported Bluetooth-Protokoll or something like this, but it works.
 
 Have fun 🤘
 ![image](https://github.com/user-attachments/assets/91837728-f370-4819-9fa1-dfac8e30b7f4)
