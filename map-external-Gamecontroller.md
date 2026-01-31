@@ -2,7 +2,7 @@
 1. Start Table of your choice
 ![image](https://github.com/user-attachments/assets/4eaec5f9-b19a-438a-bd93-17ca3ee2d106)
 
-2. Tap top right of the Screen
+2. Tap top right of the Screen to open the Options
 ![image](https://github.com/user-attachments/assets/8d72bda7-cfe0-4cb4-95d7-84238563598c)
 
 3. Select "Table Options & Settings
@@ -24,5 +24,10 @@
 
 9. Select "enable Hardware Sensor Settings"
 ![image](https://github.com/user-attachments/assets/4bd18fc1-1639-42b6-91be-fbd8b669d594)
+
+10. Select "unmapped" to map the Plunger to the Axis and Direction of your choice.
+![image](https://github.com/user-attachments/assets/46f0c010-07f5-494d-859e-8cd7485b7369)
+
+You might do some "Finetuning", so the Plunger works as expected. When done save Settings and have fun.
 
 
