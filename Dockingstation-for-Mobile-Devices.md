@@ -10,5 +10,8 @@ A Display for the Scores would be great too, the LiLyGo ZeDMD is a bit tiny.
 ![image](https://github.com/user-attachments/assets/da774a94-ae9d-43f9-a9d1-2cdb2f75e9ea)
 A bigger would be better, so i decided to use a 128x64 Display, where 128x32 (4:1) is used for the Scores. What you need for that, can be found [here](https://github.com/PPUC/ZeDMD).
 ![image](https://github.com/user-attachments/assets/a054c8c3-7420-455c-9947-1d6c9d15a51d)
+All Things pluged together it looks like this.
+![image](https://github.com/user-attachments/assets/6be276b2-6eef-42d8-bc1d-fc9b42342aac)
+
 
 
