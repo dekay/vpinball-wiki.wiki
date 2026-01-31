@@ -16,3 +16,9 @@
 
 6. Remap the Keys/Actions with your Controller-Buttons
 ![image](https://github.com/user-attachments/assets/a0a4feae-1e37-4ac6-8483-ed812b469516)
+
+7. When done, save Settings 
+
+8. Select "Plunger Settings"
+![image](https://github.com/user-attachments/assets/c82b19fb-1aa4-49a9-b069-e7f751c46f65)
+
