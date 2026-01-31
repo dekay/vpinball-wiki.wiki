@@ -12,3 +12,4 @@
 ![image](https://github.com/user-attachments/assets/cc46f4d8-53cf-4d8c-bed9-62a653c17710)
 
 5. Select the Key/Action you want to remap
+![image](https://github.com/user-attachments/assets/69483d97-4232-4527-b054-b3545c31c396)
