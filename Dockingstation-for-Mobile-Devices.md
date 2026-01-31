@@ -18,6 +18,85 @@ So a Bluetooth Connection is established with the Pad and ready to go.
 For this i took an ESP32S3 Microcontroller, already working in the ZeDMD.
 Soldered some Parts together and programmed the Controller.
 ![image](https://github.com/user-attachments/assets/a43b182f-983b-494b-81ad-ea7d696adc33)
+`//#define USE_NIMBLE
+#include <BleKeyboard.h>
+
+BleKeyboard bleKeyboard("BT ESP32 S3 PinDock");
+
+#define L_FLIP 14
+#define R_FLIP 13
+#define L_MAGN 12
+#define R_MAGN 11
+#define COIN 10
+#define START 9
+#define ENTER 8
+#define QUIT 18
+
+
+bool keyStates[8] = {false, false, false, false, false, false, false, false};
+int keyPins[8] = {L_FLIP, R_FLIP, L_MAGN, R_MAGN, COIN, START, ENTER, QUIT};
+uint8_t keyCodes[8] = {KEY_LEFT_SHIFT, KEY_RIGHT_SHIFT, KEY_LEFT_CTRL, KEY_RIGHT_CTRL, '5', '1', KEY_RETURN, 'q'};
+
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Code running...");
+  setInputs();
+  bleKeyboard.begin();
+}
+
+bool connectNotificationSent = false;
+
+void loop() {
+  int counter;
+  if(bleKeyboard.isConnected()) {
+    if (!connectNotificationSent) {
+      Serial.println("Code connected...");
+      connectNotificationSent = true;
+    }
+    for(counter = 0; counter < 8; counter ++){
+      handleButton(counter);
+    }
+  }
+}
+
+void setInputs() {
+    pinMode(L_FLIP, INPUT_PULLUP);
+    pinMode(R_FLIP, INPUT_PULLUP);
+    pinMode(L_MAGN, INPUT_PULLUP);
+    pinMode(R_MAGN, INPUT_PULLUP);
+    pinMode(COIN, INPUT_PULLUP);
+    pinMode(START, INPUT_PULLUP);
+    pinMode(QUIT, INPUT_PULLUP);
+    pinMode(ENTER, INPUT_PULLUP);
+    }
+
+unsigned long debounceButtons[8];
+int intervalDebounce = 50;
+
+void handleButton(int keyIndex){
+  // handle the button press
+ if (millis()- debounceButtons[keyIndex]>=intervalDebounce){ 
+  if (!digitalRead(keyPins[keyIndex])){
+    // button pressed
+    if (!keyStates[keyIndex]){
+      debounceButtons[keyIndex]= millis();
+      // key not currently pressed
+      keyStates[keyIndex] = true;
+      bleKeyboard.press(keyCodes[keyIndex]);
+    }
+  }
+  else {
+    // button not pressed
+    if (keyStates[keyIndex]){
+      debounceButtons[keyIndex]= millis();
+      // key currently pressed
+      keyStates[keyIndex] = false;
+      bleKeyboard.release(keyCodes[keyIndex]);
+    }
+  }
+}
+}`
 
 
 
