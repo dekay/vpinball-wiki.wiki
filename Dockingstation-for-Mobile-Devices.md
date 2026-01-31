@@ -19,6 +19,7 @@ For this i took an ESP32S3 Microcontroller, already working in the ZeDMD.
 Soldered some Parts together and programmed the Controller.
 ![image](https://github.com/user-attachments/assets/a43b182f-983b-494b-81ad-ea7d696adc33)
 
+I'm new to this, so i searched for examples, how it could be done. I googled a lot, asked ChatGPT, how it can be done. At least i Made in this way.
 Here the INO i used to program the ESP32S3.
 
 ```
