@@ -19,8 +19,12 @@ For this i took an ESP32S3 Microcontroller, already working in the ZeDMD.
 Soldered some Parts together and programmed the Controller.
 ![image](https://github.com/user-attachments/assets/a43b182f-983b-494b-81ad-ea7d696adc33)
 
-I'm new to this, so i searched for examples, how it could be done. I googled a lot, asked ChatGPT, how it can be done. At least i Made in this way.
-Here the INO i used to program the ESP32S3.
+I'm new to this, so i searched for examples, how it could be done. 
+I googled a lot, asked ChatGPT, how it can be done. The Code grew and get complex and more complex. With q ESP32 i wanted to use, i got the Error Message "insufficient Memory". So don't trust Chatgpt too much. You have your own Brain.
+A Connection with the Laptop broke together every few Seconds. But the Board with only a few Wires connected to the iPad has had a stable Connection. So i did a restart and used only the needed Code and not all that "we can add this and that and Option x, y, z ..."
+At least i made in this way.
+
+Here the INO i used to program the ESP32S3. Boards-Manager -> ESP 2.0.17
 
 ```
 #include <BleKeyboard.h>
