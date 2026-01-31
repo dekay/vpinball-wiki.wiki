@@ -102,6 +102,11 @@ void handleButton(int keyIndex){
 }
 }
 ```
+Once running, connect the new Bluetooth Device with your mobile Device.
+![image](https://github.com/user-attachments/assets/fc2f674a-e9d9-46ea-96c5-8e20cb7f8e61)
+
+I know it's not perfekt, it's just a Prototype, let's call it "Proof of Concept".
+For Example to connect this Dockingstation with my Samsung Galaxy S24+ i had to install an additional App.
 
 
 
