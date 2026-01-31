@@ -29,7 +29,7 @@ Advanced
 Plugins
 ---
   * [ScoreView Plugin](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin)
-  * [VNI Plugin] (https://github.com/dekay/vpinball-wiki/wiki/VNI-Plugin)
+  * [VNI Plugin](https://github.com/dekay/vpinball-wiki/wiki/VNI-Plugin)
 
 Features & Add-Ons
 ---
