@@ -22,3 +22,7 @@
 8. Select "Plunger Settings"
 ![image](https://github.com/user-attachments/assets/c82b19fb-1aa4-49a9-b069-e7f751c46f65)
 
+9. Select "enable Hardware Sensor Settings"
+![image](https://github.com/user-attachments/assets/4bd18fc1-1639-42b6-91be-fbd8b669d594)
+
+
