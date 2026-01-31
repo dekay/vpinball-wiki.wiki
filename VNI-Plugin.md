@@ -1,5 +1,7 @@
 The VNI-Plugin is a 2nd Plugin used for Altcolor.
+
 !!! Only unencrypted Files are supported !!!
+
 Here you will see how a Table is or should be organized with his Subfolders.
 
 ```
