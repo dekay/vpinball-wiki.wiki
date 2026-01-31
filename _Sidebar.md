@@ -41,7 +41,7 @@ Features & Add-Ons
 
 DIY
 ---
-* [Dockingstation for Mobile Devices](url)
+* [Dockingstation for Mobile Devices](https://github.com/dekay/vpinball-wiki/wiki/Dockingstation-for-Mobile-Devices)
 
 Contributing & Resources
 ---
