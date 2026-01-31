@@ -20,7 +20,7 @@ Soldered some Parts together and programmed the Controller.
 ![image](https://github.com/user-attachments/assets/a43b182f-983b-494b-81ad-ea7d696adc33)
 
 I'm new to this, so i searched for examples, how it could be done. 
-I googled a lot, asked ChatGPT, how it can be done. The Code grew and get complex and more complex. With q ESP32 i wanted to use, i got the Error Message "insufficient Memory". So don't trust Chatgpt too much. You have your own Brain.
+I googled a lot, asked ChatGPT, how it can be done. The Code grew and got complex and more complex. With an ESP32 i wanted to use, i got the Error Message "insufficient Memory". So don't trust ChatGPT too much. You have your own Brain 😉.
 A Connection with the Laptop broke together every few Seconds. But the Board with only a few Wires connected to the iPad has had a stable Connection. So i did a restart and used only the needed Code and not all that "we can add this and that and Option x, y, z ..."
 At least i made in this way.
 
@@ -29,16 +29,16 @@ Here the INO i used to program the ESP32S3. Boards-Manager -> ESP 2.0.17
 ```
 #include <BleKeyboard.h>
 
-BleKeyboard bleKeyboard("BT ESP32 S3 PinDock");   // in Brackets the Name of the Device 
+BleKeyboard bleKeyboard("BT ESP32 S3 PinDock");  // in Brackets the Name of the Device 
 
 #define L_FLIP 14                                // Name assigned to the PIN  
-#define R_FLIP 13
+#define R_FLIP 13                                // 
 #define L_MAGN 12
 #define R_MAGN 11
 #define COIN 10
-#define START 9
-#define ENTER 8
-#define QUIT 18
+#define START 9                                 // while chatting with ChatGPT
+#define ENTER 8                                 // i got the Hint not to use
+#define QUIT 18                                 // PIN 3 and Pin 46
 
 
 bool keyStates[8] = {false, false, false, false, false, false, false, false};
