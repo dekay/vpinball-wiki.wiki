@@ -8,4 +8,7 @@
 3. Select "Table Options & Settings
 ![image](https://github.com/user-attachments/assets/0a19e690-48a8-40b6-b68b-69bea33155de)
 
-4. Select "
+4. Select "Input Settings"
+![image](https://github.com/user-attachments/assets/cc46f4d8-53cf-4d8c-bed9-62a653c17710)
+
+5. Select the Key/Action you want to remap
