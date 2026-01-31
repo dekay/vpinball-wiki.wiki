@@ -13,3 +13,6 @@
 
 5. Select the Key/Action you want to remap
 ![image](https://github.com/user-attachments/assets/69483d97-4232-4527-b054-b3545c31c396)
+
+6. Remap the Keys/Actions with your Controller-Buttons
+![image](https://github.com/user-attachments/assets/a0a4feae-1e37-4ac6-8483-ed812b469516)
