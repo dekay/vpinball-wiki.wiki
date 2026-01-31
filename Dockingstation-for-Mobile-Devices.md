@@ -19,14 +19,14 @@ For this i took an ESP32S3 Microcontroller, already working in the ZeDMD.
 Soldered some Parts together and programmed the Controller.
 ![image](https://github.com/user-attachments/assets/a43b182f-983b-494b-81ad-ea7d696adc33)
 
-Here the INO i used to pro
+Here the INO i used to program the ESP32S3.
 
 ```
 #include <BleKeyboard.h>
 
-BleKeyboard bleKeyboard("BT ESP32 S3 PinDock");
+BleKeyboard bleKeyboard("BT ESP32 S3 PinDock");   // in Brackets the Name of the Device 
 
-#define L_FLIP 14
+#define L_FLIP 14                                // Name assigned to the PIN  
 #define R_FLIP 13
 #define L_MAGN 12
 #define R_MAGN 11
