@@ -2,7 +2,7 @@ We welcome your help to improve this wiki. Whether you are fixing typos, expandi
 
 ### Conventions
 <a name="tips-and-conventions"></a>
-- Use **VPinbal** instead of "VPX" as an abbreviation. Maybe one day down the road, the version will bump to Version 11.
+- Use "VPinball" instead of "VPX" as an abbreviation. Maybe one day down the road, the version will bump to Version 11.
 - Avoid using hyphens in file names. GitHub can convert them into special characters. Instead, use capitalized words separated by spaces, e.g., `Fix Broken Tables`.
 
 ### Formatting Guidelines
