@@ -20,7 +20,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * Monopoly
 * Pirates of the Carrebean
 * [Rollercoaster Tycoon](https://vpuniverse.com/files/file/5660-rollercoaster-tycoon/)
-* Street Fighter 2
+* [Street Fighter 2](https://vpuniverse.com/files/file/5538-street-fighter-ii/)
 * Shaq Attaq 2
 * Simpsons Pinball Party
 * Super Mario Mushroom
