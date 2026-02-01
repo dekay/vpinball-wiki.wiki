@@ -61,3 +61,5 @@ You might find older **Serum** Files with the Extension **crz**, these work too.
 If you have done everything right, it should look like this -> 
 <img width="820" height="1180" alt="image" src="https://github.com/user-attachments/assets/c1286f15-ae24-4d84-889f-f93654004b95" />
 
+Serum Colorisation can be found at [Vpuniverse](https://vpuniverse.com/files/category/173-serum-dmd-colorizations/)
+
