@@ -35,7 +35,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * Theatre of Magic
 * Tales of Arabian Nights
 * [The Shadow](https://vpuniverse.com/files/file/5586-the-shadow/)
-* World Cup Soccer
+* [World Cup Soccer](https://drive.google.com/file/d/1TSATRWXJHxkcAOF75MmtrqHPJzpOXveN/view?usp=drivesdk)
 * World Poker Tour
 * White Water
 * Who dunit
