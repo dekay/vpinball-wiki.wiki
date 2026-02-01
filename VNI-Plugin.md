@@ -53,10 +53,10 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
     └── VPReg.stg
 ```
 
-For Example "Adventures of Rocky and Bullwinkle and Friends (Data East 1993) v1.06", Table uses a Rom named "rab_320". 
+For Example "Adventures of Rocky and Bullwinkle and Friends (Data East 1993) v1.06", Table uses a Rom named "**rab_320**". 
 To use this Table with Altcolor, we need a vni Folder next to the VPX-File.
 Inside the vni Folder, we need a Folder named like the Rom, here rab_320.
-Inside the rab_320 Folder the altcolor Files are stored. The Files must have the same Name as the Rom. In this Case they are named rab_320.pal and rab_320.vni.
+Inside the **rab_320** Folder the altcolor Files are stored. The Files must have the same Name as the Rom. In this Case they are named **rab_320.pal** and **rab_320.vni**.
 
 If you have done everything right, it should look like this -> 
 ![25724](https://github.com/user-attachments/assets/61893841-21e6-48c9-acff-fd737e2b71ad)
