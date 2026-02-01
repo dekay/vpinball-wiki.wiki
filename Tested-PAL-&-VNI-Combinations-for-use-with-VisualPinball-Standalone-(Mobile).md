@@ -16,7 +16,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
 * Jurassic Park 
 * [Last Action Hero](https://vpuniverse.com/files/file/5882-last-action-hero/)
-* Lethal Weapon 3
+* [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
 * Monopoly
 * Pirates of the Carrebean
 * Rollercoaster Tycoon
