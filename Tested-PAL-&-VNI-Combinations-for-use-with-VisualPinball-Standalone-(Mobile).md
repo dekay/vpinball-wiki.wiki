@@ -13,7 +13,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
 * Indianapolis 500
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
-* Jurassic Park Lost World
+* [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
 * Jurassic Park 
 * Last Action Hero
 * Lethal Weapon 3
