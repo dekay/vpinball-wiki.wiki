@@ -41,7 +41,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 ├── serum/                                   <= Serum plugin will look here for colorization files
 │   └── xxx
 │       └── xxx.crz
-├── vni/                                   <= Serum plugin will look here for colorization files
+├── vni/                                     <= VNI plugin will look here for colorization files
 │   └── xxx
 │       └── xxx.pal
 │       └── xxx.vni
