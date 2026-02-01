@@ -8,6 +8,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * Demolition Man
 * Bram Stoker's Dracula
 * The Flintstones
+* [Getaway, High Speed II](https://vpuniverse.com/files/file/5537-getaway-pin2dmd/)
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
 * Indianapolis 500
