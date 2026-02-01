@@ -61,5 +61,5 @@ Inside the rab_320 Folder the altcolor Files are stored. The Files must have the
 If you have done everything right, it should look like this -> 
 ![25724](https://github.com/user-attachments/assets/61893841-21e6-48c9-acff-fd737e2b71ad)
 
-Here you will find a List with (partialy) working PAL&VNI Combinations.
+Here you will find a [List](https://github.com/dekay/vpinball-wiki/wiki/Tested-PAL-&-VNI-Combinations-for-use-with-VisualPinball-Standalone-(Mobile)) with (partialy) working PAL&VNI Combinations.
 
