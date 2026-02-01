@@ -12,7 +12,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
 * Indianapolis 500
-* Judge Dreadd
+* [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
 * Jurassic Park Lost World
 * Jurassic Park 
 * Last Action Hero
