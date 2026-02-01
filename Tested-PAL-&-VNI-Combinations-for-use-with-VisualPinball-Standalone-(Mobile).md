@@ -34,7 +34,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * Terminator 3
 * Theatre of Magic
 * Tales of Arabian Nights
-* The Shadow
+* [The Shadow](https://vpuniverse.com/files/file/5586-the-shadow/)
 * World Cup Soccer
 * World Poker Tour
 * White Water
