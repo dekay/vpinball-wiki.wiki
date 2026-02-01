@@ -51,10 +51,10 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
     └── VPReg.stg
 ```
 
-For Example "24 (Stern 2009) VPX08 (DT-FS-FSS-VR) v.2.1", Table uses a Rom named "TWENTY4_". 
-To use this Table with Altcolor, we need a vni Folder next to the VPX-File.
-Inside the vni Folder, we need a Folder named like the Rom, here rab_320.
-Inside the rab_320 Folder the altcolor Files are stored. The Files must have the same Name as the Rom. In this Case they are named rab_320.pal and rab_320.vni.
+For Example "24 (Stern 2009) VPX08 (DT-FS-FSS-VR) v.2.1", Table uses a Rom named "**twenty4_150**". 
+To use this Table with Altcolor, we need a serum Folder next to the VPX-File.
+Inside the serum Folder, we need a Folder named like the Rom, here **twenty4_150**.
+Inside the **twenty4_150 ** Folder the altcolor File is stored. The Files must have the same Name as the Rom. In this Case they are named "**twenty4_150.cROMc**".
 
 If you have done everything right, it should look like this -> 
-![25724](https://github.com/user-attachments/assets/61893841-21e6-48c9-acff-fd737e2b71ad)
+
