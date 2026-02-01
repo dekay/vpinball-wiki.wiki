@@ -39,6 +39,6 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * World Poker Tour
 * [White Water](https://vpuniverse.com/files/file/5755-white-water-by-endprodukt/)
 * Who dunit
-* WWF Royal Rumble
+* [WWF Royal Rumble](https://vpuniverse.com/files/file/5504-royal-rumble-data-east-colorization/)
 * X-Files
 * X-Men Limited Edition 
