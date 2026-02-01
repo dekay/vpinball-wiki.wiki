@@ -15,7 +15,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
 * [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
 * Jurassic Park 
-* Last Action Hero
+* [Last Action Hero](https://vpuniverse.com/files/file/5882-last-action-hero/)
 * Lethal Weapon 3
 * Monopoly
 * Pirates of the Carrebean
