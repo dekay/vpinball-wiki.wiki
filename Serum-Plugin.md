@@ -55,6 +55,7 @@ For Example "24 (Stern 2009) VPX08 (DT-FS-FSS-VR) v.2.1", Table uses a Rom named
 To use this Table with Altcolor, we need a serum Folder next to the VPX-File.
 Inside the serum Folder, we need a Folder named like the Rom, here **twenty4_150** .
 Inside the **twenty4_150** Folder the altcolor File is stored. The Files must have the same Name as the Rom. In this Case they are named **twenty4_150.cROMc**.
+
 You might find older **Serum** Files with the Extension **crz**, these work too. During runtime these Files are extracted and saved in the new Format called **cROMc**.
 
 If you have done everything right, it should look like this -> 
