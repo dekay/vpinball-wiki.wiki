@@ -29,7 +29,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 │   ├── Multiball Theme.ogg
 │   └── ...
 ├── pinmame/                                 <= PinMAME plugin will look here for rom & nvram files
-│   ├── rom/
+│   ├── roms/
 │   │   ├── xxx.zip
 │   │   └── yyy.zip
 │   └── nvram/
