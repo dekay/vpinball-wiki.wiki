@@ -27,7 +27,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * [Southpark](https://vpuniverse.com/files/file/5577-south-park-sega/)
 * Star Trek Limited Edition 
 * Starship Troopers 2
-* Star Wars
+* [Star Wars](https://vpuniverse.com/files/file/5503-star-wars-data-east-colorization/)
 * The Addams Family
 * Tee'd off
 * Terminator 2
