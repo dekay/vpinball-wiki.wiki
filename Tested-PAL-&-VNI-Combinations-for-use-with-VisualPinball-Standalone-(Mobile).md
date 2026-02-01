@@ -9,7 +9,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * Bram Stoker's Dracula
 * The Flintstones
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
-* Godzilla
+* [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
 * Indianapolis 500
 * Judge Dreadd
 * Jurassic Park Lost World
