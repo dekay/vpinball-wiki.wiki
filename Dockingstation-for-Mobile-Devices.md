@@ -13,7 +13,7 @@ A bigger would be better, so i decided to use a 128x64 Display, where 128x32 (4:
 All Things pluged together it looks like this.
 ![image](https://github.com/user-attachments/assets/6be276b2-6eef-42d8-bc1d-fc9b42342aac)
 
-2nd. Try was to repace the USB-Connection for the Button with a Bluetooth Connection.
+2nd. Try was to replace the USB-Connection for the Button with a Bluetooth Connection.
 So a Bluetooth Connection is established with the Pad and ready to go.
 For this i took an ESP32S3 Microcontroller, already working in the ZeDMD.
 Soldered some Parts together and programmed the Controller.
