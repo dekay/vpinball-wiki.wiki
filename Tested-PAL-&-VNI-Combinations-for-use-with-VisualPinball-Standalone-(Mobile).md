@@ -8,7 +8,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * Demolition Man
 * Bram Stoker's Dracula
 * The Flintstones
-* Gilligan's Island
+* [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
 * Godzilla
 * Indianapolis 500
 * Judge Dreadd
