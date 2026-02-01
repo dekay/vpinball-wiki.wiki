@@ -30,7 +30,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * [Star Wars](https://vpuniverse.com/files/file/5503-star-wars-data-east-colorization/)
 * The Addams Family
 * Tee'd off
-* Terminator 2
+* [Terminator 2](https://vpuniverse.com/files/file/5749-terminator-2-vp-files-by-malenko-and-endprodukt/)
 * Terminator 3
 * Theatre of Magic
 * Tales of Arabian Nights
