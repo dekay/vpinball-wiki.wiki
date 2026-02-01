@@ -19,7 +19,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 * [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
 * Monopoly
 * Pirates of the Carrebean
-* Rollercoaster Tycoon
+* [Rollercoaster Tycoon](https://vpuniverse.com/files/file/5660-rollercoaster-tycoon/)
 * Street Fighter 2
 * Shaq Attaq 2
 * Simpsons Pinball Party
