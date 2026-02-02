@@ -13,6 +13,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [Cirqus Voltaire](https://vpuniverse.com/files/file/5912-cirqus-voltaire-bally-1997/) 
 * Congo
 * Demolition Man
+* Dirty Harry
 * The Flintstones
 * [Getaway, High Speed II](https://vpuniverse.com/files/file/5537-getaway-pin2dmd/)
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
