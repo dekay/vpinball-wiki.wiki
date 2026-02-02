@@ -17,7 +17,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * Demolition Man
 * Dirty Harry
 * The Flintstones
-* [Frankenstein](https://vpuniverse.com/forums/topic/3702-mary-shelleys-frankenstein/) take mfs Files 
+* [Frankenstein](https://vpuniverse.com/forums/topic/3702-mary-shelleys-frankenstein/) take the mfs Files 
 * [Getaway, High Speed II](https://vpuniverse.com/files/file/5537-getaway-pin2dmd/)
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
