@@ -50,6 +50,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * Starship Troopers 2
 * [Star Wars](https://vpuniverse.com/files/file/5503-star-wars-data-east-colorization/)
 * [Street Fighter 2](https://vpuniverse.com/files/file/5538-street-fighter-ii/)
+* [Super Mario Brothers](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Smb3/smb3/)
 * [Super Mario Mushroom](https://drive.google.com/drive/folders/10eXKRpVA0K1Vpi0Eafn0AA1MEgnYjH20)
 * [Tales of Arabian Nights](https://vpuniverse.com/forums/topic/3711-tales-of-the-arabian-nights-colorization/)
 * [Tales of the Crypt](https://vpuniverse.com/files/file/5764-tales-from-the-crypt-data-east-1993/)
