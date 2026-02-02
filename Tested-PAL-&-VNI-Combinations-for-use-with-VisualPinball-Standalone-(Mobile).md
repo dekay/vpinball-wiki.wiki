@@ -34,6 +34,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [Last Action Hero](https://vpuniverse.com/files/file/5882-last-action-hero/)
 * [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
 * Lord of the Rings
+* Medieval Madness
 * Monopoly
 * Pirates of the Carrebean
 * [Ripleys belief it or not](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)   [2](https://cloud.mail.ru/public/4J3M/4DBpcxhH7)
