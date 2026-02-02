@@ -37,6 +37,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [Rollercoaster Tycoon](https://vpuniverse.com/files/file/5660-rollercoaster-tycoon/)
 * Shaq Attaq 2
 * [Simpsons Pinball Party](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Simpprty/simpprty/)
+* [Sopranos](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Sopranof/sopranof/)
 * [Southpark](https://vpuniverse.com/files/file/5577-south-park-sega/)
 * Star Trek Limited Edition 
 * Starship Troopers 2
