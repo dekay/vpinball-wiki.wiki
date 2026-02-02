@@ -12,6 +12,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * Bram Stoker's Dracula
 * [Cactus Canyon](https://vpuniverse.com/files/file/10073-cactus-canyon-colorization-v-10-64-colors/)
 * [Champions Pub](https://vpuniverse.com/files/file/8572-champion-pub-pin2dmd-64-colors/)
+* Creature of the black Lagoon
 * [CSI](https://mega.nz/folder/ENh1BS6R#7o4aoWeh3NfMiNfd-EY77Q)
 * [Checkpoint](https://vpuniverse.com/forums/topic/3636-dataeast-checkpoint/)
 * [Cirqus Voltaire](https://vpuniverse.com/files/file/5912-cirqus-voltaire-bally-1997/) 
