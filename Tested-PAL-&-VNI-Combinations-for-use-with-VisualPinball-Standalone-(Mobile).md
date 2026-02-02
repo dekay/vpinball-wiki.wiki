@@ -1,5 +1,5 @@
-All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballspreadsheet.github.io/games). If a Link is missing, it's up to you to find it, but it might still be somewhere.
-I haven't linked Altcolors available as cROMc, these might be the better Choice instead of using PAL&VNI
+All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballspreadsheet.github.io/games). If a Link is missing, it's up to you to find it, but it might still be somewhere. 
+Altcolors available as cROMc, might be the better Choice instead of using PAL&VNI
 ![image](https://github.com/user-attachments/assets/58115fdc-9e6d-441b-ba10-9ff8dc1ed798)
 
 * [Adventures of Rocky and Bullwinkle and Friends](https://vpuniverse.com/files/file/5598-adventures-of-rocky-and-bullwinkle-and-friends/?fbclid=IwVERTSAPsL3RleHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7JPHN3pu5VZyhHRDPknSulifws3MVGlL5CEcvTzvjheEoJv9kOyHFShfDI1w_aem_56PUaFlc3kUGzGL8vfqUUg)
