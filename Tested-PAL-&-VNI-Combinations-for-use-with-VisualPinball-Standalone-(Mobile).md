@@ -59,7 +59,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [Terminator 2](https://vpuniverse.com/files/file/5749-terminator-2-vp-files-by-malenko-and-endprodukt/)
 * Terminator 3
 * [The Addams Family](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/Altcolor/TAF_1.16/)
-* Theatre of Magic
+* [Theatre of Magic](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/tom_14hb/)
 * [The Shadow](https://vpuniverse.com/files/file/5586-the-shadow/)
 * [White Water](https://vpuniverse.com/files/file/5755-white-water-by-endprodukt/)
 * Who dunit
