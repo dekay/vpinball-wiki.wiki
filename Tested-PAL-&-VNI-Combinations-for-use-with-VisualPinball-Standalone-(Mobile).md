@@ -18,6 +18,7 @@ I haven't linked Altcolors available as cROMc, these might be the better Choice 
 * Jurassic Park 
 * [Last Action Hero](https://vpuniverse.com/files/file/5882-last-action-hero/)
 * [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
+* Lord of the Rings
 * Monopoly
 * Pirates of the Carrebean
 * [Rollercoaster Tycoon](https://vpuniverse.com/files/file/5660-rollercoaster-tycoon/)
