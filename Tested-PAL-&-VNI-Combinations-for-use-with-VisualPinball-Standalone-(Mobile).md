@@ -11,6 +11,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [CSI](https://mega.nz/folder/ENh1BS6R#7o4aoWeh3NfMiNfd-EY77Q)
 * [Checkpoint](https://vpuniverse.com/forums/topic/3636-dataeast-checkpoint/)
 * [Cirqus Voltaire](https://vpuniverse.com/files/file/5912-cirqus-voltaire-bally-1997/) 
+* Congo
 * Demolition Man
 * The Flintstones
 * [Getaway, High Speed II](https://vpuniverse.com/files/file/5537-getaway-pin2dmd/)
