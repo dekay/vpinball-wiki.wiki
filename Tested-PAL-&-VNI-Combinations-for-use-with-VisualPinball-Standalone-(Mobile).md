@@ -21,6 +21,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [Getaway, High Speed II](https://vpuniverse.com/files/file/5537-getaway-pin2dmd/)
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
+* [Guns 'n Roses](https://vpuniverse.com/files/file/5564-guns-n-roses-data-east/)
 * Indianapolis 500
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
 * [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
