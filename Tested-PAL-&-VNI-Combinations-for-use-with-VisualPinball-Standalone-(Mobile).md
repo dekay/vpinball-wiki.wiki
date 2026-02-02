@@ -47,6 +47,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [Street Fighter 2](https://vpuniverse.com/files/file/5538-street-fighter-ii/)
 * [Super Mario Mushroom](https://drive.google.com/drive/folders/10eXKRpVA0K1Vpi0Eafn0AA1MEgnYjH20)
 * Tales of Arabian Nights
+* [Tales of the Crypt](https://vpuniverse.com/files/file/5764-tales-from-the-crypt-data-east-1993/)
 * Tee'd off
 * [Terminator 2](https://vpuniverse.com/files/file/5749-terminator-2-vp-files-by-malenko-and-endprodukt/)
 * Terminator 3
