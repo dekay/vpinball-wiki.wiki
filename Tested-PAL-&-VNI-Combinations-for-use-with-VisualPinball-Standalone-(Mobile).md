@@ -2,6 +2,7 @@ All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballs
 Altcolors available as cROMc, might be the better Choice instead of using PAL&VNI
 ![image](https://github.com/user-attachments/assets/58115fdc-9e6d-441b-ba10-9ff8dc1ed798)
 
+* Aaron Spinlling (Data East 1992)
 * [Adventures of Rocky and Bullwinkle and Friends](https://vpuniverse.com/files/file/5598-adventures-of-rocky-and-bullwinkle-and-friends/?fbclid=IwVERTSAPsL3RleHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7JPHN3pu5VZyhHRDPknSulifws3MVGlL5CEcvTzvjheEoJv9kOyHFShfDI1w_aem_56PUaFlc3kUGzGL8vfqUUg)
 * [Apollo 13](https://vpuniverse.com/files/file/5780-apollo-13/)
 * [Attack from Mars](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/AFM%20113b/afm_113b/)
