@@ -11,6 +11,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [Batman - false Colors](https://vpuniverse.com/files/file/5777-batman-data-east-1991/)
 * Batman Forever
 * Bram Stoker's Dracula
+* Bushido
 * [Cactus Canyon](https://vpuniverse.com/files/file/10073-cactus-canyon-colorization-v-10-64-colors/)
 * [Champions Pub](https://vpuniverse.com/files/file/8572-champion-pub-pin2dmd-64-colors/)
 * Creature of the black Lagoon
