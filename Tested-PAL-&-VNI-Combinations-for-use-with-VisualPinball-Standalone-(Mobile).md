@@ -29,6 +29,7 @@ Altcolors available as cROMc, might be the better Choice instead of using PAL&VN
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
 * [Guns 'n Roses](https://vpuniverse.com/files/file/5564-guns-n-roses-data-east/)
 * [Hook - false Colors](https://vpuniverse.com/forums/topic/3656-data-east-hook-colorization/)
+* ID4
 * Indianer Jones - the Pinball Adventure
 * [Indianapolis 500](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Indianapolis/)
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
