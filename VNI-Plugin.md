@@ -1,8 +1,12 @@
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
+
+> [!IMPORTANT]
+> Only unencrypted colorization files are supported.
+
 The VNI-Plugin is a 2nd Plugin used for Altcolor.
 
-!!! Only unencrypted Files are supported !!!
-
-Here you will see how a Table is or should be organized with his Subfolders.
+Here you will see how a table is or should be organized with his Subfolders.
 
 ```
 Table Name (Manufacturer Year)/              <= We created a dedicated folder to hold all the files for this table
