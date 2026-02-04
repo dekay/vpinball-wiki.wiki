@@ -1,4 +1,4 @@
-All Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballspreadsheet.github.io/games). If a Link is missing, it's up to you to find it, but it might still be somewhere. 
+Most Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballspreadsheet.github.io/games), others found following Discussions on VPuniverse. If a Link is missing, it's up to you to find it, but it might still be somewhere. 
 Altcolors available as cROMc, might be the better Choice instead of using PAL&VNI
 ![image](https://github.com/user-attachments/assets/58115fdc-9e6d-441b-ba10-9ff8dc1ed798)
 
