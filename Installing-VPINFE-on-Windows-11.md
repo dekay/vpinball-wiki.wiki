@@ -17,7 +17,7 @@
 ![image](https://github.com/user-attachments/assets/0c09970e-0b81-422e-ab7e-c07e18d57a0c)
 
 >[!IMPORTANT]
->Due to the Fact Script Execution is needed later on for launching VPINFE, so not disable Script Execution.
+>Due to the Fact Script Execution is needed later on for launching VPINFE, do not disable Script Execution.
 
 * open PowerShell as Admin
 ```
