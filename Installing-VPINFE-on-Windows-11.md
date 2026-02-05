@@ -35,4 +35,6 @@ cd c:\vpinfe
 .\venv-vpinfe\scripts\Activate.ps1
 Python Main.py
 ```
-You might have to change the "Open With" from Editor to PowerShell
+
+>[!TIP]
+>You might have to change the "Open With" from Editor to PowerShell
