@@ -29,7 +29,7 @@ python -m venv venv-vpinfe --system-site-packages
 pip install pywebview screeninfo colorama requests olefile nicegui pynput
 python main.py -h
 ```
-* add Shortcut to Desktop to this Script
+* add Shortcut to this Script on the Desktop
 ```
 cd c:\vpinfe
 .\venv-vpinfe\scripts\Activate.ps1
