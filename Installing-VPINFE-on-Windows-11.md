@@ -9,4 +9,14 @@
 * enable Script Execution in PowerShell
 ![image](https://github.com/user-attachments/assets/0c09970e-0b81-422e-ab7e-c07e18d57a0c)
 
+* open PowerShell as Admin
+```
+git clone https://github.com/superhac/vpinfe.git
+cd vpinfe
+python -m pip install —-upgrade pip
+python -m venv venv-vpinfe --system-site-packages
+.\venv-vpinfe\scripts\Activate.ps1
+pip install pywebview screeninfo colorama requests olefile nicegui pynput
+python main.py -h
+```
 
