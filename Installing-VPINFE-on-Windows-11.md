@@ -10,6 +10,7 @@ If you use the top Button, you might download a wrong Version not working with t
 * add Path to Enviromentvars (Win11 -> System -> Enviroment)
 * enable Script Execution in PowerShell
 ![image](https://github.com/user-attachments/assets/0c09970e-0b81-422e-ab7e-c07e18d57a0c)
+Due to the Fact Script Execution is needed later on for launching VPIFE, so not disable Script Execution.
 
 * open PowerShell as Admin
 ```
