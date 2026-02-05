@@ -19,4 +19,10 @@ python -m venv venv-vpinfe --system-site-packages
 pip install pywebview screeninfo colorama requests olefile nicegui pynput
 python main.py -h
 ```
-
+* add Shortcut to Desktop to this Script
+```
+cd c:\vpinfe
+.\venv-vpinfe\scripts\Activate.ps1
+Python Main.py
+```
+You might have to change the "Open With" from Editor to PowerShell
