@@ -23,4 +23,8 @@ If the TablesFolder was named correctly, the new Table has been added to your Fr
 But im my case the Name is not equivalent and the Table was not Found. But no Problem, the Table is listed under "unmatched Tables". Just Tap in there and you will see all Table not sorted into the Frontend.
 ![image](https://github.com/user-attachments/assets/838b0630-2f31-4d2d-a140-ec3ed2eb5ac4)
 
+![image](https://github.com/user-attachments/assets/50e20401-e96f-4767-b045-d6b1c07c08a0)
+
+
 Now shorten the Tablename Letter by Letter, you will reach a Point where you will get Suggestions which Table ist could be.
+![image](https://github.com/user-attachments/assets/43a8c127-0945-4d8b-b2e0-1c81a7ed6ddf)
