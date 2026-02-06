@@ -8,5 +8,7 @@ At first this File has to be extracted.
 Then we move the just extracted Folder into the Tables Folder.
 ![image](https://github.com/user-attachments/assets/9b2b3757-ad5d-459c-ad4e-e1de824e91eb)
 Now we can start VPinFE
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/c9218ce8-b500-4d0c-a3ad-8f237bc341c4" />
+If the Frontend is up and running, launch the ManagerUI, either on LocalHost or remote.
 
 
