@@ -47,7 +47,7 @@ DIY
 
 Frontend VPinFE
 ---
-* 
+* [usage VPinFE First Steps](https://github.com/dekay/vpinball-wiki/wiki/Frontend-VPinFE) 
 
 Contributing & Resources
 ---
