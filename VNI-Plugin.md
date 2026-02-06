@@ -79,41 +79,77 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 * Aaron Spelling (Data East 1992)
 * [Adventures of Rocky and Bullwinkle and Friends](https://vpuniverse.com/files/file/5598-adventures-of-rocky-and-bullwinkle-and-friends/?fbclid=IwVERTSAPsL3RleHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7JPHN3pu5VZyhHRDPknSulifws3MVGlL5CEcvTzvjheEoJv9kOyHFShfDI1w_aem_56PUaFlc3kUGzGL8vfqUUg)
 * [Apollo 13](https://vpuniverse.com/files/file/5780-apollo-13/)
+<img width="523" height="137" alt="Screenshot 2026-02-06 214656" src="https://github.com/user-attachments/assets/1d9c93f4-4c9f-457a-9a45-6b5fc14762b8" />
+
 * [Attack from Mars](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/AFM%20113b/afm_113b/)
+<img width="516" height="131" alt="Screenshot 2026-02-06 214854" src="https://github.com/user-attachments/assets/340711b6-0e0a-4ce7-9cb9-2190fe976a7a" />
+
 * [Austin Powers](https://vpuniverse.com/files/file/5690-austin-power/)
+<img width="515" height="130" alt="Screenshot 2026-02-06 215018" src="https://github.com/user-attachments/assets/5dabf923-df6f-4fc1-bb6b-f15b7c530193" />
+
 * [Baywatch](https://pinside.com/pinball/forum/topic/pin2dmd-colorization-of-baywatch?fbclid=IwVERTSAPsL81leHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7YpmMVs90fs13icPvJksbgEGMBhtVO9Njf84elXX9XbElBiWxa4bq0sYB-vg_aem_AGztzd_bRAJXwaK1oImmIw)
+<img width="480" height="150" alt="Screenshot 2026-02-06 215149" src="https://github.com/user-attachments/assets/f78289a1-a94b-4c82-8854-d581ebef7a3f" />
+
 * [Batman - false Colors](https://vpuniverse.com/files/file/5777-batman-data-east-1991/)
 * Batman Forever
 * Bram Stoker's Dracula
+<img width="517" height="130" alt="Screenshot 2026-02-06 215311" src="https://github.com/user-attachments/assets/17b0dd08-6eab-47d9-9dda-da892a9905ff" />
+
 * Bushido
+<img width="524" height="134" alt="Screenshot 2026-02-06 215331" src="https://github.com/user-attachments/assets/d6712742-f7b8-4b3e-b5eb-da9036ee88d8" />
+
 * [Cactus Canyon](https://vpuniverse.com/files/file/10073-cactus-canyon-colorization-v-10-64-colors/)
+<img width="518" height="141" alt="Screenshot 2026-02-06 215414" src="https://github.com/user-attachments/assets/5b350b62-69ab-4938-ba83-e2530da55c65" />
+
 * [Champions Pub](https://vpuniverse.com/files/file/8572-champion-pub-pin2dmd-64-colors/)
 * Creature of the black Lagoon
+<img width="516" height="126" alt="Screenshot 2026-02-06 215749" src="https://github.com/user-attachments/assets/d586f174-c05a-4908-8000-6be03a3ee4ee" />
+
 * [CSI](https://mega.nz/folder/ENh1BS6R#7o4aoWeh3NfMiNfd-EY77Q)
+<img width="514" height="137" alt="Screenshot 2026-02-06 220005" src="https://github.com/user-attachments/assets/ec3181d5-fbcb-4a35-ad32-3ed441ab7517" />
+
 * [Checkpoint](https://vpuniverse.com/forums/topic/3636-dataeast-checkpoint/)
 * [Cirqus Voltaire](https://vpuniverse.com/files/file/5912-cirqus-voltaire-bally-1997/) 
+<img width="516" height="126" alt="Screenshot 2026-02-06 215749" src="https://github.com/user-attachments/assets/30087343-bbb5-4318-a972-8d950257b06c" />
+
 * Congo
+<img width="514" height="130" alt="Screenshot 2026-02-06 215828" src="https://github.com/user-attachments/assets/ca434fa5-15ad-4c58-aab3-04f8eba86096" />
+
 * [Demolition Man](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/dm_h6/dm_h6/)
 * Dirty Harry
 * The Flintstones
 * [Frankenstein](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/frankst%20DMD-XL%20ONLY/frankst/)
 * Fish Tales
+<img width="514" height="133" alt="Screenshot 2026-02-06 220450" src="https://github.com/user-attachments/assets/88979ffa-b442-47c1-9583-2d07c6055c8a" />
+
 * [Getaway, High Speed II](https://vpuniverse.com/files/file/5537-getaway-pin2dmd/)
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
+<img width="515" height="135" alt="Screenshot 2026-02-06 220516" src="https://github.com/user-attachments/assets/5f9c938e-c925-4e35-a326-83f1b2fd81a9" />
+
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
 * [Guns 'n Roses](https://vpuniverse.com/files/file/5564-guns-n-roses-data-east/)
+<img width="518" height="131" alt="Screenshot 2026-02-06 220729" src="https://github.com/user-attachments/assets/7f54c2d7-3fc6-4d36-990a-e018c15a4325" />
+
 * [Hook - false Colors](https://vpuniverse.com/forums/topic/3656-data-east-hook-colorization/)
 * ID4
+<img width="540" height="151" alt="Screenshot 2026-02-06 220840" src="https://github.com/user-attachments/assets/5fbcdced-736b-42ac-af0b-c5e0d8163f72" />
+
 * Indianer Jones - the Pinball Adventure
 * [Indianapolis 500](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Indianapolis/)
+<img width="515" height="133" alt="Screenshot 2026-02-06 220919" src="https://github.com/user-attachments/assets/4f50acb3-942d-4d05-8ea3-2c232be376ad" />
+
 * Johnny Mnemonic
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
 * [Junk Yard](https://vpuniverse.com/files/file/11697-junk-yard-williams-1996-dmd-64-colors-vpin/)
+<img width="517" height="135" alt="Screenshot 2026-02-06 221019" src="https://github.com/user-attachments/assets/e09a91db-916f-48ea-bfe6-299e421c4c6a" />
+
 * [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
 * [Jurassic Park](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/jupk%20513/) 
 * [Last Action Hero](https://vpuniverse.com/files/file/5882-last-action-hero/)
 * [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
 * Lord of the Rings
+<img width="515" height="136" alt="Screenshot 2026-02-06 221200" src="https://github.com/user-attachments/assets/094990b1-6f31-461c-82ad-a65d6f85897b" />
+
 * Mario Andretti
 * [Medieval Madness](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Mm%20109c/mm_109c/)
 * Monopoly
