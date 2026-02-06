@@ -116,9 +116,13 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 <img width="514" height="130" alt="Screenshot 2026-02-06 215828" src="https://github.com/user-attachments/assets/ca434fa5-15ad-4c58-aab3-04f8eba86096" />
 
 * [Demolition Man](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/dm_h6/dm_h6/)
+<img width="505" height="126" alt="Screenshot 2026-02-06 223254" src="https://github.com/user-attachments/assets/e3177df8-5d8e-460d-9011-8abdbd0e11bd" />
+
 * Dirty Harry
 * The Flintstones
 * [Frankenstein](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/frankst%20DMD-XL%20ONLY/frankst/)
+<img width="511" height="127" alt="Screenshot 2026-02-06 224025" src="https://github.com/user-attachments/assets/49951d51-377e-4ddd-839c-f33c909520d4" />
+
 * Fish Tales
 <img width="514" height="133" alt="Screenshot 2026-02-06 220450" src="https://github.com/user-attachments/assets/88979ffa-b442-47c1-9583-2d07c6055c8a" />
 
@@ -139,6 +143,8 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 <img width="515" height="133" alt="Screenshot 2026-02-06 220919" src="https://github.com/user-attachments/assets/4f50acb3-942d-4d05-8ea3-2c232be376ad" />
 
 * Johnny Mnemonic
+<img width="513" height="127" alt="Screenshot 2026-02-06 223501" src="https://github.com/user-attachments/assets/d583e242-ae8e-45ad-96d4-80b266560495" />
+
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
 * [Junk Yard](https://vpuniverse.com/files/file/11697-junk-yard-williams-1996-dmd-64-colors-vpin/)
 <img width="517" height="135" alt="Screenshot 2026-02-06 221019" src="https://github.com/user-attachments/assets/e09a91db-916f-48ea-bfe6-299e421c4c6a" />
@@ -146,20 +152,40 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 * [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
 * [Jurassic Park](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/jupk%20513/) 
 * [Last Action Hero](https://vpuniverse.com/files/file/5882-last-action-hero/)
+<img width="523" height="136" alt="Screenshot 2026-02-06 223700" src="https://github.com/user-attachments/assets/508d0b00-df63-4239-9fef-99eb8a040bf3" />
+
 * [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
+<img width="513" height="131" alt="Screenshot 2026-02-06 223805" src="https://github.com/user-attachments/assets/e0dfa4c8-8d43-4970-8f95-f3a0033b4ed1" />
+
 * Lord of the Rings
 <img width="515" height="136" alt="Screenshot 2026-02-06 221200" src="https://github.com/user-attachments/assets/094990b1-6f31-461c-82ad-a65d6f85897b" />
 
 * Mario Andretti
+<img width="514" height="129" alt="Screenshot 2026-02-06 223908" src="https://github.com/user-attachments/assets/7bbfc200-4cc1-4bf5-bf0d-ba0e4208578d" />
+
 * [Medieval Madness](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Mm%20109c/mm_109c/)
+<img width="514" height="130" alt="Screenshot 2026-02-06 224154" src="https://github.com/user-attachments/assets/568b6fcb-e7fc-4032-b710-0d11776c2454" />
+
 * Monopoly
+<img width="513" height="132" alt="Screenshot 2026-02-06 224214" src="https://github.com/user-attachments/assets/c02ad26f-b6fa-4622-a1e4-760770edd4f4" />
+
 * [Monster Bash](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/mb_106b/mb_106b/)
+<img width="516" height="127" alt="Screenshot 2026-02-06 224344" src="https://github.com/user-attachments/assets/51dd879a-480e-49f2-91f0-06ae1df91efa" />
+
 * Party Zone
 * Pirates of the Carrebean
+<img width="514" height="132" alt="Screenshot 2026-02-06 224609" src="https://github.com/user-attachments/assets/97270cde-292d-4b76-b702-1052cc909af2" />
+
 * Popeye saves the World
+<img width="514" height="129" alt="Screenshot 2026-02-06 224649" src="https://github.com/user-attachments/assets/ac0d424e-5beb-4f12-ac84-0b643ba2ff4b" />
+
 * [Ripleys belief it or not](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)   [ Link 2 ](https://cloud.mail.ru/public/4J3M/4DBpcxhH7)   [ Link 3 ](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)
+<img width="513" height="133" alt="Screenshot 2026-02-06 224752" src="https://github.com/user-attachments/assets/10e6b308-aec7-4657-8cae-48d5087f5410" />
+
 * [Rollercoaster Tycoon](https://vpuniverse.com/files/file/5660-rollercoaster-tycoon/)
 * Safe Cracker
+<img width="514" height="127" alt="Screenshot 2026-02-06 224918" src="https://github.com/user-attachments/assets/9ebc9f2f-9570-4e93-a9d6-48839ab25cb2" />
+
 * Scared Stiff
 * Shaq Attaq 2
 * [Simpsons Pinball Party](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Simpprty/simpprty/)
