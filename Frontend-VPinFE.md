@@ -11,4 +11,5 @@ Now we can start VPinFE
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/c9218ce8-b500-4d0c-a3ad-8f237bc341c4" />
 If the Frontend is up and running, launch the ManagerUI, either on LocalHost or remote.
 
+![image](https://github.com/user-attachments/assets/e161b4d5-2b1c-4411-bdff-60ee0c2a28aa)
 
