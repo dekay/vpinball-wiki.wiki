@@ -103,7 +103,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Champions Pub](https://vpuniverse.com/files/file/8572-champion-pub-pin2dmd-64-colors/)
 * Creature of the black Lagoon
-<img width="516" height="126" alt="Screenshot 2026-02-06 215749" src="https://github.com/user-attachments/assets/d586f174-c05a-4908-8000-6be03a3ee4ee" />
+<img width="516" height="132" alt="Screenshot 2026-02-06 215909" src="https://github.com/user-attachments/assets/49d31e0f-2966-497d-8bb2-c222e55209bc" />
 
 * [CSI](https://mega.nz/folder/ENh1BS6R#7o4aoWeh3NfMiNfd-EY77Q)
 <img width="514" height="137" alt="Screenshot 2026-02-06 220005" src="https://github.com/user-attachments/assets/ec3181d5-fbcb-4a35-ad32-3ed441ab7517" />
