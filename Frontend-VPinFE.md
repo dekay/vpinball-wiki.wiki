@@ -38,5 +38,7 @@ When you scroll once again through your Tables, you will see the just installed 
 
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/a5636740-0543-4dc1-8eae-c71fe3eed1b2" />
 
+🦾 Asta la Vista Baby 🦾
+
  
 
