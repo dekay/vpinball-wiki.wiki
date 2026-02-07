@@ -190,7 +190,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Indianapolis 500](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Indianapolis/)
 
-![recording-2026-02-07-10-00-20-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/b0bbe179-7f1c-4ac4-96c5-5046646247b2)
+![ezgif com-optimize (27)](https://github.com/user-attachments/assets/d887c396-5658-4dba-9e2d-51726bfb1a7d)
 
 * Johnny Mnemonic
 
