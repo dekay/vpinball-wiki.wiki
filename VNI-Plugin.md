@@ -136,7 +136,8 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-07-58-12-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/fb0e3987-4b01-4c42-9e5d-65e55a125cd5)
 
 * [Demolition Man](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/dm_h6/dm_h6/)
-<img width="505" height="126" alt="Screenshot 2026-02-06 223254" src="https://github.com/user-attachments/assets/e3177df8-5d8e-460d-9011-8abdbd0e11bd" />
+
+![recording-2026-02-07-08-28-07-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/167098fb-bebc-44e2-bfb8-5f9ff844c70c)
 
 * Dirty Harry
 * The Flintstones
