@@ -148,7 +148,8 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-08-37-06-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a33e767a-1e47-4d7f-97f0-294fd0dc1979)
 
 * [Frankenstein](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/frankst%20DMD-XL%20ONLY/frankst/)
-<img width="511" height="127" alt="Screenshot 2026-02-06 224025" src="https://github.com/user-attachments/assets/49951d51-377e-4ddd-839c-f33c909520d4" />
+
+![recording-2026-02-07-08-42-24-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/54e2bc78-0286-4683-ba98-b2312bd0ed7d)
 
 * Fish Tales
 <img width="514" height="133" alt="Screenshot 2026-02-06 220450" src="https://github.com/user-attachments/assets/88979ffa-b442-47c1-9583-2d07c6055c8a" />
