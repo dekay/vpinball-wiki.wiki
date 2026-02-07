@@ -289,10 +289,10 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Star Wars](https://vpuniverse.com/files/file/5503-star-wars-data-east-colorization/)
 
+![recording-2026-02-07-14-08-40-ezgif com-resize](https://github.com/user-attachments/assets/6092fe99-e849-47b5-aebd-6d4826b7af89)
 
 * [Street Fighter 2](https://vpuniverse.com/files/file/5538-street-fighter-ii/)
 
-![recording-2026-02-07-13-53-03-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a6007eec-9aa2-4c5e-b45c-7af0de993f54)
 
 * [Super Mario Brothers](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Smb3/smb3/)
 
