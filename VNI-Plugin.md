@@ -286,6 +286,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Starship Troopers 2
 
+![recording-2026-02-07-14-34-53-ezgif com-optimize](https://github.com/user-attachments/assets/d14825be-bc87-4743-a095-b83c2f5d6129)
 
 * [Star Wars](https://vpuniverse.com/files/file/5503-star-wars-data-east-colorization/)
 
@@ -293,20 +294,26 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Street Fighter 2](https://vpuniverse.com/files/file/5538-street-fighter-ii/)
 
+![recording-2026-02-07-14-41-29-ezgif com-optimize](https://github.com/user-attachments/assets/1ad112d7-2f08-4836-bd8e-89b0efcef5bf)
 
 * [Super Mario Brothers](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Smb3/smb3/)
 
+![recording-2026-02-07-14-47-37-ezgif com-optimize](https://github.com/user-attachments/assets/3c90bc4e-923b-48f3-8d1a-3c890cfa3b2d)
 
 * [Super Mario Mushroom](https://drive.google.com/drive/folders/10eXKRpVA0K1Vpi0Eafn0AA1MEgnYjH20)
 
+![recording-2026-02-07-14-51-48-ezgif com-optimize](https://github.com/user-attachments/assets/bb871282-2b4e-4481-b026-7a37cebcd775)
 
 * [Tales of Arabian Nights](https://vpuniverse.com/forums/topic/3711-tales-of-the-arabian-nights-colorization/)
 
+![recording-2026-02-07-15-01-45-ezgif com-optimize](https://github.com/user-attachments/assets/e66e64e9-84f7-4527-9288-e1a966e4f0bf)
 
 * [Tales of the Crypt](https://vpuniverse.com/files/file/5764-tales-from-the-crypt-data-east-1993/)
 
+![recording-2026-02-07-14-57-14-ezgif com-optimize](https://github.com/user-attachments/assets/433f7ebb-b53b-49e7-8ef9-7bf5387e2559)
 
 * Tee'd off
+
 
 
 * [Terminator 2](https://vpuniverse.com/files/file/5749-terminator-2-vp-files-by-malenko-and-endprodukt/)
