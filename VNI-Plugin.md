@@ -242,15 +242,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Party Zone
 
-![recording-2026-02-07-13-00-14-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/99b6b1b1-8079-428f-a717-57ce480c8cb2)
+![ezgif com-optimize (40)](https://github.com/user-attachments/assets/8e086414-6626-4bd3-9c73-dc40dc683ce8)
 
 * Pirates of the Carrebean
 
-![recording-2026-02-07-13-06-57-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/efbdadb3-ab84-46c9-bf5e-024d9f13a081)
+![ezgif com-optimize (41)](https://github.com/user-attachments/assets/7a7e956b-f8f9-492a-a180-121fdabb4125)
 
 * Popeye saves the World
 
-![recording-2026-02-07-13-16-29-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/62c22836-1d83-4aca-a513-497e9ba35fec)
+![ezgif com-optimize (42)](https://github.com/user-attachments/assets/0b4bac53-f40d-4a3f-98eb-97292f00b376)
 
 * [Ripleys belief it or not](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)   [ Link 2 ](https://cloud.mail.ru/public/4J3M/4DBpcxhH7) 
 
