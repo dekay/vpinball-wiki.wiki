@@ -79,7 +79,8 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 * Aaron Spelling (Data East 1992)
 * [Adventures of Rocky and Bullwinkle and Friends](https://vpuniverse.com/files/file/5598-adventures-of-rocky-and-bullwinkle-and-friends/?fbclid=IwVERTSAPsL3RleHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7JPHN3pu5VZyhHRDPknSulifws3MVGlL5CEcvTzvjheEoJv9kOyHFShfDI1w_aem_56PUaFlc3kUGzGL8vfqUUg)
 * [Apollo 13](https://vpuniverse.com/files/file/5780-apollo-13/)
-<img width="523" height="137" alt="Screenshot 2026-02-06 214656" src="https://github.com/user-attachments/assets/1d9c93f4-4c9f-457a-9a45-6b5fc14762b8" />
+
+![recording-2026-02-07-06-09-58-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/0cd4a92f-7772-41fc-b13a-0edee9f35c55)
 
 * [Attack from Mars](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/AFM%20113b/afm_113b/)
 
