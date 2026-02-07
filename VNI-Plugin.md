@@ -68,13 +68,14 @@ Inside the **rab_320** Folder the altcolor Files are stored. The Files must have
 > Also you can use pinmame/Altcolor/romname to put the Files in.
 
 If you have done everything right, it should look like this -> 
-![25724](https://github.com/user-attachments/assets/61893841-21e6-48c9-acff-fd737e2b71ad)
+
+![ezgif com-jpg-to-webp-converter](https://github.com/user-attachments/assets/e58cef84-2b1a-4919-8c63-ff52c8d6310c)
 
 ## Tested PAL & VNI Combinations
 
 These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 shortly after the plugin's release and at least partially work. Most Links are taken from the [VisualPinball Spreadsheet](https://virtualpinballspreadsheet.github.io/games), others found following discussions on VPUniverse. If a link is missing, it's up to you to find it, but it might still be somewhere.  Note that an Altcolor available in Serum cROMc format might be a better choice than PAL & VNI.
 
-![image](https://github.com/user-attachments/assets/58115fdc-9e6d-441b-ba10-9ff8dc1ed798)
+![ezgif com-jpg-to-webp-converter (1)](https://github.com/user-attachments/assets/2014784d-6712-4db9-b988-74188d84c34e)
 
 * Aaron Spelling (Data East 1992)
 * [Adventures of Rocky and Bullwinkle and Friends](https://vpuniverse.com/files/file/5598-adventures-of-rocky-and-bullwinkle-and-friends/?fbclid=IwVERTSAPsL3RleHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7JPHN3pu5VZyhHRDPknSulifws3MVGlL5CEcvTzvjheEoJv9kOyHFShfDI1w_aem_56PUaFlc3kUGzGL8vfqUUg)
