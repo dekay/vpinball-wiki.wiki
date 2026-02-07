@@ -333,6 +333,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Twilight Zone
 
+![recording-2026-02-07-15-42-51-ezgif com-optimize](https://github.com/user-attachments/assets/51cc40c9-cd1c-426a-a593-d54ec1839fd1)
 
 * [White Water](https://vpuniverse.com/files/file/5755-white-water-by-endprodukt/)
 
