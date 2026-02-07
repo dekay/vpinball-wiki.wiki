@@ -166,15 +166,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
 
-![recording-2026-02-07-09-09-37-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/dd37a776-058e-4a6d-a7a7-a65df26e5f4e)
+![ezgif com-optimize (21)](https://github.com/user-attachments/assets/b4d0d8e5-32a3-4308-9281-dda426becc43)
 
 * [Guns 'n Roses](https://vpuniverse.com/files/file/5564-guns-n-roses-data-east/)
 
-![recording-2026-02-07-09-13-31-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/1c34a198-6515-429d-8c03-45910db0ab7a)
+![ezgif com-optimize (23)](https://github.com/user-attachments/assets/da260f9e-af4e-44f7-8791-f703fd67843a)
 
 * [Hook - false Colors](https://vpuniverse.com/forums/topic/3656-data-east-hook-colorization/)
 
-![recording-2026-02-07-11-53-56-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/e9901767-54c5-4faa-b9fb-91177ab04f08)
+![ezgif com-optimize (22)](https://github.com/user-attachments/assets/ace290d6-e6e4-4101-b0e7-72ed96fa44eb)
 
 * ID4
 
