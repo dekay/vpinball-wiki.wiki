@@ -154,15 +154,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Fish Tales
 
-![recording-2026-02-07-08-47-46-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a7105955-e8cd-4953-9a0a-3bcd6d021d98)
+![ezgif com-optimize (18)](https://github.com/user-attachments/assets/1a4fc3be-50bd-448c-bc0a-3ba5145f6711)
 
 * [Getaway, High Speed II](https://vpuniverse.com/files/file/5537-getaway-pin2dmd/)
 
-![recording-2026-02-07-08-59-08-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/11a6d083-c626-495d-a7c2-67a09c0fc9eb)
+![ezgif com-optimize (19)](https://github.com/user-attachments/assets/cf2259db-1c43-44de-af7f-d2bca7bc53d3)
 
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
 
-![recording-2026-02-07-09-05-45-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/ad1eca36-4c89-461b-a4f7-ee917e5a1234)
+![ezgif com-optimize (20)](https://github.com/user-attachments/assets/90804897-2e8f-4199-a2b1-e56128ceb62d)
 
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
 
