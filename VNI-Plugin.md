@@ -206,15 +206,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
 
-![recording-2026-02-07-12-19-28-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/6691612c-1472-4a4a-9491-55e1403c7cc9)
+![ezgif com-optimize (31)](https://github.com/user-attachments/assets/ed607bb8-cd4a-4c05-b75f-a160ec5f64ba)
 
 * [Jurassic Park](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/jupk%20513/) 
 
-![recording-2026-02-07-12-27-15-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/5719452e-8a38-47df-8e29-8144d3f4db9a)
+![ezgif com-optimize (32)](https://github.com/user-attachments/assets/0536d63d-1463-4c36-8b7f-2d1ed31ed3ca)
 
 * [Last Action Hero](https://vpuniverse.com/files/file/5882-last-action-hero/)
 
-![recording-2026-02-07-12-30-53-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/62a037f3-78c4-4d9f-a7ff-9a66e23a65a5)
+![ezgif com-optimize (33)](https://github.com/user-attachments/assets/82cd0310-5573-4911-a5d8-0c4219986e27)
 
 * [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
 
