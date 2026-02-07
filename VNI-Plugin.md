@@ -251,7 +251,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![recording-2026-02-07-13-16-29-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/62c22836-1d83-4aca-a513-497e9ba35fec)
 
-* [Ripleys belief it or not](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)   [ Link 2 ](https://cloud.mail.ru/public/4J3M/4DBpcxhH7)   [ Link 3 ] (https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)
+* [Ripleys belief it or not](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)   [ Link 2 ](https://cloud.mail.ru/public/4J3M/4DBpcxhH7) 
 
 ![recording-2026-02-07-13-20-54-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/c02a39f3-3bda-4a28-8933-18cb742bc527)
 
