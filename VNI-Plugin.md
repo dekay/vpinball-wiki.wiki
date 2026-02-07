@@ -129,7 +129,8 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 <img width="516" height="126" alt="Screenshot 2026-02-06 215749" src="https://github.com/user-attachments/assets/30087343-bbb5-4318-a972-8d950257b06c" />
 
 * Congo
-<img width="514" height="130" alt="Screenshot 2026-02-06 215828" src="https://github.com/user-attachments/assets/ca434fa5-15ad-4c58-aab3-04f8eba86096" />
+
+![recording-2026-02-07-07-58-12-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/fb0e3987-4b01-4c42-9e5d-65e55a125cd5)
 
 * [Demolition Man](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/dm_h6/dm_h6/)
 <img width="505" height="126" alt="Screenshot 2026-02-06 223254" src="https://github.com/user-attachments/assets/e3177df8-5d8e-460d-9011-8abdbd0e11bd" />
