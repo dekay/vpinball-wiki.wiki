@@ -109,7 +109,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Cactus Canyon](https://vpuniverse.com/files/file/10073-cactus-canyon-colorization-v-10-64-colors/)
 
-![recording-2026-02-07-07-22-54-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/24b8a4a1-8d23-4d0e-b9be-84ff6f9d1f56)
+![recording-2026-02-07-07-22-54-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/fd60fe9d-e324-4e74-a8d7-f9d44a00fee5)
 
 * [Champions Pub](https://vpuniverse.com/files/file/8572-champion-pub-pin2dmd-64-colors/)
 * Creature of the black Lagoon
