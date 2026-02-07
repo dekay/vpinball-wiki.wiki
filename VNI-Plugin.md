@@ -200,11 +200,9 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![ezgif com-optimize (29)](https://github.com/user-attachments/assets/3ae50886-bb09-4293-86de-5b7df308e784)
 
-![recording-2026-02-07-12-07-03-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/73d1d5c4-b8ef-4dad-996b-7c048d96a14e)
-
 * [Junk Yard](https://vpuniverse.com/files/file/11697-junk-yard-williams-1996-dmd-64-colors-vpin/)
 
-![recording-2026-02-07-12-13-22-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/0db76541-eeb3-40d9-a6bb-bc68c6406c04)
+![ezgif com-optimize (30)](https://github.com/user-attachments/assets/5f8219e7-1d3e-49dd-bc48-2bd6cbc44a68)
 
 * [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
 
