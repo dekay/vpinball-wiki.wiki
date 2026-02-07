@@ -99,7 +99,13 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![ezgif com-optimize (4)](https://github.com/user-attachments/assets/13ab8afc-c208-4131-b866-acc9857dc00c)
 
 * [Batman - false Colors](https://vpuniverse.com/files/file/5777-batman-data-east-1991/)
+
+![recording-2026-02-07-18-33-58-ezgif com-optimize](https://github.com/user-attachments/assets/d63d16dd-0476-41d9-8a4a-4d013882f9ab)
+
 * Batman Forever
+
+![recording-2026-02-07-18-38-41-ezgif com-optimize](https://github.com/user-attachments/assets/9bdf3ba4-c03e-4193-a42e-2159e1aa9101)
+
 * Bram Stoker's Dracula
 
 ![ezgif com-optimize (5)](https://github.com/user-attachments/assets/32d7a71f-b4dd-4d8d-b5a0-c0f34addd514)
@@ -336,6 +342,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [The Shadow](https://vpuniverse.com/files/file/5586-the-shadow/)
 
+![recording-2026-02-07-18-41-26-ezgif com-optimize](https://github.com/user-attachments/assets/ce13763f-6aab-4e65-b749-747299439b90)
 
 * Twilight Zone
 
@@ -365,6 +372,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [X-Men Limited Edition](https://vpuniverse.com/files/file/5506-x-men-le-stern-colorization/) [Link 2](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/xmn_151/xmn_151/)
 
+![recording-2026-02-07-18-45-48-ezgif com-optimize](https://github.com/user-attachments/assets/251665f7-88bf-45bb-b4e3-51015083bd6a)
 
 
 If you find missing files, feel free to add them here.
