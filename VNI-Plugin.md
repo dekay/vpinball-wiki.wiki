@@ -140,6 +140,9 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-08-28-07-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/167098fb-bebc-44e2-bfb8-5f9ff844c70c)
 
 * Dirty Harry
+
+![recording-2026-02-07-08-33-17-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/f2b598cf-c115-450f-b4bc-24251a13174a)
+
 * The Flintstones
 * [Frankenstein](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/frankst%20DMD-XL%20ONLY/frankst/)
 <img width="511" height="127" alt="Screenshot 2026-02-06 224025" src="https://github.com/user-attachments/assets/49951d51-377e-4ddd-839c-f33c909520d4" />
