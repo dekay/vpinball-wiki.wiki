@@ -268,7 +268,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Shaq Attaq 2
 
-![recording-2026-02-07-13-45-35-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/8657bb12-3461-40ea-8be4-b1db751539f6)
+![ezgif com-optimize (46)](https://github.com/user-attachments/assets/b1f52638-0f16-4552-ba4a-6853c2f7cd28)
 
 * [Simpsons Pinball Party](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Simpprty/simpprty/)
 
@@ -280,14 +280,11 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Southpark](https://vpuniverse.com/files/file/5577-south-park-sega/)
 
-![recording-2026-02-07-13-49-19-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/e555a41d-8ab6-4875-bc29-c34549fd60f4)
-
-* Star Trek Limited Edition 
-
+![ezgif com-optimize (47)](https://github.com/user-attachments/assets/762795da-0a2c-406c-98a5-650b4dc190f1)
 
 * [Star Trek Next Generation](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_non_patche/sttng_pin2dmd_1.02_vpin/)
 
-![recording-2026-02-07-13-53-03-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/5e91c241-ded3-4322-9768-f8d01a11b832)
+![ezgif com-optimize (48)](https://github.com/user-attachments/assets/5e535f1b-0556-42e0-ae45-0b2f2b000491)
 
 * Starship Troopers 2
 
