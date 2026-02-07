@@ -78,6 +78,9 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Aaron Spelling (Data East 1992)
 * [Adventures of Rocky and Bullwinkle and Friends](https://vpuniverse.com/files/file/5598-adventures-of-rocky-and-bullwinkle-and-friends/?fbclid=IwVERTSAPsL3RleHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7JPHN3pu5VZyhHRDPknSulifws3MVGlL5CEcvTzvjheEoJv9kOyHFShfDI1w_aem_56PUaFlc3kUGzGL8vfqUUg)
+
+![recording-2026-02-07-06-24-51-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/1e43c063-7056-4366-8f07-9c160681064d)
+
 * [Apollo 13](https://vpuniverse.com/files/file/5780-apollo-13/)
 
 ![recording-2026-02-07-06-18-28-ezgif com-video-to-gif-converter (1)](https://github.com/user-attachments/assets/288ce48e-6d25-40f4-a44c-22623adf49d3)
