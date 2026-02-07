@@ -126,7 +126,8 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-07-44-36-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/818f919c-9cf5-4bdb-a7ce-0712410b4dd9)
 
 * [Cirqus Voltaire](https://vpuniverse.com/files/file/5912-cirqus-voltaire-bally-1997/) 
-<img width="516" height="126" alt="Screenshot 2026-02-06 215749" src="https://github.com/user-attachments/assets/30087343-bbb5-4318-a972-8d950257b06c" />
+
+![recording-2026-02-07-08-05-54-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/fd0bacf5-af73-4b17-9a29-5c4f3de86f42)
 
 * Congo
 
