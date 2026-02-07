@@ -156,12 +156,20 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-08-47-46-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a7105955-e8cd-4953-9a0a-3bcd6d021d98)
 
 * [Getaway, High Speed II](https://vpuniverse.com/files/file/5537-getaway-pin2dmd/)
+
+![recording-2026-02-07-08-59-08-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/11a6d083-c626-495d-a7c2-67a09c0fc9eb)
+
 * [Gilligan's Island](https://vpuniverse.com/files/file/5664-gilligans-island/)
-<img width="515" height="135" alt="Screenshot 2026-02-06 220516" src="https://github.com/user-attachments/assets/5f9c938e-c925-4e35-a326-83f1b2fd81a9" />
+
+![recording-2026-02-07-09-05-45-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/ad1eca36-4c89-461b-a4f7-ee917e5a1234)
 
 * [Godzilla](https://vpuniverse.com/files/file/5569-godzilla-vpin/)
+
+![recording-2026-02-07-09-09-37-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/dd37a776-058e-4a6d-a7a7-a65df26e5f4e)
+
 * [Guns 'n Roses](https://vpuniverse.com/files/file/5564-guns-n-roses-data-east/)
-<img width="518" height="131" alt="Screenshot 2026-02-06 220729" src="https://github.com/user-attachments/assets/7f54c2d7-3fc6-4d36-990a-e018c15a4325" />
+
+![recording-2026-02-07-09-13-31-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/1c34a198-6515-429d-8c03-45910db0ab7a)
 
 * [Hook - false Colors](https://vpuniverse.com/forums/topic/3656-data-east-hook-colorization/)
 * ID4
