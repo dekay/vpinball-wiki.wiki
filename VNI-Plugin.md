@@ -315,13 +315,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Tee'd off
 
-
+![recording-2026-02-07-15-06-46-ezgif com-optimize](https://github.com/user-attachments/assets/2c247bb1-6c23-42a2-b41a-1f60a6f34ef7)
 
 * [Terminator 2](https://vpuniverse.com/files/file/5749-terminator-2-vp-files-by-malenko-and-endprodukt/)
 
+![recording-2026-02-07-15-11-54-ezgif com-optimize](https://github.com/user-attachments/assets/93a07697-08ae-45b5-9f91-a0e2bcd56504)
 
 * Terminator 3
 
+![recording-2026-02-07-15-15-51-ezgif com-optimize](https://github.com/user-attachments/assets/02df8bf5-df67-453e-a9d9-f8e8fc56306f)
 
 * [The Addams Family](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/Altcolor/TAF_1.16/)
 
