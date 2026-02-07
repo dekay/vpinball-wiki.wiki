@@ -327,13 +327,14 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Theatre of Magic](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/tom_14hb/)
 
+![recording-2026-02-07-15-42-51-ezgif com-optimize](https://github.com/user-attachments/assets/51cc40c9-cd1c-426a-a593-d54ec1839fd1)
 
 * [The Shadow](https://vpuniverse.com/files/file/5586-the-shadow/)
 
 
 * Twilight Zone
 
-![recording-2026-02-07-15-42-51-ezgif com-optimize](https://github.com/user-attachments/assets/51cc40c9-cd1c-426a-a593-d54ec1839fd1)
+![recording-2026-02-07-15-51-46-ezgif com-optimize](https://github.com/user-attachments/assets/cd53493b-b569-4d1f-874c-b9fb61d76567)
 
 * [White Water](https://vpuniverse.com/files/file/5755-white-water-by-endprodukt/)
 
