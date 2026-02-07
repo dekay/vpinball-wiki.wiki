@@ -175,14 +175,16 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 * ID4
 
 ![recording-2026-02-07-09-22-08-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/54c7949a-a980-4969-ae9f-53efbbb41578)
-nball Adventure
 
-* Indianer Jones - the Pi
+
+* Indianer Jones - the Pinball Adventure
 * [Indianapolis 500](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Indianapolis/)
-<img width="515" height="133" alt="Screenshot 2026-02-06 220919" src="https://github.com/user-attachments/assets/4f50acb3-942d-4d05-8ea3-2c232be376ad" />
+
+![recording-2026-02-07-10-00-20-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/b0bbe179-7f1c-4ac4-96c5-5046646247b2)
 
 * Johnny Mnemonic
-<img width="513" height="127" alt="Screenshot 2026-02-06 223501" src="https://github.com/user-attachments/assets/d583e242-ae8e-45ad-96d4-80b266560495" />
+
+![recording-2026-02-07-10-12-05-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/4fe37bd4-60a5-423a-b2ed-3967c05a548d)
 
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
 * [Junk Yard](https://vpuniverse.com/files/file/11697-junk-yard-williams-1996-dmd-64-colors-vpin/)
