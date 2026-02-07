@@ -101,7 +101,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 * Batman Forever
 * Bram Stoker's Dracula
 
-![dracula](https://github.com/user-attachments/assets/d72efb9f-3a5d-404d-9285-1a4c5e6b753a)
+![recording-2026-02-07-06-30-01-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/92664d07-f665-419a-88c6-314036c92886)
 
 * Bushido
 <img width="524" height="134" alt="Screenshot 2026-02-06 215331" src="https://github.com/user-attachments/assets/d6712742-f7b8-4b3e-b5eb-da9036ee88d8" />
