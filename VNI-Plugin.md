@@ -120,7 +120,8 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-08-13-26-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/ae7ccd42-5943-4361-96cd-2644efc512b2)
 
 * [CSI](https://mega.nz/folder/ENh1BS6R#7o4aoWeh3NfMiNfd-EY77Q)
-<img width="514" height="137" alt="Screenshot 2026-02-06 220005" src="https://github.com/user-attachments/assets/ec3181d5-fbcb-4a35-ad32-3ed441ab7517" />
+
+![recording-2026-02-07-08-17-03-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a1f80877-868d-4d52-bb35-ff8702dbd8e2)
 
 * [Checkpoint - false or missing Colors](https://vpuniverse.com/forums/topic/3636-dataeast-checkpoint/)
 
