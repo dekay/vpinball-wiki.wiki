@@ -86,7 +86,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![Attack from Mars](https://github.com/user-attachments/assets/6831a32b-3163-4b05-ba00-51c458efa255)
 
 * [Austin Powers](https://vpuniverse.com/files/file/5690-austin-power/)
-<img width="515" height="130" alt="Screenshot 2026-02-06 215018" src="https://github.com/user-attachments/assets/5dabf923-df6f-4fc1-bb6b-f15b7c530193" />
+![recording-2026-02-07-06-09-58-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/37a573fa-ae92-48e4-b251-e9c1e3507d4b)
 
 * [Baywatch](https://pinside.com/pinball/forum/topic/pin2dmd-colorization-of-baywatch?fbclid=IwVERTSAPsL81leHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7YpmMVs90fs13icPvJksbgEGMBhtVO9Njf84elXX9XbElBiWxa4bq0sYB-vg_aem_AGztzd_bRAJXwaK1oImmIw)
 
