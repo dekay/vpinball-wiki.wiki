@@ -173,9 +173,11 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Hook - false Colors](https://vpuniverse.com/forums/topic/3656-data-east-hook-colorization/)
 * ID4
-<img width="540" height="151" alt="Screenshot 2026-02-06 220840" src="https://github.com/user-attachments/assets/5fbcdced-736b-42ac-af0b-c5e0d8163f72" />
 
-* Indianer Jones - the Pinball Adventure
+![recording-2026-02-07-09-22-08-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/54c7949a-a980-4969-ae9f-53efbbb41578)
+nball Adventure
+
+* Indianer Jones - the Pi
 * [Indianapolis 500](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Indianapolis/)
 <img width="515" height="133" alt="Screenshot 2026-02-06 220919" src="https://github.com/user-attachments/assets/4f50acb3-942d-4d05-8ea3-2c232be376ad" />
 
