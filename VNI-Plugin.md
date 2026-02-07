@@ -230,15 +230,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Medieval Madness](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Mm%20109c/mm_109c/)
 
-![recording-2026-02-07-12-47-33-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/28034875-2b64-4562-b686-baccb1edbee5)
+![ezgif com-optimize (37)](https://github.com/user-attachments/assets/3715ebf7-474a-473c-a2ad-b7a0a77a85eb)
 
 * Monopoly
 
-![recording-2026-02-07-12-51-05-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/bf68d873-c5d4-4fd2-ae2f-3b904ea81c72)
+![ezgif com-optimize (38)](https://github.com/user-attachments/assets/8792b7cb-8f56-4956-adb3-3bb934766e33)
 
 * [Monster Bash](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/mb_106b/mb_106b/)
 
-![recording-2026-02-07-12-55-12-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/b39a6f34-5173-4cb4-a5cd-950522085514)
+![ezgif com-optimize (39)](https://github.com/user-attachments/assets/e35582fe-89a4-4134-8c5c-916581029f3c)
 
 * Party Zone
 
