@@ -254,17 +254,17 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Ripleys belief it or not](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)   [ Link 2 ](https://cloud.mail.ru/public/4J3M/4DBpcxhH7) 
 
-![recording-2026-02-07-13-20-54-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/c02a39f3-3bda-4a28-8933-18cb742bc527)
+![ezgif com-optimize (43)](https://github.com/user-attachments/assets/19683750-c27e-4843-adbc-6563fa638f21)
 
 * [Rollercoaster Tycoon](https://vpuniverse.com/files/file/5660-rollercoaster-tycoon/)
 
 * Safe Cracker
 
-![recording-2026-02-07-13-26-29-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/9c46be84-36ba-4e4a-b8c3-2e497c180608)
+![ezgif com-optimize (44)](https://github.com/user-attachments/assets/5b85171e-6d1e-41ea-91be-7d17c63134d5)
 
 * Scared Stiff
 
-![recording-2026-02-07-13-41-29-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/1d71d3b1-8cfc-4492-b25a-1425dd320d7c)
+![ezgif com-optimize (45)](https://github.com/user-attachments/assets/2f045609-cdab-4ee8-8f4c-d07b7e0c3572)
 
 * Shaq Attaq 2
 
