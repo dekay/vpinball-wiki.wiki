@@ -80,7 +80,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 * [Adventures of Rocky and Bullwinkle and Friends](https://vpuniverse.com/files/file/5598-adventures-of-rocky-and-bullwinkle-and-friends/?fbclid=IwVERTSAPsL3RleHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7JPHN3pu5VZyhHRDPknSulifws3MVGlL5CEcvTzvjheEoJv9kOyHFShfDI1w_aem_56PUaFlc3kUGzGL8vfqUUg)
 * [Apollo 13](https://vpuniverse.com/files/file/5780-apollo-13/)
 
-![recording-2026-02-07-06-09-58-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/0cd4a92f-7772-41fc-b13a-0edee9f35c55)
+![recording-2026-02-07-06-18-28-ezgif com-video-to-gif-converter (1)](https://github.com/user-attachments/assets/288ce48e-6d25-40f4-a44c-22623adf49d3)
 
 * [Attack from Mars](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/AFM%20113b/afm_113b/)
 
