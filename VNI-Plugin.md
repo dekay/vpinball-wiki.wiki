@@ -349,14 +349,17 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Who dunit
 
+![recording-2026-02-07-16-36-20-ezgif com-optimize](https://github.com/user-attachments/assets/321a055b-055c-445a-b33c-450916be004b)
 
 * [World Cup Soccer](https://drive.google.com/file/d/1TSATRWXJHxkcAOF75MmtrqHPJzpOXveN/view?usp=drivesdk)
 
+![recording-2026-02-07-16-28-27-ezgif com-optimize](https://github.com/user-attachments/assets/254ee44c-3b04-47c3-b96e-94e41b2ecd2f)
 
 * World Poker Tour
 
 * [WWF Royal Rumble](https://vpuniverse.com/files/file/5504-royal-rumble-data-east-colorization/)
 
+![recording-2026-02-07-16-43-22-ezgif com-optimize](https://github.com/user-attachments/assets/89ee53db-1706-4496-aebe-f78fdc18d5dd)
 
 * X-Files
 
