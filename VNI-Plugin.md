@@ -194,9 +194,11 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Johnny Mnemonic
 
-![recording-2026-02-07-10-12-05-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/4fe37bd4-60a5-423a-b2ed-3967c05a548d)
+![ezgif com-optimize (28)](https://github.com/user-attachments/assets/0273d148-aa94-4ceb-a847-bb96c4fc2c48)
 
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
+
+![ezgif com-optimize (29)](https://github.com/user-attachments/assets/3ae50886-bb09-4293-86de-5b7df308e784)
 
 ![recording-2026-02-07-12-07-03-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/73d1d5c4-b8ef-4dad-996b-7c048d96a14e)
 
