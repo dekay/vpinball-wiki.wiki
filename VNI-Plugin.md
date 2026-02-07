@@ -117,15 +117,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * Creature of the black Lagoon
 
-![recording-2026-02-07-08-13-26-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/ae7ccd42-5943-4361-96cd-2644efc512b2)
+![ezgif com-optimize (9)](https://github.com/user-attachments/assets/b5be23cf-6b21-4906-87d0-399f753d0848)
 
 * [CSI](https://mega.nz/folder/ENh1BS6R#7o4aoWeh3NfMiNfd-EY77Q)
 
-![recording-2026-02-07-08-17-03-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a1f80877-868d-4d52-bb35-ff8702dbd8e2)
+![ezgif com-optimize (10)](https://github.com/user-attachments/assets/8052fd8a-8ea4-4221-9d5c-618774405e2f)
 
 * [Checkpoint - false or missing Colors](https://vpuniverse.com/forums/topic/3636-dataeast-checkpoint/)
 
-![recording-2026-02-07-07-44-36-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/818f919c-9cf5-4bdb-a7ce-0712410b4dd9)
+![ezgif com-optimize (11)](https://github.com/user-attachments/assets/0a05eb59-2898-470f-901a-a31914c10c6b)
 
 * [Cirqus Voltaire](https://vpuniverse.com/files/file/5912-cirqus-voltaire-bally-1997/) 
 
