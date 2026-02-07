@@ -91,17 +91,17 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Austin Powers](https://vpuniverse.com/files/file/5690-austin-power/)
 
-![recording-2026-02-07-06-09-58-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/37a573fa-ae92-48e4-b251-e9c1e3507d4b)
+![ezgif com-optimize (3)](https://github.com/user-attachments/assets/ae590fff-850a-4345-8496-3fdad299b288)
 
 * [Baywatch](https://pinside.com/pinball/forum/topic/pin2dmd-colorization-of-baywatch?fbclid=IwVERTSAPsL81leHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7YpmMVs90fs13icPvJksbgEGMBhtVO9Njf84elXX9XbElBiWxa4bq0sYB-vg_aem_AGztzd_bRAJXwaK1oImmIw)
 
-![baywatch](https://github.com/user-attachments/assets/08fbb12a-90c3-4dd6-93f2-6a00a2db50b0)
+![ezgif com-optimize (4)](https://github.com/user-attachments/assets/13ab8afc-c208-4131-b866-acc9857dc00c)
 
 * [Batman - false Colors](https://vpuniverse.com/files/file/5777-batman-data-east-1991/)
 * Batman Forever
 * Bram Stoker's Dracula
 
-![recording-2026-02-07-06-30-01-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/92664d07-f665-419a-88c6-314036c92886)
+![ezgif com-optimize (5)](https://github.com/user-attachments/assets/32d7a71f-b4dd-4d8d-b5a0-c0f34addd514)
 
 * Bushido
 
