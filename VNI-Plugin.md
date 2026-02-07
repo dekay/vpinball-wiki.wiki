@@ -89,8 +89,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Baywatch](https://pinside.com/pinball/forum/topic/pin2dmd-colorization-of-baywatch?fbclid=IwVERTSAPsL81leHRuA2FlbQIxMABzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7YpmMVs90fs13icPvJksbgEGMBhtVO9Njf84elXX9XbElBiWxa4bq0sYB-vg_aem_AGztzd_bRAJXwaK1oImmIw)
 
-![baywatch](https://github.com/user-attachments/assets/09c6117a-c3d6-4e1e-a280-c33916bfdc40)
-<img width="480" height="150" alt="Screenshot 2026-02-06 215149" src="https://github.com/user-attachments/assets/f78289a1-a94b-4c82-8854-d581ebef7a3f" />
+![baywatch](https://github.com/user-attachments/assets/08fbb12a-90c3-4dd6-93f2-6a00a2db50b0)
 
 * [Batman - false Colors](https://vpuniverse.com/files/file/5777-batman-data-east-1991/)
 * Batman Forever
