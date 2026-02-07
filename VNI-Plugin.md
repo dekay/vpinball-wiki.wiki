@@ -140,18 +140,17 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![ezgif com-optimize (14)](https://github.com/user-attachments/assets/8a8fabf5-ebb5-4c26-9be9-549ec209d4fd)
 
-
 * Dirty Harry
 
-![recording-2026-02-07-08-33-17-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/f2b598cf-c115-450f-b4bc-24251a13174a)
+![ezgif com-optimize (15)](https://github.com/user-attachments/assets/8f93d5aa-1a83-402e-9103-26e17b4d6653)
 
 * The Flintstones
 
-![recording-2026-02-07-08-37-06-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a33e767a-1e47-4d7f-97f0-294fd0dc1979)
+![ezgif com-optimize (16)](https://github.com/user-attachments/assets/b0892bf7-d0fb-40d7-8333-bdeb638925df)
 
 * [Frankenstein](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/frankst%20DMD-XL%20ONLY/frankst/)
 
-![recording-2026-02-07-08-42-24-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/54e2bc78-0286-4683-ba98-b2312bd0ed7d)
+![ezgif com-optimize (17)](https://github.com/user-attachments/assets/fa2ed094-04a1-4006-81ac-bab47312b61c)
 
 * Fish Tales
 
