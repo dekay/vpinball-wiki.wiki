@@ -6,7 +6,7 @@ At the time of writing, there are no specific instructions for running Visual Pi
 
 Some Information about, where to get and how to install "VisualPinball Standalone Mobile" for Android. Actual working Version [Rev.4593](https://github.com/vpinball/vpinball/actions/runs/21613654804)
 
-![IMG_20260104_103243](https://github.com/user-attachments/assets/306afe08-307e-40c4-99a7-152b93d44e04)
+![ezgif com-jpg-to-webp-converter (2)](https://github.com/user-attachments/assets/1e5d6f3c-845a-4d9e-a047-852587e78503)
 
 1. Open the VisualPinball Page on [GitHub](https://github.com/vpinball/vpinball/)
 2. If you want to get Access to the Downloads, you need a free Account and need to be logged in
@@ -15,14 +15,14 @@ Some Information about, where to get and how to install "VisualPinball Standalon
 Under the [Actions](https://github.com/vpinball/vpinball/actions) Tab you will find all Kind of generated Versions. Main Goal behind this Project is a Plattform independent Software, running on different OS-Versions like Windows, Linux, MacOS, iOS and so on.
 For your Android Mobile Device you need a VPinball-Mobile Version
 
-![IMG_20260104_103357](https://github.com/user-attachments/assets/138257b6-c62e-49c1-a340-0536ace68b89)
+![ezgif com-jpg-to-webp-converter (3)](https://github.com/user-attachments/assets/6655cd2f-32d3-4e60-9658-1f4b1ce09a29)
 
 Select it and the next Windows will open, right now there are three Downloads available, iOS, Android and Android Quest.
 > * iOS is for iPhones and iPads, but you'll need access to an Altstore to install it on your Device.
 > * Android-Quest is a Version for VR-Glasses
 > * Android is what's needed for Android-Mobile or Pad
 
-![IMG_20260104_103452](https://github.com/user-attachments/assets/0102d107-af05-4b16-a250-4d4bbb354564)
+![ezgif com-jpg-to-webp-converter (4)](https://github.com/user-attachments/assets/99cf5241-4d1d-4578-a59f-59d89a63048b)
 
 Once you have downloaded the Zip-File, extract it and install the APK-File.
 It might be necessary to enable/trust "unknown Sources" because your Download doesn't come from the Play Store.
