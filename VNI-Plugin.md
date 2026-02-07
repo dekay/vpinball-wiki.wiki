@@ -129,15 +129,16 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Cirqus Voltaire](https://vpuniverse.com/files/file/5912-cirqus-voltaire-bally-1997/) 
 
-![recording-2026-02-07-08-05-54-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/fd0bacf5-af73-4b17-9a29-5c4f3de86f42)
+![ezgif com-optimize (12)](https://github.com/user-attachments/assets/8d2660f5-d0c4-4e20-8c11-da6595f8bf05)
 
 * Congo
 
-![recording-2026-02-07-07-58-12-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/fb0e3987-4b01-4c42-9e5d-65e55a125cd5)
+![ezgif com-optimize (13)](https://github.com/user-attachments/assets/ac667644-d90b-4336-9b7d-63f5adad48e3)
 
 * [Demolition Man](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/dm_h6/dm_h6/)
 
-![recording-2026-02-07-08-28-07-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/167098fb-bebc-44e2-bfb8-5f9ff844c70c)
+![ezgif com-optimize (14)](https://github.com/user-attachments/assets/8a8fabf5-ebb5-4c26-9be9-549ec209d4fd)
+
 
 * Dirty Harry
 
