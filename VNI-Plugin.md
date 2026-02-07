@@ -82,7 +82,8 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 <img width="523" height="137" alt="Screenshot 2026-02-06 214656" src="https://github.com/user-attachments/assets/1d9c93f4-4c9f-457a-9a45-6b5fc14762b8" />
 
 * [Attack from Mars](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/AFM%20113b/afm_113b/)
-<img width="516" height="131" alt="Screenshot 2026-02-06 214854" src="https://github.com/user-attachments/assets/340711b6-0e0a-4ce7-9cb9-2190fe976a7a" />
+
+![Attack from Mars](https://github.com/user-attachments/assets/6831a32b-3163-4b05-ba00-51c458efa255)
 
 * [Austin Powers](https://vpuniverse.com/files/file/5690-austin-power/)
 <img width="515" height="130" alt="Screenshot 2026-02-06 215018" src="https://github.com/user-attachments/assets/5dabf923-df6f-4fc1-bb6b-f15b7c530193" />
