@@ -112,6 +112,9 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-07-28-34-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/53a7ad01-efa3-4cdb-a883-18407c20e923)
 
 * [Champions Pub](https://vpuniverse.com/files/file/8572-champion-pub-pin2dmd-64-colors/)
+
+![recording-2026-02-07-07-36-16-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/1f82e01a-dfc7-4a88-9961-56c761dc68cb)
+
 * Creature of the black Lagoon
 <img width="516" height="132" alt="Screenshot 2026-02-06 215909" src="https://github.com/user-attachments/assets/49d31e0f-2966-497d-8bb2-c222e55209bc" />
 
