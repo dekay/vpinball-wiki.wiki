@@ -93,7 +93,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 * [Batman - false Colors](https://vpuniverse.com/files/file/5777-batman-data-east-1991/)
 * Batman Forever
 * Bram Stoker's Dracula
-<img width="517" height="130" alt="Screenshot 2026-02-06 215311" src="https://github.com/user-attachments/assets/17b0dd08-6eab-47d9-9dda-da892a9905ff" />
+[recording-2026-02-07-04-49-16.webm](https://github.com/user-attachments/assets/49f7a325-b1ca-461d-9f99-d51b6ca9b553)
 
 * Bushido
 <img width="524" height="134" alt="Screenshot 2026-02-06 215331" src="https://github.com/user-attachments/assets/d6712742-f7b8-4b3e-b5eb-da9036ee88d8" />
