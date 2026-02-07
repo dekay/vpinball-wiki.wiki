@@ -274,6 +274,9 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-15-29-11-ezgif com-optimize](https://github.com/user-attachments/assets/b98397e1-2e15-42c1-974f-e5b1998b5502)
 
 * [Sopranos](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Sopranof/sopranof/)
+
+![recording-2026-02-07-15-33-17-ezgif com-optimize](https://github.com/user-attachments/assets/8b86212f-0174-489b-bfcb-0fd50d34360a)
+
 * [Southpark](https://vpuniverse.com/files/file/5577-south-park-sega/)
 
 ![recording-2026-02-07-13-49-19-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/e555a41d-8ab6-4875-bc29-c34549fd60f4)
@@ -335,7 +338,6 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [The Shadow](https://vpuniverse.com/files/file/5586-the-shadow/)
 
-![recording-2026-02-07-15-33-17-ezgif com-optimize](https://github.com/user-attachments/assets/8b86212f-0174-489b-bfcb-0fd50d34360a)
 
 * Twilight Zone
 
