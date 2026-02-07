@@ -218,15 +218,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
 
-![recording-2026-02-07-12-34-29-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/96be0b4d-a9d0-4ec7-983d-c82f78601d1c)
+![ezgif com-optimize (34)](https://github.com/user-attachments/assets/0a7851af-1d22-4496-8371-080ff93ef940)
 
 * Lord of the Rings
 
-![recording-2026-02-07-12-38-05-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a68daa33-8804-4afc-929d-9f3fa70f4f9f)
+![ezgif com-optimize (35)](https://github.com/user-attachments/assets/8c34ddb7-f62a-4576-802b-1591eafbe2e6)
 
 * Mario Andretti
 
-![recording-2026-02-07-12-41-28-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/098bc56c-d418-4f2c-8a09-7b80cc8b86bc)
+![ezgif com-optimize (36)](https://github.com/user-attachments/assets/4efdf62b-2f5e-49cc-940c-a5d4c2bf40d7)
 
 * [Medieval Madness](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Mm%20109c/mm_109c/)
 
