@@ -172,12 +172,21 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-09-13-31-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/1c34a198-6515-429d-8c03-45910db0ab7a)
 
 * [Hook - false Colors](https://vpuniverse.com/forums/topic/3656-data-east-hook-colorization/)
+
+![recording-2026-02-07-11-53-56-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/e9901767-54c5-4faa-b9fb-91177ab04f08)
+
 * ID4
 
 ![recording-2026-02-07-09-22-08-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/54c7949a-a980-4969-ae9f-53efbbb41578)
 
+* Indiana Jones
 
-* Indianer Jones - the Pinball Adventure
+![recording-2026-02-07-11-58-38-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/989fc5e4-dc46-4c6f-8285-0c301e93b551)
+
+* Indiana Jones - the Pinball Adventure
+
+![recording-2026-02-07-12-03-22-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/d946db05-672d-451b-aeb1-670d2f7b35ff)
+
 * [Indianapolis 500](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Indianapolis/)
 
 ![recording-2026-02-07-10-00-20-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/b0bbe179-7f1c-4ac4-96c5-5046646247b2)
@@ -187,45 +196,70 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 ![recording-2026-02-07-10-12-05-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/4fe37bd4-60a5-423a-b2ed-3967c05a548d)
 
 * [Judge Dreadd](https://vpuniverse.com/files/file/6305-judge-dredd-jd/)
+
+![recording-2026-02-07-12-07-03-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/73d1d5c4-b8ef-4dad-996b-7c048d96a14e)
+
 * [Junk Yard](https://vpuniverse.com/files/file/11697-junk-yard-williams-1996-dmd-64-colors-vpin/)
-<img width="517" height="135" alt="Screenshot 2026-02-06 221019" src="https://github.com/user-attachments/assets/e09a91db-916f-48ea-bfe6-299e421c4c6a" />
+
+![recording-2026-02-07-12-13-22-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/0db76541-eeb3-40d9-a6bb-bc68c6406c04)
 
 * [Jurassic Park Lost World](https://vpuniverse.com/forums/topic/7843-jurrasic-park-lost-world-wip/)
+
+![recording-2026-02-07-12-19-28-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/6691612c-1472-4a4a-9491-55e1403c7cc9)
+
 * [Jurassic Park](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/jupk%20513/) 
+
+![recording-2026-02-07-12-27-15-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/5719452e-8a38-47df-8e29-8144d3f4db9a)
+
 * [Last Action Hero](https://vpuniverse.com/files/file/5882-last-action-hero/)
-<img width="523" height="136" alt="Screenshot 2026-02-06 223700" src="https://github.com/user-attachments/assets/508d0b00-df63-4239-9fef-99eb8a040bf3" />
+
+![recording-2026-02-07-12-30-53-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/62a037f3-78c4-4d9f-a7ff-9a66e23a65a5)
 
 * [Lethal Weapon 3](https://vpuniverse.com/files/file/5851-lethal-weapon-3-pin2dmd-for-virtual-machine-160/)
-<img width="513" height="131" alt="Screenshot 2026-02-06 223805" src="https://github.com/user-attachments/assets/e0dfa4c8-8d43-4970-8f95-f3a0033b4ed1" />
+
+![recording-2026-02-07-12-34-29-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/96be0b4d-a9d0-4ec7-983d-c82f78601d1c)
 
 * Lord of the Rings
-<img width="515" height="136" alt="Screenshot 2026-02-06 221200" src="https://github.com/user-attachments/assets/094990b1-6f31-461c-82ad-a65d6f85897b" />
+
+![recording-2026-02-07-12-38-05-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/a68daa33-8804-4afc-929d-9f3fa70f4f9f)
 
 * Mario Andretti
-<img width="514" height="129" alt="Screenshot 2026-02-06 223908" src="https://github.com/user-attachments/assets/7bbfc200-4cc1-4bf5-bf0d-ba0e4208578d" />
+
+![recording-2026-02-07-12-41-28-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/098bc56c-d418-4f2c-8a09-7b80cc8b86bc)
 
 * [Medieval Madness](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Mm%20109c/mm_109c/)
-<img width="514" height="130" alt="Screenshot 2026-02-06 224154" src="https://github.com/user-attachments/assets/568b6fcb-e7fc-4032-b710-0d11776c2454" />
+
+![recording-2026-02-07-12-47-33-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/28034875-2b64-4562-b686-baccb1edbee5)
 
 * Monopoly
-<img width="513" height="132" alt="Screenshot 2026-02-06 224214" src="https://github.com/user-attachments/assets/c02ad26f-b6fa-4622-a1e4-760770edd4f4" />
+
+![recording-2026-02-07-12-51-05-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/bf68d873-c5d4-4fd2-ae2f-3b904ea81c72)
 
 * [Monster Bash](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/mb_106b/mb_106b/)
-<img width="516" height="127" alt="Screenshot 2026-02-06 224344" src="https://github.com/user-attachments/assets/51dd879a-480e-49f2-91f0-06ae1df91efa" />
+
+![recording-2026-02-07-12-55-12-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/b39a6f34-5173-4cb4-a5cd-950522085514)
 
 * Party Zone
+
+![recording-2026-02-07-13-00-14-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/99b6b1b1-8079-428f-a717-57ce480c8cb2)
+
 * Pirates of the Carrebean
-<img width="514" height="132" alt="Screenshot 2026-02-06 224609" src="https://github.com/user-attachments/assets/97270cde-292d-4b76-b702-1052cc909af2" />
+
+![recording-2026-02-07-13-06-57-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/efbdadb3-ab84-46c9-bf5e-024d9f13a081)
 
 * Popeye saves the World
-<img width="514" height="129" alt="Screenshot 2026-02-06 224649" src="https://github.com/user-attachments/assets/ac0d424e-5beb-4f12-ac84-0b643ba2ff4b" />
 
-* [Ripleys belief it or not](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)   [ Link 2 ](https://cloud.mail.ru/public/4J3M/4DBpcxhH7)   [ Link 3 ](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)
-<img width="513" height="133" alt="Screenshot 2026-02-06 224752" src="https://github.com/user-attachments/assets/10e6b308-aec7-4657-8cae-48d5087f5410" />
+![recording-2026-02-07-13-16-29-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/62c22836-1d83-4aca-a513-497e9ba35fec)
+
+* [Ripleys belief it or not](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)   [ Link 2 ](https://cloud.mail.ru/public/4J3M/4DBpcxhH7)   [ Link 3 ] (https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Rypleysf/ripleysf/)
+
+![recording-2026-02-07-13-20-54-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/c02a39f3-3bda-4a28-8933-18cb742bc527)
 
 * [Rollercoaster Tycoon](https://vpuniverse.com/files/file/5660-rollercoaster-tycoon/)
+
 * Safe Cracker
-<img width="514" height="127" alt="Screenshot 2026-02-06 224918" src="https://github.com/user-attachments/assets/9ebc9f2f-9570-4e93-a9d6-48839ab25cb2" />
+
+![recording-2026-02-07-13-26-29-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/9c46be84-36ba-4e4a-b8c3-2e497c180608)
 
 * Scared Stiff
 * Shaq Attaq 2
