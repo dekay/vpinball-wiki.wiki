@@ -178,15 +178,15 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * ID4
 
-![recording-2026-02-07-09-22-08-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/54c7949a-a980-4969-ae9f-53efbbb41578)
+![ezgif com-optimize (24)](https://github.com/user-attachments/assets/4ac7a27f-a494-4e03-bf71-8431030e524a)
 
 * Indiana Jones
 
-![recording-2026-02-07-11-58-38-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/989fc5e4-dc46-4c6f-8285-0c301e93b551)
+![ezgif com-optimize (25)](https://github.com/user-attachments/assets/419806e1-83c6-4fdb-a491-ff5125f9ceac)
 
 * Indiana Jones - the Pinball Adventure
 
-![recording-2026-02-07-12-03-22-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/d946db05-672d-451b-aeb1-670d2f7b35ff)
+![ezgif com-optimize (26)](https://github.com/user-attachments/assets/ffd06a32-f734-40b5-bf76-0830a6b3b28b)
 
 * [Indianapolis 500](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Indianapolis/)
 
