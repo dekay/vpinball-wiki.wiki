@@ -271,6 +271,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [Simpsons Pinball Party](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Simpprty/simpprty/)
 
+![recording-2026-02-07-15-29-11-ezgif com-optimize](https://github.com/user-attachments/assets/b98397e1-2e15-42c1-974f-e5b1998b5502)
 
 * [Sopranos](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Sopranof/sopranof/)
 * [Southpark](https://vpuniverse.com/files/file/5577-south-park-sega/)
@@ -324,6 +325,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [The Addams Family](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/Altcolor/TAF_1.16/)
 
+![recording-2026-02-07-15-20-48-ezgif com-optimize](https://github.com/user-attachments/assets/1c346816-68c3-4ee0-807f-73cfb2278c89)
 
 * [Theatre of Magic](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/tom_14hb/)
 
@@ -331,6 +333,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [The Shadow](https://vpuniverse.com/files/file/5586-the-shadow/)
 
+![recording-2026-02-07-15-33-17-ezgif com-optimize](https://github.com/user-attachments/assets/8b86212f-0174-489b-bfcb-0fd50d34360a)
 
 * Twilight Zone
 
@@ -352,6 +355,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * X-Files
 
+![recording-2026-02-07-15-37-36-ezgif com-optimize](https://github.com/user-attachments/assets/b2a43ae4-70ff-4ca2-a6a8-0084b7e0bdd6)
 
 * [X-Men Limited Edition](https://vpuniverse.com/files/file/5506-x-men-le-stern-colorization/) [Link 2](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/xmn_151/xmn_151/)
 
