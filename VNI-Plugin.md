@@ -372,7 +372,6 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [X-Men Limited Edition](https://vpuniverse.com/files/file/5506-x-men-le-stern-colorization/) [Link 2](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/xmn_151/xmn_151/)
 
-![recording-2026-02-07-18-45-48-ezgif com-optimize](https://github.com/user-attachments/assets/251665f7-88bf-45bb-b4e3-51015083bd6a)
-
+![recording-2026-02-07-18-45-48-ezgif com-optimize (1)](https://github.com/user-attachments/assets/65bc63b8-81b8-40e5-bb33-fead0eb9ffb4)
 
 If you find missing files, feel free to add them here.
