@@ -345,6 +345,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 * [White Water](https://vpuniverse.com/files/file/5755-white-water-by-endprodukt/)
 
+![recording-2026-02-07-16-19-24-ezgif com-optimize](https://github.com/user-attachments/assets/fc3b2491-c068-43bb-a702-bdf167344dd4)
 
 * Who dunit
 
