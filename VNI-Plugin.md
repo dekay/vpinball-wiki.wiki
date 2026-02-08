@@ -234,6 +234,10 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![ezgif com-optimize (36)](https://github.com/user-attachments/assets/4efdf62b-2f5e-49cc-940c-a5d4c2bf40d7)
 
+* [Maverick (no Color)](https://drive.google.com/drive/folders/1nu8tkQR6kAZ4ULuXcTMFrCvy0QHvFa4l)
+
+![recording-2026-02-08-13-11-08-ezgif com-optimize (1)](https://github.com/user-attachments/assets/320070f5-945f-4c6c-ad47-67f088e0403f)
+
 * [Medieval Madness](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/Mm%20109c/mm_109c/)
 
 ![ezgif com-optimize (37)](https://github.com/user-attachments/assets/3715ebf7-474a-473c-a2ad-b7a0a77a85eb)
