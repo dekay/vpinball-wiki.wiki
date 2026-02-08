@@ -324,6 +324,10 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![recording-2026-02-07-15-06-46-ezgif com-optimize](https://github.com/user-attachments/assets/2c247bb1-6c23-42a2-b41a-1f60a6f34ef7)
 
+* Teenage Mutant Ninja Turtles (false/no Colors)
+
+![recording-2026-02-08-12-49-37-ezgif com-optimize](https://github.com/user-attachments/assets/b8d6bef0-405d-453a-9ca8-367acfd68577)
+
 * [Terminator 2](https://vpuniverse.com/files/file/5749-terminator-2-vp-files-by-malenko-and-endprodukt/)
 
 ![recording-2026-02-07-15-11-54-ezgif com-optimize](https://github.com/user-attachments/assets/93a07697-08ae-45b5-9f91-a0e2bcd56504)
