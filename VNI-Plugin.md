@@ -292,6 +292,10 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![ezgif com-optimize (47)](https://github.com/user-attachments/assets/762795da-0a2c-406c-98a5-650b4dc190f1)
 
+* Spiderman Classic (no Colors)
+
+![recording-2026-02-08-14-27-51-ezgif com-optimize](https://github.com/user-attachments/assets/2fe612ee-1029-4330-80f6-52cfa46f333e)
+
 * [Star Trek Next Generation](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_non_patche/sttng_pin2dmd_1.02_vpin/)
 
 ![ezgif com-optimize (48)](https://github.com/user-attachments/assets/5e535f1b-0556-42e0-ae45-0b2f2b000491)
