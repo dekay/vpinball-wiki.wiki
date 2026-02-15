@@ -519,7 +519,7 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 - If you have a Wemos device
   - Windows: make sure that you have the "Disable Modem Handshake" checkbox on that COM port checked
   - Linux / Mac: make sure you have the line `<ComPortDtrEnable>true</ComPortDtrEnable>` in your `cabinet.xml` file
-  - Linux: Check if you are on glibc version 2.42 with `ldd --version`. It has some changes under the hood that [break libserialport](https://sourceware.org/bugzilla/show_bug.cgi?id=33340#c15), the library used on Linux for communication to devices like the Wemos that have a USB to Serial converter chip onboard. If you are on version 2.42 (TBC or newer), there is a workaround you can try: assuming your Wemos is on `ttyUSB0`, type this on the command line and see if things start working again.
+  - Linux: Check if you are on glibc version 2.42 with `ldd --version`. It has some changes under the hood that [break libserialport](https://sourceware.org/bugzilla/show_bug.cgi?id=33340#c15), the library used on Linux for communication to devices like the Wemos that have a USB to Serial converter chip onboard. If you are on version 2.42, there is a workaround you can try: assuming your Wemos is on `ttyUSB0`, type this on the command line and see if things start working again. Otherwise, update to glibc 2.43 or newer if possible which includes a fix.
 
 ```
 stty -D /dev/ttyUSB0 2000000
