@@ -226,7 +226,7 @@ Other tables contain code like this where what happens depends on the value of a
     PlaySoundAt SoundFX("CannoShot", DOFContactors),light41
 ```
 
-It turns out that on the first launch of a table using `Controller.vbs`, [it will add these values](https://github.com/vpinball/vpinball/blob/753f688b1c68008c0c64c603f4b190860a0dcec9/scripts/controller.vbs#L9) to the `Controller` section of the `VPinballX.ini` file behind the scenes *but only on Windows*.
+It turns out that on the first launch of a table using `Controller.vbs`, [it will add these values](https://github.com/vpinball/vpinball/blob/753f688b1c68008c0c64c603f4b190860a0dcec9/scripts/controller.vbs#L9) to the `Controller` section of the `VPinballX.ini` file behind the scenes ~~*but only on Windows*.~~ **Note**: VPX 10.8.1 as of 2026-02-15 automates this across all versions [thanks to this commit](https://github.com/vpinball/vpinball/commit/40dd999f479bc42e708bfb39222b5646a1e6c248) that resolved [this issue](https://github.com/vpinball/vpinball/issues/3067#event-22805724882)
 
 ```
 [Controller]
