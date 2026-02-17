@@ -130,7 +130,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![ezgif com-optimize (10)](https://github.com/user-attachments/assets/8052fd8a-8ea4-4221-9d5c-618774405e2f)
 
-* [Checkpoint - false or missing Colors](https://vpuniverse.com/forums/topic/3636-dataeast-checkpoint/)
+* [Checkpoint](https://vpuniverse.com/forums/topic/3636-dataeast-checkpoint/)
 
 ![ezgif com-optimize (11)](https://github.com/user-attachments/assets/0a05eb59-2898-470f-901a-a31914c10c6b)
 
