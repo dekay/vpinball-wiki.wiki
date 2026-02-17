@@ -178,7 +178,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![ezgif com-optimize (23)](https://github.com/user-attachments/assets/da260f9e-af4e-44f7-8791-f703fd67843a)
 
-* [Hook - false Colors](https://vpuniverse.com/forums/topic/3656-data-east-hook-colorization/)
+* [Hook](https://vpuniverse.com/forums/topic/3656-data-east-hook-colorization/)
 
 ![ezgif com-optimize (22)](https://github.com/user-attachments/assets/ace290d6-e6e4-4101-b0e7-72ed96fa44eb)
 
