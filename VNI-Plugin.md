@@ -98,7 +98,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![ezgif com-optimize (4)](https://github.com/user-attachments/assets/13ab8afc-c208-4131-b866-acc9857dc00c)
 
-* [Batman - false Colors](https://vpuniverse.com/files/file/5777-batman-data-east-1991/)
+* [Batman](https://vpuniverse.com/files/file/5777-batman-data-east-1991/)
 
 ![recording-2026-02-07-18-33-58-ezgif com-optimize](https://github.com/user-attachments/assets/d63d16dd-0476-41d9-8a4a-4d013882f9ab)
 
