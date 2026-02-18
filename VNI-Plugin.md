@@ -332,7 +332,7 @@ These Altcolors were tested on the mobile version on VPinball Standalone 10.8.1 
 
 ![recording-2026-02-07-15-06-46-ezgif com-optimize](https://github.com/user-attachments/assets/2c247bb1-6c23-42a2-b41a-1f60a6f34ef7)
 
-* Teenage Mutant Ninja Turtles (false/no Colors)
+* Teenage Mutant Ninja Turtles
 
 ![recording-2026-02-08-12-49-37-ezgif com-optimize](https://github.com/user-attachments/assets/b8d6bef0-405d-453a-9ca8-367acfd68577)
 
