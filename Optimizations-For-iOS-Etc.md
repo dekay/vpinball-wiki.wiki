@@ -38,6 +38,9 @@ The next scenario discusses how to deal with ROM-based tables as part of the pro
 
 ### Scenario 2: Using Predefined Optimized Setups
 
+> [!WARNING]
+> The L3SP4UL scripts no longer work in the 10.8.1 version of VPinball as of [this commit](https://github.com/vpinball/vpinball/pull/3129) in February 2026 ([Discord Reference](https://discord.com/channels/652274650524418078/1323445406524248090/1472224086347485309))
+
 In this scenario, community members have already done the work of optimizing the table for smaller devices. One primary source is the [VP L3SP4UL Settings Page](https://sites.google.com/view/l3sp4ul/home), a collection of settings for over 200 tables. They were generated on an iPhone 15 Pro Max so the table's graphics are perfectly adapted for its display, but they also work on other iPhone/iPad models and Android devices as well. Another source is work done by @gerhard_b and @Fas0 in the [#vpx-standalone-mobile](https://discord.com/channels/652274650524418078/1323445406524248090) channel on Discord.
 
 > [!NOTE]
