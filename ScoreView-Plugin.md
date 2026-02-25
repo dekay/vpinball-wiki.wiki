@@ -27,6 +27,7 @@ save either for this Table only or global as Default for all Tables.
 ![image](https://github.com/user-attachments/assets/846b62c8-0b91-4faa-a178-ad96746575c9)
 
 The apperance of the DMD can be modifyed by putting a SCV File into the Tables Folder.
+***The File has to be named same as the Table with SCV Extension***
 The SCV File contains Information about how the DMD is rendered, such as DotSize or Glass-Characteristics infront of the DMD.
 
 On an Android Device you'll find the SCV Files in MyDrive/plugins/scoreview/layouts
