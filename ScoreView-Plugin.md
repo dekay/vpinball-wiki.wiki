@@ -30,7 +30,7 @@ The apperance of the DMD can be modifyed by putting a SCV File into the Tables F
 The SCV File contains Information about how the DMD is rendered, such as DotSize or Glass-Characteristics infront of the DMD.
 
 On an Android or iOS Device, you might download them from [GitHub](https://github.com/vpinball/vpinball/tree/master/plugins/scoreview/layouts)
-<img width="820" height="1180" alt="image" src="https://github.com/user-attachments/assets/34cac79b-3fa9-43d0-802c-4e57b9aebec3" />
+![image](https://github.com/user-attachments/assets/31f7e1bc-0160-4168-bc66-632c02fe8c04)
 
 Here you see the possible Glass-Characteristics infront of your DMD.
 If you do not want any of then, leaf the Space behind `Image:` empty.
