@@ -51,6 +51,8 @@ These will look like this:
 ![image](https://github.com/user-attachments/assets/0f26dad8-0d35-4538-a7a7-e504d3cb2ee1)
 
 ***GENERIC LED***
+![image](https://github.com/user-attachments/assets/04f4a99d-9e81-44f8-a594-fbf979b48edd)
+
 
 
 
