@@ -47,6 +47,10 @@ These will look like this:
 ***GREEN LED***
 ![image](https://github.com/user-attachments/assets/97653794-a4f7-46ee-8fe8-cbb7a73a2d23)
 
+***YELLOW LED***
+![image](https://github.com/user-attachments/assets/0f26dad8-0d35-4538-a7a7-e504d3cb2ee1)
+
+
 
 
 
