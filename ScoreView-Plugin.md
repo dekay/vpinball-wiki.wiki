@@ -33,8 +33,8 @@ On an Android or iOS Device, you might download them from [GitHub](https://githu
 <img width="820" height="1180" alt="image" src="https://github.com/user-attachments/assets/34cac79b-3fa9-43d0-802c-4e57b9aebec3" />
 
 Here you see the possible Glass-Characteristics infront of your DMD.
-If you do mit want any of then, leaf the Space behind `Image:` empty.
-You can't do ist per Default, you have to add for each Table an SCV of you want to get rid of the "dirty" or "scratched" Glass infront of the DMD.
+If you do not want any of then, leaf the Space behind `Image:` empty.
+You can't do it per Default, you have to add for each Table an SCV if you want to get rid of the "dirty" or "scratched" Glass infront of the DMD.
 A [Feature Request](https://github.com/vpinball/vpinball/issues/3112) is still open
 ![image](https://github.com/user-attachments/assets/152d757c-b33f-4d48-888d-c364ac96d1a7)
 
