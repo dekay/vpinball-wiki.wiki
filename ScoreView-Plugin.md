@@ -1,6 +1,7 @@
 The ScoreView Plugin is used to display the DMD without the need to modify the Script.
 Once these Default Settings are made, you can load the Table. If the Table is loaded, open the Options Menu by tapping the top right Edge.
 
+
 select Display Settings
 ![image](https://github.com/user-attachments/assets/ad018098-1ef9-4d20-927c-a602bdc2c068)
 
