@@ -40,8 +40,13 @@ Also you can change the Color of the DMD. Here is the Part of the Scoreview Plug
 ![IMG_1861](https://github.com/user-attachments/assets/5a009bdd-534e-4ddc-99cf-61c9610b7287)
 
 These will look like this:
+
 ***RED LED***
 ![image](https://github.com/user-attachments/assets/0102246c-1ac8-4f1c-9df7-6b96238bd6f7)
+
+***GREEN LED***
+![image](https://github.com/user-attachments/assets/97653794-a4f7-46ee-8fe8-cbb7a73a2d23)
+
 
 
 
