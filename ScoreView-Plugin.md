@@ -1,12 +1,7 @@
-The ScoreView Plugin is used to Display the DMD without the need to modify the Script.
-To use this Plugin, some default Settings should be made.
-<img width="820" height="1180" alt="IMG_1917" src="https://github.com/user-attachments/assets/a766e7cc-7b64-43b8-b5fc-3d36544ff43e" />
-
-
+The ScoreView Plugin is used to display the DMD without the need to modify the Script.
 Once these Default Settings are made, you can load the Table. If the Table is loaded, open the Options Menu by tapping the top right Edge.
 select Display 
 ![image](https://github.com/user-attachments/assets/ad018098-1ef9-4d20-927c-a602bdc2c068)
-
 
 select ScoreView Display
 ![image](https://github.com/user-attachments/assets/bd6f63c3-e022-4bff-9d35-8f7563229175)
@@ -18,23 +13,23 @@ if active, the ScoreView Display is free sizeable and movable on the Screen.
 ![image](https://github.com/user-attachments/assets/4be0dc90-3e9f-4153-a031-2b20083dcd38)
 
 to get the best results, it's recommend to stay with the original Formfaktor.
-Usual DMDs are 4:1 -> 128x32, hires 256x64 or Sega 3:1 -> 192x64
+Usual DMDs are 4:1 -> 128x32, or hires 256x64, 8:1 -> 128x16, or Sega 3:1 -> 192x64
 Select one of these presets, resize the DMD you like it, move it to Position.
 ![image](https://github.com/user-attachments/assets/544a1821-6f8a-44d9-9d4a-b27d77393909)
 
-save either for this Table only or global as Default for all Tables.
+save either for this Table only, or global as Default for all Tables.
 ![image](https://github.com/user-attachments/assets/846b62c8-0b91-4faa-a178-ad96746575c9)
 
 The apperance of the DMD can be modifyed by putting a SCV File into the Tables Folder.
 ***The File has to be named same as the Table with SCV Extension***
 The SCV File contains Information about how the DMD is rendered, such as DotSize or Glass-Characteristics infront of the DMD.
 
-On an Android or iOS Device, you might download them from [GitHub](https://github.com/vpinball/vpinball/tree/master/plugins/scoreview/layouts)
+On an Android or iOS Device, you might download the Presets from [GitHub](https://github.com/vpinball/vpinball/tree/master/plugins/scoreview/layouts)
 ![image](https://github.com/user-attachments/assets/31f7e1bc-0160-4168-bc66-632c02fe8c04)
 
 Here you see the possible Glass-Characteristics infront of your DMD.
 If you do not want any of then, leaf the Space behind `Image:` empty.
-You can't do it per Default, you have to add for each Table an SCV if you want to get rid of the "dirty" or "scratched" Glass infront of the DMD.
+You can't do it per Default, you have to add for each Table an SCV, if you want to get rid of the "dirty" or "scratched" Glass infront of the DMD.
 A [Feature Request](https://github.com/vpinball/vpinball/issues/3112) is still open.
 ![image](https://github.com/user-attachments/assets/270f294f-6538-40b4-8192-93fdbe7f5446)
 
