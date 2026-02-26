@@ -39,6 +39,9 @@ On an iOS Device, you might download them from [GitHub](https://github.com/vpinb
 
 ![image](https://github.com/user-attachments/assets/59eda44f-ecd8-4602-a345-d0f863e11b3d)
 
+Also you can change the Color of the DMD. Here is the Part of the Scoreview Plugin which Colors are supported. You only need to exchange this explression in the SCV-File you use.
+![IMG_1861](https://github.com/user-attachments/assets/5a009bdd-534e-4ddc-99cf-61c9610b7287)
+
 
 
 
