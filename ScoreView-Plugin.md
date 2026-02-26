@@ -35,11 +35,9 @@ On an Android or iOS Device, you might download them from [GitHub](https://githu
 Here you see the possible Glass-Characteristics infront of your DMD.
 If you do not want any of then, leaf the Space behind `Image:` empty.
 You can't do it per Default, you have to add for each Table an SCV if you want to get rid of the "dirty" or "scratched" Glass infront of the DMD.
-A [Feature Request](https://github.com/vpinball/vpinball/issues/3112) is still open
-![image](https://github.com/user-attachments/assets/152d757c-b33f-4d48-888d-c364ac96d1a7)
+A [Feature Request](https://github.com/vpinball/vpinball/issues/3112) is still open.
 
-
-![image](https://github.com/user-attachments/assets/59eda44f-ecd8-4602-a345-d0f863e11b3d)
+![image](https://github.com/user-attachments/assets/e2a9f200-f18b-4347-8d67-35a29c2fccbd)
 
 Also you can change the Color of the DMD. Here is the Part of the Scoreview Plugin which Colors are supported. You only need to exchange this explression in the SCV-File you use.
 ![IMG_1861](https://github.com/user-attachments/assets/5a009bdd-534e-4ddc-99cf-61c9610b7287)
