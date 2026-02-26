@@ -59,6 +59,9 @@ These will look like this:
 ***GENERIC PLASMA***
 ![image](https://github.com/user-attachments/assets/de650bce-a3a6-4a5e-8d65-e3577602ee98)
 
+Copy the SCV-File that fits the DMD-Resolution (128x16 or 128x32 or one of the alphas) next to the Table-File. Rename the SCV to the 
+
+
 If you are done, it should look like this.
 ![image](https://github.com/user-attachments/assets/4694cf09-0b85-4021-a421-9113d06e2e9c)
 
