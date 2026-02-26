@@ -53,6 +53,10 @@ These will look like this:
 ***GENERIC LED***
 ![image](https://github.com/user-attachments/assets/04f4a99d-9e81-44f8-a594-fbf979b48edd)
 
+***GENERIC PLASMA***
+![image](https://github.com/user-attachments/assets/de650bce-a3a6-4a5e-8d65-e3577602ee98)
+
+
 
 
 
