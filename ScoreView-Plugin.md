@@ -4,8 +4,9 @@ To use this Plugin, some default Settings should be made.
 
 
 Once these Default Settings are made, you can load the Table. If the Table is loaded, open the Options Menu by tapping the top right Edge.
-select Display Settings 
-![image](https://github.com/user-attachments/assets/b9ac5a96-6503-427b-a9f7-cfec4b6952f7)
+select Display Options/Settings 
+![image](https://github.com/user-attachments/assets/ad018098-1ef9-4d20-927c-a602bdc2c068)
+
 
 select ScoreView Display
 ![image](https://github.com/user-attachments/assets/bd6f63c3-e022-4bff-9d35-8f7563229175)
