@@ -32,7 +32,12 @@ The SCV File contains Information about how the DMD is rendered, such as DotSize
 On an Android or iOS Device, you might download them from [GitHub](https://github.com/vpinball/vpinball/tree/master/plugins/scoreview/layouts)
 <img width="820" height="1180" alt="image" src="https://github.com/user-attachments/assets/34cac79b-3fa9-43d0-802c-4e57b9aebec3" />
 
-![image](https://github.com/user-attachments/assets/a41400b1-c710-4b0b-8c9b-d5c3c9aaf7b9)
+Here you see the possible Glass-Characteristics infront of your DMD.
+If you do mit want any of then, leaf the Space behind `Image:` empty.
+You can't do ist per Default, you have to add for each Table an SCV of you want to get rid of the "dirty" or "scratched" Glass infront of the DMD.
+A [Feature Request]() is still open
+![image](https://github.com/user-attachments/assets/152d757c-b33f-4d48-888d-c364ac96d1a7)
+
 
 ![image](https://github.com/user-attachments/assets/59eda44f-ecd8-4602-a345-d0f863e11b3d)
 
