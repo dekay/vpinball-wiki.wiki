@@ -29,9 +29,7 @@ The apperance of the DMD can be modifyed by putting a SCV File into the Tables F
 ***The File has to be named same as the Table with SCV Extension***
 The SCV File contains Information about how the DMD is rendered, such as DotSize or Glass-Characteristics infront of the DMD.
 
-On an Android Device you'll find the SCV Files in MyDrive/plugins/scoreview/layouts
-
-On an iOS Device, you might download them from [GitHub](https://github.com/vpinball/vpinball/tree/master/plugins/scoreview/layouts)
+On an Android or iOS Device, you might download them from [GitHub](https://github.com/vpinball/vpinball/tree/master/plugins/scoreview/layouts)
 <img width="820" height="1180" alt="image" src="https://github.com/user-attachments/assets/34cac79b-3fa9-43d0-802c-4e57b9aebec3" />
 
 ![image](https://github.com/user-attachments/assets/a41400b1-c710-4b0b-8c9b-d5c3c9aaf7b9)
@@ -40,6 +38,11 @@ On an iOS Device, you might download them from [GitHub](https://github.com/vpinb
 
 Also you can change the Color of the DMD. Here is the Part of the Scoreview Plugin which Colors are supported. You only need to exchange this explression in the SCV-File you use.
 ![IMG_1861](https://github.com/user-attachments/assets/5a009bdd-534e-4ddc-99cf-61c9610b7287)
+
+These will look like this:
+***RED LED***
+![image](https://github.com/user-attachments/assets/0102246c-1ac8-4f1c-9df7-6b96238bd6f7)
+
 
 
 
