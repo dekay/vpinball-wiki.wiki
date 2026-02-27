@@ -3,7 +3,7 @@
 # The Visual Pinball .ini File #
 
 > [!WARNING]
-> This page is very much a work in progress! Much more is not documented than documented, but ya gotta start somewhere.
+> This page is very much out of date because of massive changes introduced during the 10.8.1 development cycle and will likely be hidden away in the future. The good news is that 10.8.1 introduced a *cross-platform* Setting Editor in the LiveUI complete with help text for the various options, so that takes away much of the reasons for this page's existence.
 
 `VPinballX.ini` is the Visual Pinball X settings file introduced in Version 10.8. Previous to 10.8, the settings were stored in the Windows registry. If you are upgrading from a pre-10.8 version on Windows, this file will be automatically created and initialized from existing settings in the registry.
 
