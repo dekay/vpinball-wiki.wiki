@@ -50,7 +50,7 @@ The Wemos D1 Mini can drive up to eight separate LED strings. The mapping of eac
 - "DOF Port Number" is the Port number label in the [DOF Config Tool](https://configtool.vpuniverse.com/app/home). The numbers increment by three because each LED string logically uses one port per R, G, and B channel.
 - the LED String #'s and the Wemos Pin #'s are not in order
 - The D0 output on the Wemos is *not* used for driving LEDs. It is used for the test button input from the [PINMOS from the Arnoz shop](https://shop.arnoz.com/en/adressable-led/2-pinmos.html)
-- TODO Mention D4 activity LED
+- the D4 output is shared with the blinking activity LED on the Wemos. You would need to disable the activity LED within the firmware and recompile it to use it properly. Otherwise the first LED of the strip will blink.
 
 | LED String # | Wemos Pin | DOF Port Number |
 | :---: | :---: | :---: |
@@ -61,7 +61,7 @@ The Wemos D1 Mini can drive up to eight separate LED strings. The mapping of eac
 | 5 | D1 | 13 |
 | 6 | D2 | 16 |
 | 7 | D3 | 19 |
-| 8 | D4 | 22 |
+| 8 | D4 | 22 (requires firmware change for proper use. See above.) |
 
 The firmware for the Wemos D1 controller is open source and [available on Github](https://github.com/Vroonsh/PincabLedStrip) if your are interested in checking it out or want to flash the firmware directly using the Arduino toolchain. Pay particular attention to [these settings](https://github.com/Vroonsh/PincabLedStrip/blob/master/wemos%20arduino%20settings.jpeg) when flashing the firmware.
 
@@ -121,7 +121,16 @@ The LED configuration and DOF support is spread across various `.xml` and `.ini`
   <LogFilePattern>{GlobalConfigDirectory}/DirectOutput.log</LogFilePattern>
 </GlobalConfig>
 ```
-On Windows, place all config files in the directory `C:\DirectOutput\config`. On Linux / Mac, they go into `~/.vpinball/directoutputconfig`. Create the directory if need be. Remember that directory names on Linux / Mac are case sensitive.
+
+<a name="configlocation"></a>  
+On Windows, place all config files in the directory `C:\DirectOutput\config`. On Linux / Mac, they go into a `directoutputconfig` subdirectory within the folder that contains the `VPinballX.ini` file (the location of which is documented [here](Glossary/#inilocation)). Create that subdirectory if need be, and remember that directory names on Linux / Mac are case sensitive. So for example...
+
+```
+/home/dk/.local/share/VPinballX/10.8/directoutputconfig/
+```
+
+> [!NOTE]
+> The difference in locations between Windows and others systems is because the former uses an external plugin while the Linux / Mac versions use [the libdof library](https://github.com/jsm174/libdof) that is compiled in as part of VPinball itself.
 
 The bulleted list above links to the tools provided by both the Arnoz Shop and Cleveland Software Design for generating the `cabinet.xml` file. The process is relatively straightforward for addressable LED strips, but one thing you need to know is how to specify the dimensions of the strip. This is especially the case for the Arnoz tool that does not depend on a predefined template but requires you to explicitly provide the width and height of the strip. Here it helps to keep in mind that an addressable LED strip is really a simplified LED matrix that, when mounted vertically on your pincab on either side of the playfield, is only a single column wide. This image by SwissLizard shows you all the names supported in the `cabinet.xml` file for the `<LedStripArrangement>` parameter.
 
@@ -279,7 +288,7 @@ Using a LED matrix on your cab, either standard density or HD? If so, there are 
 <img src="img/dof/DirectOutputShapes.png">
 </p>
 
-DOF depends on these files for animating LED Matrix displays so you'll want these files in place if you have one. Remember that on Windows, they go in `C:\DirectOutput\config`. On Linux / Mac, they go into `~/.vpinball/directoutputconfig`.
+DOF depends on these files for animating LED Matrix displays so you'll want these files in place if you have one. These files go in DirectOutput's config directory, the location of which depends on your platform as detailed [here](#configlocation).
 
 <a name="ledmatrixarrangement"></a>
 ### LED Matrix LED Arrangement
