@@ -77,7 +77,7 @@ These will look like this:
 ***GENERIC PLASMA***
 ![image](https://github.com/user-attachments/assets/de650bce-a3a6-4a5e-8d65-e3577602ee98)
 
-Copy the SCV-File that fits the DMD-Resolution (128x16 or 128x32 or one of the alphas) next to the Table-File. Rename the SCV File to the Name the Table has.
+Copy the SCV-File that fits the DMD-Resolution (128x16 or 128x32 or one of the alphas) next to the Table-File. ***Rename the SCV File to the Name the Table has.***
 Make the Changes of your Favour.
 ![image](https://github.com/user-attachments/assets/7419e00d-8307-4ba2-920c-a0c7caead812)
 
