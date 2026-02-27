@@ -53,22 +53,44 @@ Reference: [Discord discussion](https://discord.com/channels/652274650524418078/
 
 <a name="ssf"></a>  
 ### SSF (Surround Sound Feedback)  
-SSF is a tactile feedback system that simulates physical sensations in your pinball cabinet using **bass shakers** and **exciters**. It works alongside or as an alternative to mechanical feedback like motors and solenoids.  
-
-By using specialized audio hardware (7.1 channel sound cards, bass shakers, exciters, amplifiers), SSF can mimic the feel of a ball rolling, flipper hits, and other table effects through vibration.
+SSF is a tactile feedback system that simulates physical sensations in your pinball cabinet using bass shakers and exciters. It works alongside or as an alternative to mechanical feedback like motors and solenoids. By using specialized audio hardware (7.1 channel sound cards, bass shakers, exciters, amplifiers), SSF can mimic the feel of a ball rolling, flipper hits, and other table effects through vibration.
 
 - Facebook Group: [SSFeedback](https://www.facebook.com/groups/SSFeedback/)  
 - Discord Channel: [SSF Discussion](https://discord.com/channels/652274650524418078/653783397755518978)
 
+### VPinballX.ini
+
+`VPinballX.ini` is the VPinball settings file. All of the user's settings for things like Display Configuration, Sound Setup, Point of View settings etc are stored within this file. Previous versions of VPinball stored its settings in the Windows Registry but that created a number of issues. The new approach
+
+  - allows per table override settings,
+  - allows easier editing (manually or by a third party application),
+  - allows the use of different settings by specifying a custom ini file on the command line (see CommandLineParameters.txt in the VPX documentation),
+  - provides settings that are the same and can be shared between Windows version of VPX and the Standalone version (Linux, Mac, Android, iOS, Raspberry Pi,...),
+  - allows one to see all the available settings at once
+  - allows easier collaboration by being able to share the setting file with bug reports.
+
+When a property is not defined (nothing after the `=` sign, VPX will use a default value for it. Related settings are grouped together in sections with names surrounded by square brackets e.g. `[Player]`.
+
+If you need to reset all settings to their default, just delete the file and it will be recreated the next time it runs. This is often the case during development when large changes or new features are introduced that in turn introduce changes to the settings file. VPinball does not (yet) have the capabililty to migrate settings from an older version so if a new version can't find the setting it is looking for, it ends up using whatever its default value is.
+
+<a name="inilocation"></a>
+> [!IMPORTANT]
+> The location of the `VPinballX.ini` settings file changed in January 2026 during the 10.8.1 development cycle as noted in [VPinball's File Layout docs](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md). 
+> - Windows: `%AppData%\RoamingVPinballX\<version>` (where `version` is `10.8` at time of writing)
+> - Linux: `~/.local/share/VPinballX/<version>` 
+> - Mac: `~/Library/Application Support/VPinballX/<version>`
+> - Android & Meta Quest: `/data/data/org.vpinball.app/files/<version>`
+> - iOS: the app's `Documents` directory
+
 <a name="vpx"></a>  
-### VPX  
+### VPX
 **VPX** is the shorthand for **Visual Pinball Version 10**, the modern version of the pinball simulator. See the [VPX GitHub repository](https://github.com/vpinball/vpinball) for the latest source and releases.
 
 <a name="vr"></a>  
 ### VR (Virtual Reality)  
-VPX supports Virtual Reality gameplay! Originally maintained as a separate build, VR is now integrated into VPX (since version 10.8). You can play any VPX table in VR, though tables optimized for VR (with a “VR Room”) will give a better experience, including backglass, cabinet, and DMD display.  
+VPX supports Virtual Reality gameplay! Originally maintained as a separate build, VR is now integrated into VPX since version 10.8. You can play any VPX table in VR, though tables optimized for VR (with a “VR Room”) will give a better experience, including backglass, cabinet, and DMD display. Note that VR is a Windows-only feature at this time.
 
-VR mode is also useful on mobile devices (iOS, iPad, Android) to combine multiple display elements on one screen.
+VR mode is also useful on mobile devices (iOS, iPad, Android) to combine multiple display elements on one screen but this is not actual VR per se.
 
 > **Note:** This page is a work in progress with many terms still to add.  
 > Feel free to contribute!
