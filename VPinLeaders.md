@@ -18,25 +18,15 @@ edit the requirements.txt **only this should be in there**
 
 `
 PyQt6
-
 requests
-
 websocket-client
-
 Pillow
-
 screeninfo
-
 pynput
-
 numpy
-
 opencv-python
-
 dbus-next
-
 mss
-
 pyobjc; sys_platform == "darwin"
 `
 
