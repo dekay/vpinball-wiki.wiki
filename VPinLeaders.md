@@ -8,7 +8,7 @@ To use VPinLeaders some Requirements are needed:
 
 **virtualenv Score_Server**
 
-**.\Score_Server\Scripts\activate**
+**.\vpin_score\Scripts\activate**
 
 <img width="1113" height="626" alt="image" src="https://github.com/user-attachments/assets/5c231de8-72f9-4624-a8b8-cd82096d458e" />
 
@@ -27,6 +27,11 @@ Create your own Account and copy the VPinLeaders Config File into the just insta
 It should look like this 
 
 <img width="269" height="426" alt="image" src="https://github.com/user-attachments/assets/42f81ca8-e51f-400c-9391-5f2f270a0194" />
+
+once you are done, you can start the Score_Server ** python main.py**
+
+<img width="1117" height="357" alt="image" src="https://github.com/user-attachments/assets/6d0d3b32-b633-4a19-b59a-46e7bcddc6eb" />
+
 
 
 
