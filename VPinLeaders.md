@@ -18,7 +18,12 @@ To use VPinLeaders some Requirements are needed:
 
 <img width="715" height="323" alt="image" src="https://github.com/user-attachments/assets/6daee21e-1428-4c65-beb7-72bb889b13d8" />
 
-pip install -r requirements.txt
+**pip install -r requirements.txt**
+
+Create your own Account and copy the VPinLeaders Config File into the just installed VPinLeaders_Client
+
+<img width="473" height="851" alt="image" src="https://github.com/user-attachments/assets/93a00acd-502f-4f1d-a24e-6b75ab1c009e" />
+
 
 
 
