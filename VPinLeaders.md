@@ -16,19 +16,7 @@ git clone https://github.com/herrMirto/vpinleaders-client.git
 
 edit the requirements.txt **only this should be in there**
 
-`
-PyQt6
-requests
-websocket-client
-Pillow
-screeninfo
-pynput
-numpy
-opencv-python
-dbus-next
-mss
-pyobjc; sys_platform == "darwin"
-`
+<img width="715" height="323" alt="image" src="https://github.com/user-attachments/assets/6daee21e-1428-4c65-beb7-72bb889b13d8" />
 
 
 
