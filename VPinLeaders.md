@@ -4,14 +4,16 @@ To use VPinLeaders some Requirements are needed:
 * you need a special VPX-Standalone Version, that supports transmittig Scores from [VPinLeaders](https://www.vpinleaders.com/howto.html)
 * you need a Python "virtualenv", for that open PowerShell
 
-** pip install virtualenv
+<img width="830" height="364" alt="image" src="https://github.com/user-attachments/assets/71aa0937-abe2-4ab4-b412-1f0af434d223" />
 
-** virtualenv Score_Server
+pip install virtualenv
 
-** .\Score_Server\Scripts\activate
+virtualenv Score_Server
 
-** cd c:\
+.\Score_Server\Scripts\activate
 
-** git clone https://github.com/herrMirto/vpinleaders-client.git
+cd c:\
+
+git clone https://github.com/herrMirto/vpinleaders-client.git
 
 
