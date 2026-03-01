@@ -13,7 +13,6 @@ virtualenv Score_Server
 
 cd c:\
 
-git clone https://github.com/herrMirto/vpinleaders-client.git
-`
+git clone https://github.com/herrMirto/vpinleaders-client.git`
 
 
