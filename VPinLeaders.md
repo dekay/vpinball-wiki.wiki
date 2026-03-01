@@ -16,6 +16,7 @@ git clone https://github.com/herrMirto/vpinleaders-client.git
 
 edit the requirements.txt **only this should be in there**
 `
+
 PyQt6
 requests
 websocket-client
@@ -27,6 +28,7 @@ opencv-python
 dbus-next
 mss
 pyobjc; sys_platform == "darwin"
+
 `
 
 
