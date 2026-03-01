@@ -7,11 +7,15 @@ To use VPinLeaders some Requirements are needed:
 `
 pip install virtualenv
 
+
 virtualenv Score_Server
+
 
 .\Score_Server\Scripts\activate
 
+
 cd c:\
+
 
 git clone https://github.com/herrMirto/vpinleaders-client.git
 `
