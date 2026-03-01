@@ -15,17 +15,28 @@ virtualenv Score_Server
 git clone https://github.com/herrMirto/vpinleaders-client.git
 
 edit the requirements.txt **only this should be in there**
+
 `
 PyQt6
+
 requests
+
 websocket-client
+
 Pillow
+
 screeninfo
+
 pynput
+
 numpy
+
 opencv-python
+
 dbus-next
+
 mss
+
 pyobjc; sys_platform == "darwin"
 `
 
