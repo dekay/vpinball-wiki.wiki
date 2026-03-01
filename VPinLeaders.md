@@ -24,6 +24,11 @@ Create your own Account and copy the VPinLeaders Config File into the just insta
 
 <img width="473" height="851" alt="image" src="https://github.com/user-attachments/assets/93a00acd-502f-4f1d-a24e-6b75ab1c009e" />
 
+It should look like this 
+
+<img width="269" height="426" alt="image" src="https://github.com/user-attachments/assets/42f81ca8-e51f-400c-9391-5f2f270a0194" />
+
+
 
 
 
