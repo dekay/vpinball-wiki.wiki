@@ -49,10 +49,6 @@ Frontend VPinFE
 ---
 * [usage VPinFE First Steps](https://github.com/dekay/vpinball-wiki/wiki/Frontend-VPinFE) 
 
-VPinLeaders
----
-* [Setup Win11](https://github.com/dekay/vpinball-wiki/wiki/VPinLeaders) 
-
 Contributing & Resources
 ---
 * [Contribution Guidelines](Contribution-Guidelines)
