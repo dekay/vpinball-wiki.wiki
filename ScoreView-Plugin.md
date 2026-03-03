@@ -88,7 +88,7 @@ These will look like this:
 ![Glass-Cracked-1](https://github.com/user-attachments/assets/44f6e0f6-45f9-4de7-bf52-b022e625f5f0)
 
 
-***Glass-Cracke-2***
+***Glass-Cracked-2***
 ![Glass-Cracked-2](https://github.com/user-attachments/assets/04c11b85-fd71-431b-953b-5040b3bd4cff)
 
 Copy the SCV-File that fits the DMD-Resolution (128x16 or 128x32 or one of the alphas) next to the Table-File. ***Rename the SCV File to the Name the Table has.***
