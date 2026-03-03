@@ -77,6 +77,20 @@ These will look like this:
 ***GENERIC PLASMA***
 ![image](https://github.com/user-attachments/assets/de650bce-a3a6-4a5e-8d65-e3577602ee98)
 
+***Glass-Dirty-1***
+![Glass-Dirty-1](https://github.com/user-attachments/assets/0e4bb585-4f6a-47c3-8381-b4c8de7eec21)
+
+***Glass-Dirty-2***
+![Glass-Dirty-2](https://github.com/user-attachments/assets/b8d0ccd7-e0ba-4d67-8c36-a1cf62bf26f6)
+
+
+***Glass-Cracked-1***
+![Glass-Cracked-1](https://github.com/user-attachments/assets/44f6e0f6-45f9-4de7-bf52-b022e625f5f0)
+
+
+***Glass-Cracke-2***
+![Glass-Cracked-2](https://github.com/user-attachments/assets/04c11b85-fd71-431b-953b-5040b3bd4cff)
+
 Copy the SCV-File that fits the DMD-Resolution (128x16 or 128x32 or one of the alphas) next to the Table-File. ***Rename the SCV File to the Name the Table has.***
 Make the Changes of your Favour.
 ![image](https://github.com/user-attachments/assets/7419e00d-8307-4ba2-920c-a0c7caead812)
