@@ -6,7 +6,7 @@ This app requires the standalone file structure but doesn't have the ability to 
 If you don't know how to do this, follow these steps:
 1. Create a folder called "roms" somewhere out of the way.
 2. Create a new folder called "pinmame" near your Tables directory.
-3. cd into the pinmame folder and create a folder inside it called "nvram".
-4. Now type the following: ln -s path/to/ROMS/directory/ roms
+3. `cd` into the pinmame folder and create a folder inside it called "nvram".
+4. Now type the following: `ln -s path/to/ROMS/directory/ roms`
 
 Now, when you install a new table, just copy and paste the "pinmame" folder into it.
