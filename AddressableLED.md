@@ -525,14 +525,26 @@ Here's an example of how you'd then set this up in the DOF Config tool.
 - Make sure the COM port (Windows) or device (Linux / Windows) is correctly specified
 - Make sure your USB cable is a data cable that allows for communication between devices, not just a power cable meant only for charging devices. Even if you are sure it is a data cable, test it to verify that it can communicate properly with another device. These cables fail from time to time.
 - Try a new USB cable. More than one person has been burned by a USB cable gone bad.
+- If you are on Linux, make sure your user has sufficient permissions to access the device without requiring `sudo`. [This gist by @jsm174](https://gist.github.com/jsm174/d8711b7ea4af4501090f96f1db808202#sudo-workaround-ubuntu) shows the process for Ubuntu. Other distributions will be similar in that they'll require the addition of a `udev` rule to permit user access to the device without root. Otherwise you'll see errors like this one in your `directoutput.log` file.
+
+```
+2026.03.06 13:37:49.468	Initializing ComPort /dev/ttyUSB0 with these settings :
+2026.03.06 13:37:49.468		BaudRate 2000000, Parity 0, DataBits 8, StopBits 1, R/W Timeouts 300ms
+2026.03.06 13:37:49.468		Handshake Timings : Open 300ms, Loop Start/End 100/100ms, DTR enable true
+2026.03.06 13:37:49.469	EXCEPTION: Could not connect to controller. Thread will quit: A exception occurred while trying to open the Com-port '/dev/ttyUSB0'. Will not send data to the controller.
+```
+
 - If you have a Wemos device
   - Windows: make sure that you have the "Disable Modem Handshake" checkbox on that COM port checked
   - Linux / Mac: make sure you have the line `<ComPortDtrEnable>true</ComPortDtrEnable>` in your `cabinet.xml` file
   - Linux: Check if you are on glibc version 2.42 with `ldd --version`. It has some changes under the hood that [break libserialport](https://sourceware.org/bugzilla/show_bug.cgi?id=33340#c15), the library used on Linux for communication to devices like the Wemos that have a USB to Serial converter chip onboard. If you are on version 2.42, there is a workaround you can try: assuming your Wemos is on `ttyUSB0`, type this on the command line and see if things start working again. Otherwise, update to glibc 2.43 or newer if possible which includes a fix.
 
 ```
-stty -D /dev/ttyUSB0 2000000
+stty -F /dev/ttyUSB0 2000000
 ```
+
+##### The effects are not running the full length of my LED strip and my `cabinet.xml` file looks correct
+- Are you using a Teensy? The Teensy firmware seems to have its own ideas for how the `<Width>` and `<Height>` values in the XML should be set. Try reversing the values and see if that solves the problem. The issue seems to be Teensy specific and doesn't seem to affect the Wemos: the latter seems happy to accommodate either value set to `1` as long as the other is set to the length of the strip. (Reference: [VPForums thread](https://www.vpforums.org/index.php?showtopic=55061))
 
 ##### The LED effects work fine on some tables but are missing on others
 - Make sure you have `DOFContactors = 2` specified in your `VPinballX.ini` file. This should happen automatically on Windows but needs to be done manually on Linux / Mac.
