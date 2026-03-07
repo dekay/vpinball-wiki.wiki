@@ -65,6 +65,9 @@ The Wemos D1 Mini can drive up to eight separate LED strings. The mapping of eac
 
 The firmware for the Wemos D1 controller is open source and [available on Github](https://github.com/Vroonsh/PincabLedStrip) if your are interested in checking it out or want to flash the firmware directly using the Arduino toolchain. Pay particular attention to [these settings](https://github.com/Vroonsh/PincabLedStrip/blob/master/wemos%20arduino%20settings.jpeg) when flashing the firmware.
 
+> [!IMPORTANT]
+> You will have a choice of four firmwares to flash to the Wemos if you are using the [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)) for this. You'll want to use the `WemosD1MPLedstripController_ARNOZ_WS2812B_GRB.bin` version.
+
 <a name="wemoss2"></a>
 ### Wemos S2 Mini
 
@@ -548,6 +551,10 @@ stty -F /dev/ttyUSB0 2000000
 
 ##### The LED effects work fine on some tables but are missing on others
 - Make sure you have `DOFContactors = 2` specified in your `VPinballX.ini` file. This should happen automatically on Windows but needs to be done manually on Linux / Mac.
+
+##### I can't get any effects to look right with the Wemos
+
+- If you flashed the firmware using Arnoz Tiny Tools, perhaps you've flashed the wrong firmware to it? Make sure you flashed `WemosD1MPLedstripController_ARNOZ_WS2812B_GRB.bin` as discussed [here](#wemos-d1-mini).
 
 ##### The effects on my LED strips work fine but I get no images / scrambled images on my matrix
 - Make sure you have `DirectOutputShapes.png` and `DirectOutputShapes.xml` in the config directory
