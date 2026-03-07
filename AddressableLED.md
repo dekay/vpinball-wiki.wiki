@@ -261,11 +261,24 @@ You'll need to make these same changes manually within your `VPinballX.ini` file
 > [!WARNING]
 > At time of writing, there is a lot of churn in the VPinball codebase as it moves toward a plugin-based architecture that in turn affects these settings. Ask on Discord if you're having trouble.
 
-In addition, edit the `VPinballX.ini` file  and make sure that these two items are enabled within the `[Standalone]` section of the file
+In addition, we need to tell VPX to use the DOF and B2S Plugins and that varies by version.
+
+- In version 10.8.0, these two items need to be enabled within the `[Standalone]` section of the `VPinballX.ini` file
 
 ```
 B2SPlugins = 1
 DOFPlugin = 1
+```
+
+- In version 10.8.1, the `B2SLegacy` and `DOF` plugins need to be enabled. They *should* be enabled by default on Linux / Mac but it doesn't hurt to be explicit about it. You can enable them by manually editing the `VPinballX.ini` file with the values shown below or by doing it from the Live UI brought up with the F12 key while in game.
+
+```
+[Plugin.B2SLegacy]
+; Enable: Enable legacy B2S plugin [Default: 1]
+Enable = 1
+...
+[Plugin.DOF]
+Enable = 1
 ```
 
 #### Testing on Linux / Mac
