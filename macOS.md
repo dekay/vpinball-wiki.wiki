@@ -1,3 +1,5 @@
+This YouTube video is a little long, but it covers absolutely all the basics a Mac user needs to know to get up and running: https://www.youtube.com/watch?v=MZbTrniZ08A
+
 Mac Setup Notes:
 If you are using the latest build available from the Releases tab: contrary to the File Layout.md file in the documentation, the VPX support files do not live in ~/<user>/Library/Application Support/VPX. Instead they live in ~/.vpinball and it is here you will find things like the .ini file. If you are using a more recent build accessed via the Actions tab, the described Library file structure will be created.
 
