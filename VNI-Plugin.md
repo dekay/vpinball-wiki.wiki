@@ -65,7 +65,7 @@ Inside the vni Folder, we need a Folder named like the Rom, here **rab_320**.
 Inside the **rab_320** Folder the altcolor Files are stored. The Files must have the same Name as the Rom. In this Case they are named **rab_320.pal** and **rab_320.vni**.
 > [!IMPORTANT] 
 > Files can be named as on a usual VisualPinball Installation pin2dmd.vni and pin2dmd.pal.
-> Also you can use pinmame/Altcolor/romname to put the Files in.
+> Also you can use pinmame/altcolor/romname to put the Files in.
 
 If you have done everything right, it should look like this -> 
 
