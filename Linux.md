@@ -147,7 +147,11 @@ Yes. The modprobe config file in `/etc/modprobe.d/` persists across system updat
 
 ### Credits
 
-Thanks to Major Frenchy on the Virtual Pinball Chat Discord for putting this information together ([Reference](https://discord.com/channels/652274650524418078/1076655472846831667))
+Thanks to Major Frenchy on the Virtual Pinball Chat Discord for putting this information together ([Discord Reference](https://discord.com/channels/652274650524418078/1076655472846831667))
+
+## Can't enable 4K60 on LG TVs running Batocera
+
+This issue is similar to the Samsung issue above. Using the TV's remote control, go to Settings → General → External Devices → HDMI Settings → HDMI Deep Color → Enable 4k. You should then be able to select 60 Hz in Batocera without restarting ([Discord Reference](https://discord.com/channels/652274650524418078/1076655472846831667/1481766735685357750)).
 
 ## Can't enable 4K120 VRR 10Bit Color on AMD GPUs
 
