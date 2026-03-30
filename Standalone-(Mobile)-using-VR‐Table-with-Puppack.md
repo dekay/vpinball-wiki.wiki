@@ -24,3 +24,5 @@ You can simply change the Flasher to use an external Render Device and assign e.
 
 When done save the VPX-File,
 configure the Puppack  to play on FullDMD and upload it to your Device.
+
+https://youtu.be/aaWiLx0dfws?is=n6bjuKi3vKLcq9gw
