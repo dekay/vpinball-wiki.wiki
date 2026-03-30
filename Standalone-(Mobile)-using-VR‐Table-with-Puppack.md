@@ -3,6 +3,7 @@
 
 >[!IMPORTANT]
 >Changes on the Table only can be done using the [VPX-EDITOR](https://jsm174.github.io/vpx-editor/) for Standalone Versions !!
+
 >[!WARNING]
 >!You change the VPX-FILE itself, these Changes can't be done in the VBS-Script.
 
