@@ -40,6 +40,7 @@ Features & Add-Ons
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
 * [map external Gamecontroller](https://github.com/dekay/vpinball-wiki/wiki/map-external-Gamecontroller)
+* [Standalone Mobile using VR-Table with Puppack]()
 
 DIY
 ---
