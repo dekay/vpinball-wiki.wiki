@@ -8,4 +8,14 @@ If you use a Table the Backglass is named different, you might rename the Backgl
 If you want to use a Table with Backglass and FullDMD and want to display the Puppack on the FullDMD, you might have Luck and there is already a Flasher used for the FullDMD. 
 <img width="1917" height="1037" alt="Screenshot 2026-03-29 080526" src="https://github.com/user-attachments/assets/2444e2b4-dad7-47a0-90b7-d338612c5615" />
 
+Unselect all Layers and identify the "FullDMD"
+<img width="502" height="415" alt="Screenshot 2026-03-29 080613" src="https://github.com/user-attachments/assets/02b7cea7-8d02-488b-a429-53525f2cab39" />
+<img width="503" height="404" alt="Screenshot 2026-03-29 080634" src="https://github.com/user-attachments/assets/03fd3f3c-ca19-4e29-9252-b9ca983aa2eb" />
+<img width="504" height="405" alt="Screenshot 2026-03-29 080653" src="https://github.com/user-attachments/assets/d9c4e9a2-bfde-4659-8e53-133caad82ed9" />
+<img width="501" height="736" alt="Screenshot 2026-03-29 080715" src="https://github.com/user-attachments/assets/fe453fc9-14da-46ac-9dd9-2ccc269fef2b" />
+ 
 You can simply change the Flasher to use an external Render Device and assign e.g. the ScoreView 
+<img width="497" height="735" alt="Screenshot 2026-03-29 080735" src="https://github.com/user-attachments/assets/b6c60cbe-e7f5-4a4a-a7de-4455e982e487" />
+<img width="502" height="741" alt="Screenshot 2026-03-29 080754" src="https://github.com/user-attachments/assets/42b21294-c916-4d4f-9f33-dd561d45fafa" />
+
+When done save the VPX-File and upload it to your Device.
