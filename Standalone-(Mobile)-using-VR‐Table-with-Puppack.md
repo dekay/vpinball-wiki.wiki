@@ -1,7 +1,8 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
-[!IMPORTANT]Changes on the Table only can be done using the VPX-EDITOR for Standalone Versions !!
+>[!IMPORTANT]
+>Changes on the Table only can be done using the VPX-EDITOR for Standalone Versions !!
 
 With latest Releases Rev.4837+ we got the Possibility to use Puppacks on (Displays) Backglass, ScoreView or Topper, if using a VR-Table on a Standalone (Mobile).
 <img width="1919" height="1077" alt="Screenshot 2026-03-30 184636" src="https://github.com/user-attachments/assets/d09eab73-9fad-45ac-a320-801a6ef5bf08" />
