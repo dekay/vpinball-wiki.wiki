@@ -19,4 +19,5 @@ You can simply change the Flasher to use an external Render Device and assign e.
 <img width="497" height="735" alt="Screenshot 2026-03-29 080735" src="https://github.com/user-attachments/assets/b6c60cbe-e7f5-4a4a-a7de-4455e982e487" />
 <img width="502" height="741" alt="Screenshot 2026-03-29 080754" src="https://github.com/user-attachments/assets/42b21294-c916-4d4f-9f33-dd561d45fafa" />
 
-When done save the VPX-File and upload it to your Device.
+When done save the VPX-File,
+Configure the Puppack  to play on FullDMD and upload it to your Device.
