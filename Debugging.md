@@ -1,6 +1,34 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
+## Useful Git Commands
+
+VPinball is [hosted on Github](https://github.com/vpinball/vpinball) and, as you would expect, uses `git` to manage its version history. Here's a few useful commands to help you get the code and navigate around.
+
+- Get the code. By default it is saved to a `vpinball` subdirectory of your current directory. You'll need to have `git` itself installed on your machine first of all, of course.
+
+`git clone https://github.com/vpinball/vpinball.git`
+
+- Display the SHA1 hash of the current commit in the repository
+
+`$ git rev-parse HEAD`
+
+- Alternatively, retrieve a shortened version of the SHA1 hash (typically 7 characters by default)
+
+`$ git rev-parse --short HEAD`
+
+- Switch to a specific commit
+
+`$ git checkout <commithash>`
+
+- Switch back to `HEAD`
+
+`$ git checkout master`
+
+- You've really screwed up somehow and want to nuke any changes you've made to the repo. **WARNING**: any changes you might have made that aren't committed will be blown away as well. **Use with caution**.
+
+`$ git reset --hard HEAD`
+
 ## Using Git Bisect to Identify Problematic Commits
 
 This section shows by example how a problem with messed up graphics in Total Nuclear Annihilation was traced down to the exact commit that introduced the issue. It was done on Linux but the process would be similar on all platforms. If you are new to bisecting on git, [the git-scm page on bisecting](https://git-scm.com/docs/git-bisect) is an excellent resource.
@@ -66,7 +94,7 @@ Bisecting: 32 revisions left to test after this (roughly 5 steps)
 Bisecting: 16 revisions left to test after this (roughly 4 steps)
 [d363dd418887b096c0ed9fff92b651d35b97e8cf] remove CString def for standalone
 ```
-Unfortunately, vpx didn't build at this commit on Standalone. It bombed with...
+Unfortunately, VPinball didn't build at this commit on Standalone. It bombed with...
 ```
 /home/dk/build/vpinball/src/parts/pintable.cpp: In member function ‘virtual HRESULT ScriptGlobalTable::LoadValue(BSTR, BSTR, VARIANT*)’:
 /home/dk/build/vpinball/src/parts/pintable.cpp:734:4: error: ‘else’ without a previous ‘if’
