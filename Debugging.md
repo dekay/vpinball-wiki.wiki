@@ -1,0 +1,190 @@
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
+
+## Using Git Bisect to Identify Problematic Commits
+
+This section shows by example how a problem with messed up graphics in Total Nuclear Annihilation was traced down to the exact commit that introduced the issue. It was done on Linux but the process would be similar on all platforms. If you are new to bisecting on git, [the git-scm page on bisecting](https://git-scm.com/docs/git-bisect) is an excellent resource.
+
+First off, a build from about a month prior to the debug session was tested to see if that would show the problem or not. Git is basically a time machine, so we can step back to any point in time in the commit history with `git checkout <sha>`. The [commits made to the VPinball repository](https://github.com/vpinball/vpinball/commits/master/) show the SHA1 hash for every change. We are interested in turning back time to commit [`0edea9521a842b8fac901cf2b7c0cf0c17a6a04f`](https://github.com/vpinball/vpinball/commit/0edea9521a842b8fac901cf2b7c0cf0c17a6a04f), like so...
+```
+$ git checkout 0edea9521a842b8fac901cf2b7c0cf0c17a6a04f
+```
+
+>[!TIP]
+> The short version of the SHA1 has can also be used when bisecting, so `git checkout 0edea952` would also work.
+
+Compile and run as usual. Note that we always want to run the `platforms/linux-x64/external.sh` script in case any of the third party libraries have changed along the way.
+```
+$ platforms/linux-x64/external.sh
+$ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
+$ ./build/VPinballX_BGFX -play <path to table>
+```
+That worked and gave good graphics in TNA. We'll prepare for bisecting by going to the HEAD of the repo where we know the graphics aren't rendering properly, double check that we're on the `master` branch, and make sure we're up to date before continuing.
+```
+[dk@ryzen vpinball]$ git checkout master
+Previous HEAD position was 0edea9521 tiny leftovers
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+[dk@ryzen vpinball]$ git branch
+* master
+[dk@ryzen vpinball]$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+```
+Let's start bisecting...
+```
+[dk@ryzen vpinball]$ git bisect start
+status: waiting for both good and bad commits
+[dk@ryzen vpinball]$ git bisect bad  # Current version is bad
+status: waiting for good commit(s), bad commit known
+[dk@ryzen vpinball]$ git bisect good 0edea9521a842b8fac901cf2b7c0cf0c17a6a04f
+```
+Once you have specified at least one bad and one good commit, `git bisect` selects a commit in the middle of that range of history, checks it out, and outputs something similar to the following.
+```
+Bisecting: 66 revisions left to test after this (roughly 6 steps)
+[1930ce1ad163721f6e7948e5941feed33f17abf8] Fix ImgUI font texture
+```
+It's working! `git` set its time machine in the middle of the range of changes. At each step, compile and run as usual,
+
+```
+$ platforms/linux-x64/external.sh
+$ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
+$ ./build/VPinballX_BGFX -play <path to table>
+```
+
+and let `git bisect` know if the results are `bad` or `good`. In this case, the problem was still there so we tell git it is `bad`. Rinse and repeat...
+```
+[dk@ryzen vpinball]$ git bisect bad
+Bisecting: 32 revisions left to test after this (roughly 5 steps)
+[6ab342b50334b632c43b33326b4df0049397b9a6] Fix backglass missing mipmaps
+
+<compile and run as usual>
+
+[dk@ryzen vpinball]$ git bisect bad
+Bisecting: 16 revisions left to test after this (roughly 4 steps)
+[d363dd418887b096c0ed9fff92b651d35b97e8cf] remove CString def for standalone
+```
+Unfortunately, vpx didn't build at this commit on Standalone. It bombed with...
+```
+/home/dk/build/vpinball/src/parts/pintable.cpp: In member function ‘virtual HRESULT ScriptGlobalTable::LoadValue(BSTR, BSTR, VARIANT*)’:
+/home/dk/build/vpinball/src/parts/pintable.cpp:734:4: error: ‘else’ without a previous ‘if’
+  734 |    else
+      |    ^~~~
+/home/dk/build/vpinball/src/parts/pintable.cpp: In member function ‘VPX::Sound* PinTable::ImportSound(const std::string&)’:
+/home/dk/build/vpinball/src/parts/pintable.cpp:4252:1: warning: no return statement in function returning non-void [-Wreturn-type]
+ 4252 | }
+      | ^
+[ 30%] Building CXX object CMakeFiles/vpinball.dir/standalone/inc/b2s/collections/ZOrderCollection.cpp.o
+<snip>
+make[2]: *** [CMakeFiles/vpinball.dir/build.make:563: CMakeFiles/vpinball.dir/src/parts/pintable.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:123: CMakeFiles/vpinball.dir/all] Error 2
+```
+In a case like this you can do a `git bisect visualize`. This lets you select an adjacent commit where it is likely to start working again.
+
+![gitk window](img/development/gitk.png)
+
+The above suggests that [`63586d0bb28f04919d429661cb79a0c18fbd1629`](https://github.com/vpinball/vpinball/commit/63586d0bb28f04919d429661cb79a0c18fbd1629) should have the fix. So...
+```
+[dk@ryzen vpinball]$ git reset --hard 63586d0bb28f04919d429661cb79a0c18fbd1629
+HEAD is now at 63586d0bb fix warnings and standalone compile error
+
+<compile and run as usual>
+```
+That got us back in business
+```
+[dk@ryzen vpinball]$ git bisect good
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[23d073be433284956c05f238dd7cbc0912a29d0c] d'oh
+
+<compile and run as usual>
+
+[dk@ryzen vpinball]$ git bisect good
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[11c0c18314d7e7e01aea3419521e5dd0d5be7848] B2S: add mech rotation support
+
+<compile and run as usual>
+
+[dk@ryzen vpinball]$ git bisect good
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[2ea259436b3dde520dfb3c4cd52e94d6d28ef332] Merge pull request #2560 from teamsuperpanda/master
+
+<compile and run as usual>
+
+[dk@ryzen vpinball]$ git bisect good
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[666c939e752eab18e6a66b1c58ef36ba8084508c] Share VPX scripted DMD (main & flashers) through plugin API
+
+<compile and run as usual>
+
+[dk@ryzen vpinball]$ git bisect bad
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[47be039c11eb7693f85eb26088c9e6d7048a5921] BGFX: add preliminary DX12 mipmap generation using a compute shader
+
+<compile and run as usual>
+
+[dk@ryzen vpinball]$ git bisect bad
+47be039c11eb7693f85eb26088c9e6d7048a5921 is the first bad commit
+commit 47be039c11eb7693f85eb26088c9e6d7048a5921 (HEAD)
+Author: Vincent Bousquet <vincent.bousqt@gmail.com>
+Date:   Sun Jul 6 00:56:01 2025 +0200
+
+    BGFX: add preliminary DX12 mipmap generation using a compute shader
+
+ src/parts/flasher.cpp                              |    6 +
+ src/parts/light.cpp                                |    7 +
+ src/renderer/RenderDevice.cpp                      |   12 +-
+ src/renderer/RenderDevice.h                        |    4 +
+ src/renderer/RenderTarget.cpp                      |   12 +-
+ src/renderer/RenderTarget.h                        |    3 +-
+ src/renderer/Sampler.cpp                           |  181 ++++-
+ src/renderer/Sampler.h                             |    3 +-
+ src/renderer/Shader.cpp                            |    4 +-
+ src/renderer/VRDevice.cpp                          |    2 +-
+ src/shaders/bgfx/bgfx_compute.sh                   |  327 ++++++++
+ src/shaders/bgfx/cs_mipmap.sc                      |   97 +++
+ src/shaders/bgfx/shaders.ps1                       |   11 +
+ src/shaders/bgfx_mipmap.h                          | 2386 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ third-party/include/bgfx-imgui/imgui_impl_bgfx.cpp |    2 +-
+ 15 files changed, 3004 insertions(+), 53 deletions(-)
+ create mode 100644 src/shaders/bgfx/bgfx_compute.sh
+ create mode 100644 src/shaders/bgfx/cs_mipmap.sc
+ create mode 100644 src/shaders/bgfx_mipmap.h
+```
+The problem has been found! At this point `git bisect log` can be used to summarize the steps taken to find the problem.
+```
+[dk@ryzen vpinball]$ git bisect log
+git bisect start
+# status: waiting for both good and bad commits
+# bad: [d5a42f01e9dc774a24be7050521b68975b22beed] fix standalone builds
+git bisect bad d5a42f01e9dc774a24be7050521b68975b22beed
+# status: waiting for good commit(s), bad commit known
+# good: [0edea9521a842b8fac901cf2b7c0cf0c17a6a04f] tiny leftovers
+git bisect good 0edea9521a842b8fac901cf2b7c0cf0c17a6a04f
+# bad: [1930ce1ad163721f6e7948e5941feed33f17abf8] Fix ImgUI font texture
+git bisect bad 1930ce1ad163721f6e7948e5941feed33f17abf8
+# bad: [6ab342b50334b632c43b33326b4df0049397b9a6] Fix backglass missing mipmaps
+git bisect bad 6ab342b50334b632c43b33326b4df0049397b9a6
+# good: [63586d0bb28f04919d429661cb79a0c18fbd1629] fix warnings and standalone compile error
+git bisect good 63586d0bb28f04919d429661cb79a0c18fbd1629
+# good: [23d073be433284956c05f238dd7cbc0912a29d0c] d'oh
+git bisect good 23d073be433284956c05f238dd7cbc0912a29d0c
+# good: [11c0c18314d7e7e01aea3419521e5dd0d5be7848] B2S: add mech rotation support
+git bisect good 11c0c18314d7e7e01aea3419521e5dd0d5be7848
+# good: [2ea259436b3dde520dfb3c4cd52e94d6d28ef332] Merge pull request #2560 from teamsuperpanda/master
+git bisect good 2ea259436b3dde520dfb3c4cd52e94d6d28ef332
+# bad: [666c939e752eab18e6a66b1c58ef36ba8084508c] Share VPX scripted DMD (main & flashers) through plugin API
+git bisect bad 666c939e752eab18e6a66b1c58ef36ba8084508c
+# bad: [47be039c11eb7693f85eb26088c9e6d7048a5921] BGFX: add preliminary DX12 mipmap generation using a compute shader
+git bisect bad 47be039c11eb7693f85eb26088c9e6d7048a5921
+# first bad commit: [47be039c11eb7693f85eb26088c9e6d7048a5921] BGFX: add preliminary DX12 mipmap generation using a compute shader
+```
+Our work here is *almost* done. About all that's left is to [file an issue on Github](https://github.com/vpinball/vpinball/issues/2610) to guide the developers to a fix. Once that's done, we can tell `git` we're done with bisecting.
+```
+[dk@ryzen vpinball]$ git bisect reset
+Previous HEAD position was 47be039c1 BGFX: add preliminary DX12 mipmap generation using a compute shader
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+```
