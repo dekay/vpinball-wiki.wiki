@@ -1,6 +1,12 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
+## Table of Contents
+- [Useful Git Commands](#usefulgitcommands)
+- [Using Git Bisect to Identify Problematic Commits](#usinggitbisect)
+- [Compiling in Debug Mode](#compilingindebug)
+- [Setting up Renderdoc](#renderdocsetup)
 
+<a name="usefulgitcommands"></a>
 ## Useful Git Commands
 
 VPinball is [hosted on Github](https://github.com/vpinball/vpinball) and, as you would expect, uses `git` to manage its version history. Here's a few useful commands to help you get the code and navigate around.
@@ -29,6 +35,7 @@ VPinball is [hosted on Github](https://github.com/vpinball/vpinball) and, as you
 
 `$ git reset --hard HEAD`
 
+<a name="usinggitbisect"></a>
 ## Using Git Bisect to Identify Problematic Commits
 
 This section shows by example how a problem with messed up graphics in Total Nuclear Annihilation was traced down to the exact commit that introduced the issue. It was done on Linux but the process would be similar on all platforms. If you are new to bisecting on git, [the git-scm page on bisecting](https://git-scm.com/docs/git-bisect) is an excellent resource.
@@ -217,6 +224,7 @@ Switched to branch 'master'
 Your branch is up to date with 'origin/master'.
 ```
 
+<a name="compilingindebug"></a>
 ## Compiling in Debug Mode
 
 The VPinball docs [include a page on how to build the software](https://github.com/vpinball/vpinball/blob/master/make/README.md). Once you have cloned the software and installed any required dependencies, it basically boils down to just a handful of steps to build the latest version of the software at any time. From within your `vpinball` directory and assuming Linux x64...
@@ -236,3 +244,31 @@ Once the Debug version is built, it can be run under a debugger like `gdb` e.g.
 ```
 [dk@ryzen vpinball]$ gdb --args ./build/VPinballX_BGFX -play "/bigdisk/dk/games/vpinball/AC-DC LUCI Premium VR (Stern 2013)/AC-DC LUCI Premium VR (Stern 2013) v1.1.3.vpx"
 ```
+
+<a name="renderdocsetup"></a>
+## Setting Up Renderdoc
+
+[Renderdoc](https://renderdoc.org/) is a powerful tool for analyzing the low level details of how VPinball constructs the images it displays to players. Because of the variety of platforms VPinball runs on, the various backends supports on those platforms, and the diversity of hardware out there, bugs can creep in that are seen on some machines but not others.
+
+The installation of Renderdoc varies by platform. Prebuilt installers for Windows are available from [the Renderdoc website](https://renderdoc.org/). It is available pre-packaged for many Linux distributions so details will vary between one and the other. For example, Arch users can install [the Renderdoc package](https://archlinux.org/packages/extra/x86_64/renderdoc/) via
+```
+$ sudo pacman -Sy renderdoc
+```
+and run the GUI version via the included `qrenderdoc` program.
+
+Launch `qrenderdoc` and fill in the "Launch Application" tab as shown below, using directory locations appropriate to your setup. Usually Renderdoc is set up to capture frames with the `F12` or `Print Screen` key. Unfortunately the former also brings up VPinball's LiveUI by default, and the latter is often set up to trigger screenshots in your Desktop Environment of choice. You can fiddle with that or you can do as shown below, which is to "Queue Capture" for a given frame number. That has the advantage that repeated runs will always capture the exact same frame so you can directly compare between them if a fix is made between one capture and another.
+
+![Renderdoc UI - Launch Tab](img/development/RenderdocSetup.jpg)
+
+At time of writing and on Linux, running VPinball 10.8.1 and above under Renderdoc causes it to use OpenGL even if you try to force it to use Vulkan in the `VPinballX.ini` file. The fix is to add an Environment Variable `SDL_VIDEODRIVER` with the value `x11`. Select the `...` button at the right of the Environment Variables field and fill in the details as shown. Click either "Add" if this variable is new or "Update" if it already exists, and then "OK" when done.
+
+![Renderdoc Environment Variables Window](img/development/RenderdocEnvVariable.jpg)
+
+Selecting the "Launch" button at the bottom right of this tab will start up VPinball for the table specified in the "Command-line Arguments" and automatically trigger a capture at (in this case) Frame 465. VPinball will continue to run until you exit the program, after which you'll be greeted with a screen like this one showing the captured frame ready for subsequent analysis.
+
+![Renderdoc UI - Capture](img/development/RenderdocCapture.jpg)
+
+The frame can then be exported for later analysis via `File → Export as → XML + ZIP capture`. This creates two large files totaling tens of megabytes in size that can be reloaded later or shared with a developer for further analysis.
+
+> [!NOTE]
+> A capture can be analyzed on different machines but only if the GPUs on those machines are from the same company. So a capture on a machine with an AMD card can be analyzed on another machine only as long as it also has an AMD card.
