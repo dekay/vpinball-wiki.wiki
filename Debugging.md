@@ -231,3 +231,8 @@ $ git pull
 $ BUILD_TYPE=Debug ./platforms/linux-x64/external.sh
 $ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Debug -B build && cmake --build build -- -j$(nproc)
 ```
+
+Once the Debug version is built, it can be run under a debugger like `gdb` e.g.
+```
+[dk@ryzen vpinball]$ gdb --args ./build/VPinballX_BGFX -play "/bigdisk/dk/games/vpinball/AC-DC LUCI Premium VR (Stern 2013)/AC-DC LUCI Premium VR (Stern 2013) v1.1.3.vpx"
+```
