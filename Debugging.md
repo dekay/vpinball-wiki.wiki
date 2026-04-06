@@ -216,3 +216,18 @@ Previous HEAD position was 47be039c1 BGFX: add preliminary DX12 mipmap generatio
 Switched to branch 'master'
 Your branch is up to date with 'origin/master'.
 ```
+
+## Compiling in Debug Mode
+
+The VPinball docs [include a page on how to build the software](https://github.com/vpinball/vpinball/blob/master/make/README.md). Once you have cloned the software and installed any required dependencies, it basically boils down to just a handful of steps to build the latest version of the software at any time. From within your `vpinball` directory and assuming Linux x64...
+```
+$ git pull
+$ platforms/linux-x64/external.sh
+$ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
+```
+If you want to compile the software in Debug mode to enable low level debugging with something like `gdb`, you'll need to specify a `Debug` version of the build for both the third-party libraries and VPinball itself.
+```
+$ git pull
+$ BUILD_TYPE=Debug ./platforms/linux-x64/external.sh
+$ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Debug -B build && cmake --build build -- -j$(nproc)
+```
