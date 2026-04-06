@@ -23,8 +23,9 @@ Advanced
   * [Fixing Broken Tables](Fixing-Broken-Tables)
   * [Research](Research)
     * [PUP Pack Reverse Engineering](PUP-Reverse-Engineering)
-  * [The VPX .ini file](VPinball-Ini)
+  * [The VPX .ini file (Deprecated)](VPinball-Ini)
   * [Backing Up](Backing-Up)
+  * [Debugging](Debugging)
 
 Plugins
 ---
@@ -39,16 +40,16 @@ Features & Add-Ons
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
-* [map external Gamecontroller](https://github.com/dekay/vpinball-wiki/wiki/map-external-Gamecontroller)
+* [Mappin an External Game Controller](https://github.com/dekay/vpinball-wiki/wiki/map-external-Gamecontroller)
 * [Standalone (Mobile) using VR-Table with Puppack](https://github.com/dekay/vpinball-wiki/wiki/Standalone-(Mobile)-using-VR%E2%80%90Table-with-Puppack)
 
 DIY
 ---
-* [Dockingstation for Mobile Devices](https://github.com/dekay/vpinball-wiki/wiki/Dockingstation-for-Mobile-Devices)
+* [Docking Station for Mobile Devices](https://github.com/dekay/vpinball-wiki/wiki/Dockingstation-for-Mobile-Devices)
 
-Frontend VPinFE
+VPinFE Frontend
 ---
-* [usage VPinFE First Steps](https://github.com/dekay/vpinball-wiki/wiki/Frontend-VPinFE) 
+* [First Steps with VPinFE](https://github.com/dekay/vpinball-wiki/wiki/Frontend-VPinFE) 
 
 Contributing & Resources
 ---
