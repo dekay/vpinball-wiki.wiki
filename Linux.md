@@ -29,25 +29,56 @@ XWayland essentially offers a bridge between X11 and Wayland. It is an X server 
 
 Given all this, let's future proof ourselves and develop a solid high-performance solution that works on KDE.
 
-### Setting Up Window Rules in KDE
+### Setting Up Window Rules and Window Focus in KDE
 
-KDE supports "Window Rules" available within System Settings that allows absolute positioning of any given window across one or more screens. The rules also support KDE's Kwin window manager concept of layers that have the order of priority shown here. Desktop has lowest priority and Overlay the highest. This gives more fine-grained control than the "Keep above / below other windows"
+KDE supports "Window Rules" available within System Settings that allows absolute positioning of any given window across one or more screens. The rules also support KDE's Kwin window manager concept of layers that have the order of priority shown below. Desktop has lowest priority and Overlay the highest. This gives more fine-grained control than another rule for "Keep above / below other windows"
+
+![KDE's Window Layers(img/linux/KWinLayers.jpg)
+
+We will demonstrate by example how to setup VPinFE + VPinball on a two screen pincab with a 4K (`3840x2160`) Playfield configured as the Primary display and a 16:10 (`2560x1600`) Backglass display on the right. KDE's Display Configuration window ends up looking like this.
 
 ![Two Screen Display Configuration](img/linux/TwoScreenDisplayConfiguration.jpg)
 
-VPinFEs Player is on the Normal layer and the VPX Playfield is one higher at Above.
+There are some **really** important things to take note of here:
+- The Playfield display is designated as the Primary Display in the normal non-rotated orientation, putting the Taskbar running along the side of the cabinet. You *will* be tempted to rotate the display 90 degrees so the Desktop displays normally when you stand in front of the cab. **Resist This Temptation** for a number of reasons
+  - VPinFE assumes this orientation and things can get messed up otherwise. The GUI option that lets you choose the orientation doesn't in fact to that much.
+  - VPX works best in this orientation when Cabinet Mode is selected in the LiveUI. It will automatically rotate the Playfield for you so it displays properly (on most tables anyway), it will properly size the LiveUI text in this orientation, etc.
+- The Backglass display is to the right of the Playfield and the tops of the two are aligned.
+
+Click the "Edit Arrangement" button to move the screens around as necessary to match this layout. If you have a third display for the DMD, place it on the right of the Backglass display with its top lined up with the other two.
+
+Now it is time to set up the two windows that will appear on the playfield. Create two new Window Rules to match the two images shown below. Be sure to click the "Apply" button as each rule is added. Note the following:
+- The Window titles `VPinFE Table` and `Visual Pinball Player` are as named by the application themselves. You *cannot* give these any names you want. What you can do is name the `Description` field whatever you like.
+- Both windows have a rule to `Force` them to `0 x 0`. This corresponds to the bottom corner of the Primary (Playfield) display.
+- VPinFEs Player is on the `Normal` layer and the VPX Playfield is one higher at `Above`. When a table is selected in VPinFE, the VPX playfield will automatically appear over top of the VPinFE window.
 
 ![VPinFE Player Rules](img/linux/VPinFE-PlayerRules.jpg)
 
 ![VPX Playfield Rules](img/linux/VPX-PlayerRules.jpg)
 
-VPinFEs Backglass is on the Normal layer, VPX Backglass is one higher at Above, and Score View is highest at Notification.
-
+That takes care of the Playfield displays. Next it's the Backglass. Note the following:
+- The Window titles `VPinFE BG`, `Visual Pinball Backglass`, and `Visual Pinball Score View` (note the space in `Score View`) are again as named by the application themselves. You *cannot* give these any names you want but you can name the `Description` field whatever you like.
+- VPinFEs Backglass is on the `Normal` layer, VPX Backglass is one higher at `Above`, and Score View is highest at `Notification`.
+- The Position of the two Backglasses is set to `Force` at `3840 x 0`. In other words position these two windows *just* past the right edge of the Playfield's `3840 x 2160` display to the Backglass monitor. Adjust this parameter to match your monitor resolution.
+- I found it necessary to force the Size of the VPinFE Backglass to match the `2560 x 1600` resolution of my monitor or else it would sometimes be too large. I didn't find this necessary for the VPX Backglass but the option is there for you if necessary to do so.
+- The absolute Position of the Score View display is pushed further to the right and most of the way down the screen at `4608 x 1244`. The Score View can be sized to whatever you like in the LiveUI. I have it set to a 4:1 ratio of `1024 x 256`. The Position `y` value moves the Score View well down the Backglass screen where it looks good. The Position `x` value of `4608` centers the Score View on the Backglass based on this bit of math for the displays used:
+```
+  Score View Starting X = Playfield width + Backglass Width / 2 - Score View Width / 2
+  Score View Starting X = 3840 + 2560 / 2 - 1024 / 2 = 4608
+```
 ![VPinFE Backglass Rules](img/linux/VPinFE-BGRules.jpg)
 
 ![VPX Backglass Rules](img/linux/VPX-BackglassRules.jpg)
 
 ![VPX Score View Rules](img/linux/VPX-ScoreViewRules.jpg)
+
+That's it for the Window rules. Note how this approach can be easily scaled to a three screen setup for a DMD.
+- The DMD would be arranged to align with top right corner of the Backglass display, just like the Backglass is arranged to the top right corner of the Playfield display.
+- The VPin FE DMD would be placed on the Normal layer at `x = 3840 + 2560 = 6400, y = 0` and the Score View would be offset something like
+```
+  Score View Starting X = Playfield width + Backglass Width + DMD Width / 2 - Score View Width / 2
+```
+The last part of this is getting the Window Focus correct. The issue is that VPinFE and VPX Playfield windows pop in and out of existence depending on what's going on. If VPX starts and its Playfield doesn't get focus, VPinball will put the window in a Paused state until it does get focus. The only way to get around this seems to configure KDE to use `Focus under mouse`. KDE warns you against this option as shown below, but no other option reliably works. The downside to this approach is, as noted by the KDE warning, that Alt-Tab won't work. If you really need this capability, you can always switch it to `Focus follows mouse` when you aren't playing pinball and switch it back when you are.
 
 ![Focus Under Mouse](img/linux/FocusUnderMouse.jpg)
 
