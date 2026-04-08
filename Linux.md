@@ -33,7 +33,7 @@ Given all this, let's future proof ourselves and develop a solid high-performanc
 
 KDE supports "Window Rules" available within System Settings that allows absolute positioning of any given window across one or more screens. The rules also support KDE's Kwin window manager concept of layers that have the order of priority shown below. Desktop has lowest priority and Overlay the highest. This gives more fine-grained control than another rule for "Keep above / below other windows"
 
-![KDE's Window Layers(img/linux/KWinLayers.jpg)
+![KDE's Window Layers](img/linux/KWinLayers.jpg)
 
 We will demonstrate by example how to setup VPinFE + VPinball on a two screen pincab with a 4K (`3840x2160`) Playfield configured as the Primary display and a 16:10 (`2560x1600`) Backglass display on the right. KDE's Display Configuration window ends up looking like this.
 
