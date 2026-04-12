@@ -93,9 +93,6 @@ The last part of this is getting the Window Focus correct. The issue is that VPi
 
 While Sway is very barebones compared to KDE, it is attractive to somebody running a dedicated VPinball setup that wants to maximize the resources the host PC gives to the application. [VPin creator @superhac](https://github.com/superhac) has come up with a Sway script that does just this. The full script [can be found at this Discord link](<https://discord.com/channels/652274650524418078/1466077300377518234/1492837551441182873>). The relevant snippet for VPX is provided below. The idle portion of the configuration is included to help save your screen if you're running an OLED. Include this in your `~/.config/sway/config` and edit it to your liking.
 
-> [!CAUTION]
-> The VPinFE window title need to be verified. Check those first if the script doesn't work quite right for you
-
 ```
 <snip the "Variables section that defines basic direction keys, terminal emulator, and app launcher>
 ...
