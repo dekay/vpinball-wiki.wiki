@@ -6,7 +6,14 @@
 
 ## Table of Contents
 - [Running VPinball Under Wayland](#running-vpinball-under-wayland)
+  - [The Problem With Wayland](#the-problem-with-wayland)
+  - [The Problem With Everything Other Than Wayland](#the-problem-with-everything-other-than-wayland)
+  - [Setting Up Window Rules and Window Focus in KDE](#setting-up-window-rules-and-window-focus-in-kde)
+  - [Setting Up Window Rules and Window Focus in Sway](#setting-up-window-rules-and-window-focus-in-sway)
 - [Troubleshooting](#troubleshooting)
+  - [Can't Enable 4K60 on Samsung TVs](#cant-enable-4k60-on-samsung-tvs)
+  - [Can't Enable 4K60 on LG TVs running Batocera](#cant-enable-4k60-on-lg-tvs-running-batocera)
+  - [Can't enable 4K120 VRR 10Bit Color on AMD GPUs](cant-enable-4k120-vrr-10bit-color-on-amd-gpus)
 
 ## Running VPinball Under Wayland
 
@@ -27,7 +34,7 @@ X11 had a great run but its days are numbered. Gnome has already dropped X11 sup
 
 XWayland essentially offers a bridge between X11 and Wayland. It is an X server that runs under Wayland and provides compatibility for native X11 applications that are yet to provide Wayland support. However, window placement isn't guaranteed to work when using XWayland either: apps can make a request for screen and position placement but those requests may not be honored. Your mileage may vary. Another strike against XWayland is that [lag *may* be double that](https://davidjusto.com/articles/m2p-latency/#results) of X11, pure Wayland or even Windows.
 
-Given all this, let's future proof ourselves and develop a solid high-performance solution that works on KDE.
+Given all this, let's future proof ourselves and develop a couple of solid high-performance solutions: one for KDE and then one for Sway.
 
 ### Setting Up Window Rules and Window Focus in KDE
 
@@ -82,9 +89,68 @@ The last part of this is getting the Window Focus correct. The issue is that VPi
 
 ![Focus Under Mouse](img/linux/FocusUnderMouse.jpg)
 
+### Setting Up Window Rules and Window Focus in Sway
+
+While Sway is very barebones compared to KDE, it is attractive to somebody running a dedicated VPinball setup that wants to maximize the resources the host PC gives to the application. [VPin creator @superhac](https://github.com/superhac) has come up with a Sway script that does just this. The full script [can be found at this Discord link](<https://discord.com/channels/652274650524418078/1466077300377518234/1492837551441182873>). The relevant snippet for VPX is provided below. The idle portion of the configuration is included to help save your screen if you're running an OLED. Include this in your `~/.config/sway/config` and edit it to your liking.
+
+> [!CAUTION]
+> The VPinFE window title need to be verified. Check those first if the script doesn't work quite right for you
+
+```
+<snip the "Variables section that defines basic direction keys, terminal emulator, and app launcher>
+...
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+output DP-2 resolution 3840x2160 position 0 0
+output DP-3 resolution 1920x1080 position 3840 0
+output HDMI-A-1 resolution 1920x1080 position 5870 0
+
+workspace 1 output DP-2
+workspace 2 output DP-3
+workspace 3 output HDMI-A-1
+
+assign [title="^VPinFE DMD$"] 3
+assign [title="^VPinFE BG$"] 2
+assign [title="^VPinFE Table$"] 1
+
+assign [title="^Visual Pinball Score View$"] 3
+assign [title="^Visual Pinball Backglass$"] 2
+assign [title="^Visual Pinball Player$"] 1
+
+# turn off mouse auto focus
+focus_follows_mouse no
+
+# Auto-switch to it when it appears (aka Force Focus)
+for_window [title="^Table Screen$"] focus
+for_window [title="^Visual Pinball Player$"] focus
+
+### Idle configuration
+#
+# Example configuration:
+#
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+#
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+...
+<snip other stuff including input configuration, key bindings, movement keys, workspaces & layout stuff, etc)
+```
+
+Note the following in the script above
+- Sway treats the screens as a continuous set of pixels, similar to KDE. Screens are placed by pixel offset from the origin of the first screen rather than by screen number
+- The Sway implementation has a mechanism that handles window focus but it works differently than KDE's. Sway forces focus to a new window when it appears vs. the KDE method that gives focus to the window on the highest layer under the mouse.
+
 ## Troubleshooting
 
-### Can't enable 4K60 on Samsung TVs
+### Can't Enable 4K60 on Samsung TVs
 
 #### The Problem
 
@@ -229,7 +295,7 @@ Yes. The modprobe config file in `/etc/modprobe.d/` persists across system updat
 
 Thanks to Major Frenchy on the Virtual Pinball Chat Discord for putting this information together ([Discord Reference](https://discord.com/channels/652274650524418078/1076655472846831667))
 
-### Can't enable 4K60 on LG TVs running Batocera
+### Can't Enable 4K60 on LG TVs Running Batocera
 
 This issue is similar to the Samsung issue above. Using the TV's remote control, go to Settings → General → External Devices → HDMI Settings → HDMI Deep Color → Enable 4k. You should then be able to select 60 Hz in Batocera without restarting ([Discord Reference](https://discord.com/channels/652274650524418078/1076655472846831667/1481766735685357750)).
 
