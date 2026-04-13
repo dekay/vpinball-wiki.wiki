@@ -154,23 +154,19 @@ Note the following in the script above
 
 ### Can't Enable 4K60 on Samsung TVs
 
-#### The Problem
-
-You built an awesome virtual pinball cabinet running Linux, your Nvidia GPU is connected to a Samsung 4K TV via HDMI, and:
+So you've built an awesome virtual pinball cabinet running Linux, your Nvidia GPU is connected to a Samsung 4K TV via HDMI, and:
 - Linux only offers 1920x1080 @ 60Hz over HDMI
 - If you manually force 4K, the screen says Out of Range
 - Using an HDMI-to-DisplayPort adapter gives you 4K but only at 30Hz
 - Everything works fine in Windows so the hardware is not broken
 
-#### Why Does This Happen?
+This happens because Samsung TVs ship with a setting called "HDMI UHD Color" that is `OFF` by default. When it is off, the TV advertises itself to every connected device — including your GPU — as an HDMI 1.4 device. HDMI 1.4 has a bandwidth ceiling that caps 4K at 30Hz and prevents 60Hz entirely. Windows quietly works around this by using a compressed color format (YCbCr 4:2:0) to squeeze 4K @ 60Hz through an HDMI 1.4 connection without telling you. The image looks okay but colour quality is reduced. Linux takes the TV at its word and simply refuses to offer modes the hardware claims it cannot do without explicit permission.
 
-Samsung TVs ship with a setting called HDMI UHD Color that is OFF by default. When it is off, the TV advertises itself to every connected device — including your GPU — as an HDMI 1.4 device. HDMI 1.4 has a bandwidth ceiling that caps 4K at 30Hz and prevents 60Hz entirely.
+If you happen to be using a passive HDMI-to-DP adapter, that doesn't change anything. They do not convert the signal — they just reshape the plug. The bandwidth is still limited by whatever HDMI version the TV is advertising. With "HDMI UHD Color" set to `OFF`, that is HDMI 1.4 which caps 4K at 30Hz. If your display has a DisplayPort input, the best long-term solution is to connect directly to that.
 
-Windows quietly works around this by using a compressed color format (YCbCr 4:2:0) without telling you. The image looks okay but colour quality is reduced. Linux takes the TV at its word and simply refuses to offer modes the hardware claims it cannot do.
+The steps that follow tell the Samsung TV to stop lying about its capabilities. Once HDMI UHD Color is enabled, the TV correctly advertises HDMI 2.0 support and true 4K @ 60Hz in full color becomes available immediately.
 
-#### The Solution
-
-The fix is to tell the Samsung TV to stop lying about its capabilities. Once HDMI UHD Color is enabled, the TV correctly advertises HDMI 2.0 support and 4K @ 60Hz becomes available immediately.
+Reference & Credit: [Major Frenchy on the Virtual Pinball Chat Discord](https://discord.com/channels/652274650524418078/1076655472846831667)
 
 **Step 1 — Enable HDMI UHD Color on your Samsung TV**
 
@@ -178,14 +174,17 @@ Using your Samsung TV remote, navigate to:
 
 *Settings → General → External Device Manager → HDMI UHD Color*
 
-Set it to ON for the HDMI port your PC is connected to (usually HDMI 1 or HDMI 2). After turning this on, your TV may go black for a second and reconnect. That is normal — it is re-negotiating the signal with your GPU. Now go to your Linux display settings and check if 3840x2160 @ 60Hz is now available. For many people this single step solves everything and you;re done.
-
 > [!TIP]
-> The steps below are optional but recommended to make the fix permanent and to improve driver behaviour.
+> On newer Samsung TVs and monitors the setting may be called Input Signal Plus or HDMI Black Level. Check under Connection, External Device Manager, or Input settings depending on your model year. The option to look for is anything that enables HDMI 2.0 or higher bandwidth on a specific port.
 
-**Step 2 — Apply the Nvidia HDMI 2.0 Driver Fix (Permanent)**
+Set it to ON for the HDMI port your PC is connected to (usually HDMI 1 or HDMI 2). After turning this on, your TV may go black for a second and reconnect. That is normal — it is re-negotiating the signal with your GPU. Now go to your Linux display settings and check if 3840x2160 @ 60Hz is now available. For many people this single step solves everything and you're done.
 
-Even with HDMI UHD Color enabled, the Nvidia driver on Linux sometimes still under-negotiates the HDMI version after a reboot. This one-liner permanently fixes that:
+> [!NOTE]
+> The two steps below are optional but recommended to make the fix permanent and improve driver behaviour.
+
+**Step 2 — Apply the Nvidia HDMI 2.0 Driver Fix**
+
+Even with HDMI UHD Color enabled, the Nvidia driver on Linux sometimes still under-negotiates the HDMI version after a reboot. This one-liner  fixes that *permanently* even across OS updates (including Bazzite, where the file is in the writable overlay).
 
 ```
 echo 'options nvidia NVreg_UseHDMI2deepColor=1' | sudo tee /etc/modprobe.d/nvidia-hdmi.conf```
@@ -200,43 +199,17 @@ cat /etc/modprobe.d/nvidia-hdmi.conf
 ```
 
 Then rebuild your initramfs so the setting is loaded at boot. 
+- On Fedora-based system, use `sudo dracut --force`
+- On Debian/Ubuntu-based systems use `sudo update-initramfs -u`
+ -On Arch use `sudo mkinitcpio -P linux`
 
-On Fedora-based system, use
-
-```
-sudo dracut --force
-```
-
-On Debian/Ubuntu-based systems use
-
-```
-sudo update-initramfs -u
-```
-
-And on Arch...
-
-```
-sudo mkinitcpio -P linux
-```
-
-Now reboot
-
-```
-reboot
-```
+You'll need to `reboot` after making these changes
 
 **Step 3 — Verify After Reboot**
 
-After rebooting, open a terminal and run:
-
-```
-xrandr
-```
-
 **TODO** Expand this section to cover Wayland.
 
-Look for your Samsung display (usually HDMI-A-1). You should now see 3840x2160 listed with 60Hz available. The currently active mode will have an asterisk (*) next to it. If it is not yet set to 4K @ 60Hz, open your display settings and select it manually. It should stick
-from now on.
+After rebooting, open a terminal and run `xrandr`. Look for your Samsung display (usually HDMI-A-1). You should now see `3840x2160` listed with 60Hz available. The currently active mode will have an asterisk (`*`) next to it. If it is not yet set to 4K @ 60Hz, open your display settings and select it manually. It should stick from now on.
 
 ### Diagnostic Commands (Advanced)
 
@@ -245,57 +218,21 @@ If the steps above did not work, these commands will help diagnose exactly what 
 First, check what your TV is advertising to Linux. For this,`edid-decode` will need to be installed if it isn't already
 
 - Nobara / Fedora: `sudo dnf install edid-decode`
-
 - Bazzite: `sudo rpm-ostree install edid-decode`
-
 - Arch: `sudo pacman -S v4l-utils`
 
-Run it...
+Run it with `sudo cat /sys/class/drm/card1-HDMI-A-1/edid | edid-decode`
 
-```
-sudo cat /sys/class/drm/card1-HDMI-A-1/edid | edid-decode
-```
-
-Look for the line `Maximum TMDS clock`. If it says `300 MHz`, the TV is still advertising HDMI 1.4. Go back and make sure HDMI UHD Color is ON. After enabling it, the value should jump to `600`.
+Look for the line `Maximum TMDS clock`. If it says `300 MHz`, the TV is still advertising HDMI 1.4. Go back and make sure HDMI UHD Color is `ON`. After enabling it, the value should jump to `600`.
 
 Next, check what resolutions and refresh rates are available by running `xrandr`. Your 4K display should appear as `HDMI-A-1`. Look for `3840x2160 entries`. If all refresh rates are `29.xx Hz`, the TV is still in HDMI 1.4 mode.
 
-Finally, make sure the proprietary `nvidia` driver is loaded and not the open-source `nouveau` driver. 
+Finally, make sure the proprietary `nvidia` driver is loaded and not the open-source `nouveau` driver. Bazzite and Nobara install the proprietary driver by default, but it is worth confirming with:
 
 ```
 nvidia-smi
 lsmod | grep nvidia
 ```
-Bazzite and Nobara install the proprietary driver by default, but it is worth confirming.
-
-#### Frequently Asked Questions
-
-##### Why did Windows work but Linux didn't?
-
-Windows silently uses a compressed colour format (YCbCr 4:2:0) to squeeze 4K @ 60Hz through an HDMI 1.4 connection. It never tells you it is doing this. Linux refused to do that without explicit permission, which is actually more correct behaviour. After this fix, Linux runs at
-true 4K @ 60Hz in full colour.
-
-##### Why does the HDMI-to-DisplayPort adapter only give 30Hz?
-
-Passive HDMI-to-DP adapters do not convert the signal — they just reshape the plug. The
-bandwidth is still limited by whatever HDMI version the TV is advertising. With HDMI UHD Color
-off, that is HDMI 1.4 which caps 4K at 30Hz. The best long-term solution is to connect directly
-via DisplayPort if your TV has a DP input.
-
-#### My Samsung menu looks different — I can't find HDMI UHD Color
-
-On newer Samsung TVs and monitors the setting may be called Input Signal Plus or HDMI
-Black Level. Check under Connection, External Device Manager, or Input settings depending on
-your model year. The option to look for is anything that enables HDMI 2.0 or higher bandwidth
-on a specific port.
-
-##### Will this fix survive updates?
-
-Yes. The modprobe config file in `/etc/modprobe.d/` persists across system updates. On Bazzite (which uses `rpm-ostree`), the file is in the writable overlay and will survive OS image updates.
-
-#### Credits
-
-Thanks to Major Frenchy on the Virtual Pinball Chat Discord for putting this information together ([Discord Reference](https://discord.com/channels/652274650524418078/1076655472846831667))
 
 ### Can't Enable 4K60 on LG TVs Running Batocera
 
