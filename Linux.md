@@ -10,7 +10,7 @@
   - [The Problem With Everything Other Than Wayland](#the-problem-with-everything-other-than-wayland)
   - [Setting Up Window Rules and Window Focus in KDE](#setting-up-window-rules-and-window-focus-in-kde)
   - [Setting Up Window Rules and Window Focus in Sway](#setting-up-window-rules-and-window-focus-in-sway)
-  - [Setting Up Window Rules and Window Focus in Hyprland](#setting-up-window-rules-and-window-focus-in-hyperland)
+  - [Setting Up Window Rules and Window Focus in Hyprland](#setting-up-window-rules-and-window-focus-in-hyprland)
 - [Troubleshooting](#troubleshooting)
   - [Can't Enable 4K60 on Samsung TVs](#cant-enable-4k60-on-samsung-tvs)
   - [Can't Enable 4K60 on LG TVs running Batocera](#cant-enable-4k60-on-lg-tvs-running-batocera)
