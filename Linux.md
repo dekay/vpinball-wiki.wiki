@@ -10,6 +10,7 @@
   - [The Problem With Everything Other Than Wayland](#the-problem-with-everything-other-than-wayland)
   - [Setting Up Window Rules and Window Focus in KDE](#setting-up-window-rules-and-window-focus-in-kde)
   - [Setting Up Window Rules and Window Focus in Sway](#setting-up-window-rules-and-window-focus-in-sway)
+  - [Setting Up Window Rules and Window Focus in Hyprland](#setting-up-window-rules-and-window-focus-in-hyperland)
 - [Troubleshooting](#troubleshooting)
   - [Can't Enable 4K60 on Samsung TVs](#cant-enable-4k60-on-samsung-tvs)
   - [Can't Enable 4K60 on LG TVs running Batocera](#cant-enable-4k60-on-lg-tvs-running-batocera)
@@ -23,7 +24,7 @@ Running VPinball under pure Wayland can be a frustrating experience because the 
 
 If Wayland won't allow the window placement capability we need, we need to use a Window Manager that works around the problem. Let's look at our options:
 - Gnome's Mutter Window Manager doesn't support window placement rules. Running VPinball under pure Wayland is not going to be a good time. Gnome also doesn't include the automatic taskbar hiding out of the box that we'd like to have.
-- [Sway](https://swaywm.org/) is a tiling window manager and Wayland compositor, not a full desktop environment. Rules can be written in Sway to manage the placement of windows on specific screens and positions, but most people will probably find Sway to be too bare-bones for their purposes.
+- [Sway](https://swaywm.org/) is a tiling window manager and Wayland compositor, not a full desktop environment. Rules can be written in Sway to manage the placement of windows on specific screens and positions, but most people will probably find Sway to be too bare-bones for their purposes. [Hyprland](https://hypr.land/) is similar but perhaps even more challenging for inexperienced users.
 - KDE's KWin Window Manager *does* support window placement rules, *does* support taskbar hiding out of the box, and *does* support automatic cursor hiding to boot. It also supports a wide range of window focus options that we'll need to get everything running smoothly, is easy to use, very popular, and well supported. The icing on the cake is that KDE offers an edge across many games and graphics workloads vs Gnome both [on AMD](https://www.phoronix.com/review/ubuntu-2604-gnome-kde) and [on NVidia](https://www.phoronix.com/review/nvidia-595-kde-gnome).
 
 ### The Problem With Everything Other Than Wayland
@@ -144,6 +145,10 @@ for_window [title="^Visual Pinball Player$"] focus
 Note the following in the script above
 - Sway treats the screens as a continuous set of pixels, similar to KDE. Screens are placed by pixel offset from the origin of the first screen rather than by screen number
 - The Sway implementation has a mechanism that handles window focus but it works differently than KDE's. Sway forces focus to a new window when it appears vs. the KDE method that gives focus to the window on the highest layer under the mouse.
+
+### Setting Up Window Rules and Window Focus in Hyprland
+
+[Hyprland](https://hypr.land/) is similar to Sway in that it is a tiling window manager and not a full-fledged desktop environment. [@patsoffice](https://github.com/patsoffice) has come up with a way to run VPinball + VinFE on Hyprland running NixOS(!). [This is the Discord announcement](https://discord.com/channels/652274650524418078/1076655472846831667/1493076814355238962), the Readme [is here](https://github.com/patsoffice/dotfiles/blob/hyprland-experiment/HYPRLAND_README.md), and the `.nix` config [is here](https://github.com/patsoffice/dotfiles/blob/hyprland-experiment/hosts/pinball/home.nix).
 
 ## Troubleshooting
 
