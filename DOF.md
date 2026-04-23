@@ -37,3 +37,9 @@ The DOF Config Tool will only generate those `ini` files for the hardware that y
 </p>
 
 But what happens if you have multiples of a given Device? The DOF Config Tool has you covered. Note in the table above that there are gaps in the numbering between the different hardware devices. The DOF Config Tool will increment the base number for each additional board you have. For example, let's say you have a lot of LED's and have three Wemos D1 Mini's to control them. The Wemos is considered a `ws2811` device as noted in the table above, so the filename corresponding to the first D1 will have the name `directoutputconfig30.ini`. The DOF config tool then increments filenames by `1`, so `directoutputconfig31.ini` will represent the second D1 mini and `directoutputconfig32.ini` the third. Only the Ultimarc PAC Drive seems to be limited to one unit per cab.
+
+A udev rule, under Linux, seems to be required for accessing (writing to) a Pinscape device (ie. NXP FRDM-KL25Z). This rule could be named, for example: `/etc/udev/rules.d/99-pinscape.rules`
+Rule contents:
+`SUBSYSTEM=="hidraw", ATTRS{idVendor}=="fafa", ATTRS{idProduct}=="00f0", GROUP="plugdev", MODE="0666"`
+After creating the rule, reboot, or issue commands:
+`sudo udevadm control --reload-rules && sudo udevadm trigger`
