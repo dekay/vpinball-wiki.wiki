@@ -7,38 +7,12 @@ Download them at: https://www.vpforums.org/index.php?app=downloads&showfile=1362
 
 If your table is not in that list of roms pressing `F3` (reset PinMAME) or restarting the table should do the trick.
 
-_There currently is a vpinball standalone bug where the [DMD window disappears when pressing F3](https://github.com/vpinball/vpinball/issues/1334)._
-
 ### How should I organize all the files for all my tables?
 
 > [!NOTE]
-> At time of writing, the Windows version of VPinball *only* supports all files within a single directory. The Standalone version is more flexible.
+> The 10.8.0 Windows version of VPinball *only* supports all files within a single directory. The Standalone version is more flexible.
 
-The Standalone version of Visual Pinball provides a lot of flexibility on how you can organize your files. One way is just to pile everything into a single directory, but this gets unwieldy over time as the number of tables you collect increases. One recommendation is separate directories per table, with a defined directory structure within to keep everything organized. Note the where `<table>` is used below, the same filename *must* be repeated *exactly* for each file extension. For example, a `Table folder` named `AC-DC LUCI Premium VR` that has a table file named `AC-DC LUCI Premium VR (Stern 2013) v1.1.vpx` might have `AC-DC LUCI Premium VR (Stern 2013) v1.1.vbs` and `AC-DC LUCI Premium VR (Stern 2013) v1.1.directb2s` support files. In addition, these filenames are case sensitive on non-Windows platforms.
-```
-- Table folder
-    - <table>.vpx
-    - <table>.vbs (if necessary)
-    - <table>.ini (if desired)
-    - <table>.directb2s (if desired)
-    - music (if table has music)
-       - *
-    - pupvideos (if table has pup)
-       - *
-    - pinmame
-       - roms
-          - <rom>.zip
-       - altcolor
-          - <rom>
-             - <rom>.cRZ (if you want)
-       - altsound
-          - <rom>
-             - * (if you want)
-       - nvram
-          - <rom>.nv (if you want)
-       - ini
-          - <rom>.ini (if you want)
-```
+The recommended file layout was changed during the VPinball 10.8.1 development cycle and is now [documented on the VPinball Github](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md)
 
 ### I see "Factory Settings Restored" and "Bookkeeping Totals Cleared" but the table won't play
 
@@ -46,15 +20,19 @@ Some tables create a Nonvolatile RAM (NVRAM) file on first run and hang at this 
 
 ### The volume on some tables is too low
 
-Tables like Star Trek: The Next Generation determine their volume from a setting in the ROM. In VPinball, you would turn up the volume as you would on a real machine.
+There is no "standard" volume across all tables so some are louder than others. You can adjust the sound volume from VPinball's `F12` menu or use the `-` and `=` keyboard shortcuts. When you make these adjustments within the LiveUI in VPinball 10.8.1+, you can choose to save the volume globally or per-table. More on per-table `.ini` settings [is discussed here](VPinball-Ini/#pertableini), [here](VPinball-Ini/#musicvolume), and [here](VPinball-Ini/#soundvolume).
+
+In addition, Pinmame-based tables (those that use ROMs) faithfully reproduce the manufacturer's method of setting the volume, and that method was done differently by different manufacturers at different times. [This set of tutorials on VPForums](https://www.vpforums.org/index.php?app=tutorials&cat=9) covers many different variations.
+
+Let's look at Star Trek: The Next Generation as an example. You would turn up the volume as you would on a real machine.
 
   - Open the (virtual) coin door with the `END` key. Mobile users without an `End` key may need to use a Bluetooth keyboard for this.
-  - Adjust the volume with the `8` and `9` keys representing Volume Down and Volume Up
+  - Adjust the volume with the `8` and `9` keys representing the Volume Down and Volume Up service buttons. It is recommended that you don't set the volume to the maximum value in the ROM to avoid clipping: for a ROM that supports a maximum volume of `30`, it is best to go no higher than `26` or `27`.
   - Press the `End` key again to close the (virtual) coin door
   - Exit the table. The settings will be saved to an NVRAM file.
   - Start the table again and the new volume levels should take effect immediately.
 
-Having said this, there is no "standard" volume setting across all tables and you might need to tweak those tables which don't have ROM-based volume control. Some tables support volume adjustment in-game from the F12 menu. You can also use per-table `.ini` settings for this [as discussed here](VPinball-Ini/#pertableini), [here](VPinball-Ini/#musicvolume), and [here](VPinball-Ini/#soundvolume).
+Note that just because a table is ROM-based doesn't mean that the ROM supports volume adjustment. Tables like "Diner" just had an analog volume knob for this purpose.
 
 ### How can I compile VPinball for my platform from source?
 
@@ -62,5 +40,4 @@ Instructions for compiling VPinball for any of its supported platforms [are on G
 
 ### I use Batocera. How can I get the very latest version of VPinball installed?
 
-This section has been moved to the Batocera wiki page:  
-[Batocera Wiki Page](https://github.com/dekay/vpinball-wiki/wiki/Batocera#how-can-i-get-the-very-latest-version-of-vpinball-installed)
+See the [Batocera Page](https://github.com/dekay/vpinball-wiki/wiki/Batocera#how-can-i-get-the-very-latest-version-of-vpinball-installed) on this wiki.
