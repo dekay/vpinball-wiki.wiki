@@ -56,6 +56,10 @@ You can't do it per Default, you have to add for each Table an SCV, if you want 
 A [Feature Request](https://github.com/vpinball/vpinball/issues/3112) is still open.
 ![image](https://github.com/user-attachments/assets/270f294f-6538-40b4-8192-93fdbe7f5446)
 
+Which SCV you use for which DMD?
+
+<img width="1640" height="2360" alt="IMG_2163" src="https://github.com/user-attachments/assets/bdf282ae-49c1-4eb0-8e1f-00ddf1e1bb4e" />
+
 
 Also you can change the Color of the DMD. Here is the Part of the Scoreview Plugin which Colors are supported. You only need to exchange this explression in the SCV-File you use.
 ![IMG_1861](https://github.com/user-attachments/assets/5a009bdd-534e-4ddc-99cf-61c9610b7287)
