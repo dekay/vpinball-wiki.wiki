@@ -57,8 +57,7 @@ A [Feature Request](https://github.com/vpinball/vpinball/issues/3112) is still o
 ![image](https://github.com/user-attachments/assets/270f294f-6538-40b4-8192-93fdbe7f5446)
 
 Which SCV you use for which DMD?
-<img width="1640" height="1459" alt="IMG_2163" src="https://github.com/user-attachments/assets/36702eab-6ce1-4cfb-8b50-56342646af22" />
-
+![Image](https://github.com/user-attachments/assets/36702eab-6ce1-4cfb-8b50-56342646af22)
 
 
 Also you can change the Color of the DMD. Here is the Part of the Scoreview Plugin which Colors are supported. You only need to exchange this explression in the SCV-File you use.
