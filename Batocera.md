@@ -189,7 +189,7 @@ nano /userdata/system/configs/vpinball/batocera-vpx-upgrade.sh
 Find **line 3** where it says:
 
 ```bash
-GITHUB_PAT=""
+PAT="PUT YOU OWN github_pat HERE"
 ```
 
 Paste your GitHub PAT between the quotes, so it looks like this example:
@@ -200,11 +200,7 @@ GITHUB_PAT="abcdef123456"
 
 ### 5. (Optional) Change the version branch or rendering backend
 
-By default, the script downloads the **OpenGL (GL)** version of VPX from the master branch.
-
-If you want the **BGFX** (modern graphics backend) version instead, edit **line 56** and replace `contains("GL")` with `contains("BGFX")`.
-
-You can also specify a different GitHub branch to install by modifying the same line.
+By default, the script downloads the `BGFX` (modern graphics backend) version from the master branch. If you want the OpenGL version instead, edit **line 93** and replace `"BGFX"` with `"GL"`. You can also specify a different GitHub branch to install other than `master` by modifying the same line.
 
 For more details about the different VPX flavors and rendering backends, see the [About Visual Pinball — VPX Flavors](https://github.com/dekay/vpinball-wiki/wiki/About-Visual-Pinball#vpx-flavors) page.
 
@@ -222,11 +218,9 @@ Run the script by entering this command in the terminal (assuming you are in the
 
 ```bash
 ./batocera-vpx-upgrade.sh
-After it runs successfully, you will see the new version folder created inside:
-
-```bash
-/system/configs/vpinball
 ```
+
+After it runs successfully, you will see the new version folder created inside `/system/configs/vpinball`.
 
 > [!Note] 
 > If your tables fail to launch after running the script:  
