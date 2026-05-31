@@ -40,12 +40,13 @@ Features & Add-Ons
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
-* [Mappin an External Game Controller](https://github.com/dekay/vpinball-wiki/wiki/map-external-Gamecontroller)
+* [Mapping an External Game Controller](https://github.com/dekay/vpinball-wiki/wiki/map-external-Gamecontroller)
 * [Standalone (Mobile) using VR-Table with Puppack](https://github.com/dekay/vpinball-wiki/wiki/Standalone-(Mobile)-using-VR%E2%80%90Table-with-Puppack)
 
 DIY
 ---
 * [Docking Station for Mobile Devices](https://github.com/dekay/vpinball-wiki/wiki/Dockingstation-for-Mobile-Devices)
+* [Pinscape KL25Z & Pinscape Pico Controllers](Pinscape-KL25Z-and-Pinscape-Pico-Controllers)
 
 VPinFE Frontend
 ---
