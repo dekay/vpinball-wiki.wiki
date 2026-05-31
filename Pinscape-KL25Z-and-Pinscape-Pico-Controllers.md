@@ -28,7 +28,7 @@ sudo apt install python3-hid joystick
 
 - Open a text editor and create a `disable_pinscape_reboot.py` script with the following contents.
 
-```
+```python
 import time
 import hid
 
