@@ -85,7 +85,7 @@ For anybody on Linux that might want to control the IR transmitter on a Pinscape
 - figure out the code your remote sends for controlling your TV using the Pico's IR receiver and Windows GUI.
 
 > [!IMPORTANT]
-> The Pico uses its own custom encoding representation so looking up online codes won't work**.
+> The Pico uses its own custom IR encoding representation so the standard IR codes you'll find online won't work.
 
 For an LG C2 used in this example the codes are
 ```
@@ -93,7 +93,7 @@ Power Toggle: 01.02.04FB08F7
 Power On: 01.02.04FBC43B
 Power Off: 01.02.04FBC53A
 ```
-- Send that code using `hidapitester`. The 64 bit value at the end has to be expressed as little endian so those bytes have to be swapped when passing to `hidapitester`. Repeat the code three times to make sure the TV gets it. Use `-q` for quiet mode to suppress the script output. For example, to turn the TV on...
+- Send codes using `hidapitester`. The 64 bit value at the end has to be expressed as little endian so those bytes have to be swapped when passing to `hidapitester`. Repeat the code three times to make sure the TV gets it. Use `-q` for quiet mode to suppress the script output. For example, to turn the TV on...
 ```
 ./hidapitester --vidpid fafa:eaeb --usagePage 6 --usage 0 -q -l 64 --open --send-output 4,0x13,0x01,0x02,0x3B,0xC4,0xFB,0x04,0x03 --close
 ```
