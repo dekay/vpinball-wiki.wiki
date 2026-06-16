@@ -38,8 +38,81 @@ The DOF Config Tool will only generate those `ini` files for the hardware that y
 
 But what happens if you have multiples of a given Device? The DOF Config Tool has you covered. Note in the table above that there are gaps in the numbering between the different hardware devices. The DOF Config Tool will increment the base number for each additional board you have. For example, let's say you have a lot of LED's and have three Wemos D1 Mini's to control them. The Wemos is considered a `ws2811` device as noted in the table above, so the filename corresponding to the first D1 will have the name `directoutputconfig30.ini`. The DOF config tool then increments filenames by `1`, so `directoutputconfig31.ini` will represent the second D1 mini and `directoutputconfig32.ini` the third. Only the Ultimarc PAC Drive seems to be limited to one unit per cab.
 
-A udev rule, under Linux, seems to be required for accessing (writing to) a Pinscape device (ie. NXP FRDM-KL25Z). This rule could be named, for example: `/etc/udev/rules.d/99-pinscape.rules`
-Rule contents:
-`SUBSYSTEM=="hidraw", ATTRS{idVendor}=="fafa", ATTRS{idProduct}=="00f0", GROUP="plugdev", MODE="0666"`
-After creating the rule, reboot, or issue commands:
+## Manually Created Configuration Files
+
+The online DOF config tool does a great job of generating the various device configuration `ini` files that you'll need for your hardware, but there are two that you'll need to generate on your own
+
+<a name="cabinetxml"></a>
+### The cabinet.xml File
+
+If you are trying to set up addressable LEDs, this is the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). This file defines things like the connection settings to your microcontroller and the specific details of the LED strings and matrices you have connected to it. There is *a lot* of complexity in this file that the tool thankfully hides from you. **You can call this file whatever you like** (we'll use `cabinet.xml` througout this wiki) but the name **must** match that defined in `GlobalConfig_B2SServer.xml` discussed next. Furthermore...
+
+> [!WARNING]
+> The `cabinet.xml` file is sometimes required even if you aren't using addressable LEDs!
+
+Let's say you are using a PinOne Controller. That controller requires a parameter called `AutoConfigEnabled` to be set to `true` for the device to be properly detected and understood by DOF. If all you had was a PinOne controller and no LEDs or other devices to communicate with, the `cabinet.xml` would look like this.
+
+```
+<?xml version="1.0"?>
+<Cabinet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <AutoConfigEnabled>true</AutoConfigEnabled>
+</Cabinet>
+```
+
+If you had a PinOne *and* an addressable LED controller, the line `<AutoConfigEnabled>true</AutoConfigEnabled>` would have to be appear as the second last line in the file before `</Cabinet>`.
+
+<a name="globalconfigxml"></a>
+### The GlobalConfig_B2SServer.xml File
+
+The `GlobalConfig_B2SServer.xml` contains several settings for logging that you can set to either `true` or `false`. But perhaps more importantly, it also contains the name of the `cabinet.xml` config file describing the detailed toy configuration mentioned above, so these two things need to match. A sample `GlobalConfig_B2SServer.xml` file is provided below. It tells DOF that you've named the file detailing your setup discussed previously in a config file named `cabinet.xml`. The logging settings within this file will make troubleshooting a lot easier should the need arise later.
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<GlobalConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <DOFPath />
+  <CabinetConfigFilePattern>{GlobalConfigDirectory}/cabinet.xml</CabinetConfigFilePattern>
+  <EnableLogging>true</EnableLogging>
+  <ClearLogOnSessionStart>true</ClearLogOnSessionStart>
+  <LogFilePattern>{GlobalConfigDirectory}/DirectOutput.log</LogFilePattern>
+</GlobalConfig>
+```
+
+<a name="doffilelocations"></a>
+## DOF-Related File Locations
+
+On Windows, place all config files related to DOF in the directory `C:\DirectOutput\config`. On Linux / Mac, they go into a `directoutputconfig` subdirectory within the folder that contains the `VPinballX.ini` file (the location of which is documented [here](Glossary/#inilocation)). Create that subdirectory if need be, and remember that directory names on Linux / Mac are case sensitive. So for example...
+
+```
+/home/dk/.local/share/VPinballX/10.8/directoutputconfig/
+```
+
+> [!NOTE]
+> The difference in locations between Windows and others systems is because the former uses an external plugin while the Linux / Mac versions use [the libdof library](https://github.com/jsm174/libdof) that is compiled in as part of VPinball itself.
+
+## Hardware Access Permissions
+
+<a name="udev"></a>
+### Linux
+
+A udev rule, under Linux, is required for accessing most if not all USB devices. For example, a Pinscape device (NXP FRDM-KL25Z) might have a `99-pinscape.rules` file in `/etc/udev/rules.d` like so:
+
+```
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="fafa", ATTRS{idProduct}=="00f0", GROUP="plugdev", MODE="0666"
+```
+
+After creating the rule, reboot or issue this command for it to take effect.
+
 `sudo udevadm control --reload-rules && sudo udevadm trigger`
+
+<a name="tipsandtricks"></a>
+## Tips and Tricks
+
+### Speeding Up Startup
+
+The usual default in the `cabinet.xml` file has the `AutoConfigEnabled` parameter set to `true`. That setting is necessary for PinOne devices but isn't for Teensy or Wemos devices. Try setting this parameter to `false` for faster startup time whenever a table is started.
+
+## Troubleshooting
+
+##### I'm on Linux / Mac and my USB connected device isn't being detected.
+
+If you are sure your `cabinet.xml` is properly set up for the device but you are seeing messages in the `DirectOutput.log` file like `device scan found 0 devices`, then this is probably a permissions issue. On Linux [you'll need to set up a udev rule](#udev) to gain access.
