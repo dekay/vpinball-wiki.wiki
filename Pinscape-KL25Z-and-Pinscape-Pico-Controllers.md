@@ -13,7 +13,7 @@
 The [Pinscape KL25Z](https://github.com/mjrgh/Pinscape_Controller) is mjr's first generation pinball controller based off of NXP's FRDM-KL25Z FRDM Development Board.
 
 > [!CAUTION]
-> The newest version of the FRDM-KL25Z development board **does not* have the onboard accelerometer used for sensing nudges that the older versions of the board had. If the board has a USB-C port, it will be the newer version. Either see if you can find older stock sporting the micro-USB connector or consider the [Pinscape Pico](#pinscape-pico).
+> The newest version of the FRDM-KL25Z development board **does not** have the onboard accelerometer used for sensing nudges that the older versions of the board had. If the board has a USB-C port, it will be the newer version. Either see if you can find older stock sporting the micro-USB connector or consider the [Pinscape Pico](#pinscape-pico).
 
 ### Prevent KL25Z from rebooting 
 
