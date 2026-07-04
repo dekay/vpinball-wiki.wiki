@@ -7,6 +7,7 @@
 - [Pinscape Pico](#pinscape-pico)
   - [Nudge & Plunger Setup](#nudge-plunger-setup)
   - [TV On / Off Control using Linux](#tv-on-off-control-using-linux)
+  - [Sending a Key Event When Coin Door Opens & Closes](#sending-a-key-event-when-coin-door-opens-closes)
 
 ## Pinscape KL25Z
 
@@ -170,3 +171,17 @@ and to turn it off
 In practice, using the Pico to turn the TV on and a logout script to turn the TV off works well assuming the TV is always connected to AC. This way the Pico can turn on the TV as soon as the power inputs to the Pico stabilize, and the script can turn off the TV without worrying about power to the Pico being lost before the code can be sent.
 
 More on using hidapitester with the Pico can be found on [this gist](<https://gist.github.com/jsm174/d8711b7ea4af4501090f96f1db808202>)
+
+### Sending a Key Event When Coin Door Opens & Closes
+
+Many cabs have a coin door switch that is normally closed (NC) when the door is shut. VPinball likes the `End` keyboard key sent once when the coin door opens and again when the coin door closes. This can be configured in the Pico's JSON config as follows (Reference: [VPForums post](https://www.vpforums.org/index.php?showtopic=57486))
+
+```json
+{
+    type: "pulse",
+    source: { type: "74hc165", chip: 1, port: "E", debounceTimeOff: 10000, debounceTimeOn: 10000, lowPassFilterRiseTime: 50, lowPassFilterFallTime: 50 },// Button header input pin #13
+    action: { type: "key", key: "end", },
+},
+```
+
+The key here is the `pulse` setting that doesn't care about the state of the switch (Closed or Open) but on the transition between the two. Change the `type`, `chip`, and `port` settings appropriate for the wiring of your switch.
