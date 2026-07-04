@@ -1,6 +1,13 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
+## Table of Contents
+- [Pinscape KL25Z](#pinscape-kl25z)
+  - [Prevent KL25Z from rebooting](#prevent-kl25z-from-rebooting)
+- [Pinscape Pico](#pinscape-pico)
+  - [Nudge & Plunger Setup](#nudge-plunger-setup)
+  - [TV On / Off Control using Linux](#tv-on-off-control-using-linux)
+
 ## Pinscape KL25Z
 
 The [Pinscape KL25Z](https://github.com/mjrgh/Pinscape_Controller) is mjr's first generation pinball controller based off of NXP's FRDM-KL25Z FRDM Development Board.
@@ -77,6 +84,64 @@ if __name__ == "__main__":
 ## Pinscape Pico
 
 The [Pinscape Pico](https://github.com/mjrgh/PinscapePico) is mjr's next generation pinball controller based off of Raspberry Pi's RP2040 microcontroller.
+
+### Nudge & Plunger Setup
+
+The 10.8.1+ versions of VPinball support simultaneous position and speed inputs for the plunger and simultaneous velocity and acceleration inputs for nudge. The setup on the Pico is in turn a bit tricky because [the example configuration templates in mjr's repository](https://github.com/mjrgh/PinscapePico/tree/main/GUIConfigTool/ConfigTemplates) don't show an example of how to configure the Pico for this capability. So what we need to do is dive into [the Pico's JSON Configuration Reference](http://mjrnet.org/pinscape/PinscapePico/Help/JSONConfigRef.htm). Specifically, we'll show how to wire the nudge and plunger into the `gamepad` section of the Pico's json config file that looks like this:
+
+```json
+     gamepad: {
+        enable: boolean,
+        rx: string,
+        ry: string,
+        rz: string,
+        slider1: string,
+        slider2: string,
+        x: string,
+        y: string,
+        z: string,
+     },
+```
+
+But what are the valid `string` values and what goes where?  That's where [the gamepad section of the json docs comes in](http://mjrnet.org/pinscape/PinscapePico/Help/JSONConfigRef.htm#gamepad.x), where it shows all possible values.
+
+> "lis3dh.temperature", "lis3dh.x", "lis3dh.y", "lis3dh.z", "lis3dsh.temperature", "lis3dsh.x", "lis3dsh.y", "lis3dsh.z", "mc3416.x", "mc3416.y", "mc3416.z", "mxc6655xa.temperature", "mxc6655xa.x", "mxc6655xa.y", "mxc6655xa.z", "nudge.vx", "nudge.vy", "nudge.vz", "nudge.x", "nudge.y", "nudge.z", "null", "pico_adc", "pico_adc[0]", "pico_adc[1]", "pico_adc[2]", "pico_adc[3]", "plunger.sensor", "plunger.speed", "plunger.z", "plunger.z0"
+
+The approach we'll take here requires you to have a `plunger` and `nudge` section configured elsewhere in your json file. We'll put the nudge settings on the x & y axis of the gamepad and the plunger on the z axis.
+
+```json
+     gamepad: {
+        enable: true,
+        rx: "nudge.x",
+        ry: "nudge.y",
+        rz: "plunger.z0",
+        x: "nudge.vx",
+        y: "nudge.vy",
+        z: "plunger.speed",
+     },
+```
+
+All of this translates to
+- enable the gamepad emulation on the Pinscape Pico
+- put the side nudge `x` and front nudge `y` acceleration values on the gamepad `rx` and `ry` axis
+- put the plunger `z0` position on the gamepad `rz` axis
+- don't use the sliders
+- put the side nudge `vx` and front nudge `vy` velocity values on the gamepad `x` and `y` axis
+- put the plunger `speed` value on the gamepad `z` axis
+
+> [!IMPORTANT]
+> Each sensor reading has to connect to a *different* axis on the gamepad. When you get into VPX to configure the nudge and plunger inputs, you'll specify each axis once and only once. *However*, which sensor reading maps to which gamepad axis in the json file is arbitrary and up to you.
+
+> [!WARNING]
+> At time of writing (early July 2026), there appears to be [a bug in VPX's reworked plunger code](https://github.com/vpinball/vpinball/issues/3590) where it behaves strangely if both position *and* velocity inputs are specified. If you can't get this to work, try changing the plunger `Velocity sensor` input to `Unmapped` and see if that helps out in the meantime.
+
+Admittedly there is some confusing stuff here because the nomenclature used by mjr in the json definition isn't consistent. For example...
+- nudge velocities are `vx` and `vy` but the corresponding plunger reading is `speed` instead of `vz`
+- nudge accelerations are `x` and `y` rather than `ax` and `ay`. This is probably because the accelerometer sends processed acceleration values
+
+You might also be wondering about the use of `plunger.z0` instead of `plunger.z` that you'll come across in [the example configuration templates](https://github.com/mjrgh/PinscapePico/tree/main/GUIConfigTool/ConfigTemplates). That's because mjr recommends the use of `z0` for those programs (like VPX 10.8.1+) that can process plunger position and speed inputs at the same time. From [the GUI Config Tool's help file](https://github.com/mjrgh/PinscapePico/blob/main/GUIConfigTool/Help/PlungerCal.htm)...
+
+> *For newer programs that support the Pinscape Plunger Speed Axis input, use Z0 for the position axis.  Simulators that accept the speed input don't have to attempt the hopeless task of inferring the speed from the position reports alone, since they get the true speed directly from the device.  They therefore don't need any special processing in the position reports to help them calculate the speed, so they can handle the instantaneous position reports of the Z0 input.*
 
 ### TV On / Off Control using Linux
 
