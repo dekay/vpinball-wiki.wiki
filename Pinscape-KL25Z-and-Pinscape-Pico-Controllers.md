@@ -5,9 +5,9 @@
 - [Pinscape KL25Z](#pinscape-kl25z)
   - [Prevent KL25Z from rebooting](#prevent-kl25z-from-rebooting)
 - [Pinscape Pico](#pinscape-pico)
-  - [Nudge & Plunger Setup](#nudge-plunger-setup)
-  - [TV On / Off Control using Linux](#tv-on-off-control-using-linux)
-  - [Sending a Key Event When Coin Door Opens & Closes](#sending-a-key-event-when-coin-door-opens-closes)
+  - [Nudge & Plunger Setup](#nudge--plunger-setup)
+  - [TV On / Off Control using Linux](#tv-on--off-control-using-linux)
+  - [Sending a Key Event When Coin Door Opens & Closes](#sending-a-key-event-when-coin-door-opens--closes)
 
 ## Pinscape KL25Z
 
