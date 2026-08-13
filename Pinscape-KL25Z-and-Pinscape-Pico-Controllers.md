@@ -2,85 +2,13 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
 ## Table of Contents
-- [Pinscape KL25Z](#pinscape-kl25z)
-  - [Prevent KL25Z from rebooting](#prevent-kl25z-from-rebooting)
 - [Pinscape Pico](#pinscape-pico)
   - [Nudge & Plunger Setup](#nudge--plunger-setup)
   - [TV On / Off Control using Linux](#tv-on--off-control-using-linux)
   - [Sending a Key Event When Coin Door Opens & Closes](#sending-a-key-event-when-coin-door-opens--closes)
-
-## Pinscape KL25Z
-
-The [Pinscape KL25Z](https://github.com/mjrgh/Pinscape_Controller) is mjr's first generation pinball controller based off of NXP's FRDM-KL25Z FRDM Development Board.
-
-> [!CAUTION]
-> The newest version of the FRDM-KL25Z development board **does not** have the onboard accelerometer used for sensing nudges that the older versions of the board had. If the board has a USB-C port, it will be the newer version. Either see if you can find older stock sporting the micro-USB connector or consider the [Pinscape Pico](#pinscape-pico).
-
-### Prevent KL25Z from rebooting 
-
-There's an issue that a default Pinscape board will reset every 10 seconds if the joystick output is not read. During this reset, keyboard events don't work.
-
-On Windows, this reset can be disabled in the Pinscape Config Tool
-- Open the PinscapeConfigTool.exe on your Windows PC.
-- Go to the Settings menu.
-- Locate and uncheck the Reboot on Disconnect (or Reset and Disconnect) option.
-- Click "Program KL25Z" at the bottom of the window to save the changes to your board.
-
-If you're on Linux or Mac and don't have access to Windows to run this tool, there is a workaround.
-
-- Install the `python3-hid` and `joystick` packages. On Ubuntu 26.4, that looks like
-
-```
-sudo apt install python3-hid joystick
-```
-
-- Open a text editor and create a `disable_pinscape_reboot.py` script with the following contents.
-
-```python
-import time
-import hid
-
-# Replace the values below with the VID and PID of your Pinscape board
-# Example from dmesg:
-# [  171.788113] input: mjrnet Pinscape Controller as /devices/pci0000:00/0000:00:02.1/0000:05:00.0/usb1/1-1/1-1:1.0/0003:FAFA:00F7.0014/input/input35
-VID = 0xFAFA
-PID = 0x00F7
-
-def send(dev, data):
-    packet = [0x00] + data
-    dev.write(packet)
-
-def main():
-    dev = hid.device()
-    dev.open(VID, PID)
-
-    print("Connected to Pinscape")
-
-    # Config variable 12 = disconnectRebootTimeout
-    # Set to 0 = disabled
-    send(dev, [66, 12, 0, 0, 0, 0, 0, 0])
-    print("Set disconnectRebootTimeout = 0")
-
-    time.sleep(0.3)
-
-    # Save config to flash and reboot
-    # 65, 6, 1 = save, wait 1 second, then reboot
-    send(dev, [65, 6, 1, 0, 0, 0, 0, 0])
-    print("Config saved to flash. Board should not reboot anymore.")
-
-    dev.close()
-
-if __name__ == "__main__":
-    main()
-```
-
-- Run this command to keep the board "listening":
-
-`jstest /dev/input/by-id/usb-mjrnet_Pinscape_Controller_xxxxxxxxx-joystick`
-
-- then in another terminal, run the `disable_pinscape_reboot.py` script:
-
-`sudo python3 disable_pinscape_reboot.py`
+  - [Debouncing Switches](#debouncing-switches)
+- [Pinscape KL25Z](#pinscape-kl25z)
+  - [Prevent KL25Z from rebooting](#prevent-kl25z-from-rebooting)
 
 ## Pinscape Pico
 
@@ -185,3 +113,90 @@ Many cabs have a coin door switch that is normally closed (NC) when the door is 
 ```
 
 The key here is the `pulse` setting that doesn't care about the state of the switch (Closed or Open) but on the transition between the two. Change the `type`, `chip`, and `port` settings appropriate for the wiring of your switch.
+
+### Debouncing Switches
+
+You might find that some of your switches sometimes act as they've been pressed more than once. For example, you select "Start" and it acts like you've pressed it twice for a two player game. That can be fixed by messing with the `debounceTimeOn` and `debounceTimeOff` parameters in the json config for that button. For example...
+
+```json
+        // Button #4
+        {   // This switch seems noisy so adjust its debounce time up from the 1500 / 1000 microsecond default
+            source: { type: "74hc165", chip: 0, port: "H", active: "low", debounceTimeOn: 5000, debounceTimeOff: 4000},
+            action: { type: "key", key: "1" },     // "1" = Start button
+        },
+```
+
+Change the `type`, `chip`, and `port` settings appropriate for the wiring of your switch.
+
+## Pinscape KL25Z
+
+The [Pinscape KL25Z](https://github.com/mjrgh/Pinscape_Controller) is mjr's first generation pinball controller based off of NXP's FRDM-KL25Z FRDM Development Board.
+
+> [!CAUTION]
+> The newest version of the FRDM-KL25Z development board **does not** have the onboard accelerometer used for sensing nudges that the older versions of the board had. If the board has a USB-C port, it will be the newer version. Either see if you can find older stock sporting the micro-USB connector or consider the [Pinscape Pico](#pinscape-pico).
+
+### Prevent KL25Z from rebooting 
+
+There's an issue that a default Pinscape board will reset every 10 seconds if the joystick output is not read. During this reset, keyboard events don't work.
+
+On Windows, this reset can be disabled in the Pinscape Config Tool
+- Open the PinscapeConfigTool.exe on your Windows PC.
+- Go to the Settings menu.
+- Locate and uncheck the Reboot on Disconnect (or Reset and Disconnect) option.
+- Click "Program KL25Z" at the bottom of the window to save the changes to your board.
+
+If you're on Linux or Mac and don't have access to Windows to run this tool, there is a workaround.
+
+- Install the `python3-hid` and `joystick` packages. On Ubuntu 26.4, that looks like
+
+```
+sudo apt install python3-hid joystick
+```
+
+- Open a text editor and create a `disable_pinscape_reboot.py` script with the following contents.
+
+```python
+import time
+import hid
+
+# Replace the values below with the VID and PID of your Pinscape board
+# Example from dmesg:
+# [  171.788113] input: mjrnet Pinscape Controller as /devices/pci0000:00/0000:00:02.1/0000:05:00.0/usb1/1-1/1-1:1.0/0003:FAFA:00F7.0014/input/input35
+VID = 0xFAFA
+PID = 0x00F7
+
+def send(dev, data):
+    packet = [0x00] + data
+    dev.write(packet)
+
+def main():
+    dev = hid.device()
+    dev.open(VID, PID)
+
+    print("Connected to Pinscape")
+
+    # Config variable 12 = disconnectRebootTimeout
+    # Set to 0 = disabled
+    send(dev, [66, 12, 0, 0, 0, 0, 0, 0])
+    print("Set disconnectRebootTimeout = 0")
+
+    time.sleep(0.3)
+
+    # Save config to flash and reboot
+    # 65, 6, 1 = save, wait 1 second, then reboot
+    send(dev, [65, 6, 1, 0, 0, 0, 0, 0])
+    print("Config saved to flash. Board should not reboot anymore.")
+
+    dev.close()
+
+if __name__ == "__main__":
+    main()
+```
+
+- Run this command to keep the board "listening":
+
+`jstest /dev/input/by-id/usb-mjrnet_Pinscape_Controller_xxxxxxxxx-joystick`
+
+- then in another terminal, run the `disable_pinscape_reboot.py` script:
+
+`sudo python3 disable_pinscape_reboot.py`
