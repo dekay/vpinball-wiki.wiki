@@ -14,7 +14,7 @@
 - [Troubleshooting](#troubleshooting)
   - [Can't Enable 4K60 on Samsung TVs](#cant-enable-4k60-on-samsung-tvs)
   - [Can't Enable 4K60 on LG TVs running Batocera](#cant-enable-4k60-on-lg-tvs-running-batocera)
-  - [Can't enable 4K120 VRR 10Bit Color on AMD GPUs](cant-enable-4k120-vrr-10bit-color-on-amd-gpus)
+  - [Can't enable 4K120 VRR 10Bit Color on AMD GPUs](#cant-enable-4k120-vrr-10bit-color-on-amd-gpus)
 
 ## Running VPinball Under Wayland
 
@@ -240,6 +240,12 @@ This issue is similar to the Samsung issue above. Using the TV's remote control,
 
 ### Can't enable 4K120 VRR 10Bit Color on AMD GPUs
 
-**TODO**
+Open source support for HDMI 2.1 that would enable these features was blocked by the HDMI consortium when the standard was first introduced. That started to change when Linux 7.2 added Fixed Rate Link (FRL) code supporting the higher resolutions and refresh rates that HDMI 2.1 called up. The addition of code for Display Stream Compression (DSC), Variable Refresh Rate (VRR) and Auto Low Latency Modes (ALLM) became available in Linux 7.3 but is disabled by default. If you are running Linux 7.2 or 7.3 and want to enable these features, you can add the following to your kernel command line [according to this Reddit post](https://www.reddit.com/r/Bazzite/comments/1vwk8nu/hdmi_21_issues_after_enabling/):
 
-Problem description and solution found on [this Reddit post](https://www.reddit.com/r/linux_gaming/comments/1pkdfcm/ugreen_knight_the_holy_grail_of_hdmi_21_dongles/)
+```
+amdgpu.dcfeaturemask=0x402
+```
+
+These features are expected to be enabled by default in Linux 7.4 expected around the end of 2026. More details in [this article on Phoronix](https://www.phoronix.com/news/AMDGPU-HDMI-2.1-FRL-Default).
+
+4K120 VRR 10Bit color works out of the box on nVidia and Intel hardware because these capabilities are handled in the GPU's closed source firmware blobs.
