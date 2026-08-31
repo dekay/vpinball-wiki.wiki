@@ -4,6 +4,7 @@
 ## Table of Contents
 - [Pinscape Pico](#pinscape-pico)
   - [Nudge & Plunger Setup](#nudge--plunger-setup)
+  - [Using xInput](#using-xinput)
   - [TV On / Off Control using Linux](#tv-on--off-control-using-linux)
   - [Sending a Key Event When Coin Door Opens & Closes](#sending-a-key-event-when-coin-door-opens--closes)
   - [Debouncing Switches](#debouncing-switches)
@@ -74,6 +75,63 @@ Admittedly there is some confusing stuff here because the nomenclature used by m
 You might also be wondering about the use of `plunger.z0` instead of `plunger.z` that you'll come across in [the example configuration templates](https://github.com/mjrgh/PinscapePico/tree/main/GUIConfigTool/ConfigTemplates). That's because mjr recommends the use of `z0` for those programs (like VPX 10.8.1+) that can process plunger position and speed inputs at the same time. From [the GUI Config Tool's help file](https://github.com/mjrgh/PinscapePico/blob/main/GUIConfigTool/Help/PlungerCal.htm)...
 
 > *For newer programs that support the Pinscape Plunger Speed Axis input, use Z0 for the position axis.  Simulators that accept the speed input don't have to attempt the hopeless task of inferring the speed from the position reports alone, since they get the true speed directly from the device.  They therefore don't need any special processing in the position reports to help them calculate the speed, so they can handle the instantaneous position reports of the Z0 input.*
+
+### Using xInput
+
+Using the HID gamepad interface to emulate nudge & plunger and the HID keyboard interface to emulate button presses works well for most users. However, it seems that some mobile devices won't recognize the Pico when configured as such so it becomes necessary to use the xInput HID interface for both functions instead. The xInput interface doesn't have great examples of how this is done so The Wiki to the rescue.
+
+The first thing you probably want to do is disable the keyboard and gamepad interfaces within the Pico's json configuration.
+
+```
+    // HID keyboard interface.  Sends keyboard keystrokes to the PC.
+    keyboard: {
+        enable: false,
+    },
+
+    // HID gamepad interface.  Emulates a Windows gamepad
+    
+     gamepad: {
+        enable: false,
+     },
+```
+
+Next you'll want to configure the `xInput` section for the nudge and plunger setup. A configuration equivalent to that in the previous section for these two devices would look like this:
+
+```
+    xInput: {
+        enable: true,
+        xLeft: "nudge.x",               // connect accelerometer X axis to the XBox left X axis
+        yLeft: "nudge.y",               // connect accelerometer Y to the XBox left Y axis
+        leftTrigger: "plunger.z0",      // connect plunger position to the XBox left trigger
+        xRight: "nudge.vx",              // connect accelerometer X axis to the XBox right X axis
+        yRight: "nudge.vy",              // connect accelerometer X axis to the XBox right Y axis
+        rightTrigger: "plunger.speed",  // connect plunger velocity to the XBox right trigger
+     },
+```
+
+Review the previous section for a detailed description of what all these settings mean. If you don't have a nudge sensor or don't have a plunger sensor, just leave those corresponding lines out.
+
+As stated in the mjr example templates, button presses aren't configured in the `xInput` section. That is done instead in the `buttons` section of the json. Assuming you are wiring the buttons directly into the Pico's GPIO pins, the `buttons` json section would look like this.
+
+```
+    buttons: [
+        { 
+            source: { type: "gpio", gp: 0 },
+            action: { type: "xInput", button: "l3" },  
+        },
+        { 
+            source: { type: "gpio", gp: 1 },
+            action: { type: "xInput", button: "r3" }, 
+        },
+        // And so on for the rest of the buttons
+    ],
+```
+
+This is relatively self explanatory: `gpio` means the button is connected directly to the Pico's GPIO pin, `gp` is the GPIO number of that pin (**not** the physical pin number) for `type: "xInput"`. The only part that needs some clarity are the button names, and mjr's [JSON Configuration Reference docs](http://mjrnet.org/pinscape/PinscapePico/Help/JSONConfigRef.htm#buttons.action.type=xInput.button) come to the rescue once again. The button name can be...
+
+> One of: "a", "b", "back", "down", "l3", "lb", "left", "r3", "rb", "right", "start", "up", "x", "xbox", "y"
+
+This means you are limited to a maximum 15 possible button definitions, but that should still be ample for most users
 
 ### TV On / Off Control using Linux
 
