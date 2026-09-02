@@ -157,6 +157,8 @@ Note the following in the script above
 
 You might have seen references [like this one](https://www.vpforums.org/index.php?app=downloads&showfile=820) stating that the volume of individual audio channels for a Pinmame-based table can be done by hitting the `~` key with the DMD window focused, or that ROM settings can be changed by hitting the Tab key. Unfortunately this is not supported in the Standalone version at this time. Fortunately, there is a workaround: running Pinmame (actually xpinmame) to generate configuration files that VPinball will pick up and use. Unfortunately, getting xpinmame to run on a modern Linux system takes some extra messing around. Fortunately, it isn't that difficult to do once you know how.
 
+![Black Knight Running in xpinmame](img/linux/XPinmame.jpg)
+
 ### Setting Up XPinmame
 
 The first thing you want to do is get a recent version of Pinmame. You *could* compile it from scratch but it is much easier to just download the latest build. To do so:
