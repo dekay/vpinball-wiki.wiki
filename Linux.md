@@ -182,7 +182,7 @@ Let's fix the second problem first. **If you are running Wayland**, prepend the 
 XLIB_SKIP_ARGB_VISUALS=1 ./xpinmame -rompath /bigdisk/dk/games/pinmame/roms -scale 2 -dsp-plugin oss bk2k_l4
 ```
 
-Now that that is running, do you hear any sounds at all? If you hit the `~` key and then the Up / Down arrow keys, do you see settings for the individual audio channels? If so, you're pretty much good to go and can proceed to [Running](#running-xpinmame).
+Now that that is running, do you hear any sounds at all? If you hit the `~` key and then the Up / Down arrow keys, do you see settings for the individual audio channels? If so, you're pretty much good to go and can proceed to [Running XPinmame](#running-xpinmame).
 
 > [!IMPORTANT]
 > You need to have working sound before xpinmame will allow you to change sound-related settings.
