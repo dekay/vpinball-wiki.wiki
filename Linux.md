@@ -11,6 +11,7 @@
   - [Setting Up Window Rules and Window Focus in KDE](#setting-up-window-rules-and-window-focus-in-kde)
   - [Setting Up Window Rules and Window Focus in Sway](#setting-up-window-rules-and-window-focus-in-sway)
   - [Setting Up Window Rules and Window Focus in Hyprland](#setting-up-window-rules-and-window-focus-in-hyprland)
+- [Using Pinmame to Set Individual Channel Volumes and Dipswitch Settings](#using-pinmame-to-set-individual-channel-volumes-and-dipswitch-settings)
 - [Troubleshooting](#troubleshooting)
   - [Can't Enable 4K60 on Samsung TVs](#cant-enable-4k60-on-samsung-tvs)
   - [Can't Enable 4K60 on LG TVs running Batocera](#cant-enable-4k60-on-lg-tvs-running-batocera)
@@ -149,6 +150,66 @@ Note the following in the script above
 ### Setting Up Window Rules and Window Focus in Hyprland
 
 [Hyprland](https://hypr.land/) is similar to Sway in that it is a tiling window manager and not a full-fledged desktop environment. [@patsoffice](https://github.com/patsoffice) has come up with a way to run VPinball + VinFE on Hyprland running NixOS(!). [This is the Discord announcement](https://discord.com/channels/652274650524418078/1076655472846831667/1493076814355238962), the Readme [is here](https://github.com/patsoffice/dotfiles/blob/hyprland-experiment/HYPRLAND_README.md), and the `.nix` config [is here](https://github.com/patsoffice/dotfiles/blob/hyprland-experiment/hosts/pinball/home.nix).
+
+## Using Pinmame to Set Individual Channel Volumes and Dipswitch Settings
+
+### Intro
+
+You might have seen references [like this one](https://www.vpforums.org/index.php?app=downloads&showfile=820) stating that the volume of individual audio channels for a Pinmame-based table can be done by hitting the `~` key with the DMD window focused, or that ROM settings can be changed by hitting the Tab key. Unfortunately this is not supported in the Standalone version at this time. Fortunately, there is a workaround: running Pinmame (actually xpinmame) to generate configuration files that VPinball will pick up and use. Unfortunately, getting xpinmame to run on a modern Linux system takes some extra messing around. Fortunately, it isn't that difficult to do once you know how.
+
+### Setting Up XPinmame
+
+The first thing you want to do is get a recent version of Pinmame. You *could* compile it from scratch but it is much easier to just download the latest build. To do so:
+- make sure you're logged into Github. Get an account if you don't have one.
+- browse to [the Pinmame Actions page](https://github.com/vpinball/pinmame/actions)
+- locate a run built against the `master` branch that triggered a build of `xpinmame`, specifically `xpinmame-linux-x64`
+- download the artifact to your PC (it will have a name something like `xpinmame-3.7.0-468-f3eebd5-linux-x64`), extract it to a directory of your choice, and open a terminal in that directory
+- verify that an `xpinmame` executable exists in your current directory
+
+If you want to run it for, say, Black Knight with ROM name `bk2k_l4.zip` in the directory `/bigdisk/dk/games/pinmame/roms/`, you'd run the command below, acknowledging the disclaimer and game info screens when they appear.
+
+```
+./xpinmame -rompath /bigdisk/dk/games/pinmame/roms -dsp-plugin oss bk2k_l4
+```
+
+Note that the `.zip` extension for the ROM is not required. We've also specified the Open Sound System (OSS) for sound, which is ancient but the only one supported out of the box on xpinmame.
+
+This is where things start to get a bit tricky. If you're running on a modern Linux distro with PulseAudio or Pipewire for audio, you might not get any sound despite specifying `-dsp-plugin oss`. You might also find that the xpinmame window is transparent if you are running Wayland.
+
+Let's fix the second problem first. **If you are running Wayland**, prepend the command with `XLIB_SKIP_ARGB_VISUALS=1`. Let's also scale the display size by two to make it easier to read.
+
+```
+XLIB_SKIP_ARGB_VISUALS=1 ./xpinmame -rompath /bigdisk/dk/games/pinmame/roms -scale 2 -dsp-plugin oss bk2k_l4
+```
+
+Now that that is running, do you hear any sounds at all? If you hit the `~` key and then the Up / Down arrow keys, do you see settings for the individual audio channels? If so, you're pretty much good to go and can proceed to [Running](#running-xpinmame).
+
+> [!IMPORTANT]
+> You need to have working sound before xpinmame will allow you to change sound-related settings.
+
+If you don't hear any audio and hammering the Up / Down arrow keys only show settings for Brightness and Gamma, you'll need to install the Open Sound System device emulation package for your distro. It's name will vary but should be either `osspd` (e.g. Ubuntu) or `ossp` (e.g. Arch). You may also need to manually configure your system to start / enable the `ossp` service  (e.g. [Arch](https://wiki.archlinux.org/title/PulseAudio#ossp)) if your distro doesn't do that automatically (Ubuntu). Once this is installed and the service is running, you should be able to run `xpinmame` as before with
+
+```
+XLIB_SKIP_ARGB_VISUALS=1 ./xpinmame -rompath /bigdisk/dk/games/pinmame/roms -scale 2 -dsp-plugin oss bk2k_l4
+```
+
+but this time you should have working sound and Up / Down arrow keys that cycle through the various audio channels.
+
+As an alternative to installing `ossp` / `osspd`, and if you are running PulseAudio, you can simply use the PulseAudio OSS wrapper `padsp`:
+
+```
+XLIB_SKIP_ARGB_VISUALS=1 padsp ./xpinmame -rompath /bigdisk/dk/games/pinmame/roms -scale 2 -dsp-plugin oss bk2k_l4
+```
+
+### Running XPinmame
+
+You should now be able to run the ROM of your choice with working visuals and sound. With xpinmame running for the ROM of your choice (we'll use bk2k_l4 in this example):
+- change the volume of the individual audio channels by pressing `~` and using the up / down / left right arrows to set them as desired
+- change the dipswitch settings by hitting `Tab` and use the Up / Down arrow keys to navigate to "Dip Switches". Hit Enter and change them as you like.
+- exit xpinmame with `ESC`. It will write `bk2k_l4.cfg` and `default.cfg` to the directory`~.xpinmame/cfg`
+- copy **both** of those files into the table's `pinmame/cfg` directory, overwriting the files that might already be in there
+
+Run the table in VPX and verify that your changes were picked up.
 
 ## Troubleshooting
 
