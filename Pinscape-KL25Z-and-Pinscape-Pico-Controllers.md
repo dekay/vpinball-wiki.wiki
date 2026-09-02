@@ -95,7 +95,7 @@ Next, fill in the screen as shown for the side and front acceleration sensors. N
 - Leave the `Unit scale` for Velocity alone. It is automatically set to the proper value when you select the `Sensor unit`.
 - Leave all other values at their default, at least to start with.
 
-![Nudge Sensor Settings](img/settings/NudgeSensorSettings.jpg)
+![Nudge Sensor Settings](img/settings/NudgeSettings.jpg)
 
 > [!IMPORTANT]
 > If you are following these instructions for a non-Pinscape controller like the PinOne, it *probably* doesn't support sending velocity information over USB. If that's the case, leave the velocity sensors as `unmapped` and VPinball will calculate the velocity for you.
@@ -111,7 +111,7 @@ Next, fill in the screen as shown for the Position and Velocity sensors. Note th
 - Leave the `Unit scale` for Velocity alone. It is automatically set to the proper value when you select the `Sensor unit`.
 - Leave all other values at their default, at least to start with.
 
-![Plunger Sensor Settings](img/settings/PlungerSensorSettings.jpg)
+![Plunger Sensor Settings](img/settings/PlungerSettings.jpg)
 
 Once your Nudge and / or Plunger are setup, you'll see their values plotted in a graph over their respective settings page. Nudge the cabinet and take shots with the plunger to make sure you don't have something like Acceleration swapped with Velocity for nudging, or Velocity swapped with Position for the plunger.
 
