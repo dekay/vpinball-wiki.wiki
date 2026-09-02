@@ -76,6 +76,45 @@ You might also be wondering about the use of `plunger.z0` instead of `plunger.z`
 
 > *For newer programs that support the Pinscape Plunger Speed Axis input, use Z0 for the position axis.  Simulators that accept the speed input don't have to attempt the hopeless task of inferring the speed from the position reports alone, since they get the true speed directly from the device.  They therefore don't need any special processing in the position reports to help them calculate the speed, so they can handle the instantaneous position reports of the Z0 input.*
 
+Once the Pico setup is complete, you'll need to fire up VPinball and bring up the LiveUI menu with `F12`.
+
+> [!TIP]
+> These setup instructions also work for the KL25Z-based Pinscape controller and can be followed for the most part for other controllers as well.
+
+To add the nudge sensor, select `Nudge & Tilt Settings` and `Add a new nudge sensor`. This screenshot shows a setup with a nudge sensor already added.
+
+![Adding A Nudge Sensor](img/settings/AddNudgeSensor.jpg)
+
+Next, fill in the screen as shown for the side and front acceleration sensors. Note the following:
+- You want a `Nudge Sensor Type` of `Cabinet Sensor` because we're using a proper hardware-based cabinet-mounted accelerometer.
+- You want `Cabinet Weight` to be as close as you can get it. This value is important so don't leave it at the default `1 kg` unless your cabinet is actually a cigar box.
+- You want the four Acceleration and Velocity sensors to be on **different** inputs. **Do not** make the mistake of putting the Acceleration and Velocity inputs both on the same axis, like putting both on "Left Stick X". Each of the four values are different from each other and are represented on a different axis. The sensor selections are implemented as drop down lists. If your lists are empty, VPinball isn't recognizing the sensor for some reason.
+- You want to almost certainly use a `Sensor Unit` of `2 Gravity` for the side and front Acceleration sensors. The Pinscape Pico and most other vendors have accelerometers set up for this value. The exception *might* be the original Pinscape board. It supports 1G but it scales down to that in software, so it is best to set its firmware to use the 2G range and use that same value on this screen.
+- Leave the `Unit scale` for Acceleration alone. It is automatically set to the proper value when you select the `Sensor unit`. For a value of `2 Gravity`, the `Unit Scale` will calculate to 2 * 9.80665 m/s^2 = 19.613 m/s^2
+- You want to almost certainly use a `Sensor Unit` of `0.2048 m/s [Pinscape nudge velocity]` for the side and front Velocity sensors. That value is baked into the Pinscape's design.
+- Leave the `Unit scale` for Velocity alone. It is automatically set to the proper value when you select the `Sensor unit`.
+- Leave all other values at their default, at least to start with.
+
+![Nudge Sensor Settings](img/settings/NudgeSensorSettings.jpg)
+
+> [!IMPORTANT]
+> If you are following these instructions for a non-Pinscape controller like the PinOne, it *probably* doesn't support sending velocity information over USB. If that's the case, leave the velocity sensors as `unmapped` and VPinball will calculate the velocity for you.
+
+To add the plunger sensor, select `Plunger Settings` and `Add a new plunger sensor`. This screenshot shows a setup with a plunger sensor already added.
+
+![Adding A Plunger Sensor](img/settings/AddPlungerSensor.jpg)
+
+Next, fill in the screen as shown for the Position and Velocity sensors. Note the following:
+- You want the two Position and Velocity sensors to be on **different** inputs. **Do not** make the mistake of putting the Position and Velocity inputs both on the same axis, like putting both on "Left Trigger". The two values are different from each other and are represented on different axes. The sensor selections are implemented as drop down lists. If your lists are empty, VPinball isn't recognizing the sensor for some reason.
+- Start with a `Unit Scale` of 1 for the Position sensor.
+- You want to almost certainly use a `Sensor Unit` of `12.5 p.u/s [Pinscape plunger velocity]` for the Velocity sensor. That value is baked into the Pinscape's design.
+- Leave the `Unit scale` for Velocity alone. It is automatically set to the proper value when you select the `Sensor unit`.
+- Leave all other values at their default, at least to start with.
+
+![Plunger Sensor Settings](img/settings/PlungerSensorSettings.jpg)
+
+Once your Nudge and / or Plunger are setup, you'll see their values plotted in a graph over their respective settings page. Nudge the cabinet and take shots with the plunger to make sure you don't have something like Acceleration swapped with Velocity for nudging, or Velocity swapped with Position for the plunger.
+
 ### Using xInput
 
 Using the HID gamepad interface to emulate nudge & plunger and the HID keyboard interface to emulate button presses works well for most users. However, it seems that some mobile devices won't recognize the Pico when configured as such so it becomes necessary to use the xInput HID interface for both functions instead. The xInput interface doesn't have great examples of how this is done so The Wiki to the rescue.
