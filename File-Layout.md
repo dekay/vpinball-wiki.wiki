@@ -14,7 +14,7 @@ VPinball started in the 2000's as a Windows only all-in-one application with a s
 
 ## VPinball's Structure
 
-VPinball's is structured into three parts: the main application, the configuration files, and the table-related data. They parts are located on each host platform as follows:
+VPinball is structured into three parts: the main application, the configuration files, and the table-related data. They parts are located on each host platform as follows:
 - The main application
   - Windows: `C:\Program Files\...`
   - MacOS: `/Applications/VPinballX_BGFX.app/`
