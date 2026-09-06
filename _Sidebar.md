@@ -8,6 +8,7 @@ Overview
 
 Getting Started
 ---
+* [File Layout](File-Layout)
 * [Windows](Windows)
 * [Windows - Baller Installer](Windows-Baller-Installer)
 * [Other Operating Systems](Running-On-Other-OSs)
