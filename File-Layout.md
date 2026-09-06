@@ -1,0 +1,196 @@
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
+
+> [!NOTE]
+> This page expands upon the official [File Layout Documentation](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md#tables-folder-organization) on VPinball's Github with more details and examples. In the event of a discrepancy between that page and this one, the former is likely correct.
+
+> [!NOTE]
+> This page is a work in progress and will be expanded upon over time.
+
+VPinball started in the 2000's as a Windows only all-in-one application with a simple file layout scheme: put everything in a global folder mixing all types of assets together. The growth of the ecosystem over the years added a lot of new components and optional features, multiple front ends, thousands of tables, and cross-platform support that rendered this file layout scheme obsolete. A more organized layout was developed during the 10.8.1 development cycle to address this.
+
+> [!TIP]
+> For ease of transition from existing installations, the legacy file layout is still supported but discouraged: support for it will likely be dropped at some point.
+
+## VPinball's Structure
+
+VPinball's is structured into three parts: the main application, the configuration files, and the table-related data. They parts are located on each host platform as follows:
+- The main application
+  - Windows: `C:\Program Files\...`
+  - MacOS: `/Applications/VPinballX_BGFX.app/`
+  - Linux: dependent on how your distro has packaged it or where you self-installed it
+  - iOS, Android & Meta Quest: system application folder (not directly accessible)
+<a name="configlocation"></a>
+- The configuration files
+  - Windows: `C:\Users\<username>\AppData\Roaming\...`
+  - MacOS: `/Users/<username>/Library/Application Support/VPinballX`
+  - Linux: `/home/<username>/.local/share/VPinballX`
+  - Android & Meta Quest: `/data/data/org.vpinball.app/files/`
+  - iOS: preferences are stored in the app's Documents directory
+- The table and table-related data
+  - Windows: name and location are the user's choice, but often within `C:\Users\<username>\Documents\...`
+  - MacOS: name and location are the user's choice, but often within `/Users/<username>/Documents`
+  - Linux: name and location are the user's choice
+  - Android & Meta Quest: `/data/data/org.vpinball.app/files/`
+  - iOS: in the app's Documents directory
+
+Mobile platform notes:
+
+To simplify file management, VPX includes a **built-in web server** on all mobile platforms. Enable it in settings to upload tables and transfer files from any browser on the same network.
+- On Android, on first launch, VPX copies required assets from the APK to the app's internal storage, typically: `/data/data/org.vpinball.app/files/assets/`
+- On iOS, to provide additional user-friendly file access:
+  - The Documents folder is accessible via the **Files app** on the device
+  - When connected to a Mac, files can be transferred through **Finder**
+
+Starting with VPX 10.8.1, settings are stored in a subfolder per minor version, that is to say 10.8, 10.9, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
+
+## Global Settings and table overrides
+
+VPinball is a very flexible game engine with thousands of settings, allowing it to be used in a wide variety of use cases ranging from desktop computers, virtual reality headsets, pinball cabinets, mobile phones, minipinball devices based on single chip computers, etc.
+
+The settings system is based on 2 files:
+- the global settings file, named `VPinballX.ini` and stored in [the configuration file directory](#configlocation)
+- an optional table override file which is loaded and applied when playing a table, named against the table filename or containing folder. The table override file allows the user to tweak a few settings for playing a given table by overriding the settings defined in the global settings. More on this below.
+
+All the settings can be adjusted using the in-game UI, available when playing by pressing `F12`. When clicking the Save button (floppy disk image in top right corner of the window), the user is asked whether the modifications should be saved as global preferences, or as table overrides. Settings that have been overriden for the played table can be identified by a circle & dot icon in the in-game UI.
+
+For advanced uses, it is possible to specify the global and table override ini files on the command line.
+
+> [!TIP]
+> Run VPinball with `-help` to see all supported command line parameters e.g. `VPinballX_BGFX -help` for the BGFX version.
+
+## Table Folder Organization
+
+A Visual Pinball X table may come as a single `.vpx` file, but it will usually benefit from additional companion files: table overide ini file, backglass file, pupvideo folder, DMD colorization, music, etc. Therefore, it is preferred to store **each table in its own folder** along with its companion files.
+
+Moreover, to simplify and unify the way things are managed between the VPX application, the core plugins and third-party components, a common file search scheme is defined, based on a **folder per table** logic. Companion files are searched following these 3 steps:
+- first search along the table file, with a name matching the played table file,
+- then search along the table file, with a name matching the name of the folder containing the played table file,
+- finally, eventually search in a custom legacy folder (custom behavior is defined by each component).
+
+The following tree is an example of this file organization:
+```
+Table Name (Manufacturer Year)/              <= We created a dedicated folder to hold all the files for this table
+├── Table file v1.1.vpx                      <= This is the main VPX file
+├── Table file v1.1.ini                      <= This file holds the table setting overrides
+├── Table file v1.1.vbs                      <= For some reason, we decided to override the table script by a custom script
+├── Table file v1.1.scv                      <= ScoreView plugin will use this layout file if present (otherwise defaulting to its global scoreview folder)
+├── Table file v1.0.vpx                      <= For example, we decided to keep an older version for reference
+├── Table Name (Manufacturer Year).directb2s <= We chose to name the backglass after the folder name, as it is shared between all table versions
+├── Table Name (Manufacturer Year).info      <= This is an information file to store frontend datas, we decided to name after the folder name (not directly linked to VPX, see below)
+├── Installation.txt                         <= Additional file the table authors decided to include
+├── Rulesheet.pdf                            <= Additional file the table authors decided to include
+├── altsound/                                <= AltSound plugin will look here for altsound files
+│   └── xxx/
+│       └── ...
+├── cache/                                   <= VPX cache some informations for smoother play, they will be stored here
+│   └── ...
+├── medias/                                  <= This is a common folder to store frontend files (not directly linked to VPX, see below)
+│   ├── (Backglass) Table Name (Manufacturer Year).mp4
+│   ├── (Playfield) Table Name (Manufacturer Year).mp4
+│   ├── (Wheel) Table Name (Manufacturer Year).apng
+│   └── ...
+├── music/                                   <= Folder from which music are loaded when script use the PlayMusic command
+│   ├── Multiball Theme.ogg
+│   └── ...
+├── pinmame/                                 <= PinMAME plugin will look here for rom, nvram, config, and alias files
+│   ├── roms/
+│   │   ├── xxx.zip
+│   │   └── yyy.zip
+│   ├── nvram/
+│   │   ├── xxx.nv
+│   │   └── yyy.nv
+│   ├── cfg/
+│   │   ├── default.cfg
+│   │   ├── xxx.cfg
+│   │   └── yyy.cfg
+│   └── alias.txt
+├── pupvideos/                               <= PinUp player plugin will look here for pinup videos
+│   └── xxx/
+│       └── ...
+├── scripts/                                 <= When a table loads additional script, they are searched here as well as in core script folder
+│   └── ...
+├── serum/                                   <= Serum plugin will look here for colorization files
+│   └── xxx/
+│       └── xxx.crz
+├── Table Name.UltraDMD/                     <= Folder with FlexDMD or UltraDMD content (name is directly defined in the table script)
+│   └── ...
+├── user/                                    <= VPX stores values saved from script in this folder
+│   └── VPReg.stg
+└── vni/                                     <= VNI plugin will look here for colorization files
+    └── xxx/
+        ├── xxx.pal
+        └── xxx.vni
+```
+
+The following sections will explain these sections in more detail.
+
+### The Main Table Folder
+
+```
+Table Name (Manufacturer Year)/              <= We created a dedicated folder to hold all the files for this table
+├── Table file v1.1.vpx                      <= This is the main VPX file
+├── Table file v1.1.ini                      <= This file holds the table setting overrides
+├── Table file v1.1.vbs                      <= For some reason, we decided to override the table script by a custom script
+├── Table file v1.1.scv                      <= ScoreView plugin will use this layout file if present (otherwise defaulting to its global scoreview folder)
+├── Table file v1.0.vpx                      <= For example, we decided to keep an older version for reference
+├── Table Name (Manufacturer Year).directb2s <= We chose to name the backglass after the folder name, as it is shared between all table versions
+├── Table Name (Manufacturer Year).info      <= This is an information file to store frontend datas, we decided to name after the folder name (not directly linked to VPX, see below)
+```
+
+### The pinmame Subfolder
+
+The pinmame subfolder is the second most important folder in the table directory structure.
+
+```
+Table Name (Manufacturer Year)/              <= We created a dedicated folder to hold all the files for this table
+├── pinmame/                                 <= PinMAME plugin will look here for rom, nvram, config, and alias files
+│   ├── roms/
+│   │   ├── xxx.zip
+│   │   └── yyy.zip
+│   ├── nvram/
+│   │   ├── xxx.nv
+│   │   └── yyy.nv
+│   ├── cfg/
+│   │   ├── default.cfg
+│   │   ├── xxx.cfg
+│   │   └── yyy.cfg
+│   └── alias.txt
+```
+
+Tables that are recreations of real machines use [PinMAME](https://github.com/vpinball/pinmame) to emulate the electronic hardware and run the same code as the originals. If you are familiar with [MAME](https://www.mamedev.org/), PinMAME is the pinball equivalent. PinMAME is in fact built as an add-on to the historic MAME 0.76 source code.
+
+<a name="aliastxt"></a>
+TODO: Write up `alias.txt`
+
+#### The pinmame roms subfolder
+
+The `roms` folder contains the emulated machine's original program code in `.zip` format. VPinball *does not ship with ROMs* so you'll need to track them down for yourself. Thankfully, the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) will often provide a link to a table's ROM, often from sites like VPUniverse, VPForums, and Archive.org.
+
+Generally speaking, there is one zipped ROM file per table unless you have [specified an alias](#aliastxt). The name of the ROM is *completely unrelated* to the name of the table. For example, [Black Knight 2000 (Williams 1989)](https://virtualpinballspreadsheet.github.io/games?game=8ND2ag4u) has a VPX file named something like `Black Knight 2000 (Williams 1989) w VR Room v2.0.2.vpx` and a ROM named `bk2k_l4.zip`.
+
+<a name="missingroms"></a>
+*If a PinMAME-based game is not running after repeated attempts*, chances are VPinball can't find the correct ROMs. In the case of Black Knight, VPinball will display the message `Failed to start emulation of rom 'bk2k_l4'` on the playfield display and the table will appear frozen. The `vpinball.log` file in the [config directory](#configdir) will also show `NOT FOUND` messages like these:
+```
+2026-09-06 14:01:14.481 ERROR [33755] [PinMAME:PinMAME::OnLogMessage@235] display_rom_load_results():
+bk2k_u26.l4  NOT FOUND
+bk2k_u27.l4  NOT FOUND
+bk2k_u21.l1  NOT FOUND
+bk2k_u22.l1  NOT FOUND
+SOUND WAS DISABLED DUE TO PROBLEMS WITH SOUND ROMS
+ERROR: required files are missing, the game cannot be run.
+```
+
+If a PinMAME-based table freezes the first time you try to run it but works fine on subsequent runs, that is expect behavior as discussed in [the nvram section](the-pinmame-nvram-subfolder).
+
+> [!IMPORTANT]
+> **Never** unzip the ROM files! VPinball expects to find them zipped and won't be able to find them otherwise. For the same reason, **never** rename the ROM files: the ROM file name is specified within the PinMAME source code and can't be user-specified.
+
+#### The pinmame nvram subfolder
+
+PinMAME emulation of the real machine's hardware includes that of any non-volatile RAM (NVRAM) in that machine as required. The `nvram` folder then contains a file representing that data across runs. This type of data includes service menu settings, high scores, number of credits, etc.
+
+The name of the file will be the same as that of the ROM but with an `.nv` extension. Using [Black Knight 2000 (Williams 1989)](https://virtualpinballspreadsheet.github.io/games?game=8ND2ag4u), as an example, VPinball will require a ROM named `bk2k_l4.zip` and will create a file in the `nvram` subfolder named `bk2k_l4.nv`. There is one `.nv` file per table unless you have [specified an alias](#aliastxt). VPinball manages this file for you automatically so just let it do its thing and don't worry about it. Deleting the file effectively resets the machine to factory defaults.
+
+> [!IMPORTANT]
+> The first time you run many PinMAME-based tables, VPinball will lock up as soon as the main playfield is displayed because the `.nv` NVRAM file did not exist. Exit VPinball and try the table again. VPinball should create a default `.nv` file in the `nvram` subdirectory that allows it to start up successfully the second time. If VPinball locks up every time, [you might not have the ROMS installed correctly](#missingroms).
