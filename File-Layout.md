@@ -42,7 +42,7 @@ To simplify file management, VPX includes a **built-in web server** on all mobil
   - The Documents folder is accessible via the **Files app** on the device
   - When connected to a Mac, files can be transferred through **Finder**
 
-Starting with VPX 10.8.1, settings are stored in a subfolder per minor version, that is to say 10.8, 10.9, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
+Starting with VPX 10.8.1, settings are stored in a subdirectory per minor version, that is to say 10.8, 10.9, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
 
 ## Global Settings and table overrides
 
@@ -57,7 +57,7 @@ All the settings can be adjusted using the in-game UI, available when playing by
 For advanced uses, it is possible to specify the global and table override ini files on the command line.
 
 > [!TIP]
-> Run VPinball with `-help` to see all supported command line parameters e.g. `VPinballX_BGFX -help` for the BGFX version.
+> Run VPinball with `-help` from within a terminal to see all supported command line parameters e.g. `VPinballX_BGFX -help` for the BGFX version.
 
 ## Table Folder Organization
 
@@ -138,9 +138,9 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 ├── Table Name (Manufacturer Year).info      <= This is an information file to store frontend datas, we decided to name after the folder name (not directly linked to VPX, see below)
 ```
 
-### The pinmame Subfolder
+### The pinmame Subdirectory
 
-The pinmame subfolder is the second most important folder in the table directory structure.
+The `pinmame` subdirectory is the second most important folder in the table directory structure.
 
 ```
 Table Name (Manufacturer Year)/              <= We created a dedicated folder to hold all the files for this table
@@ -163,9 +163,9 @@ Tables that are recreations of real machines use [PinMAME](https://github.com/vp
 <a name="aliastxt"></a>
 TODO: Write up `alias.txt`
 
-#### The pinmame roms subfolder
+#### The pinmame/roms Subdirectory
 
-The `roms` folder contains the emulated machine's original program code in `.zip` format. VPinball *does not ship with ROMs* so you'll need to track them down for yourself. Thankfully, the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) will often provide a link to a table's ROM, often from sites like VPUniverse, VPForums, and Archive.org.
+The `roms` subdirectory within `pinmame` contains the emulated machine's original program code in `.zip` format. VPinball *does not ship with ROMs* so you'll need to track them down for yourself. Thankfully, the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) will often provide a link to a table's ROM, often from sites like VPUniverse, VPForums, and Archive.org.
 
 Generally speaking, there is one zipped ROM file per table unless you have [specified an alias](#aliastxt). The name of the ROM is *completely unrelated* to the name of the table. For example, [Black Knight 2000 (Williams 1989)](https://virtualpinballspreadsheet.github.io/games?game=8ND2ag4u) has a VPX file named something like `Black Knight 2000 (Williams 1989) w VR Room v2.0.2.vpx` and a ROM named `bk2k_l4.zip`.
 
@@ -181,16 +181,16 @@ SOUND WAS DISABLED DUE TO PROBLEMS WITH SOUND ROMS
 ERROR: required files are missing, the game cannot be run.
 ```
 
-If a PinMAME-based table freezes the first time you try to run it but works fine on subsequent runs, that is expect behavior as discussed in [the nvram section](the-pinmame-nvram-subfolder).
+If a PinMAME-based table freezes the first time you try to run it but works fine on subsequent runs, that is expect behavior as discussed in [the NVRAM section](#the-pinmamenvram-subdirectory).
 
 > [!IMPORTANT]
 > **Never** unzip the ROM files! VPinball expects to find them zipped and won't be able to find them otherwise. For the same reason, **never** rename the ROM files: the ROM file name is specified within the PinMAME source code and can't be user-specified.
 
-#### The pinmame nvram subfolder
+#### The pinmame/nvram Subdirectory
 
-PinMAME emulation of the real machine's hardware includes that of any non-volatile RAM (NVRAM) in that machine as required. The `nvram` folder then contains a file representing that data across runs. This type of data includes service menu settings, high scores, number of credits, etc.
+PinMAME emulation of the real machine's hardware includes that of any non-volatile RAM (NVRAM) in that machine as required. The `nvram` subdirectory within `pinmame` then contains a file representing that data across runs. This type of data includes service menu settings, high scores, number of credits, etc.
 
-The name of the file will be the same as that of the ROM but with an `.nv` extension. Using [Black Knight 2000 (Williams 1989)](https://virtualpinballspreadsheet.github.io/games?game=8ND2ag4u), as an example, VPinball will require a ROM named `bk2k_l4.zip` and will create a file in the `nvram` subfolder named `bk2k_l4.nv`. There is one `.nv` file per table unless you have [specified an alias](#aliastxt). VPinball manages this file for you automatically so just let it do its thing and don't worry about it. Deleting the file effectively resets the machine to factory defaults.
+The name of the file will be the same as that of the ROM but with an `.nv` extension. Using [Black Knight 2000 (Williams 1989)](https://virtualpinballspreadsheet.github.io/games?game=8ND2ag4u), as an example, VPinball will require a ROM named `bk2k_l4.zip` and will create a file in the `nvram` subdirectory named `bk2k_l4.nv`. There is one `.nv` file per table unless you have [specified an alias](#aliastxt). VPinball manages this file for you automatically so just let it do its thing and don't worry about it. Deleting the file effectively resets the machine to factory defaults.
 
 > [!IMPORTANT]
 > The first time you run many PinMAME-based tables, VPinball will lock up as soon as the main playfield is displayed because the `.nv` NVRAM file did not exist. Exit VPinball and try the table again. VPinball should create a default `.nv` file in the `nvram` subdirectory that allows it to start up successfully the second time. If VPinball locks up every time, [you might not have the ROMS installed correctly](#missingroms).
