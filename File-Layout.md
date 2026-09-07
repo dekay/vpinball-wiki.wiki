@@ -14,7 +14,9 @@
 - [Table Folder Organization](#table-folder-organization)
 - [The Main Table Folder](#the-main-table-folder)
   - [The `.vpx` Table File](#the-vpx-table-file)
-  - [The `directb2s` Backglass File](#the-directb2s-backglass-file)
+  - [The `.ini` Settings Override File](the-ini-settings-override-file)
+  - [The `.vbs` Sidecar File](the-vbs-sidecar-file)
+  - [The `.directb2s` Backglass File](#the-directb2s-backglass-file)
   - [The `pinmame` Subdirectory](#the-pinmame-subdirectory)
     - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
@@ -46,6 +48,8 @@ VPinball is structured into three parts: the main application, the configuration
   - Android & Meta Quest: `/data/data/org.vpinball.app/files/`
   - iOS: in the app's Documents directory
 
+Starting with VPX 10.8.1, settings are stored in a subdirectory per minor version, that is to say 10.8, 10.9, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
+
 ## File Management on Mobile Platforms
 
 To simplify file management, VPX includes a **built-in web server** on all mobile platforms. Enable it in settings to upload tables and transfer files from any browser on the same network.
@@ -54,22 +58,9 @@ To simplify file management, VPX includes a **built-in web server** on all mobil
   - The Documents folder is accessible via the **Files app** on the device
   - When connected to a Mac, files can be transferred through **Finder**
 
-Starting with VPX 10.8.1, settings are stored in a subdirectory per minor version, that is to say 10.8, 10.9, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
-
 ## Global Settings and Table Overrides
 
-VPinball is a very flexible game engine with thousands of settings, allowing it to be used in a wide variety of use cases ranging from desktop computers, virtual reality headsets, pinball cabinets, mobile phones, minipinball devices based on single chip computers, etc.
-
-The settings system is based on 2 files:
-- the global settings file, named `VPinballX.ini` and stored in [the configuration file directory](#configlocation)
-- an optional table override file which is loaded and applied when playing a table, named against the table filename or containing folder. The table override file allows the user to tweak a few settings for playing a given table by overriding the settings defined in the global settings. More on this below.
-
-All the settings can be adjusted using the in-game UI, available when playing by pressing `F12`. When clicking the Save button (floppy disk image in top right corner of the window), the user is asked whether the modifications should be saved as global preferences, or as table overrides. Settings that have been overriden for the played table can be identified by a circle & dot icon in the in-game UI.
-
-For advanced uses, it is possible to specify the global and table override ini files on the command line.
-
-> [!TIP]
-> Run VPinball with `-help` from within a terminal to see all supported command line parameters e.g. `VPinballX_BGFX -help` for the BGFX version.
+VPinball is a very flexible game engine with thousands of settings, allowing it to be used in a wide variety of use cases ranging from desktop computers, virtual reality headsets, pinball cabinets, mobile phones, minipinball devices based on single chip computers, etc. See [this section](#settings) for details on changing settings either globally or per table.
 
 ## Table Folder Organization
 
@@ -162,7 +153,55 @@ The VPinball program you installed on your machine does not include any tables b
 
 Having said that, some tables will require other files besides the `.vpx` file itself to run. For example, any table that emulates an original machine's CPU and audio hardware via [Pinmame](https://github.com/vpinball/pinmame) (e.g. [AC/DC Luci](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/), [The Addams Family](https://vpuniverse.com/files/file/20654-the-addams-family-bally-1992-2441vpx/), [Black Knight 2000](https://vpuniverse.com/files/file/9054-black-knight-2000-williams-1989-w-vr-room/), etc) *must* have the original ROM files to run as discussed [here](#roms).
 
+<a name="settings"></a>
+### The `.ini` Settings Override File
+
+VPinball's settings system is based on two files:
+- the global settings file, named `VPinballX.ini` and stored in [the configuration file directory](#configlocation)
+- an optional table override `.ini` file which is loaded and applied when playing a table, named against the table filename or containing folder. The table override file allows the user to tweak a few settings for playing a given table by overriding the settings defined in the global settings.
+
+All the settings can be adjusted using the in-game UI, available when playing by pressing `F12`. When clicking the Save button (floppy disk image in top right corner of the window), the user is asked whether the modifications should be saved as global preferences or as table overrides.
+
+![Save Settings](general/SaveSettings.jpg)
+
+![Save Choices](general/SaveChoices.jpg)
+
+Settings that have been overriden for the played table can be identified by a circle & dot icon in the in-game UI.
+
+For advanced uses, it is possible to specify the global and table override ini files on the command line.
+
+> [!TIP]
+> Run VPinball with `-help` from within a terminal to see all supported command line parameters e.g. `VPinballX_BGFX -help` for the BGFX version.
+
 ### The `.vbs` Sidecar File
+
+The `.vbs` "sidecar" file is a complete Visual Basic script file for the table that, if present, will override the VBScript file contained within the main `.vpx` file. There are a number of reasons why the original script might need to be overridden:
+- an older table might have issues running on newer versions of VPinball that can be fixed with some tweaks to the script
+- a table might not run properly on systems other than Windows without script changes
+- you want to tweak the script yourself based on some tips in the table documentation.
+
+A good example of a table needing a tweak to run on the latest version of VPinball is [Blood Machines 2.0](https://vpuniverse.com/files/file/9847-blood-machines-vpw-original) discussed in [this Github issue](https://github.com/vpinball/vpinball/issues/3900). Basically, Blood Machines has some hardcoded file paths that cause issues. Another example is [AC/DC Luci v1.1.3](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/) where the lighting looks bad on current VPinball implementations.
+
+The [VPX Standalone Scripts repo on Github](https://github.com/jsm174/vpx-standalone-scripts) contains table patches for a large number of tables and is often referred to on forums and in Discord. To install a patched table script from that repo using Blood Machines 2.0 as an example:
+- browse to the [VPX Standalone Scripts repo on Github](https://github.com/jsm174/vpx-standalone-scripts)
+- search for a folder that is *an exact match* with the table name *and* the table version you are trying to patch. Patches are **not** compatible across different names and / or versions. For our example, click on the folder named [`Blood Machines 2.0`](https://github.com/jsm174/vpx-standalone-scripts/tree/master/Blood%20Machines%202.0). You should see something like this:
+
+![Blood Machine 2.0 Patches](general/BloodMachinesPatches.jpg)
+
+- click on [Blood Machines 2.0.vbs](https://github.com/jsm174/vpx-standalone-scripts/blob/master/Blood%20Machines%202.0/Blood%20Machines%202.0.vbs) and you'll see something like the window below. **Ignore** the `.original` file. **Ignore** the `.patch` file.
+
+![Blood Machines 2.0 Raw File Access](general/BloodMachinesRaw.jpg)
+
+- click on the Down arrow button icon next to the pencil icon to download the file as raw text. Save the file *in the same directory* as the table's `.vpx` file. The two file names should be *exactly* the same with only the extension being different. If you have to manually change one or the other, the two are likely incompatible and the sidecar file won't work. The one exception is if at some point you manually renamed the `.vpx` file yourself. Your table directory should look like this
+
+```
+Blood Machines (Original 2022)
+├── Blood Machines 2.0.vbs
+├── Blood Machines 2.0.vpx
+... any other files ...
+```
+
+After running through these steps, give the table a try. VPinball should automatically pick up the sidecar `.vbs` file and override that contained within the `.vpx` file.
 
 ### The `.directb2s` Backglass File
 
