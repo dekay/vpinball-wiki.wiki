@@ -162,9 +162,9 @@ VPinball's settings system is based on two files:
 
 All the settings can be adjusted using the in-game UI, available when playing by pressing `F12`. When clicking the Save button (floppy disk image in top right corner of the window), the user is asked whether the modifications should be saved as global preferences or as table overrides.
 
-![Save Settings](general/SaveSettings.jpg)
+![Save Settings](img/general/SaveSettings.jpg)
 
-![Save Choices](general/SaveChoices.jpg)
+![Save Choices](img/general/SaveChoices.jpg)
 
 Settings that have been overriden for the played table can be identified by a circle & dot icon in the in-game UI.
 
@@ -186,11 +186,11 @@ The [VPX Standalone Scripts repo on Github](https://github.com/jsm174/vpx-standa
 - browse to the [VPX Standalone Scripts repo on Github](https://github.com/jsm174/vpx-standalone-scripts)
 - search for a folder that is *an exact match* with the table name *and* the table version you are trying to patch. Patches are **not** compatible across different names and / or versions. For our example, click on the folder named [`Blood Machines 2.0`](https://github.com/jsm174/vpx-standalone-scripts/tree/master/Blood%20Machines%202.0). You should see something like this:
 
-![Blood Machine 2.0 Patches](general/BloodMachinesPatches.jpg)
+![Blood Machine 2.0 Patches](img/general/BloodMachinesPatches.jpg)
 
 - click on [Blood Machines 2.0.vbs](https://github.com/jsm174/vpx-standalone-scripts/blob/master/Blood%20Machines%202.0/Blood%20Machines%202.0.vbs) and you'll see something like the window below. **Ignore** the `.original` file. **Ignore** the `.patch` file.
 
-![Blood Machines 2.0 Raw File Access](general/BloodMachinesRaw.jpg)
+![Blood Machines 2.0 Raw File Access](img/general/BloodMachinesRaw.jpg)
 
 - click on the Down arrow button icon next to the pencil icon to download the file as raw text. Save the file *in the same directory* as the table's `.vpx` file. The two file names should be *exactly* the same with only the extension being different. If you have to manually change one or the other, the two are likely incompatible and the sidecar file won't work. The one exception is if at some point you manually renamed the `.vpx` file yourself. Your table directory should look like this
 
