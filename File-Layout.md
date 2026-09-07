@@ -7,16 +7,17 @@
 > [!NOTE]
 > This page is a work in progress and will be expanded upon over time.
 
-
 ## Table of Contents
 - [VPinball's Structure](#vpinballs-structure)
 - [File Management on Mobile Platforms](#file-management-on-mobile-platforms)
 - [Global Settings and Table Overrides](#global-settings-and-table-overrides)
 - [Table Folder Organization](#table-folder-organization)
 - [The Main Table Folder](#the-main-table-folder)
-  - [The pinmame Subdirectory](#the-pinmame-subdirectory)
-    - [The pinmame/roms Subdirectory](#the-pinmameroms-subdirectory)
-    - [The pinmame/nvram Subdirectory](#the-pinmamenvram-subdirectory)
+  - [The `.vpx` Table File](#the-vpx-table-file)
+  - [The `directb2s` Backglass File](#the-directb2s-backglass-file)
+  - [The `pinmame` Subdirectory](#the-pinmame-subdirectory)
+    - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
+    - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
 
 VPinball started in the 2000's as a Windows only all-in-one application with a simple file layout scheme: put everything in a global folder mixing all types of assets together. The growth of the ecosystem over the years added a lot of new components and optional features, multiple front ends, thousands of tables, and cross-platform support that rendered this file layout scheme obsolete. A more organized layout was developed during the 10.8.1 development cycle to address this.
 
@@ -138,6 +139,8 @@ The following sections will explain these sections in more detail.
 
 ### The Main Table Folder
 
+Excluding subdirectories, the files within the main table folder are as follows:
+
 ```
 Table Name (Manufacturer Year)/              <= We created a dedicated folder to hold all the files for this table
 ├── Table file v1.1.vpx                      <= This is the main VPX file
@@ -149,7 +152,23 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 ├── Table Name (Manufacturer Year).info      <= This is an information file to store frontend datas, we decided to name after the folder name (not directly linked to VPX, see below)
 ```
 
-### The pinmame Subdirectory
+Each of these files will be discussed in their own subsection, followed by the subdirectories contained within.
+
+### The `.vpx` Table File
+
+Think of the `.vpx` file as "the table" or "the game". A `.vpx` file contains a table's artwork, sounds, layout,and scripting in a compressed format used by the latest version of Visual Pinball - Visual Pinball X. They are the product of a lot of hard work from the many talented creators in the virtual pinball community and we greatly appreciate their efforts.
+
+The VPinball program you installed on your machine does not include any tables besides a simple example. You'll need to download these tables separately. Fortunately, the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) has your back. It has a searchable index of over 5500 tables at time of writing, with more being created all the time. Take a look around, find something you like, and download it to your machine. Note that any table with a `.zip` extension will need to be extracted before VPinball will recognize it.
+
+Having said that, some tables will require other files besides the `.vpx` file itself to run. For example, any table that emulates an original machine's CPU and audio hardware via [Pinmame](https://github.com/vpinball/pinmame) (e.g. [AC/DC Luci](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/), [The Addams Family](https://vpuniverse.com/files/file/20654-the-addams-family-bally-1992-2441vpx/), [Black Knight 2000](https://vpuniverse.com/files/file/9054-black-knight-2000-williams-1989-w-vr-room/), etc) *must* have the original ROM files to run as discussed [here](#roms).
+
+### The `.vbs` Sidecar File
+
+### The `.directb2s` Backglass File
+
+TODO
+
+### The `pinmame` Subdirectory
 
 The `pinmame` subdirectory is the second most important folder in the table directory structure.
 
@@ -174,7 +193,8 @@ Tables that are recreations of real machines use [PinMAME](https://github.com/vp
 <a name="aliastxt"></a>
 TODO: Write up `alias.txt`
 
-#### The pinmame/roms Subdirectory
+<a name="roms"></a>
+#### The `pinmame/roms` Subdirectory
 
 The `roms` subdirectory within `pinmame` contains the emulated machine's original program code in `.zip` format. VPinball *does not ship with ROMs* so you'll need to track them down for yourself. Thankfully, the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) will often provide a link to a table's ROM, often from sites like VPUniverse, VPForums, and Archive.org.
 
@@ -197,7 +217,7 @@ If a PinMAME-based table freezes the first time you try to run it but works fine
 > [!IMPORTANT]
 > **Never** unzip the ROM files! VPinball expects to find them zipped and won't be able to find them otherwise. For the same reason, **never** rename the ROM files: the ROM file name is specified within the PinMAME source code and can't be user-specified.
 
-#### The pinmame/nvram Subdirectory
+#### The `pinmame/nvram` Subdirectory
 
 PinMAME emulation of the real machine's hardware includes that of any non-volatile RAM (NVRAM) in that machine as required. The `nvram` subdirectory within `pinmame` then contains a file representing that data across runs. This type of data includes service menu settings, high scores, number of credits, etc.
 
@@ -205,3 +225,7 @@ The name of the file will be the same as that of the ROM but with an `.nv` exten
 
 > [!IMPORTANT]
 > The first time you run many PinMAME-based tables, VPinball will lock up as soon as the main playfield is displayed because the `.nv` NVRAM file did not exist. Exit VPinball and try the table again. VPinball should create a default `.nv` file in the `nvram` subdirectory that allows it to start up successfully the second time. If VPinball locks up every time, [you might not have the ROMS installed correctly](#missingroms).
+
+#### The `pinmame/cfg` Subdirectory
+
+TODO
