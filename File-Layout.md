@@ -20,6 +20,7 @@
   - [The `pinmame` Subdirectory](#the-pinmame-subdirectory)
     - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
+  - [The `vni` DMD Colorization Subdirectory](#the-vni-DMD-Colorization-subdirectory)
 
 VPinball started in the 2000's as a Windows only all-in-one application with a simple file layout scheme: put everything in a global folder mixing all types of assets together. The growth of the ecosystem over the years added a lot of new components and optional features, multiple front ends, thousands of tables, and cross-platform support that rendered this file layout scheme obsolete. A more organized layout was developed during the 10.8.1 development cycle to address this.
 
@@ -71,6 +72,7 @@ Moreover, to simplify and unify the way things are managed between the VPX appli
 - then search along the table file, with a name matching the name of the folder containing the played table file,
 - finally, eventually search in a custom legacy folder (custom behavior is defined by each component).
 
+<a name="tree"></a>
 The following tree is an example of this file organization:
 ```
 Table Name (Manufacturer Year)/              <= We created a dedicated folder to hold all the files for this table
@@ -203,6 +205,14 @@ Blood Machines (Original 2022)
 
 After running through these steps, give the table a try. VPinball should automatically pick up the sidecar `.vbs` file and override that contained within the `.vpx` file.
 
+Should you wish to extract the VBScript `.vbs` file from the `.vpx` file so you can make your own changes, you can do so from the command line with the `-extractvbs` parameter and the path to the table. Here's an example for [Getaway - High Speed II](https://vpuniverse.com/files/file/12070-the-getaway-high-speed-ii-mod/) using the BGFX version of VPX on Linux:
+
+```
+./VPinballX_BGFX -extractvbs "/bigdisk/dk/games/vpinball/The Getaway - High Speed II (Williams 1992)/Getaway_(Williams 1992)_mod_1.0.vpx"
+```
+
+VPX will extract the `Getaway_(Williams 1992)_mod_1.0.vbs` script file and place it alongside the `Getaway_(Williams 1992)_mod_1.0.vpx` table file.
+
 ### The `.directb2s` Backglass File
 
 TODO
@@ -268,3 +278,80 @@ The name of the file will be the same as that of the ROM but with an `.nv` exten
 #### The `pinmame/cfg` Subdirectory
 
 TODO
+
+### The `vni` DMD Colorization Subdirectory
+
+VPinball supports a number of DMD colorization schemes that bring multiple colors to what were originally monochromatic displays. VNI is an older method originally designed for the [Pin2DMD project](https://pin2dmd.com) that delivered a full color LED DMD controller for real and virtual pinball machines. The VNI approach always requires two files: a `.pal` file and a `.vni` file. We won't talk much more about the format on this page because the wiki has [an entire page](vni-plugin) dedicated to the this format and all of the openly available tables it supports.
+
+This snippet from the [file layout tree](#tree) shows the file locations expected by the latest version of VPinball:
+
+```
+└── vni/
+    └── xxx/
+        ├── xxx.pal
+        └── xxx.vni
+```
+
+The trick is that you'll often find VNI colorization files as `pin2dmd.pal` and `pin2dmd.vni` so some renaming may be in order for some tables. An example of this is [Monster Bash (Williams 1998) VPWmod](https://vpuniverse.com/files/file/9091-monster-bash-williams-1998-vpwmod/). Let's use that table as an example.
+
+- Ensure you have VNI Plugin support enabled within VPinball: `F12` -> `Plugin Settings` -> `VNI` -> Enable -> Save changes -> Save globally
+- Assuming you already have the table itself working, create a `vni` directory within the Monster Bash table directory
+- Monster Bash's ROM is named `mb_106b` so create a subdirectory of that name within the `vni` directory
+- Head over to the wiki's [VNI plugin page](vni-plugin) and click on [Monster Bash](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/mb_106b/mb_106b/). Save the `pin2dmd.pal` and the `pin2dmd.vni` files to the `vni/mb106_b` directory
+- rename `pin2dmd.pal` to `mb106_b.pal` (skip this step if the file for your table is already named after the ROM)
+- rename `pin2dmd.vni` to `mb106_b.vni` (skip this step if the file for your table is already named after the ROM)
+
+When you're done, your table directory should look something like this:
+
+```
+Monster Bash (Williams 1998)
+├── Monster Bash (Williams 1998) VPWmod v1.0.vpx
+└── vni/
+    └── mb_106b/
+        ├── mb_106b.pal
+        └── mb_106b.vni
+... any other files ...
+```
+
+After running through these steps, give the table a try. VPinball should automatically pick up the files in the `vni` directory and you should be greeted with a colorized DMD display.
+
+![Monster Bash VNI display](https://github.com/user-attachments/assets/e35582fe-89a4-4134-8c5c-916581029f3c)
+
+Having said all that, VPinball *does* support `pin2dmd` file names at time of writing *but* this may break in the future if fallback support is removed:
+
+```
+Monster Bash (Williams 1998)
+├── Monster Bash (Williams 1998) VPWmod v1.0.vpx
+└── vni/
+    └── mb_106b/
+        ├── pin2dmd.pal
+        └── pin2dmd.vni
+... any other files ...
+```
+
+Ditto this layout...
+
+```
+Monster Bash (Williams 1998)
+├── Monster Bash (Williams 1998) VPWmod v1.0.vpx
+├── pinmame/
+    └── mb_106b/
+        ├── mb_106b.pal
+        └── mb_106b.vni
+... any other files ...
+```
+
+... and this one
+
+```
+Monster Bash (Williams 1998)
+├── Monster Bash (Williams 1998) VPWmod v1.0.vpx
+├── pinmame/
+    └── altcolor/
+        └── mb_106b/
+            └── pin2dmd.pal
+            └── pin2dmd.vni
+... any other files ...
+```
+
+
