@@ -7,6 +7,17 @@
 > [!NOTE]
 > This page is a work in progress and will be expanded upon over time.
 
+
+## Table of Contents
+- [VPinball's Structure](#vpinballs-structure)
+- [File Management on Mobile Platforms](#file-management-on-mobile-platforms)
+- [Global Settings and Table Overrides](#global-settings-and-table-overrides)
+- [Table Folder Organization](#table-folder-organization)
+- [The Main Table Folder](#the-main-table-folder)
+  - [The pinmame Subdirectory](#the-pinmame-subdirectory)
+    - [The pinmame/roms Subdirectory](#the-pinmameroms-subdirectory)
+    - [The pinmame/nvram Subdirectory](#the-pinmamenvram-subdirectory)
+
 VPinball started in the 2000's as a Windows only all-in-one application with a simple file layout scheme: put everything in a global folder mixing all types of assets together. The growth of the ecosystem over the years added a lot of new components and optional features, multiple front ends, thousands of tables, and cross-platform support that rendered this file layout scheme obsolete. A more organized layout was developed during the 10.8.1 development cycle to address this.
 
 > [!TIP]
@@ -34,7 +45,7 @@ VPinball is structured into three parts: the main application, the configuration
   - Android & Meta Quest: `/data/data/org.vpinball.app/files/`
   - iOS: in the app's Documents directory
 
-Mobile platform notes:
+## File Management on Mobile Platforms
 
 To simplify file management, VPX includes a **built-in web server** on all mobile platforms. Enable it in settings to upload tables and transfer files from any browser on the same network.
 - On Android, on first launch, VPX copies required assets from the APK to the app's internal storage, typically: `/data/data/org.vpinball.app/files/assets/`
@@ -44,7 +55,7 @@ To simplify file management, VPX includes a **built-in web server** on all mobil
 
 Starting with VPX 10.8.1, settings are stored in a subdirectory per minor version, that is to say 10.8, 10.9, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
 
-## Global Settings and table overrides
+## Global Settings and Table Overrides
 
 VPinball is a very flexible game engine with thousands of settings, allowing it to be used in a wide variety of use cases ranging from desktop computers, virtual reality headsets, pinball cabinets, mobile phones, minipinball devices based on single chip computers, etc.
 
