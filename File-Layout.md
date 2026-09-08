@@ -17,6 +17,7 @@
   - [The `.ini` Settings Override File](#the-ini-settings-override-file)
   - [The `.vbs` Sidecar File](#the-vbs-sidecar-file)
   - [The `.directb2s` Backglass File](#the-directb2s-backglass-file)
+  - [The `cache` Subdirectory](#the-cache-subdirectory)
   - [The `pinmame` Subdirectory](#the-pinmame-subdirectory)
     - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
@@ -217,6 +218,21 @@ VPX will extract the `Getaway_(Williams 1992)_mod_1.0.vbs` script file and place
 ### The `.directb2s` Backglass File
 
 TODO
+
+### The `cache` Subdirectory
+
+The `cache` directory is used  for caching data to improve performance. At time of writing, it is only used to store the list of textures which are used by each table during play. This allows for preloading of the needed textures in subsequent runs, limiting stutters during play.
+
+```
+Table Name (Manufacturer Year)/
+├── cache/
+│   └── ...
+```
+
+VPX manages the contents of this directory itself so just let it do its thing. In fact, it is safe to delete the `cache` directly entirely: VPX will simply regenerate it the next time the table is played.
+
+> [!TIP]
+> If you see corruption or missing textures on some parts of the table, try deleting the `cache` folder. This problem pops up for some people now and then when upgrading from an older build. The cache can be permanently disabled by searching for `CacheMode` in the `VPinballX.ini` file and setting it to `CacheMode = 0` 
 
 ### The `pinmame` Subdirectory
 
