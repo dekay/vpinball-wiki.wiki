@@ -18,6 +18,7 @@
   - [The `.vbs` Sidecar File](#the-vbs-sidecar-file)
   - [The `.directb2s` Backglass File](#the-directb2s-backglass-file)
   - [The `cache` Subdirectory](#the-cache-subdirectory)
+  - [The `medias` Subdirectory](#the-medias-subdirectory)
   - [The `pinmame` Subdirectory](#the-pinmame-subdirectory)
     - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
@@ -233,6 +234,21 @@ VPX manages the contents of this directory itself so just let it do its thing. I
 
 > [!TIP]
 > If you see corruption or missing textures on some parts of the table, try deleting the `cache` folder. This problem pops up for some people now and then when upgrading from an older build. The cache can be permanently disabled by searching for `CacheMode` in the `VPinballX.ini` file and setting it to `CacheMode = 0` 
+
+### The `medias` Subdirectory
+
+This subdirectory is reserved for frontends like [VPinFE](https://github.com/superhac/vpinfe) to store files and is *not* used by VPX itself.
+
+```
+Table Name (Manufacturer Year)/
+├── medias/
+│   ├── (Backglass) Table Name (Manufacturer Year).mp4
+│   ├── (Playfield) Table Name (Manufacturer Year).mp4
+│   ├── (Wheel) Table Name (Manufacturer Year).apng
+│   └── ...
+```
+
+VPinball *suggests* a file structure like that above but the frontend is free to use its own naming convention within this folder: VPinball doesn't use the `medias` directory itself so it doesn't care what the frontend chooses to do. Refer to the [VPinball File Layout docs](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md#zero-install-table-deployment-guidelines) for more details on the suggested guidelines for this directory if you're interested.
 
 ### The `pinmame` Subdirectory
 
