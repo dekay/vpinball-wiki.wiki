@@ -22,6 +22,8 @@
   - [The `pinmame` Subdirectory](#the-pinmame-subdirectory)
     - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
+    - [The `pinmame/cfg` Subdirectory](#the-pinmamecfg-subdirectory)
+    - [The `pinmame/alias.txt` File](#the-pinmamealiastxt-file)
   - [The `serum` DMD Colorization Subdirectory](#the-serum-DMD-Colorization-subdirectory)
   - [The `vni` DMD Colorization Subdirectory](#the-vni-DMD-Colorization-subdirectory)
 
@@ -233,7 +235,7 @@ Table Name (Manufacturer Year)/
 VPX manages the contents of this directory itself so just let it do its thing. In fact, it is safe to delete the `cache` directly entirely: VPX will simply regenerate it the next time the table is played.
 
 > [!TIP]
-> If you see corruption or missing textures on some parts of the table, try deleting the `cache` folder. This problem pops up for some people now and then when upgrading from an older build. The cache can be permanently disabled by searching for `CacheMode` in the `VPinballX.ini` file and setting it to `CacheMode = 0` 
+> If you see corruption or missing textures on some parts of the table, try deleting the `cache` directory. This problem pops up for some people now and then when upgrading from an older build. The cache can be permanently disabled by searching for `CacheMode` in the `VPinballX.ini` file and setting it to `CacheMode = 0` 
 
 ### The `medias` Subdirectory
 
@@ -272,9 +274,6 @@ Table Name (Manufacturer Year)/
 
 Tables that are recreations of real machines use [PinMAME](https://github.com/vpinball/pinmame) to emulate the electronic hardware and run the same code as the originals. If you are familiar with [MAME](https://www.mamedev.org/), PinMAME is the pinball equivalent. PinMAME is in fact built as an add-on to the historic MAME 0.76 source code.
 
-<a name="aliastxt"></a>
-TODO: Write up `alias.txt`
-
 <a name="roms"></a>
 #### The `pinmame/roms` Subdirectory
 
@@ -311,6 +310,22 @@ The name of the file will be the same as that of the ROM but with an `.nv` exten
 #### The `pinmame/cfg` Subdirectory
 
 TODO
+
+<a name="aliastxt"></a>
+#### The `pinmame/alias.txt` File
+
+> [!NOTE]
+> The multi-line `vpmalias.txt` file that was supported in VPX 10.8.0 that used a separate VPinmame install is no longer supported by the newer "Standalone" versions of VPinball that use the built in libpinmame plugin. `vpmalias.txt` has been replaced by this per-table folder single-line `alias.txt` version described here ([Reference](https://github.com/vpinball/vpinball/issues/3911#issuecomment-5559230492)). Tables that automated the addition of an entry to the `vpmalias.txt` file like [Mass Effect Version 1.0.7](https://vpuniverse.com/files/file/31142-mass-effect/) won't work unless you manually create the `alias.txt` file yourself. Tables like [Godzilla Limited Edition Dual Table Pup](https://vpuniverse.com/files/file/19062-godzilla-limited-edition-dual-table-pup-marty02/) that instructed manual addtions to `vpmalias.txt` must also be adjusted accordingly.
+
+The `alias.txt` file within the `pinmame` directory is used if you want to use the same ROM with different settings for different tables. But why would you want to do this? A prime example is the table [Mass Effect](https://vpuniverse.com/files/file/31142-mass-effect/). Mass Effect is a reskin of JP Salas' [Attack from Mars](https://www.vpforums.org/index.php?app=downloads&showfile=11603) and both of them use a ROM named `afm_113b`. The problem is that any changes to the [NVRAM](#the-pinmamenvram-subdirectory) or [Config](#the-pinmamecfg-subdirectory) settings on one table could in some cases interfere with the other table.
+
+To work around this, Mass Effect's table script specifies a ROM named `afm_113b_me` that *doesn't actually exist*. Instead it depends on an `alias.txt` file with this single line in it:
+
+```
+afm_113b_me,afm_113b
+```
+
+When Mass Effect runs, VPinball will see that it asks for the `afm_113b_me` ROM but it will provide the game with the real `afm_113b` ROM instead. Also, VPinball will respect the original `afm_113b_me` ROM name when it comes to NVRAM and Config directories so that the two tables won't interfere with each other's settings.
 
 <a name="serum"></a>
 ### The `serum` DMD Colorization Subdirectory
