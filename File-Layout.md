@@ -20,6 +20,7 @@
   - [The `pinmame` Subdirectory](#the-pinmame-subdirectory)
     - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
+  - [The `serum` DMD Colorization Subdirectory](#the-serum-DMD-Colorization-subdirectory)
   - [The `vni` DMD Colorization Subdirectory](#the-vni-DMD-Colorization-subdirectory)
 
 VPinball started in the 2000's as a Windows only all-in-one application with a simple file layout scheme: put everything in a global folder mixing all types of assets together. The growth of the ecosystem over the years added a lot of new components and optional features, multiple front ends, thousands of tables, and cross-platform support that rendered this file layout scheme obsolete. A more organized layout was developed during the 10.8.1 development cycle to address this.
@@ -117,7 +118,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 │   └── ...
 ├── serum/                                   <= Serum plugin will look here for colorization files
 │   └── xxx/
-│       └── xxx.crz
+│       └── xxx.crz (or .cromc)
 ├── Table Name.UltraDMD/                     <= Folder with FlexDMD or UltraDMD content (name is directly defined in the table script)
 │   └── ...
 ├── user/                                    <= VPX stores values saved from script in this folder
@@ -222,8 +223,8 @@ TODO
 The `pinmame` subdirectory is the second most important folder in the table directory structure.
 
 ```
-Table Name (Manufacturer Year)/              <= We created a dedicated folder to hold all the files for this table
-├── pinmame/                                 <= PinMAME plugin will look here for rom, nvram, config, and alias files
+Table Name (Manufacturer Year)/
+├── pinmame/
 │   ├── roms/
 │   │   ├── xxx.zip
 │   │   └── yyy.zip
@@ -279,13 +280,71 @@ The name of the file will be the same as that of the ROM but with an `.nv` exten
 
 TODO
 
+<a name="serum"></a>
+### The `serum` DMD Colorization Subdirectory
+VPinball supports a number of DMD colorization schemes that bring multiple colors to what were originally monochromatic displays. Serum is the newest of the three possible DMD colorization schemes besides the open [VNI](#vni) format and the closed `PAC` format and brings numerous advantages over the other two. Serum is:
+- completely open source with no license keys required, unlike the PAC format
+- actively developed
+- 65K color support
+- low in memory usage (when using the compressed `.cromc` format vs the original `.crz` format) [Reference](https://vpuniverse.com/forums/topic/14058-serum-has-swapped-to-cromc-files-why/)
+
+This snippet from the [file layout tree](#tree) shows the Serum file locations expected by the latest version of VPinball:
+
+```
+Table Name (Manufacturer Year)/
+├── serum/
+    └── xxx/
+        └── xxx.crz (or .cromc)
+```
+
+Let's work through an example of installing a Serum colorization file for [AC/DC Luci](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/).
+
+- Ensure you have Serum Plugin support enabled within VPinball: `F12` -> `Plugin Settings` -> `Serum` -> Enable -> Save changes -> Save globally
+- Assuming you already have the table itself working, create a `serum` directory within the AC/DC Luci table directory
+- AC/DC's ROM is named `acd_170h` so create a subdirectory of that name within the `serum` directory
+- Head over to the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) and search for "AC/DC Luci Premium". Select the table found in the search result
+- Scroll down to the "Colored Roms" section of the page and you should see a link to the Serum file `acd_170h.cROMc` on VPU. Click that link to be redirected
+
+![AC/DC Serum link](img/general/ACDC_SerumLink.jpg)
+
+- Download [the file from VPUniverse](https://vpuniverse.com/files/file/17697-acdc-stern-2012-sd-65k-colors/) and save it to the `serum/acd_170h` directory you created earlier
+
+When you're done, your table directory should look something like this:
+
+```
+AC-DC LUCI Premium VR (Stern 2013)
+├── AC-DC LUCI Premium VR (Stern 2013) v1.1.3.vpx
+└── serum/
+    └── acd_170h/
+        └── acd_170h.cromc
+... any other files ...
+```
+
+After running through these steps, give the table a try. VPinball should automatically pick up the files in the `serum` directory and you should be greeted with a colorized DMD display.
+
+![AC/DC Luci Colorized DMD via Serum](https://vpuniverse.com/screenshots/monthly_2023_12/youshookme.gif.15d3e7b211687dde35001631f54d3741.gif)
+
+VPinball *also* support a fallback location for Serum files in `pinmame/altcolor` at time of writing *but* this may break in the future if fallback support is removed:
+
+```
+AC-DC LUCI Premium VR (Stern 2013)
+├── AC-DC LUCI Premium VR (Stern 2013) v1.1.3.vpx
+├── pinmame/
+    └── altcolor/
+        └── acd_170h/
+            └── acd_170h.cromc
+... any other files ...
+```
+
+<a name="vni"></a>
 ### The `vni` DMD Colorization Subdirectory
 
-VPinball supports a number of DMD colorization schemes that bring multiple colors to what were originally monochromatic displays. VNI is an older method originally designed for the [Pin2DMD project](https://pin2dmd.com) that delivered a full color LED DMD controller for real and virtual pinball machines. The VNI approach always requires two files: a `.pal` file and a `.vni` file. We won't talk much more about the format on this page because the wiki has [an entire page](vni-plugin) dedicated to the this format and all of the openly available tables it supports.
+As discussed in the section on [Serum](#serum),VPinball supports a number of DMD colorization schemes that bring multiple colors to what were originally monochromatic displays. VNI is an older method originally designed for the [Pin2DMD project](https://pin2dmd.com) that delivered a full color LED DMD controller for real and virtual pinball machines. The VNI approach always requires two files: a `.pal` file and a `.vni` file. We won't talk much more about the format on this page because the wiki has [an entire page](vni-plugin) dedicated to the this format and all of the openly available tables it supports.
 
 This snippet from the [file layout tree](#tree) shows the file locations expected by the latest version of VPinball:
 
 ```
+Table Name (Manufacturer Year)/
 └── vni/
     └── xxx/
         ├── xxx.pal
@@ -315,7 +374,7 @@ Monster Bash (Williams 1998)
 
 After running through these steps, give the table a try. VPinball should automatically pick up the files in the `vni` directory and you should be greeted with a colorized DMD display.
 
-![Monster Bash VNI display](https://github.com/user-attachments/assets/e35582fe-89a4-4134-8c5c-916581029f3c)
+![Monster Bash Colorized DMD via VNI](https://github.com/user-attachments/assets/e35582fe-89a4-4134-8c5c-916581029f3c)
 
 Having said all that, VPinball *does* support `pin2dmd` file names at time of writing *but* this may break in the future if fallback support is removed:
 
@@ -353,5 +412,3 @@ Monster Bash (Williams 1998)
             └── pin2dmd.vni
 ... any other files ...
 ```
-
-
