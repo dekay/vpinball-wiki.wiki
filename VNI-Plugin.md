@@ -4,7 +4,7 @@
 > [!IMPORTANT]
 > Only unencrypted colorization files are supported.
 
-The VNI-Plugin is a 2nd Plugin used for Altcolor.
+The VNI-Plugin is a 3rd Plugin used for Altcolor.
 
 ## Plugin Setup
 
