@@ -1,4 +1,4 @@
-The SERUM-Plugin is a 1st Plugin used for Altcolor.
+The SERUM-Plugin is an other Plugin used for Altcolor.
 
 Here you will see how a Table is or should be organized with his Subfolders.
 
