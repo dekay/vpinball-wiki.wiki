@@ -19,5 +19,5 @@ Patched Roms available:
 * Sharkey's Shootout - Unknown Status
 * [Shrek](https://youtu.be/ZSne2CRJ0qE?is=DyRs5-Dt5204ojkh) - Author: Toon
 * Spiderman VE - Author: [@sharkky](https://vpuniverse.com/profile/8747-sharkky/)
-* Star Trek Pro - Author: [@sharkky](https://vpuniverse.com/profile/8747-sharkky/)
+* [Star Trek Pro](https://youtu.be/EEAiV6OBmmM?is=-zZXjJkSWmZgMCSz) - Author: [@sharkky](https://vpuniverse.com/profile/8747-sharkky/)
 * Star Trek Premium & LE - Author: [@sharkky](https://vpuniverse.com/profile/8747-sharkky/)
