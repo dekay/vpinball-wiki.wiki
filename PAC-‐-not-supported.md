@@ -1,5 +1,6 @@
 PAC is an other Kind of Altcolor. The Devs do not want to support this Type of Altcolor.
 PAC-Files are encrypted and not Open Source. 
+
 The Idea behind this ... PAC was released with a Hardware-DMD, which contains the DecryptionKey, you have to pay a License Fee for the DecryptionKey. This Fee was spend for Children Charity Projects.
 For VPin there was a special Driver, so you can use these Altcolors without paying a Fee.
 But once these PAC is decrypted, it gets a simple PAL & VNI Set, so you can use it without paying the License Fee.
