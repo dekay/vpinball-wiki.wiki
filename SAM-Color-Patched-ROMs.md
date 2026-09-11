@@ -3,7 +3,8 @@ Either you patch the Rom yourself, then you'll need the original Rom, the diff F
 Or you take the already patched ROM and the concerning PAL-File.
 
 The ROM you put into pinmame/roms
-The PAL you put into pinmame/altcolor/romname
+
+The PAL you put into pinmame/altcolor/romname/pin2dmd.pal
 
 Patched Roms available:
 * AC/DC Pro - Author: [@pinballmike](https://vpuniverse.com/profile/32731-pinballmike/) - [Vpin Download](https://vpuniverse.com/files/file/5179-acdc-pro-170/) 
