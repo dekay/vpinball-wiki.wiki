@@ -17,7 +17,7 @@ Patched Roms available:
 * Mustang Pro - Author: [@sharkky](https://vpuniverse.com/profile/8747-sharkky/) 
 * Mustang LE - Author:  [@sharkky](https://vpuniverse.com/profile/8747-sharkky/) 
 * Sharkey's Shootout - Unknown Status
-* Shrek - Author: Toon
+* [Shrek](https://youtu.be/ZSne2CRJ0qE?is=DyRs5-Dt5204ojkh) - Author: Toon
 * Spiderman VE - Author: [@sharkky](https://vpuniverse.com/profile/8747-sharkky/)
 * Star Trek Pro - Author: [@sharkky](https://vpuniverse.com/profile/8747-sharkky/)
 * Star Trek Premium & LE - Author: [@sharkky](https://vpuniverse.com/profile/8747-sharkky/)
