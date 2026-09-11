@@ -34,6 +34,8 @@ Plugins
   * [Altcolor]()
     * [Serum Plugin](https://github.com/dekay/vpinball-wiki/wiki/Serum-Plugin)
     * [VNI Plugin](https://github.com/dekay/vpinball-wiki/wiki/VNI-Plugin)
+    * [PAL with patched Rom]()
+    * [PAC not official supported]()
 
 Features & Add-Ons
 ---
