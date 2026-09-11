@@ -32,7 +32,7 @@ Plugins
 ---
   * [ScoreView Plugin](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin)
   * [Altcolor](https://github.com/dekay/vpinball-wiki/wiki/Altcolor)
-    * [PAL - 4 Colors](https://github.com/dekay/vpinball-wiki/wiki/Simple-PAL) 
+    * [PAL - 4 Colors](https://github.com/dekay/vpinball-wiki/wiki/PAL-%E2%80%90-4-Colors) 
     * [PAL with patched Rom](https://github.com/dekay/vpinball-wiki/wiki/SAM-Color-Patched-ROMs)
     * [VNI Plugin](https://github.com/dekay/vpinball-wiki/wiki/VNI-Plugin)
     * [PAC not (official) supported](https://github.com/dekay/vpinball-wiki/wiki/PAC-%E2%80%90-not-(official)-supported) 
