@@ -31,7 +31,7 @@ Advanced
 Plugins
 ---
   * [ScoreView Plugin](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin)
-  * [Altcolor]()
+  * [Altcolor](https://github.com/dekay/vpinball-wiki/wiki/Altcolor)
     * [Serum Plugin](https://github.com/dekay/vpinball-wiki/wiki/Serum-Plugin)
     * [VNI Plugin](https://github.com/dekay/vpinball-wiki/wiki/VNI-Plugin)
     * [PAL - 4 Colors]() 
