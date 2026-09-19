@@ -18,7 +18,7 @@ The [Pinscape Pico](https://github.com/mjrgh/PinscapePico) is mjr's next generat
 ### Nudge & Plunger Setup
 
 > [!WARNING]
-> At time of writing, detection of the Pico's `openpindev` interface isn't working per [this Github issue](https://github.com/vpinball/vpinball/issues/3303). Use the `xinput` or `gamepad` interfaces instead in the json configuration file.
+> At time of writing, detection of the Pico's `openpindev` interface isn't working per [this Github issue](https://github.com/vpinball/vpinball/issues/3303) on Linux. Not sure about Mac or mobile. Use the `gamepad` (preferred) or `xinput` interfaces instead in the json configuration file. This guide tells you how.
 
 The 10.8.1+ versions of VPinball support simultaneous position and speed inputs for the plunger and simultaneous velocity and acceleration inputs for nudge. The setup on the Pico is in turn a bit tricky because [the example configuration templates in mjr's repository](https://github.com/mjrgh/PinscapePico/tree/main/GUIConfigTool/ConfigTemplates) don't show an example of how to configure the Pico for this capability. So what we need to do is dive into [the Pico's JSON Configuration Reference](http://mjrnet.org/pinscape/PinscapePico/Help/JSONConfigRef.htm). Specifically, we'll show how to wire the nudge and plunger into the `gamepad` section of the Pico's json config file that looks like this:
 
