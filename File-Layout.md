@@ -23,6 +23,7 @@
     - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
     - [The `pinmame/cfg` Subdirectory](#the-pinmamecfg-subdirectory)
+    - [The `pinmame/altcolor` Subdirectory](#the-pinmamealtcolor-subdirectory)
     - [The `pinmame/alias.txt` File](#the-pinmamealiastxt-file)
   - [The `serum` DMD Colorization Subdirectory](#the-serum-DMD-Colorization-subdirectory)
   - [The `vni` DMD Colorization Subdirectory](#the-vni-DMD-Colorization-subdirectory)
@@ -114,6 +115,9 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 │   │   ├── default.cfg
 │   │   ├── xxx.cfg
 │   │   └── yyy.cfg
+│   ├── altcolor/
+│   │   ├── xxx.zip
+│   │   └── yyy.zip
 │   └── alias.txt
 ├── pupvideos/                               <= PinUp player plugin will look here for pinup videos
 │   └── xxx/
@@ -269,6 +273,9 @@ Table Name (Manufacturer Year)/
 │   │   ├── default.cfg
 │   │   ├── xxx.cfg
 │   │   └── yyy.cfg
+│   ├── altcolor/
+│   │   ├── xxx.zip
+│   │   └── yyy.zip
 │   └── alias.txt
 ```
 
@@ -276,6 +283,9 @@ Tables that are recreations of real machines use [PinMAME](https://github.com/vp
 
 <a name="roms"></a>
 #### The `pinmame/roms` Subdirectory
+
+> [!TIP]
+> One of the most common VPinball questions is "where do my ROMs go?" They go into this directory.
 
 The `roms` subdirectory within `pinmame` contains the emulated machine's original program code in `.zip` format. VPinball *does not ship with ROMs* so you'll need to track them down for yourself. Thankfully, the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) will often provide a link to a table's ROM, often from sites like VPUniverse, VPForums, and Archive.org.
 
@@ -308,6 +318,11 @@ The name of the file will be the same as that of the ROM but with an `.nv` exten
 > The first time you run many PinMAME-based tables, VPinball will lock up as soon as the main playfield is displayed because the `.nv` NVRAM file did not exist. Exit VPinball and try the table again. VPinball should create a default `.nv` file in the `nvram` subdirectory that allows it to start up successfully the second time. If VPinball locks up every time, [you might not have the ROMS installed correctly](#missingroms).
 
 #### The `pinmame/cfg` Subdirectory
+
+TODO
+
+<a name="altcolor"></a>
+#### The `pinmame/altcolor` Subdirectory
 
 TODO
 
