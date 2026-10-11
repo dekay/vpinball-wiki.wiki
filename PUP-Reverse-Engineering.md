@@ -2,7 +2,7 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
 > [!CAUTION]
-> This page [has been archived](Archived-Pages).
+> This page [has been archived](Archived-Pages). Do not make changes to it.
 
 # PUP Pack Reverse Engineering
 
