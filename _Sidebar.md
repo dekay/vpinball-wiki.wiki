@@ -30,17 +30,18 @@ Advanced
 
 Plugins
 ---
-  * [ScoreView Plugin](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin)
-  * [Altcolor](https://github.com/dekay/vpinball-wiki/wiki/Altcolor)
-    * [PAL - 4 Colors](https://github.com/dekay/vpinball-wiki/wiki/PAL-%E2%80%90-4-Colors) 
-    * [PAL with patched Rom](https://github.com/dekay/vpinball-wiki/wiki/PAL-with-patched-ROM)
-    * [VNI Plugin](https://github.com/dekay/vpinball-wiki/wiki/VNI-Plugin)
-    * [PAC not (official) supported](https://github.com/dekay/vpinball-wiki/wiki/PAC-%E2%80%90-not-(official)-supported) 
-    * [Serum Plugin](https://github.com/dekay/vpinball-wiki/wiki/Serum-Plugin)
+* [Altcolor](https://github.com/dekay/vpinball-wiki/wiki/Altcolor)
+  * [PAL - 4 Colors](https://github.com/dekay/vpinball-wiki/wiki/PAL-%E2%80%90-4-Colors) 
+  * [PAL with patched Rom](https://github.com/dekay/vpinball-wiki/wiki/PAL-with-patched-ROM)
+  * [VNI Plugin](https://github.com/dekay/vpinball-wiki/wiki/VNI-Plugin)
+  * [PAC not (official) supported](https://github.com/dekay/vpinball-wiki/wiki/PAC-%E2%80%90-not-(official)-supported) 
+  * [Serum Plugin](https://github.com/dekay/vpinball-wiki/wiki/Serum-Plugin)
+* [ScoreView Plugin](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin)
 
 Features & Add-Ons
 ---
 * [Addressable LEDs & Matrices](AddressableLED)
+* [Backglasses and DMDs](Backglasses-and-DMDs)
 * [DOF - Direct Output Framework](DOF)
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
