@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This page [has been archived](Archived-Pages). Make changes on [Altcolor](altcolor) instead.
+
 This Kind of Altcolor consist of a patched ROM and an according PAL.
 The patched ROMs can usual identifyed by a "c" at the End of the Filename, e.g. st_161hc.zip -> it's a patched st_161h.zip.
 To get the benefit of a patched Rom you must have the according PAL, without the PAL,a patched Rom acts the same as an unpatched Rom.
