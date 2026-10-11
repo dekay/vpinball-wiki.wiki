@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This page [has been archived](Archived-Pages). Make changes on [Altcolor](altcolor) instead.
+
 PAC is an other Kind of Altcolor. The Devs do not want to support this Type of Altcolor.
 PAC-Files are encrypted and not Open Source. 
 
