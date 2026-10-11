@@ -18,7 +18,7 @@ Early pinball machines displayed scoring and other information to the user on al
 
 ### Display Profiles
 
-VPinball supports eight different display profiles for alphanumeric displays and seven different display profiles for DMDs. Selecting F12 to bring up the LiveUI and selecting `Alpha/DMD Profile Settings` allows you to select a profile for editing.
+VPinball supports eight different display profiles for alphanumeric displays and seven different display profiles for DMDs. Selecting `F12` to bring up the LiveUI and selecting `Alpha/DMD Profile Settings` allows you to select a profile for editing.
 
 ![Alphanumeric Display Settings](img/displays/AlphaDisplaySettings.jpg)
 
@@ -52,3 +52,27 @@ VPinball maps these separately internally. This information comes in useful if y
 | Profile5  | 4  | DMD: Yellow LED |
 | Profile6  | 5  | DMD: Generic Plasma |
 | Profile7  | 6  | DMD: Generic LED |
+
+VPinball strives for accuracy so it renders the unlit segments and dots as grey, just as they'd appear on actual hardware. However, some might prefer a display with more "pop" where the unlit segments / dots are black instead. One way to do this is to use the sliders to change the red / green / blue values for the unlit segments / dots to `0` in the LiveUI. You'll need to do this for each of the profiles.
+
+The other way to do this is change them directly in the VPinballX.ini file. For alphanumeric displays, look for the `[Alpha]` section of the `.ini` file and change the `ProfileXUnlitSegmentColor` value to `0` (or whatever color you want), where `X` is the corresponding profile number from the table above.
+
+```
+[Alpha]
+; Color: Color of lit segments [Default: 0X001E96FF in 0X00000000 .. 0X00FFFFFF]
+Profile1Color = 
+; Unlit Color: Color of unlit segments [Default: 0X00404040 in 0X00000000 .. 0X00FFFFFF]
+Profile1Unlit = 0
+<snip>
+```
+
+For DMD displays, look for the `[DMD]` section of the `.ini` file and change the `ProfileXUnlitDotColor` value to `0` (or whatever color you want), where `X` is the corresponding profile number from the table above.
+
+```
+[DMD]
+; Legacy Renderer: Use legacy DMD renderer [Default: 1]
+Profile1Legacy = 
+<snip>
+; Unlit Dot Tint: Color of unlit dots [Default: 0X00404040 in 0X00000000 .. 0X00FFFFFF]
+Profile1UnlitDotColor = 0
+```
