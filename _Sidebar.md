@@ -5,6 +5,7 @@ Overview
 * [About VPX](About-Visual-Pinball)
 * [Glossary](Glossary)
 * [FAQ](FAQ)
+* [Archived Pages](Archived-Pages)
 
 Getting Started
 ---
@@ -21,10 +22,6 @@ Getting Started
 Advanced
 ---
   * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
-  * [Fixing Broken Tables](Fixing-Broken-Tables)
-  * [Research](Research)
-    * [PUP Pack Reverse Engineering](PUP-Reverse-Engineering)
-  * [The VPX .ini file (Deprecated)](VPinball-Ini)
   * [Backing Up](Backing-Up)
   * [Debugging](Debugging)
 
