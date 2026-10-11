@@ -404,7 +404,7 @@ AC-DC LUCI Premium VR (Stern 2013)
 <a name="vni"></a>
 ### The `vni` DMD Colorization Subdirectory
 
-As discussed in the section on [Serum](#serum),VPinball supports a number of DMD colorization schemes that bring multiple colors to what were originally monochromatic displays. VNI is an older method originally designed for the [Pin2DMD project](https://pin2dmd.com) that delivered a full color LED DMD controller for real and virtual pinball machines. The VNI approach always requires two files: a `.pal` file and a `.vni` file. We won't talk much more about the format on this page because the wiki has [an entire page](vni-plugin) dedicated to the this format and all of the openly available tables it supports.
+As discussed in the section on [Serum](#serum),VPinball supports a number of DMD colorization schemes that bring multiple colors to what were originally monochromatic displays. VNI is an older method originally designed for the [Pin2DMD project](https://pin2dmd.com) that delivered a full color LED DMD controller for real and virtual pinball machines. The VNI approach always requires two files: a `.pal` file and a `.vni` file. We won't talk much more about the format on this page because the wiki has [a dedicated section on the Altcolor page](Altcolor#vni-plugin) dedicated to it and all of the openly available tables it supports.
 
 This snippet from the [file layout tree](#tree) shows the file locations expected by the latest version of VPinball:
 
@@ -421,7 +421,7 @@ The trick is that you'll often find VNI colorization files as `pin2dmd.pal` and 
 - Ensure you have VNI Plugin support enabled within VPinball: `F12` -> `Plugin Settings` -> `VNI` -> Enable -> Save changes -> Save globally
 - Assuming you already have the table itself working, create a `vni` directory within the Monster Bash table directory
 - Monster Bash's ROM is named `mb_106b` so create a subdirectory of that name within the `vni` directory
-- Head over to the wiki's [VNI plugin page](vni-plugin) and click on [Monster Bash](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/mb_106b/mb_106b/). Save the `pin2dmd.pal` and the `pin2dmd.vni` files to the `vni/mb106_b` directory
+- Head over to the wiki's [VNI Plugin section on the Altcolor page](Altcolor#tested-pal--vni-combinations) and click on [Monster Bash](https://montetoncab.fr/leslipdejoane/Pincab/Medias/VPX/rom_color_pour_VPX_4_et_16_couleurs/DMD_Colorisee_patche/DMD_Colorise_16_color/mb_106b/mb_106b/). Save the `pin2dmd.pal` and the `pin2dmd.vni` files to the `vni/mb106_b` directory
 - rename `pin2dmd.pal` to `mb106_b.pal` (skip this step if the file for your table is already named after the ROM)
 - rename `pin2dmd.vni` to `mb106_b.vni` (skip this step if the file for your table is already named after the ROM)
 
