@@ -13,7 +13,7 @@
 
 ## Introduction
 
-AltColor provides a means for creating alternate color or multicolor DMD displays for a table that was originally created with a monocromatic display with a fixed color. There are a variety of Altcolor options available for VPinball.
+AltColor provides a means for creating alternate color or multicolor DMD displays for a table that was originally created with a monochromatic display with a fixed color. There are a variety of Altcolor options available for VPinball.
 
 * The simplest version is [PAL](#pal), where you have an additional color palette with four colors used for the ROM. 
 * Then there are [SAM color patched ROMs](#pal-with-patched-rom). Here you need a patched ROM and the corresponding PAL file
