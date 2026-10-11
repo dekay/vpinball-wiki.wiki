@@ -27,13 +27,8 @@ Advanced
 
 Plugins
 ---
-* [Altcolor](https://github.com/dekay/vpinball-wiki/wiki/Altcolor)
-  * [PAL - 4 Colors](https://github.com/dekay/vpinball-wiki/wiki/PAL-%E2%80%90-4-Colors) 
-  * [PAL with patched Rom](https://github.com/dekay/vpinball-wiki/wiki/PAL-with-patched-ROM)
-  * [VNI Plugin](https://github.com/dekay/vpinball-wiki/wiki/VNI-Plugin)
-  * [PAC not (official) supported](https://github.com/dekay/vpinball-wiki/wiki/PAC-%E2%80%90-not-(official)-supported) 
-  * [Serum Plugin](https://github.com/dekay/vpinball-wiki/wiki/Serum-Plugin)
-* [ScoreView Plugin](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin)
+* [Altcolor (PAL, VNI, PAC, Serum)](Altcolor)
+* [ScoreView Plugin](ScoreView-Plugin)
 
 Features & Add-Ons
 ---
@@ -43,8 +38,8 @@ Features & Add-Ons
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
-* [Mapping an External Game Controller](https://github.com/dekay/vpinball-wiki/wiki/map-external-Gamecontroller)
-* [Standalone (Mobile) using VR-Table with Puppack](https://github.com/dekay/vpinball-wiki/wiki/Standalone-(Mobile)-using-VR%E2%80%90Table-with-Puppack)
+* [Mapping an External Game Controller](map-external-Gamecontroller)
+* [Standalone (Mobile) using VR-Table with Puppack](Standalone-(Mobile)-using-VR%E2%80%90Table-with-Puppack)
 
 DIY
 ---
@@ -53,7 +48,7 @@ DIY
 
 VPinFE Frontend
 ---
-* [First Steps with VPinFE](https://github.com/dekay/vpinball-wiki/wiki/Frontend-VPinFE) 
+* [First Steps with VPinFE](Frontend-VPinFE) 
 
 Contributing & Resources
 ---
