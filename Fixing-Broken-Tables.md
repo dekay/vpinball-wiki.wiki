@@ -1,5 +1,8 @@
 # Getting "Broken" Tables Working in VPX Standalone
 
+> [!CAUTION]
+> This page [has been archived](Archived-Pages). Do not make changes to it.
+
 > [!NOTE]
 > By "Broken", we mean those tables that don't run properly in VPX Standalone. Chances are high that they run just fine in the Windows version.
 
