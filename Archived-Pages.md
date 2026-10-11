@@ -1,4 +1,4 @@
-This page collects pages that are no longer relevant to the current version of VPinball. This helps reduce clutter in the Sidebar and makes more useful content easier to spot.
+This page collects pages that are no longer relevant to the current version of VPinball or had their content merged into other pages. This helps reduce clutter in the Sidebar and makes more useful content easier to spot.
 
 | Page | Archive Date | Reason |
 | :--- | :--- | :--- |
