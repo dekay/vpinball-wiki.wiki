@@ -3,7 +3,7 @@
 # The Visual Pinball .ini File #
 
 > [!CAUTION]
-> This page [has been archived](Archived-Pages).
+> This page [has been archived](Archived-Pages). Do not make changes to it.
 
 `VPinballX.ini` is the Visual Pinball X settings file introduced in Version 10.8. Previous to 10.8, the settings were stored in the Windows registry. If you are upgrading from a pre-10.8 version on Windows, this file will be automatically created and initialized from existing settings in the registry.
 
