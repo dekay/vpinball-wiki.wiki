@@ -1,6 +1,9 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
+> [!IMPORTANT]
+> This page is based on the "per table" file layout put in place during the development of VPinball 10.8.1. The older 10.8 structure is not covered in detail here.
+
 > [!NOTE]
 > This page expands upon the official [File Layout Documentation](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md#tables-folder-organization) on VPinball's Github with more details and examples. In the event of a discrepancy between that page and this one, the former is likely correct.
 
