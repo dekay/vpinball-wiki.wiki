@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This page [has been archived](Archived-Pages). Make changes on [Altcolor](altcolor) instead.
+
 The SERUM-Plugin is an other Plugin used for Altcolor.
 
 Here you will see how a Table is or should be organized with his Subfolders.
