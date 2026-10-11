@@ -1,6 +1,9 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
+> [!CAUTION]
+> This page [has been archived](Archived-Pages).
+
 # PUP Pack Reverse Engineering
 
 Despite the incredible works of the developers so far, PUP Pack functionality in Visual Pinball Standalone has a ways to go yet before it reaches parity with its counterpart on Windows. This page attempts to bring together what is known about the closed-source PUP Pack format so far to aid in its reverse engineering effort.
