@@ -1,6 +1,9 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
+> [!CAUTION]
+> This page [has been archived](Archived-Pages). Make changes on [Altcolor](altcolor) instead.
+
 > [!IMPORTANT]
 > Only unencrypted colorization files are supported.
 
