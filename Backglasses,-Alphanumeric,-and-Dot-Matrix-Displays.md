@@ -87,7 +87,7 @@ VPinball maps these separately internally. This information comes in useful if y
 
 VPinball strives for accuracy so it renders the unlit segments and dots as grey, just as they'd appear on actual hardware like those pictures shown at the start of this section. However, some might prefer a display with more "pop" where the unlit segments / dots are black instead. One way to do this is to use the sliders to change the red / green / blue values for the unlit segments / dots to `0` in the LiveUI. You'll need to do this for each of the profiles.
 
-The other way to do this is change them directly in the VPinballX.ini file. For alphanumeric displays, look for the `[Alpha]` section of the `.ini` file and change the `ProfileXUnlitSegmentColor` value to `0` (or whatever color you want), where `X` is the corresponding profile number from the table above.
+The other way to do this is change them directly in the `VPinballX.ini` file. For alphanumeric displays, look for the `[Alpha]` section of the `.ini` file and change the `ProfileXUnlit` value to `0` (or whatever color you want), where `X` is the corresponding profile number from the "Alphanumeric Display Profiles" table above.
 
 ```
 [Alpha]
@@ -98,7 +98,7 @@ Profile1Unlit = 0
 <snip>
 ```
 
-For DMD displays, look for the `[DMD]` section of the `.ini` file and change the `ProfileXUnlitDotColor` value to `0` (or whatever color you want), where `X` is the corresponding profile number from the table above.
+For DMD displays, look for the `[DMD]` section of the `VPinballX.ini` file and change the `ProfileXUnlitDotColor` value to `0` (or whatever color you want), where `X` is the corresponding profile number from the "Dot Matrix Display Profiles" table above.
 
 ```
 [DMD]
