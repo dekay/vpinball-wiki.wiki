@@ -33,7 +33,7 @@ Plugins
 Features & Add-Ons
 ---
 * [Addressable LEDs & Matrices](AddressableLED)
-* [Backglasses and DMDs](Backglasses-and-DMDs)
+* [Backglasses, Alphanumeric, and Dot Matrix Displays](Backglasses,-Alphanumeric,-and-Dot-Matrix-Displays)
 * [DOF - Direct Output Framework](DOF)
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
@@ -43,7 +43,7 @@ Features & Add-Ons
 
 DIY
 ---
-* [Docking Station for Mobile Devices](https://github.com/dekay/vpinball-wiki/wiki/Dockingstation-for-Mobile-Devices)
+* [Docking Station for Mobile Devices](Dockingstation-for-Mobile-Devices)
 * [Pinscape KL25Z & Pinscape Pico Controllers](Pinscape-KL25Z-and-Pinscape-Pico-Controllers)
 
 VPinFE Frontend
