@@ -56,10 +56,10 @@ VPinball is structured into three parts: the main application, the configuration
   - iOS, Android & Meta Quest: system application folder (not directly accessible)
 <a name="configlocation"></a>
 - The configuration files [discussed here](#configuration-folder-organization)
-  - Windows: `C:\Users\<username>\AppData\Roaming\...`
-  - MacOS: `/Users/<username>/Library/Application Support/VPinballX`
-  - Linux: `/home/<username>/.local/share/VPinballX`
-  - Android & Meta Quest: `/data/data/org.vpinball.vpinball_bgfx/files/`
+  - Windows: `C:\Users\<username>\AppData\Roaming\VPinballX\<version>`
+  - MacOS: `/Users/<username>/Library/Application Support/VPinballX/<version>`
+  - Linux: `/home/<username>/.local/share/VPinballX/<version>`
+  - Android & Meta Quest: `/data/data/org.vpinball.vpinball_bgfx/files/<version>`
   - iOS: preferences are stored in the app's Documents directory
 - The table and table-related data [discussed here](#table-folder-organization)
   - Windows: name and location are the user's choice, but often within `C:\Users\<username>\Documents\...`
@@ -68,7 +68,8 @@ VPinball is structured into three parts: the main application, the configuration
   - Android & Meta Quest: `/data/data/org.vpinball.vpinball_bgfx/files/`
   - iOS: in the app's Documents directory
 
-Starting with VPX 10.8.1, settings are stored in a subdirectory per minor version, that is to say 10.8, 10.9, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
+> [!NOTE]
+> Starting with VPX 10.8.1, the configuration files are stored in a subdirectory per minor version, that is to say `10.8`, `10.9`, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
 
 ## File Management on Mobile Platforms
 
@@ -86,15 +87,54 @@ The following tree is an example of the files organized within the configuration
 <VPX Version Number>     <= VPX keeps a separate directory per minor version e.g. `10.8`
 ├── VPinballX.ini        <= The global settings file
 ├── vpinball.log         <= The log file capturing information, warning, and error messages generated as VPX runs
-├── directoutputconfig/  <= A
+├── directoutputconfig/  <= All DOF related files are located here
 │   └── ...
 ```
 
-VPinball is a very flexible game engine with thousands of settings, allowing it to be used in a wide variety of use cases ranging from desktop computers, virtual reality headsets, pinball cabinets, mobile phones, minipinball devices based on single chip computers, etc. See [this section](#settings) for details on changing settings either globally or per table.
+The following subsections will explain this tree in more detail.
 
 ### The `VPinballX.ini` Settings File
 
-TODO
+VPinball is a very flexible game engine with thousands of settings, allowing it to be used in a wide variety of use cases ranging from desktop computers, virtual reality headsets, pinball cabinets, mobile phones, mini-pinball devices based on single board computers, etc.
+
+`VPinballX.ini` is the VPinball settings file. All of the user's settings for things like Display Configuration, Sound Setup, Point of View settings etc are stored within this file. Previous versions of VPinball stored its settings in the Windows Registry but that created a number of issues. The new approach
+
+  - allows per table override settings,
+  - allows easier editing (manually or by a third party application) given that it is simply a structured text file,
+  - allows the use of different settings by specifying a custom ini file on the command line as shown in [the VPX documentation](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md),
+  - provides settings that are the same and can be shared between different platforms (Windows, Linux, Mac, Android, iOS,...),
+  - allows one to see all the available settings at once
+  - allows easier collaboration by being able to share the setting file with bug reports.
+
+Related settings are grouped together in sections with names surrounded by square brackets e.g. `[Player]`. A snippet from that section of the file looks like this:
+
+```
+[Player]
+; Backglass Volume: Main volume for music and sound played from the backglass speakers [Default: 100 in 0 .. 100]
+MusicVolume = 
+
+; Playfield Volume: Main volume for mechanical sounds coming from the playfield [Default: 100 in 0 .. 100]
+SoundVolume = 
+
+; Enable Backglass: Enable/Disable backglass game sound & music [Default: 1]
+PlayMusic = 
+<snip>
+```
+
+When a property is not defined (nothing after the `=` sign, VPinball will use the default value for it. Music Volume is thus set to 100% by default. If the Music Volume was adjusted in the LiveUI to 75% and the change was saved globally, this file would be updated to reflect that.
+
+```
+[Player]
+; Backglass Volume: Main volume for music and sound played from the backglass speakers [Default: 100 in 0 .. 100]
+MusicVolume = 75
+```
+
+If you chose instead to save the change for the specific table you were playing at the time, this file would *not* change. Instead, you would see the snippet above in a [settings override file](#the-ini-settings-override-file).
+
+> [!NOTE]
+> An override file in the table directory will *always* take precedence over the global configuration file.
+
+If you need to reset all settings to their default, just delete the file and it will be recreated the next time VPinball runs. Note that VPinball will migrate new settings to an older file if it can't find the setting it is looking for.
 
 ### The `vpinball.log` File
 
@@ -214,7 +254,7 @@ All the settings can be adjusted using the in-game UI, available when playing by
 
 ![Save Choices](img/general/SaveChoices.jpg)
 
-Settings that have been overriden for the played table can be identified by a circle & dot icon in the in-game UI.
+Settings that have been overridden for the played table can be identified by a circle & dot icon in the in-game UI.
 
 For advanced uses, it is possible to specify the global and table override ini files on the command line.
 
