@@ -1,8 +1,6 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
-# DOF - The Direct Output Framework
-
 > [!NOTE]
 > This page is just getting off the ground
 
