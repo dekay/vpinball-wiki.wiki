@@ -138,11 +138,22 @@ If you need to reset all settings to their default, just delete the file and it 
 
 ### The `vpinball.log` File
 
-TODO
+> [!TIP]
+> VPinball's log file can be *incredibly* useful at times, like letting you know when [you're missing a ROM](#missingroms). Check the log anytime you're trying to diagnose a problem.
+
+Logging is handled by a Logging Plugin built into VPinball that is enabled by default. You probably also want to enable `Log Script Output` to capture possible script error messages, as well as `Reset Log on Play` to clear the log each time a new table is played.
+
+![Logging Settings](img/general/LoggingSettings.jpg)
+
+The log is a simple text file that can easily be drag and dropped into a Discord chat or Github issue. Have it handy when you're looking for support.
 
 ### The `directoutputconfig` DOF Subdirectory
 
-TODO
+The `directoutputconfig` subdirectory contains all of the files required by the Direct Output Framework plugin included in VPinball since 10.8.1. The files within this directory very much depend on your setup so this wiki has [a dedicated page for DOF and its various files](DOF-‐-The-Direct-Output-Framework>).
+
+If you aren't using DOF (and you'll know what it is if you do), you won't have this directory on your system.
+
+DOF-‐-The-Direct-Output-Framework
 
 ## Table Folder Organization
 
