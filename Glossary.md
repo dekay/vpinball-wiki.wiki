@@ -58,29 +58,9 @@ SSF is a tactile feedback system that simulates physical sensations in your pinb
 - Facebook Group: [SSFeedback](https://www.facebook.com/groups/SSFeedback/)  
 - Discord Channel: [SSF Discussion](https://discord.com/channels/652274650524418078/653783397755518978)
 
+<a name="ini"></a>
 ### VPinballX.ini
-
-`VPinballX.ini` is the VPinball settings file. All of the user's settings for things like Display Configuration, Sound Setup, Point of View settings etc are stored within this file. Previous versions of VPinball stored its settings in the Windows Registry but that created a number of issues. The new approach
-
-  - allows per table override settings,
-  - allows easier editing (manually or by a third party application),
-  - allows the use of different settings by specifying a custom ini file on the command line (see CommandLineParameters.txt in the VPX documentation),
-  - provides settings that are the same and can be shared between Windows version of VPX and the Standalone version (Linux, Mac, Android, iOS, Raspberry Pi,...),
-  - allows one to see all the available settings at once
-  - allows easier collaboration by being able to share the setting file with bug reports.
-
-When a property is not defined (nothing after the `=` sign, VPX will use a default value for it. Related settings are grouped together in sections with names surrounded by square brackets e.g. `[Player]`.
-
-If you need to reset all settings to their default, just delete the file and it will be recreated the next time it runs. This is often the case during development when large changes or new features are introduced that in turn introduce changes to the settings file. VPinball does not (yet) have the capabililty to migrate settings from an older version so if a new version can't find the setting it is looking for, it ends up using whatever its default value is.
-
-<a name="inilocation"></a>
-> [!IMPORTANT]
-> The location of the `VPinballX.ini` settings file changed in January 2026 during the 10.8.1 development cycle as noted in [VPinball's File Layout docs](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md). 
-> - Windows: `%AppData%\RoamingVPinballX\<version>` (where `version` is `10.8` at time of writing)
-> - Linux: `~/.local/share/VPinballX/<version>` 
-> - Mac: `~/Library/Application Support/VPinballX/<version>`
-> - Android & Meta Quest: `/data/data/org.vpinball.app/files/<version>`
-> - iOS: the app's `Documents` directory
+`VPinballX.ini` is the VPinball settings file. All of the user's settings for things like Display Configuration, Sound Setup, Point of View settings etc are stored within this file. It is used in place of the Windows registryIt is discussed in detail [here](File-Layout#the-vpinballxini-settings-file).
 
 <a name="vpx"></a>  
 ### VPX
