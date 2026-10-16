@@ -66,7 +66,7 @@ All of this translates to
 > Each sensor reading has to connect to a *different* axis on the gamepad. When you get into VPX to configure the nudge and plunger inputs, you'll specify each axis once and only once. *However*, which sensor reading maps to which gamepad axis in the json file is arbitrary and up to you.
 
 > [!WARNING]
-> At time of writing (early July 2026), there appears to be [a bug in VPX's reworked plunger code](https://github.com/vpinball/vpinball/issues/3590) where it behaves strangely if both position *and* velocity inputs are specified. If you can't get this to work, try changing the plunger `Velocity sensor` input to `Unmapped` and see if that helps out in the meantime.
+> At time of writing (late September 2026), there appears to be [a bug in VPX's reworked plunger code](https://github.com/vpinball/vpinball/issues/4055) where it behaves strangely if both position *and* velocity inputs are specified. If you can't get this to work, try changing the plunger `Velocity sensor` input to `Unmapped` and see if that helps out in the meantime.
 
 Admittedly there is some confusing stuff here because the nomenclature used by mjr in the json definition isn't consistent. For example...
 - nudge velocities are `vx` and `vy` but the corresponding plunger reading is `speed` instead of `vz`
