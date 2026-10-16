@@ -19,16 +19,23 @@
   - [The `.vpx` Table File](#the-vpx-table-file)
   - [The `.ini` Settings Override File](#the-ini-settings-override-file)
   - [The `.vbs` Sidecar File](#the-vbs-sidecar-file)
+  - [The `.nix` Nixie Plugin Layout File](#the-nix-nixie-plugin-layout-file)
   - [The `.directb2s` Backglass File](#the-directb2s-backglass-file)
+  - [The `.altsound` Subdirectory](#the-altsound-subdirectory)
   - [The `cache` Subdirectory](#the-cache-subdirectory)
   - [The `medias` Subdirectory](#the-medias-subdirectory)
+  - [The `music` Subdirectory](#the-music-subdirectory)
   - [The `pinmame` Subdirectory](#the-pinmame-subdirectory)
     - [The `pinmame/roms` Subdirectory](#the-pinmameroms-subdirectory)
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
     - [The `pinmame/cfg` Subdirectory](#the-pinmamecfg-subdirectory)
     - [The `pinmame/altcolor` Subdirectory](#the-pinmamealtcolor-subdirectory)
     - [The `pinmame/alias.txt` File](#the-pinmamealiastxt-file)
+  - [The `pupvideos` Subdirectory](#the-pinmame-subdirectory)
+  - [The `scripts` Subdirectory](#the-scripts-subdirectory)
   - [The `serum` DMD Colorization Subdirectory](#the-serum-DMD-Colorization-subdirectory)
+  - [The `<Table Name.UltraDMD>` Subdirectory](#the-table-nameultradmd-subdirectory)
+  - [The `user` Subdirectory](#the-user-subdirectory)
   - [The `vni` DMD Colorization Subdirectory](#the-vni-DMD-Colorization-subdirectory)
 
 VPinball started in the 2000's as a Windows only all-in-one application with a simple file layout scheme: put everything in a global folder mixing all types of assets together. The growth of the ecosystem over the years added a lot of new components and optional features, multiple front ends, thousands of tables, and cross-platform support that rendered this file layout scheme obsolete. A more organized layout was developed during the 10.8.1 development cycle to address this.
@@ -49,13 +56,13 @@ VPinball is structured into three parts: the main application, the configuration
   - Windows: `C:\Users\<username>\AppData\Roaming\...`
   - MacOS: `/Users/<username>/Library/Application Support/VPinballX`
   - Linux: `/home/<username>/.local/share/VPinballX`
-  - Android & Meta Quest: `/data/data/org.vpinball.app/files/`
+  - Android & Meta Quest: `/data/data/org.vpinball.vpinball_bgfx/files/`
   - iOS: preferences are stored in the app's Documents directory
 - The table and table-related data
   - Windows: name and location are the user's choice, but often within `C:\Users\<username>\Documents\...`
   - MacOS: name and location are the user's choice, but often within `/Users/<username>/Documents`
   - Linux: name and location are the user's choice
-  - Android & Meta Quest: `/data/data/org.vpinball.app/files/`
+  - Android & Meta Quest: `/data/data/org.vpinball.vpinball_bgfx/files/`
   - iOS: in the app's Documents directory
 
 Starting with VPX 10.8.1, settings are stored in a subdirectory per minor version, that is to say 10.8, 10.9, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
@@ -63,7 +70,7 @@ Starting with VPX 10.8.1, settings are stored in a subdirectory per minor versio
 ## File Management on Mobile Platforms
 
 To simplify file management, VPX includes a **built-in web server** on all mobile platforms. Enable it in settings to upload tables and transfer files from any browser on the same network.
-- On Android, on first launch, VPX copies required assets from the APK to the app's internal storage, typically: `/data/data/org.vpinball.app/files/assets/`
+- On Android, on first launch, VPX copies required assets from the APK to the app's internal storage, typically: `/data/data/org.vpinball.vpinball_bgfx/files/assets/`
 - On iOS, to provide additional user-friendly file access:
   - The Documents folder is accessible via the **Files app** on the device
   - When connected to a Mac, files can be transferred through **Finder**
@@ -81,6 +88,8 @@ Moreover, to simplify and unify the way things are managed between the VPX appli
 - then search along the table file, with a name matching the name of the folder containing the played table file,
 - finally, eventually search in a custom legacy folder (custom behavior is defined by each component).
 
+Game-driven content (DMD colorizations, pinup videos, ...) is bound to a controller, which advertises the game it emulates with a unique id of the form `namespace::gameId` (for example `pinmame::afm_113`). To keep several controllers for the same game id from colliding, each content plugin searches its base folder under an optional intermediate namespace folder first (`base/namespace/gameId/...`), then directly (`base/gameId/...`). This applies to the `serum`, `vni` and `pupvideos` plugins: for example a `pinmame::afm_113` controller would be served by `serum/pinmame/afm_113/` before `serum/afm_113/`. The legacy `pinmame/altcolor` folder is inherently pinmame-scoped, so it is only searched for `pinmame::` games, directly as `pinmame/altcolor/gameId/...`.
+
 <a name="tree"></a>
 The following tree is an example of this file organization:
 ```
@@ -88,7 +97,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 ├── Table file v1.1.vpx                      <= This is the main VPX file
 ├── Table file v1.1.ini                      <= This file holds the table setting overrides
 ├── Table file v1.1.vbs                      <= For some reason, we decided to override the table script by a custom script
-├── Table file v1.1.scv                      <= ScoreView plugin will use this layout file if present (otherwise defaulting to its global scoreview folder)
+├── Table file v1.1.nix                      <= Nixie plugin will use this layout file if present (otherwise defaulting to its bundled layouts folder)
 ├── Table file v1.0.vpx                      <= For example, we decided to keep an older version for reference
 ├── Table Name (Manufacturer Year).directb2s <= We chose to name the backglass after the folder name, as it is shared between all table versions
 ├── Table Name (Manufacturer Year).info      <= This is an information file to store frontend datas, we decided to name after the folder name (not directly linked to VPX, see below)
@@ -97,7 +106,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 ├── altsound/                                <= AltSound plugin will look here for altsound files
 │   └── xxx/
 │       └── ...
-├── cache/                                   <= VPX cache some informations for smoother play, they will be stored here
+├── cache/                                   <= VPX caches some information for smoother play, they will be stored here
 │   └── ...
 ├── medias/                                  <= This is a common folder to store frontend files (not directly linked to VPX, see below)
 │   ├── (Backglass) Table Name (Manufacturer Year).mp4
@@ -122,7 +131,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 │   │   ├── xxx.zip
 │   │   └── yyy.zip
 │   └── alias.txt
-├── pupvideos/                               <= PinUp player plugin will look here for pinup videos
+├── pupvideos/                               <= PinUp Player plugin will look here for pinup videos
 │   └── xxx/
 │       └── ...
 ├── scripts/                                 <= When a table loads additional script, they are searched here as well as in core script folder
@@ -151,7 +160,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 ├── Table file v1.1.vpx                      <= This is the main VPX file
 ├── Table file v1.1.ini                      <= This file holds the table setting overrides
 ├── Table file v1.1.vbs                      <= For some reason, we decided to override the table script by a custom script
-├── Table file v1.1.scv                      <= ScoreView plugin will use this layout file if present (otherwise defaulting to its global scoreview folder)
+├── Table file v1.1.nix                      <= Nixie plugin will use this layout file if present (otherwise defaulting to its bundled layouts folder)
 ├── Table file v1.0.vpx                      <= For example, we decided to keep an older version for reference
 ├── Table Name (Manufacturer Year).directb2s <= We chose to name the backglass after the folder name, as it is shared between all table versions
 ├── Table Name (Manufacturer Year).info      <= This is an information file to store frontend datas, we decided to name after the folder name (not directly linked to VPX, see below)
@@ -225,7 +234,15 @@ Should you wish to extract the VBScript `.vbs` file from the `.vpx` file so you 
 
 VPX will extract the `Getaway_(Williams 1992)_mod_1.0.vbs` script file and place it alongside the `Getaway_(Williams 1992)_mod_1.0.vpx` table file.
 
+### The `.nix` Nixie Plugin Layout File
+
+TODO
+
 ### The `.directb2s` Backglass File
+
+TODO
+
+### The `altsound` Subdirectory
 
 TODO
 
@@ -258,6 +275,10 @@ Table Name (Manufacturer Year)/
 ```
 
 VPinball *suggests* a file structure like that above but the frontend is free to use its own naming convention within this folder: VPinball doesn't use the `medias` directory itself so it doesn't care what the frontend chooses to do. Refer to the [VPinball File Layout docs](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md#zero-install-table-deployment-guidelines) for more details on the suggested guidelines for this directory if you're interested.
+
+### The `music` Subdirectory
+
+TODO
 
 ### The `pinmame` Subdirectory
 
@@ -345,6 +366,15 @@ afm_113b_me,afm_113b
 
 When Mass Effect runs, VPinball will see that it asks for the `afm_113b_me` ROM but it will provide the game with the real `afm_113b` ROM instead. Also, VPinball will respect the original `afm_113b_me` ROM name when it comes to NVRAM and Config directories so that the two tables won't interfere with each other's settings.
 
+<a name="pup"></a>
+### The `pupvideos` Subdirectory
+
+TODO
+
+### The `scripts` Subdirectory
+
+TODO
+
 <a name="serum"></a>
 ### The `serum` DMD Colorization Subdirectory
 VPinball supports a number of DMD colorization schemes that bring multiple colors to what were originally monochromatic displays. Serum is the newest of the three possible DMD colorization schemes besides the open [VNI](#vni) format and the closed `PAC` format and brings numerous advantages over the other two. Serum is:
@@ -400,6 +430,14 @@ AC-DC LUCI Premium VR (Stern 2013)
             └── acd_170h.cromc
 ... any other files ...
 ```
+
+### The `<Table Name.UltraDMD>` Subdirectory
+
+TODO
+
+### The `user` Subdirectory
+
+TODO
 
 <a name="vni"></a>
 ### The `vni` DMD Colorization Subdirectory
