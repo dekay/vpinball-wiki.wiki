@@ -595,7 +595,20 @@ TODO
 
 ### The `user` Subdirectory
 
-TODO
+When a `.vbs` table script needs to store information of some kind, it ends up in this directory. This *does not* include values written to NVRAM via PinMAME.
+
+```
+Table Name (Manufacturer Year)/
+├── user/
+│   └── ...
+```
+
+The `user` directory sees a variety of uses including:
+- storing settings that would have been originally written to the Windows registry in VPX 10.8.0 and before. Now that VPinball is cross-platform, VPX saves the values to a `VPReg.ini` text file instead for both PinMAME (e.g. [Tales of the Arabian Nights (Williams 1996)](https://virtualpinballspreadsheet.github.io/games?game=3CvHz8Fa)) and non-PinMAME based tables (e.g. [Big Trouble in Little China (Original 2026)](https://virtualpinballspreadsheet.github.io/games?game=njaR7FTf1J)).
+- storing settings and high score information on original (non-PinMAME) based tables like [SpongeBob's Bikini Bottom](https://virtualpinballspreadsheet.github.io/games?game=OgtWKSmg). Filenames are left up to the table creators.
+- storing LUT values (e.g. [KISS (Stern 2015)](https://virtualpinballspreadsheet.github.io/games?game=_dOxi60nms)).
+
+The contents of the `user` directory are completely managed by VPinball so you don't need to worry about it.
 
 <a name="vni"></a>
 ### The `vni` DMD Colorization Subdirectory
