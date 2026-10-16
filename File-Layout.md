@@ -302,6 +302,7 @@ Blood Machines (Original 2022)
 
 After running through these steps, give the table a try. VPinball should automatically pick up the sidecar `.vbs` file and override that contained within the `.vpx` file.
 
+<a name="extractvbs"></a>
 Should you wish to extract the VBScript `.vbs` file from the `.vpx` file so you can make your own changes, you can do so from the command line with the `-extractvbs` parameter and the path to the table. Here's an example for [Getaway - High Speed II](https://vpuniverse.com/files/file/12070-the-getaway-high-speed-ii-mod/) using the BGFX version of VPX on Linux:
 
 ```
@@ -354,9 +355,90 @@ VPinball *suggests* a file structure like that above but the frontend is free to
 
 ### The `music` Subdirectory
 
-TODO
+The music directory is only necessary for those small number of tables where the music is not provided with the table itself.
 
-### The `pinmame` Subdirectory
+```
+Table Name (Manufacturer Year)/
+├── music/                                   <= Folder from which music are loaded when script use the PlayMusic command
+│   ├── Multiball Theme.ogg
+│   └── ...
+```
+
+Most often, the music is a separate soundtrack available for purchase, as is the case for [Blood Machines](https://virtualpinballspreadsheet.github.io/games?game=Iox4EmTcwu) and [Total Nuclear Annihilation](https://virtualpinballspreadsheet.github.io/games?game=Tr4QuA4p).
+
+To enjoy these soundtracks in the table, you will need to
+- purchase the music
+- create the `music` folder within the table directory and any necessary subdirectories that might be called up in the table instructions or specified within the table script (look [here](#extractvbs) to learn how to extract the table script if necessary)
+- copy the music files into that directory
+- rename the files as required according to the table instructions or script. Do this carefully, because the file and directory names need to match the script *exactly*. Case can sometimes be important so get that correct as well.
+
+Let's look at an example using [Blood Machines 2.0](https://vpuniverse.com/files/file/9847-blood-machines-vpw-original-2022/). The instructions for music files and their locations are contained within the `.vpx` file so we need to extract the `.vbs` script file from it. That looks like this on Linux but would be similar on other platforms.
+
+```
+./VPinballX_BGFX -extractvbs "/bigdisk/dk/games/vpinball/Blood Machines (Original 2022)/Blood Machines 2.0.vpx"
+```
+
+Open the `.vbs` file in a text editor and you'll find:
+
+```
+'This should point to the path where all the original sound track music is placed
+'dim MusicDirectory : MusicDirectory = "C:\Visual Pinball\Music\Blood Machines OST\"
+dim MusicDirectory
+'if VersionMinor => 8 Then
+'	MusicDirectory = musicdirectory("Blood Machines OST")	'this not working right now
+'Else
+	MusicDirectory = GetMusicFolder & "\Blood Machines OST\"
+'end if
+
+'The songs placed in the directory must bedefined here. The filenames must be correct and in this order
+dim Songs(13)
+Songs(1) = "Carpenter Brut - BLOOD MACHINES OST - 01 Intro.mp3"
+Songs(2) = "Carpenter Brut - BLOOD MACHINES OST - 02 Blood Machines Theme.mp3"
+Songs(3) = "Carpenter Brut - BLOOD MACHINES OST - 03 Attack Of The Amazons.mp3"
+Songs(4) = "Carpenter Brut - BLOOD MACHINES OST - 04 The Ceremony.mp3"
+Songs(5) = "Carpenter Brut - BLOOD MACHINES OST - 05 Mima.mp3"
+Songs(6) = "Carpenter Brut - BLOOD MACHINES OST - 06 Souls Wreck.mp3"
+Songs(7) = "Carpenter Brut - BLOOD MACHINES OST - 07 Touchdown.mp3"
+Songs(8) = "Carpenter Brut - BLOOD MACHINES OST - 08 Heart Ship.mp3"
+Songs(9) = "Carpenter Brut - BLOOD MACHINES OST - 09 The Last Ceremony.mp3"
+Songs(10) = "Carpenter Brut - BLOOD MACHINES OST - 10 Bloody Kisses - The Swift.mp3"
+Songs(11) = "Carpenter Brut - BLOOD MACHINES OST - 11 Lago's Sleep.mp3"
+Songs(12) = "Carpenter Brut - BLOOD MACHINES OST - 12 Grand Final.mp3"
+Songs(13) = "Carpenter Brut - BLOOD MACHINES OST - 13 Gone Now (Feat. Pencey Sloe).mp3"
+```
+
+The tick marks (`'`) at the start of a line comments it out so the important two lines at the top are just
+
+```
+dim MusicDirectory
+MusicDirectory = GetMusicFolder & "\Blood Machines OST\"
+```
+
+The second line translates to `<default music folder>\Blood Machines OST\` so all the `.mp3` files need to be in `music\Blood Machines OST`. Create that directory.
+
+The file names for each track are given in the script so copy the files into the `music\Blood Machines OST\` folder you created and make sure you get the names correct. It should look like this when you are done.
+
+```
+Blood Machines (Original 2022)
+<snip>
+├── music/
+│   └──  Blood Machines OST
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 01 Intro.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 02 Blood Machines Theme.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 03 Attack Of The Amazons.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 04 The Ceremony.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 05 Mima.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 06 Souls Wreck.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 07 Touchdown.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 08 Heart Ship.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 09 The Last Ceremony.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 10 Bloody Kisses - The Swift.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 11 Lago's Sleep.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 12 Grand Final.mp3
+│        ├── Carpenter Brut - BLOOD MACHINES OST - 13 Gone Now (Feat. Pencey Sloe).mp3
+```
+
+### The `pinmame` Subdirectory.mp3
 
 The `pinmame` subdirectory is the second most important folder in the table directory structure.
 
