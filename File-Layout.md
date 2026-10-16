@@ -13,14 +13,17 @@
 ## Table of Contents
 - [VPinball's Structure](#vpinballs-structure)
 - [File Management on Mobile Platforms](#file-management-on-mobile-platforms)
-- [Global Settings and Table Overrides](#global-settings-and-table-overrides)
+- [Configuration Folder Organization](#configuration-folder-organization)
+  - [The `VPinballX.ini` Settings File](#the-vpinballxini-settings-file)
+  - [The `vpinball.log` File](#the-vpinballlog-file)
+  - [The `directoutputconfig` DOF Subdirectory](#the-directoutputconfig-dof-subdirectory)
 - [Table Folder Organization](#table-folder-organization)
-- [The Main Table Folder](#the-main-table-folder)
-  - [The `.vpx` Table File](#the-vpx-table-file)
-  - [The `.ini` Settings Override File](#the-ini-settings-override-file)
-  - [The `.vbs` Sidecar File](#the-vbs-sidecar-file)
-  - [The `.nix` Nixie Plugin Layout File](#the-nix-nixie-plugin-layout-file)
-  - [The `.directb2s` Backglass File](#the-directb2s-backglass-file)
+  - [The Main Table Folder](#the-main-table-folder)
+    - [The `.vpx` Table File](#the-vpx-table-file)
+    - [The `.ini` Settings Override File](#the-ini-settings-override-file)
+    - [The `.vbs` Sidecar File](#the-vbs-sidecar-file)
+    - [The `.nix` Nixie Plugin Layout File](#the-nix-nixie-plugin-layout-file)
+    - [The `.directb2s` Backglass File](#the-directb2s-backglass-file)
   - [The `.altsound` Subdirectory](#the-altsound-subdirectory)
   - [The `cache` Subdirectory](#the-cache-subdirectory)
   - [The `medias` Subdirectory](#the-medias-subdirectory)
@@ -52,13 +55,13 @@ VPinball is structured into three parts: the main application, the configuration
   - Linux: dependent on how your distro has packaged it or where you self-installed it
   - iOS, Android & Meta Quest: system application folder (not directly accessible)
 <a name="configlocation"></a>
-- The configuration files
+- The configuration files [discussed here](#configuration-folder-organization)
   - Windows: `C:\Users\<username>\AppData\Roaming\...`
   - MacOS: `/Users/<username>/Library/Application Support/VPinballX`
   - Linux: `/home/<username>/.local/share/VPinballX`
   - Android & Meta Quest: `/data/data/org.vpinball.vpinball_bgfx/files/`
   - iOS: preferences are stored in the app's Documents directory
-- The table and table-related data
+- The table and table-related data [discussed here](#table-folder-organization)
   - Windows: name and location are the user's choice, but often within `C:\Users\<username>\Documents\...`
   - MacOS: name and location are the user's choice, but often within `/Users/<username>/Documents`
   - Linux: name and location are the user's choice
@@ -75,9 +78,31 @@ To simplify file management, VPX includes a **built-in web server** on all mobil
   - The Documents folder is accessible via the **Files app** on the device
   - When connected to a Mac, files can be transferred through **Finder**
 
-## Global Settings and Table Overrides
+## Configuration Folder Organization
+
+The following tree is an example of the files organized within the configuration folder.
+
+```
+<VPX Version Number>     <= VPX keeps a separate directory per minor version e.g. `10.8`
+├── VPinballX.ini        <= The global settings file
+├── vpinball.log         <= The log file capturing information, warning, and error messages generated as VPX runs
+├── directoutputconfig/  <= A
+│   └── ...
+```
 
 VPinball is a very flexible game engine with thousands of settings, allowing it to be used in a wide variety of use cases ranging from desktop computers, virtual reality headsets, pinball cabinets, mobile phones, minipinball devices based on single chip computers, etc. See [this section](#settings) for details on changing settings either globally or per table.
+
+### The `VPinballX.ini` Settings File
+
+TODO
+
+### The `vpinball.log` File
+
+TODO
+
+### The `directoutputconfig` DOF Subdirectory
+
+TODO
 
 ## Table Folder Organization
 
@@ -106,7 +131,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 ├── altsound/                                <= AltSound plugin will look here for altsound files
 │   └── xxx/
 │       └── ...
-├── cache/                                   <= VPX caches some information for smoother play, they will be stored here
+├── cache/                                   <= Information cached by VPX for smoother play is stored here
 │   └── ...
 ├── medias/                                  <= This is a common folder to store frontend files (not directly linked to VPX, see below)
 │   ├── (Backglass) Table Name (Manufacturer Year).mp4
@@ -149,7 +174,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
         └── xxx.vni
 ```
 
-The following sections will explain these sections in more detail.
+The following subsections will explain this tree in more detail.
 
 ### The Main Table Folder
 
@@ -168,7 +193,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 
 Each of these files will be discussed in their own subsection, followed by the subdirectories contained within.
 
-### The `.vpx` Table File
+#### The `.vpx` Table File
 
 Think of the `.vpx` file as "the table" or "the game". A `.vpx` file contains a table's artwork, sounds, layout,and scripting in a compressed format used by the latest version of Visual Pinball - Visual Pinball X. They are the product of a lot of hard work from the many talented creators in the virtual pinball community and we greatly appreciate their efforts.
 
@@ -177,7 +202,7 @@ The VPinball program you installed on your machine does not include any tables b
 Having said that, some tables will require other files besides the `.vpx` file itself to run. For example, any table that emulates an original machine's CPU and audio hardware via [Pinmame](https://github.com/vpinball/pinmame) (e.g. [AC/DC Luci](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/), [The Addams Family](https://vpuniverse.com/files/file/20654-the-addams-family-bally-1992-2441vpx/), [Black Knight 2000](https://vpuniverse.com/files/file/9054-black-knight-2000-williams-1989-w-vr-room/), etc) *must* have the original ROM files to run as discussed [here](#roms).
 
 <a name="settings"></a>
-### The `.ini` Settings Override File
+#### The `.ini` Settings Override File
 
 VPinball's settings system is based on two files:
 - the global settings file, named `VPinballX.ini` and stored in [the configuration file directory](#configlocation)
@@ -196,7 +221,7 @@ For advanced uses, it is possible to specify the global and table override ini f
 > [!TIP]
 > Run VPinball with `-help` from within a terminal to see all supported command line parameters e.g. `VPinballX_BGFX -help` for the BGFX version.
 
-### The `.vbs` Sidecar File
+#### The `.vbs` Sidecar File
 
 The `.vbs` "sidecar" file is a complete Visual Basic script file for the table that, if present, will override the VBScript file contained within the main `.vpx` file. There are a number of reasons why the original script might need to be overridden:
 - an older table might have issues running on newer versions of VPinball that can be fixed with some tweaks to the script
@@ -234,11 +259,11 @@ Should you wish to extract the VBScript `.vbs` file from the `.vpx` file so you 
 
 VPX will extract the `Getaway_(Williams 1992)_mod_1.0.vbs` script file and place it alongside the `Getaway_(Williams 1992)_mod_1.0.vpx` table file.
 
-### The `.nix` Nixie Plugin Layout File
+#### The `.nix` Nixie Plugin Layout File
 
 TODO
 
-### The `.directb2s` Backglass File
+#### The `.directb2s` Backglass File
 
 TODO
 
