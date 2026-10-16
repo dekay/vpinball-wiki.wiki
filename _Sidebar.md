@@ -34,7 +34,7 @@ Features & Add-Ons
 ---
 * [Addressable LEDs & Matrices](AddressableLED)
 * [Backglasses, Alphanumeric, and Dot Matrix Displays](Backglasses,-Alphanumeric,-and-Dot-Matrix-Displays)
-* [DOF - Direct Output Framework](DOF)
+* [DOF - Direct Output Framework](DOF-‐-The-Direct-Output-Framework)
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
 * [VR](VR)
