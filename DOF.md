@@ -80,14 +80,9 @@ The `GlobalConfig_B2SServer.xml` contains several settings for logging that you 
 <a name="doffilelocations"></a>
 ## DOF-Related File Locations
 
-On Windows, place all config files related to DOF in the directory `C:\DirectOutput\config`. On Linux / Mac, they go into a `directoutputconfig` subdirectory within the folder that contains the `VPinballX.ini` file (the location of which is documented [here](Glossary/#inilocation)). Create that subdirectory if need be, and remember that directory names on Linux / Mac are case sensitive. So for example...
+If you are not using Windows, DOF-related files go in a `directoutputconfig` directory in the configuration folder located on your system [here](File-Layout#configlocation) (e.g. `/home/dk/.local/share/VPinballX/10.8/directoutputconfig/` on Linux). The same goes for Windows users running the built-in DOF Plugin created during the 10.8.1 development cycle (e.g. `C:\Users\dk\AppData\Roaming\VPinballX\10.8\directoutputconfig`).
 
-```
-/home/dk/.local/share/VPinballX/10.8/directoutputconfig/
-```
-
-> [!NOTE]
-> The difference in locations between Windows and others systems is because the former uses an external plugin while the Linux / Mac versions use [the libdof library](https://github.com/jsm174/libdof) that is compiled in as part of VPinball itself.
+Windows users running the [external DOF plugin](https://github.com/mjrgh/DirectOutput) should place all config files related to DOF in `C:\DirectOutput\config`.
 
 ## Hardware Access Permissions
 
