@@ -24,6 +24,9 @@
     - [The `.vbs` Sidecar File](#the-vbs-sidecar-file)
     - [The `.nix` Nixie Plugin Layout File](#the-nix-nixie-plugin-layout-file)
     - [The `.directb2s` Backglass File](#the-directb2s-backglass-file)
+    - [The `Table Name (Manufacturer Year).info` File](#miscfiles)
+    - [The `Installation.txt` File](#miscfiles)
+    - [The `Rulesheet.pdf` File](#miscfiles)
   - [The `.altsound` Subdirectory](#the-altsound-subdirectory)
   - [The `cache` Subdirectory](#the-cache-subdirectory)
   - [The `medias` Subdirectory](#the-medias-subdirectory)
@@ -225,7 +228,26 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
         └── xxx.vni
 ```
 
-The following subsections will explain this tree in more detail.
+<a name="miscfiles"></a>
+`Table Name (Manufacturer Year).info`, `Installation.txt`, and `Rulesheet.pdf` are pretty basic and are summarized below.
+
+- `Table Name (Manufacturer Year).info` is named after the table folder and contains bookkeeping information collected by VPinball itself and by Vpinball frontends should they choose do do so. For example, a few quick runs of [Airborne Avenger (Atari 1977) 1.00](https://www.vpforums.org/index.php?app=downloads&showfile=17001) resulted in a file `Airborne Avenger (Atari 1977) V1.00.info` with the content shown below. Frontends like [VPinFE](https://github.com/vpinfe/vpinfe) use it more extensively to keep track of [IPDB](https://www.ipdb.org/?__cf_chl_tk=2e7gKWXPfWOiTPBtNqhgqwVJskSyLQIfNe0Xh7Oaub8-1792202997-1.0.1.1-imILXZp8qx3oP1diRT85UmTTUfSsiMIfrY7mcHC3FOw) information, user ratings, and the like. There is no need for you to manage this file yourself.
+
+```
+{
+	"VPX": {
+		"Version": "V1.00",
+		"RunCount": 2,
+		"LastRun": "2026-10-17T01:32:24Z",
+		"RunTime": 42
+	}
+}
+```
+
+- `Installation.txt` contains any installation-related information that table authors might choose to include
+- `Rulesheet.pdf` similarly contains any rules-related information that table authors might choose to include
+
+The following subsections will explain the rest of this tree in more detail.
 
 ### The Main Table Folder
 
