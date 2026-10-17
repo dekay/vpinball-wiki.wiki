@@ -531,7 +531,44 @@ TODO
 
 ### The `scripts` Subdirectory
 
-TODO
+If a table contains multiple `.vbs` scripts, the ones external to the table's `.vpx` file go into this directory. Filenames of these additional scripts are left up to the table creators.
+
+```
+Table Name (Manufacturer Year)/
+<snip>
+├── scripts/
+│   └── ...
+```
+
+One use case for a table using multiple `.vbs` scripts is source control during table development. A barebones script lives inside the VPX file (or an extracted vpx directory) and the full table script lives in the `scripts` directory. If the script changes, the VPX file doesn't need to change and vice versa. The script can also be broken up structurally into multiple files within that directory (or subdirectories). Most creators nowadays combine these scripts when the table is released so everything ends up in the table's main `.vpx` file. As a result, tables with scripts external to the `.vpx` file are relatively rare.
+
+To manage tables that have additional scripts in the the downloaded `.zip` file, you will need to:
+- download the table and extract it into its directory
+- create the `scripts` folder within the table directory
+- move any separate scripts to the `scripts` folder
+
+Let's look at an example using [Airborne Avenger (Atari 1977) 1.00](https://www.vpforums.org/index.php?app=downloads&showfile=17001). The `.zip` contains the files `Airborne Avenger (Atari 1977) V1.00.vpx` and `Atari1b.vbs`. You'll also need to download [the ROM file](https://vpuniverse.com/files/file/1160-airborne-avenger/) and [place it appropriately in the table directory](#roms) as well. When you're done, a minimal setup will look like this:
+
+```
+Airborne Avenger (Atari 1977)/
+├── Airborne Avenger (Atari 1977) V1.00.vpx
+├── pinmame/
+│   ├── roms/
+│   │   ├── aavenger.zip
+├── scripts/
+│   └── Atari1b.vbs
+```
+
+Having said all that, VPinball supports a fallback (at least for now) where extra scripts can be placed alongside the `.vpx` file in the main table directory. So this works too, but it is probably best to put `Atari1b.vbs` in the `scripts` folder in case the fallback path is removed in the future.
+
+```
+Airborne Avenger (Atari 1977)/
+├── Airborne Avenger (Atari 1977) V1.00.vpx
+├── Atari1b.vbs
+├── pinmame/
+│   ├── roms/
+│   │   ├── aavenger.zip
+```
 
 <a name="serum"></a>
 ### The `serum` DMD Colorization Subdirectory
