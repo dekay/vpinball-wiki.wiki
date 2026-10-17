@@ -647,7 +647,31 @@ AC-DC LUCI Premium VR (Stern 2013)
 
 ### The `<Table Name.UltraDMD>` Subdirectory
 
-TODO
+This subdirectory contains any FlexDMD or UltraDMD content that the table might include. **Note**: its name is directly defined in the table script and *not* necessarily the same as the name of the table file.
+
+```
+Table Name (Manufacturer Year)/
+├── Table Name.UltraDMD/
+│   └── ...
+```
+
+Let's take [America's Most Haunted](https://vpuniverse.com/files/file/27073-americas-most-haunted-nfozzy/) as an example. Downloading the table and opening the `.zip` file shows it contains a directory `America's Most Haunted.UltraDMD` folder containing 667 (!) files.
+
+![America's Most Haunted .zip Archive](img/general/HauntedArchive.jpg)
+
+Note that the directory name is different from both the `.zip` archive name `America's Most Haunted (Spooky Pinball 2014) LW 1.0.1.zip` and the table name `America's Most Haunted (Spooky Pinball 2014) LW.vpx`. The game's `.vbs` script is coded to look for the specific name `America's Most Haunted.UltraDMD` so it finds it just fine. So all you have to do is extract the archive as-is into the table folder and leave the directory name `America's Most Haunted.UltraDMD` alone.
+
+When you're done, you should have something that looks like this:
+
+```
+America's Most Haunted (Spooky Pinball 2014)/
+├── America's Most Haunted (Spooky Pinball 2014) LW.vpx
+<snip PinMAME & music directories plus other ancillary files>
+├── America's Most Haunted.UltraDMD/
+│   ├── AB1.gif
+|   ├── AB2.gif
+|   ├── ...
+```
 
 ### The `user` Subdirectory
 
