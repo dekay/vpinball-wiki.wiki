@@ -1,14 +1,17 @@
-# The Case
+# The Housing
 <img width="512" height="512" alt="548225a2-dbb6-4ef4-a804-7e6ae97882d1" src="https://github.com/user-attachments/assets/8580aada-8502-4f44-8460-a361d3726e40" />
 
 I got this as a Gift from Chris from Australia (a big Thank you in your Direction)
+
 Don't ask for the STL, i do not have that and i will not get it.
 This is just to show what can be done.
 
-# Raspberry Pi Pico and Sensors for Plunger and Nudge
+# Raspberry Pi Pico and Sensors for Plunger VL6180x and Nudge LIS3DH
 <img width="512" height="512" alt="bd2c42d1-3023-4dbc-bb0f-b59675240fad" src="https://github.com/user-attachments/assets/e822010e-6a98-4e51-ada8-6487be306948" />
 
-This is what we need to realize a Pinscape Pico using a Raspberry Pi Pico 2040
+This is what we need, to realize a Pinscape Pico, using a Raspberry Pi Pico 2040. Othere Sensors can be taken, but then you have to edit the Configuration (JSON) File. Before you buy any Sensor, check if they are supported by the Pinscape Pico.
+
+!! The MMA8451 Gyro Sensor can be taken for Nudge, but keep attention that you get exactly this and and not a **MMA845x**, that Sensor is not supported !!
 
 # The Wiring
 <img width="1038" height="356" alt="Screenshot 2026-10-18 145625" src="https://github.com/user-attachments/assets/c78fa9d5-4fd1-4c12-bb2a-d341d89309d6" />
@@ -317,10 +320,10 @@ This way i connected the Sensors, Buttons and the Raspberry Pi Pico 2040
 
 ```
 
-# checking the Functions
+# Checking the Functions
 <img width="512" height="300" alt="Screenshot 2026-10-18 153153" src="https://github.com/user-attachments/assets/eb77f906-b6f7-4edb-a0c6-1503966d25bf" />
 
-Select the Buttons TAB to test the Buttons
+Select the Buttons TAB to test the attached Buttons - in my Configuration, i have connected 8 Buttons 2X Flipper, 2x Magna, Coin, Start, Launch Ball and Exit
 
 <img width="512" height="300" alt="Screenshot 2026-10-18 153217" src="https://github.com/user-attachments/assets/e7d22b28-6051-4739-8687-19beb53eac4b" />
 
@@ -329,6 +332,15 @@ Select the Nudge Tab to check the Nudge Function - once your PinPad is assembled
 <img width="512" height="300" alt="Screenshot 2026-10-18 153238" src="https://github.com/user-attachments/assets/3168615c-3d52-409e-9bc8-02b1c8024706" />
 
 Select the Plunger Tab to check the Plunger Function - once your PinPad is assembled, you should Calibrate your Sensor
+
+# The Assembly
+<img width="512" height="900" alt="b2e4fdbe-150c-4f04-b2a0-5fff846a7dbb" src="https://github.com/user-attachments/assets/de0c6919-89af-45bb-a2f7-e9c4d6fb8733" />
+
+# Ready to play
+<img width="512" height="900" alt="IMG_3439" src="https://github.com/user-attachments/assets/51535eb9-8f4f-428b-b0c1-21f23c90459d" />
+
+
+
 
 
 
