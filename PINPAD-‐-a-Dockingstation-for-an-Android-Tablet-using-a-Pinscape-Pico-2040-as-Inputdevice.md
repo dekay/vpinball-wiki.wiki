@@ -15,8 +15,10 @@ This is what we need, to realize a Pinscape Pico, using a Raspberry Pi Pico 2040
 
 # The Wiring
 <img width="1038" height="356" alt="Screenshot 2026-10-18 145625" src="https://github.com/user-attachments/assets/c78fa9d5-4fd1-4c12-bb2a-d341d89309d6" />
+<img width="512" height="300" alt="IMG_3464" src="https://github.com/user-attachments/assets/66450e2f-7440-4bbd-ab0e-6fb196de2386" />
 
-This way i connected the Sensors, Buttons and the Raspberry Pi Pico 2040
+
+This way i connected the Sensors, Buttons and the Raspberry Pi Pico 2040. As you can see, there are unused GPIO, here you can connect additional Buttons, which have to be configure in the Config.json.
 
 # The Software
 <img width="512" height="300" alt="Screenshot 2026-10-18 150311" src="https://github.com/user-attachments/assets/42e763e4-618b-4fe2-88a4-1388e1aeb861" />
