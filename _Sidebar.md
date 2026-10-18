@@ -44,6 +44,7 @@ Features & Add-Ons
 DIY
 ---
 * [Docking Station for Mobile Devices](Dockingstation-for-Mobile-Devices)
+* [PinPad - Dockingstation with Pinscape Pico]()
 * [Pinscape KL25Z & Pinscape Pico Controllers](Pinscape-KL25Z-and-Pinscape-Pico-Controllers)
 
 VPinFE Frontend
