@@ -9,7 +9,7 @@ This is just to show what can be done.
 # Raspberry Pi Pico and Sensors for Plunger VL6180x and Nudge LIS3DH
 <img width="512" height="512" alt="bd2c42d1-3023-4dbc-bb0f-b59675240fad" src="https://github.com/user-attachments/assets/e822010e-6a98-4e51-ada8-6487be306948" />
 
-This is what we need, to realize a Pinscape Pico, using a Raspberry Pi Pico 2040. Othere Sensors can be taken, but then you have to edit the Configuration (JSON) File. Before you buy any Sensor, check if they are supported by the Pinscape Pico.
+This is what we need, to realize a Pinscape Pico, using a Raspberry Pi Pico 2040. Other Sensors can be taken, but then you have to edit the Configuration (JSON) File. Before you buy any Sensor, check if they are supported by the Pinscape Pico.
 
 !! The MMA8451 Gyro Sensor can be taken for Nudge, but keep attention that you get exactly this and and not a **MMA845x**, that Sensor is not supported !!
 
@@ -338,6 +338,11 @@ Select the Plunger Tab to check the Plunger Function - once your PinPad is assem
 
 # Ready to play
 <img width="512" height="900" alt="IMG_3439" src="https://github.com/user-attachments/assets/51535eb9-8f4f-428b-b0c1-21f23c90459d" />
+
+
+
+
+Thanks go to DeKay, to figure out some Issues in the Configuration and Wiring
 
 
 
