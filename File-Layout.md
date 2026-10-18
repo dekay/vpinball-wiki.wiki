@@ -457,7 +457,7 @@ Blood Machines (Original 2022)
 │        ├── Carpenter Brut - BLOOD MACHINES OST - 13 Gone Now (Feat. Pencey Sloe).mp3
 ```
 
-### The `pinmame` Subdirectory.mp3
+### The `pinmame` Subdirectory
 
 The `pinmame` subdirectory is the second most important folder in the table directory structure.
 
