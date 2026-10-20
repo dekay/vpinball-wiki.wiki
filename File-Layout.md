@@ -748,9 +748,10 @@ Ditto this layout...
 Monster Bash (Williams 1998)
 ├── Monster Bash (Williams 1998) VPWmod v1.0.vpx
 ├── pinmame/
-    └── mb_106b/
-        ├── mb_106b.pal
-        └── mb_106b.vni
+    └── altcolor/
+        └── mb_106b/
+            ├── mb_106b.pal
+            └── mb_106b.vni
 ... any other files ...
 ```
 
