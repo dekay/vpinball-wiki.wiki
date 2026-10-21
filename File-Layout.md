@@ -513,10 +513,51 @@ If a PinMAME-based table freezes the first time you try to run it but works fine
 
 PinMAME emulation of the real machine's hardware includes that of any non-volatile RAM (NVRAM) in that machine as required. The `nvram` subdirectory within `pinmame` then contains a file representing that data across runs. This type of data includes service menu settings, high scores, number of credits, etc.
 
-The name of the file will be the same as that of the ROM but with an `.nv` extension. Using [Black Knight 2000 (Williams 1989)](https://virtualpinballspreadsheet.github.io/games?game=8ND2ag4u), as an example, VPinball will require a ROM named `bk2k_l4.zip` and will create a file in the `nvram` subdirectory named `bk2k_l4.nv`. There is one `.nv` file per table unless you have [specified an alias](#aliastxt). VPinball manages this file for you automatically so just let it do its thing and don't worry about it. Deleting the file effectively resets the machine to factory defaults.
+The name of the file will be the same as that of the ROM but with an `.nv` extension. Using [Black Knight 2000 (Williams 1989)](https://virtualpinballspreadsheet.github.io/games?game=8ND2ag4u), as an example, VPinball will require a ROM named `bk2k_l4.zip` and will create a file in the `nvram` subdirectory named `bk2k_l4.nv`. There is one `.nv` file per table unless you have [specified an alias](#aliastxt). **With some important exceptions discussed below, VPinball manages this file for you automatically so just let it do its thing and don't worry about it. Deleting the file effectively resets the machine to factory defaults.
 
 > [!IMPORTANT]
 > The first time you run many PinMAME-based tables, VPinball will lock up as soon as the main playfield is displayed because the `.nv` NVRAM file did not exist. Exit VPinball and try the table again. VPinball should create a default `.nv` file in the `nvram` subdirectory that allows it to start up successfully the second time. If VPinball locks up every time, [you might not have the ROMS installed correctly](#missingroms).
+
+Some machines require you to provide a preinitialized `.nv` file in the `nvram` folder or they will not accept coins. These machines include:
+
+- Bally 103 & 6803 MPU-based machines
+- Gottlieb System 3 Machines
+- Some machines from Inder, Mr. Game, and Spinball S.A.L.
+
+A complete archive of preinitialized NVRAM files is available [at this link](files/bally_6803_gts3_nvram.zip). Place the appropriate `.nv` file in the `pinmame/nvram` subdirectory, overwriting any existing file if necessary. Credit to [@destruk from VPForums](https://www.vpforums.org/index.php?app=downloads&showfile=1362), the original source of this file that includes:
+
+| **Gottlieb System 3** | **Bally 6803** |
+| :--- | :--- |
+| Barb Wire | Atlantis |
+| Bell Ringer | Black Belt |
+| Big Hurt | Blackwater 100 |
+| Cactus Jack | City Slicker |
+| Car Hop | Dungeons & Dragons |
+| Carribean Cruise | Escape from the Lost World |
+| Class of 1812 | Hardbody |
+| Cue Ball Wizard | Heavy Metal Meltdown |
+| Deadly Weapon | MotorDome |
+| Freddy: A Nightmare on Elm Street | Party Animal |
+| Gladiators | Special Force |
+| Hoops | Strange Science |
+| Lights, Camera, Action | Truck Stop |
+| machinaZOIS Virtual Training Center |  |
+| Mario Andretti | **Bally MPU-133** |
+| Nudge It | Midnight Marauders |
+| Operation Thunder |  |
+| Rescue 911 | **Inder** |
+| Shaq Attaq | Bushido (plus alternate A) |
+| Silver Slugger |  |
+| Stargate (Original plus V.1 to V.4) | **Mr. Game** |
+| Street Fighter 2 & V2 | Dakar |
+| Super Mario Brothers plus Mushroom World | Motor Show |
+| Surf'n Safari | World Cup 90 |
+| Teed Off |  |
+| Title Fight | **Spinball S.A.L.** |
+| Vegas | Mach 2 |
+| Waterworld | Jolly Park |
+| Wipeout |  |
+| World Challenge Soccer |  |
 
 #### The `pinmame/cfg` Subdirectory
 
