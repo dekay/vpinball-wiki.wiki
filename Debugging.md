@@ -51,7 +51,7 @@ $ git checkout 0edea9521a842b8fac901cf2b7c0cf0c17a6a04f
 Compile and run as usual. Note that we always want to run the `platforms/linux-x64/external.sh` script in case any of the third party libraries have changed along the way.
 ```
 $ platforms/linux-x64/external.sh
-$ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
+$ cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
 $ ./build/VPinballX_BGFX -play <path to table>
 ```
 That worked and gave good graphics in TNA. We'll prepare for bisecting by going to the HEAD of the repo where we know the graphics aren't rendering properly, double check that we're on the `master` branch, and make sure we're up to date before continuing.
@@ -85,7 +85,7 @@ It's working! `git` set its time machine in the middle of the range of changes. 
 
 ```
 $ platforms/linux-x64/external.sh
-$ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
+$ cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
 $ ./build/VPinballX_BGFX -play <path to table>
 ```
 
@@ -231,13 +231,13 @@ The VPinball docs [include a page on how to build the software](https://github.c
 ```
 $ git pull
 $ platforms/linux-x64/external.sh
-$ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
+$ cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build -- -j$(nproc)
 ```
 If you want to compile the software in Debug mode to enable low level debugging with something like `gdb`, you'll need to specify a `Debug` version of the build for both the third-party libraries and VPinball itself.
 ```
 $ git pull
 $ BUILD_TYPE=Debug ./platforms/linux-x64/external.sh
-$ cp make/CMakeLists_bgfx-linux-x64.txt CMakeLists.txt && cmake -DCMAKE_BUILD_TYPE=Debug -B build && cmake --build build -- -j$(nproc)
+$ cmake -DCMAKE_BUILD_TYPE=Debug -B build && cmake --build build -- -j$(nproc)
 ```
 
 Once the Debug version is built, it can be run under a debugger like `gdb` e.g.
