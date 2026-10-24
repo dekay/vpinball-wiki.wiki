@@ -485,8 +485,10 @@ Tables that are recreations of real machines use [PinMAME](https://github.com/vp
 <a name="roms"></a>
 #### The `pinmame/roms` Subdirectory
 
-> [!TIP]
+> [!NOTE]
 > One of the most common VPinball questions is "where do my ROMs go?" They go into this directory.
+>
+> Missing ROMs are also the #1 cause of new VPinball users finding that some tables work and some tables don't. The ones that don't work end up being PinMAME-based tables (those that require ROMs to emulate the original hardware) that either don't have the ROMs  installed or have them in the wrong spot.
 
 The `roms` subdirectory within `pinmame` contains the emulated machine's original program code in `.zip` format. VPinball *does not ship with ROMs* so you'll need to track them down for yourself. Thankfully, the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) will often provide a link to a table's ROM, often from sites like VPUniverse, VPForums, and Archive.org.
 
