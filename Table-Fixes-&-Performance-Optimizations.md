@@ -6,6 +6,9 @@
 
 ## Table of Contents
 - [General Fixes](#general-fixes)
+  - [Some Tables Lock Up After The Main Playfield is Displayed](#some-tables-lock-up-after-the-main-playfield-is-displayed)
+  - [Some Tables Lock Up a Moment After The Main Playfield is Displayed](#some-tables-lock-up-a-moment-after-the-main-playfield-is-displayed)
+  - [A Few Tables Won't Accept Coins](#a-few-tables-wont-accept-coins)
 - [Table Specific Fixes](#table-specific-fixes)
   - [AC/DC Luci Bad Lighting](#acdc-luci-bad-lighting)
   - [AC/DC Luci Buzzing Audio](#acdc-luci-buzzing-audio)
@@ -17,7 +20,21 @@
 
 ## General Fixes
 
-TODO
+These are general fixes that might apply to a large number of tables.
+
+### Some Tables Lock Up After The Main Playfield is Displayed
+
+You are probably missing the ROMs that some tables require to run properly. This is the #1 problem users new to VPinball run in to. See [this page](File-Layout#the-pinmameroms-subdirectory) for everything you need to know about finding and installing ROMs for your tables.
+
+### Some Tables Lock Up a Moment After The Main Playfield is Displayed
+
+You might have seen `Factory Settings Restored` and `Bookkeeping Totals Cleared` on the DMD display just before it locked up. This is expected behavior. Some tables create a Nonvolatile RAM (NVRAM) file on first run and hang at this point.
+
+The solution is simply to exit VPinball and restart the table. The table will pick up the NVRAM file created on first run and play normally after that. Examples of tables that do this are Medieval Madness, The Addams Family, and Terminator 2. See [this writeup on NVRAM](File-Layout#the-pinmamenvram-subdirectory) for more details.
+
+### A Few Tables Won't Accept Coins
+
+In constrast to the above, some tables require you to provide a preinitialized `.nv` file in the table's `nvram` folder or they will not accept coins but seem fine otherwise. These machines include some early Bally and Gottlieb systems along with a few others. See [this writeup on NVRAM](File-Layout#the-pinmamenvram-subdirectory) for a complete archive of preinitialized NVRAM files, how to install them, and what tables require this in the first place.
 
 ## Table Specific Fixes
 
