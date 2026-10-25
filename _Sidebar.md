@@ -21,6 +21,7 @@ Getting Started
 
 Advanced
 ---
+  * [Table Fixes & Performance Optimizations](Table-Fixes-&-Performance-Optimizations)
   * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
   * [Backing Up](Backing-Up)
   * [Debugging](Debugging)
