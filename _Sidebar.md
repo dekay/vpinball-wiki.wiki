@@ -48,10 +48,6 @@ DIY
 * [PinPad - Dockingstation with Pinscape Pico](https://github.com/dekay/vpinball-wiki/wiki/PINPAD-%E2%80%90-a-Dockingstation-for-an-Android-Tablet-using-a-Pinscape-Pico-2040-as-Inputdevice)
 * [Pinscape KL25Z & Pinscape Pico Controllers](Pinscape-KL25Z-and-Pinscape-Pico-Controllers)
 
-VPinFE Frontend
----
-* [First Steps with VPinFE](Frontend-VPinFE) 
-
 Contributing & Resources
 ---
 * [Contribution Guidelines](Contribution-Guidelines)
