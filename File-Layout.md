@@ -18,7 +18,7 @@
   - [The Main Table Folder](#the-main-table-folder)
     - [The `.vpx` Table File](#the-vpx-table-file)
     - [The `.ini` Settings Override File](#the-ini-settings-override-file)
-    - [The `.vbs` Sidecar File](#the-vbs-sidecar-file)
+    - [The `.vbs` Sidecar Script](#the-vbs-sidecar-script)
     - [The `.nix` Nixie Plugin Layout File](#the-nix-nixie-plugin-layout-file)
     - [The `.directb2s` Backglass File](#the-directb2s-backglass-file)
     - [The `Table Name (Manufacturer Year).info` File](#miscfiles)
@@ -291,9 +291,9 @@ For advanced uses, it is possible to specify the global and table override ini f
 > [!TIP]
 > Run VPinball with `-help` from within a terminal to see all supported command line parameters e.g. `VPinballX_BGFX -help` for the BGFX version.
 
-#### The `.vbs` Sidecar File
+#### The `.vbs` Sidecar Script
 
-The `.vbs` "sidecar" file is a complete Visual Basic script file for the table that, if present, will override the VBScript file contained within the main `.vpx` file. There are a number of reasons why the original script might need to be overridden:
+The `.vbs` "sidecar" script is a complete Visual Basic script file for the table that, if present, will override the VBScript file contained within the main `.vpx` file. There are a number of reasons why the original script might need to be overridden:
 - an older table might have issues running on newer versions of VPinball that can be fixed with some tweaks to the script
 - a table might not run properly on systems other than Windows without script changes
 - you want to tweak the script yourself based on some tips in the table documentation.
