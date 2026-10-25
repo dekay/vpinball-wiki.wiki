@@ -1,0 +1,93 @@
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
+
+> [!NOTE]
+> This page is just getting off the ground. More content to come.
+
+## Table of Contents
+- [General Fixes](#general-fixes)
+- [Table Specific Fixes](#table-specific-fixes)
+  - [AC/DC Luci Bad Lighting](#acdc-luci-bad-lighting)
+  - [AC/DC Luci Buzzing Audio](#acdc-luci-buzzing-audio)
+  - [Theatre of Magic U22 Error](#theatre-of-magic-u22-error)
+- [Performance Optimizations](#performance-optimizations)
+  - [AI Optimized Table Patches](#ai-optimized-table-patches)
+  - [Texture Caching](#texture-caching)
+  - [`.vpx` File Size Optimizations](#vpx-file-size-optimizations)
+
+## General Fixes
+
+TODO
+
+## Table Specific Fixes
+
+### AC/DC Luci Bad Lighting
+
+TODO
+
+### AC/DC Luci Buzzing Audio in SSF
+
+There is a strange buzzing sound on this table when using SSF that @yacuthulluzan on [the VPUniverse Forums](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/page/7/?tab=comments#findComment-74597) tracked down to the `Relay_Flash_Off.wav` and `Relay_Flash_On.wav` audio samples. 
+
+If you are on Windows, you can open the Sound Manager in the editor with `F2`, delete the two samples, and save the file.
+
+Another way to do fix this on any OS is to comment them out in the `.vbs` file using the `'` mark at the start of each line where they are called up:
+
+```
+Sub Sound_Flash_Relay(toggle, obj)
+    Select Case toggle
+        Case 1
+            ' PlaySoundAtLevelStatic ("Relay_Flash_On"), 0.025*RelayFlashSoundLevel, obj
+        Case 0
+            ' PlaySoundAtLevelStatic ("Relay_Flash_Off"), 0.025*RelayFlashSoundLevel, obj
+    End Select
+End Sub
+```
+
+The edited script should keep the identical name to the `.vpx` file with only the extensions different. Save the script in the same directory as the table and VPX will preferentially use this "sidecar script" as discussed [here](File-Layout#the-vbs-sidecar-script). That link also documents how to extract the script for editing in the first place
+
+As user @tjaf [pointed out](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/page/7/?tab=comments#findComment-74691), "it is odd because playing those sounds in the sounds manager, they sound just fine and nothing like the buzz I hear during gameplay."
+
+### Theatre of Magic U22 Error
+
+Theatre of Magic reports the error
+
+```INCORRECT U22 FOR THIS GAME```
+
+[This is a known issue](https://vpuniverse.com/forums/topic/9390-theatre-of-magic-tables-not-running-rom-problem/#findComment-75800) for the `tom_14hb` ROM used by this table.
+
+The easiest fix is to enable `Cheat Mode` in the PinMAME Plugin settings from the LiveUI to disable the ROM check that causes the issue. There are no downsides to having `Cheat Mode` enabled so it is safe to save this change globally for all tables.
+
+![Cheat Mode in PinMAME Plugin](img/general/EnableCheats.jpg)
+
+Alternatively, [you can run the `tom_13` ROM instead](https://www.vpforums.org/index.php?app=downloads&showfile=5538)) by editing the tables `.vbs` script to use that ROM. This is defined around Line 200 and would end up looking like this.
+
+```
+Const cGameName = "tom_13" '1.3x arcade rom - with credits
+```
+
+The edited script should keep the identical name to the `.vpx` file with only the extensions different. Save the script in the same directory as the table and VPX will preferentially use this "sidecar script" as discussed [here](File-Layout#the-vbs-sidecar-script). That link also documents how to extract the script for editing in the first place.
+
+## Performance Optimizations
+
+TODO
+
+### AI Optimized Table Patches
+
+TODO
+
+### Texture Caching
+
+The `Graphics Settings` menu in VPinball's LiveUI lets VPinball build a texture cache upon first run of the table that is reused on subsequent runs. It is *especially* useful on mobile and handheld devices where VRAM is limited but it benefits all platforms.
+
+![Compress Textures Option](img/general/CompressTextures.jpg)
+
+The downside to this option is storage space. This varies by table but here are a couple of examples:
+- AC/DC Luci has a `.vpx` file size of 145 MB and a cache size of 105 MB.
+- Spongebob Squarepants Bikini Bottom has a `.vpx` file size of 244 MB and a cache size of 172 MB.
+
+This option is enabled by default so turn it off and delete the `cache` folder in each table directory if you need the space and can take the hit in performance.
+
+### `.vpx` File Size Optimizations
+
+TODO
