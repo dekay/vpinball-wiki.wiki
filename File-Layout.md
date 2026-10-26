@@ -457,6 +457,13 @@ Blood Machines (Original 2022)
 │        ├── Carpenter Brut - BLOOD MACHINES OST - 13 Gone Now (Feat. Pencey Sloe).mp3
 ```
 
+Besides the `music` subdirectory in the table folder, [VPinball supports *four* (!) more fallback paths](https://github.com/vpinball/vpinball/pull/4260/changes/38975d701a3e6023d22349bc88a0c393ccc557ff) when searching for music files that some tables still rely on:
+
+- the absolute file path coded in the table's `.vbs` script
+- the `music` folder in a subdirectory of the application's directory
+- the table folder (e.g. `.mp3` files in `Blood Machines (Original 2022)`),
+- the 'music' folder of a default install (e.g. `.mp3` files in `C:\Visual Pinball\music` on Windows, `~/.vpinball/music` on other platforms)
+
 ### The `pinmame` Subdirectory
 
 The `pinmame` subdirectory is the second most important folder in the table directory structure.
