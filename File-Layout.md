@@ -9,6 +9,7 @@
 
 ## Table of Contents
 - [VPinball's Structure](#vpinballs-structure)
+- [VPinball Table File Types](#vpinball-table-file-types)
 - [File Management on Mobile Platforms](#file-management-on-mobile-platforms)
 - [Configuration Folder Organization](#configuration-folder-organization)
   - [The `VPinballX.ini` Settings File](#the-vpinballxini-settings-file)
@@ -70,6 +71,16 @@ VPinball is structured into three parts: the main application, the configuration
 
 > [!NOTE]
 > Starting with VPX 10.8.1, the configuration files are stored in a subdirectory per minor version, that is to say `10.8`, `10.9`, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
+
+## VPinball Table File Types
+
+VPinball supports a number of different file types as of the 10.8.1 development cycle:
+- `.vpx` is the format that most tables are distributed in: a [Windows Compound Binary Format](https://en.wikipedia.org/wiki/Compound_File_Binary_Format) that contains data in various formats derived from multiple sources combined into one file. This format and the Component Object Model it is built on are Microsoft technologies so non-Windows platforms use [POLE](https://dimin.net/software/pole/) to load them and wrap various interfaces to the file.
+- `.vpz` is just a zip archive that can be opened by any device
+- `.vpxz` is also a zip archive and is used only on mobile. The advantage of calling it `.vpxz` as just opposed to `.zip` is that VPinball can be registered as a handler for `.vpxz` files to run the table automatically.
+- a pack folder usable on MacOS
+
+You can convert between the various file types using [vpxtool](https://github.com/francisdb/vpxtool#table-packs).
 
 ## File Management on Mobile Platforms
 
