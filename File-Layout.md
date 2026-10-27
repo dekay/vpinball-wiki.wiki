@@ -160,11 +160,9 @@ The log is a simple text file that can easily be drag and dropped into a Discord
 
 ### The `directoutputconfig` DOF Subdirectory
 
-The `directoutputconfig` subdirectory contains all of the files required by the Direct Output Framework plugin included in VPinball since 10.8.1. The files within this directory very much depend on your setup so this wiki has [a dedicated page for DOF and its various files](DOF-‐-The-Direct-Output-Framework>).
+The `directoutputconfig` subdirectory contains all of the files required by the Direct Output Framework plugin included in VPinball since 10.8.1. The files within this directory very much depend on your setup so this wiki has [a dedicated page for DOF and its various files](DOF-‐-The-Direct-Output-Framework).
 
 If you aren't using DOF (and you'll know what it is if you do), you won't have this directory on your system.
-
-DOF-‐-The-Direct-Output-Framework
 
 ## Table Folder Organization
 
