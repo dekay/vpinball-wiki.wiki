@@ -38,7 +38,7 @@ The solution is simply to exit VPinball and restart the table. The table will pi
 
 ### A Few Tables Won't Accept Coins
 
-In constrast to the above, some tables require you to provide a preinitialized `.nv` file in the table's `nvram` folder or they will not accept coins but seem fine otherwise. These machines include some early Bally and Gottlieb systems along with a few others. See [this writeup on NVRAM](File-Layout#the-pinmamenvram-subdirectory) for a complete archive of preinitialized NVRAM files, how to install them, and what tables require this in the first place.
+In contrast to the above, some tables require you to provide a preinitialized `.nv` file in the table's `nvram` folder or they will not accept coins but seem fine otherwise. These machines include some early Bally and Gottlieb systems along with a few others. See [this writeup on NVRAM](File-Layout#the-pinmamenvram-subdirectory) for a complete archive of preinitialized NVRAM files, how to install them, and what tables require this in the first place.
 
 ### Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display
 
