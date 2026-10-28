@@ -11,7 +11,6 @@
   - [A Few Tables Won't Accept Coins](#a-few-tables-wont-accept-coins)
   - [Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display](some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display)
 - [Table Specific Fixes](#table-specific-fixes)
-  - [AC/DC Luci Bad Lighting](#acdc-luci-bad-lighting)
   - [AC/DC Luci Buzzing Audio](#acdc-luci-buzzing-audio)
   - [Theatre of Magic U22 Error](#theatre-of-magic-u22-error)
 - [Performance Optimizations](#performance-optimizations)
@@ -68,10 +67,6 @@ Table Name (Manufacturer Year)/
 ```
 
 ## Table Specific Fixes
-
-### AC/DC Luci Bad Lighting
-
-TODO
 
 ### AC/DC Luci Buzzing Audio in SSF
 
