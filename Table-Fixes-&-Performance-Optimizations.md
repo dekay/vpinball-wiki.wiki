@@ -118,7 +118,22 @@ The edited script should keep the identical name to the `.vpx` file with only th
 
 ## Performance Optimizations
 
-TODO
+@RomKnight on Rudy's Arcade Discord server maintains a set of VPX scripts optimized with AI in the `#table-script-optimizations-fixes` channel. These scripts [can be downloaded from their Dropbox](https://www.dropbox.com/scl/fo/zn2sq3lcm2ygds4ai7xcb/AFolCkHwFXKDx_kxm10mOeA?rlkey=lyaj3304fkirm6ryvlva73x6u&st=2yh1ya5j&e=1&dl=0) (no Dropbox account required). @RomKnight adds files to that folder as he goes so check in for new ones every now and then.
+
+From their pinned post in that channel.
+
+> - Some are completely redone.
+> - I think I did a 2nd pass on all that were  done by @r2z2. and that you can find in the pinned messages in this channel. But I don't keep track. If it is works for me in VR it should be "good to go" as far as I'm concerned.
+> - You should be able to find the tables by the name... If you don't, you need access to other discord channels.
+these were only tested in VR and cabinet modes.
+> - Some have a few tweaks of my own
+> - If there are changes, it is for VR quality of life.
+> - I changed a lot of tables to have F12 menu, others I just added options into existing F12 Menu. But probably all of the tables still have options hardcoded in the script so you should look for them
+> - FSS users, you're on your own. But here's a tip:  If something that should be on the screen isn't, it was probably, moved UP in the GUI so, scroll up, select the objects and move them down... a lot.
+
+For each game you're interested in, extract the optimized script and install it as a "sidecar" script next to the original table file [as discussed here](File-Layout#the-vbs-sidecar-script).
+
+These optimizations maintain the original table's gameplay and work by moving complex calculations outside of hot loops, pre-building strings outside of loops, precomputing constant expressions once, etc.
 
 ### AI Optimized Table Patches
 
