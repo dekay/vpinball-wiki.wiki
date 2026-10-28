@@ -75,10 +75,9 @@ VPinball is structured into three parts: the main application, the configuration
 ## VPinball Table File Types
 
 VPinball supports a number of different file types as of the 10.8.1 development cycle:
-- `.vpx` is the format that most tables are distributed in: a [Windows Compound Binary Format](https://en.wikipedia.org/wiki/Compound_File_Binary_Format) that contains data in various formats derived from multiple sources combined into one file. This format and the Component Object Model it is built on are Microsoft technologies so non-Windows platforms use [POLE](https://dimin.net/software/pole/) to load them and wrap various interfaces to the file.
-- `.vpz` is just a zip archive that can be opened by any device
-- `.vpxz` is also a zip archive and is used only on mobile. The advantage of calling it `.vpxz` as just opposed to `.zip` is that VPinball can be registered as a handler for `.vpxz` files to run the table automatically.
-- a pack folder usable on MacOS
+- `.vpx` is the original "Visual Pinball 10" format that most tables are distributed in. It is a [Windows Compound Binary Format](https://en.wikipedia.org/wiki/Compound_File_Binary_Format) that contains data in various formats derived from multiple sources combined into one file. This format and the Component Object Model it is built on are Microsoft technologies, so non-Windows platforms use [POLE](https://dimin.net/software/pole/) to load them and wrap various interfaces to the file.
+- `.vpz` is a new open alternative format that holds the complete table definition and all of its assets in standard, easily editable formats. It is a zip file vs the binary `.vpx` file meant for easy diffing, hand editing, and interoperability with digital content creation tools. Note that VPinball can also work with an unzipped version of this format with the contents in their own directory but this takes substantially more storage space. The full definition of the `.vpz` format is documented in [the VPinball repo](https://github.com/vpinball/vpinball/blob/master/docs/VPZ%20File%20Format.md). 
+- `.vpxz` is also a zip archive and is only used on mobile. This is a `.zip` file of not only the table but all other assets such as ROMs and sidecar scripts. It was created to simplify the process of transferring everything needed to get a table installed on a mobile devices when full access to the filesystem is not easily available. Examples of how `.vpxz` files are used are documented on the wiki [here](Optimizations-For-iOS-Etc/#scenario-3-generating-your-own-optimized-settings).
 
 You can convert between the various file types using [vpxtool](https://github.com/francisdb/vpxtool#table-packs).
 
