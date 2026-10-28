@@ -15,7 +15,7 @@
   - [AC/DC Luci Buzzing Audio](#acdc-luci-buzzing-audio)
   - [Theatre of Magic U22 Error](#theatre-of-magic-u22-error)
 - [Performance Optimizations](#performance-optimizations)
-  - [AI Optimized Table Patches](#ai-optimized-table-patches)
+  - [AI Optimized Table Scripts](#ai-optimized-table-scripts)
   - [Texture Caching](#texture-caching)
   - [`.vpx` File Size Optimizations](#vpx-file-size-optimizations)
 
@@ -118,6 +118,8 @@ The edited script should keep the identical name to the `.vpx` file with only th
 
 ## Performance Optimizations
 
+### AI Optimized Table Scripts
+
 @RomKnight on Rudy's Arcade Discord server maintains a set of VPX scripts optimized with AI in the `#table-script-optimizations-fixes` channel. These scripts [can be downloaded from their Dropbox](https://www.dropbox.com/scl/fo/zn2sq3lcm2ygds4ai7xcb/AFolCkHwFXKDx_kxm10mOeA?rlkey=lyaj3304fkirm6ryvlva73x6u&st=2yh1ya5j&e=1&dl=0) (no Dropbox account required). @RomKnight adds files to that folder as he goes so check in for new ones every now and then.
 
 From their pinned post in that channel.
@@ -134,10 +136,6 @@ these were only tested in VR and cabinet modes.
 For each game you're interested in, extract the optimized script and install it as a "sidecar" script next to the original table file [as discussed here](File-Layout#the-vbs-sidecar-script).
 
 These optimizations maintain the original table's gameplay and work by moving complex calculations outside of hot loops, pre-building strings outside of loops, precomputing constant expressions once, etc.
-
-### AI Optimized Table Patches
-
-TODO
 
 ### Texture Caching
 
