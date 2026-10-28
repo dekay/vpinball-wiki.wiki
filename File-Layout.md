@@ -56,7 +56,7 @@ VPinball is structured into three parts: the main application, the configuration
   - Linux: dependent on how your distro has packaged it or where you self-installed it
   - iOS, Android & Meta Quest: system application folder (not directly accessible)
 <a name="configlocation"></a>
-- The configuration files [discussed here](#configuration-folder-organization)
+- The configuration and log files [discussed here](#configuration-folder-organization)
   - Windows: `C:\Users\<username>\AppData\Roaming\VPinballX\<version>`
   - MacOS: `/Users/<username>/Library/Application Support/VPinballX/<version>`
   - Linux: `/home/<username>/.local/share/VPinballX/<version>`
