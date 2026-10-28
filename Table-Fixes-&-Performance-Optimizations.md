@@ -9,6 +9,7 @@
   - [Some Tables Lock Up After The Main Playfield is Displayed](#some-tables-lock-up-after-the-main-playfield-is-displayed)
   - [Some Tables Lock Up a Moment After The Main Playfield is Displayed](#some-tables-lock-up-a-moment-after-the-main-playfield-is-displayed)
   - [A Few Tables Won't Accept Coins](#a-few-tables-wont-accept-coins)
+  - [Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display](some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display)
 - [Table Specific Fixes](#table-specific-fixes)
   - [AC/DC Luci Bad Lighting](#acdc-luci-bad-lighting)
   - [AC/DC Luci Buzzing Audio](#acdc-luci-buzzing-audio)
@@ -17,6 +18,10 @@
   - [AI Optimized Table Patches](#ai-optimized-table-patches)
   - [Texture Caching](#texture-caching)
   - [`.vpx` File Size Optimizations](#vpx-file-size-optimizations)
+
+<a name="logfile"></a>
+> [!TIP]
+> The `vpinball.log` file is your best friend when it comes to general troubleshooting. Start there whenever you're trying to diagnose a problem. The log file itself is [discussed here](File-Layout#the-vpinballlog-file) and [it can be found here](File-Layout#vpinballs-structure) with the other VPinball configuration files.
 
 ## General Fixes
 
@@ -35,6 +40,32 @@ The solution is simply to exit VPinball and restart the table. The table will pi
 ### A Few Tables Won't Accept Coins
 
 In constrast to the above, some tables require you to provide a preinitialized `.nv` file in the table's `nvram` folder or they will not accept coins but seem fine otherwise. These machines include some early Bally and Gottlieb systems along with a few others. See [this writeup on NVRAM](File-Layout#the-pinmamenvram-subdirectory) for a complete archive of preinitialized NVRAM files, how to install them, and what tables require this in the first place.
+
+### Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display
+
+You are probably missing a font file. Check the [vpinball.log file](#logfile) for font related messages. If VPinball can't find the DMD font it is looking for, it will fall back to the open source Liberation Sans Regular font. If the PUP font cannot be found, you might not see any text at all.
+
+The fix for DMD's is to track down the missing font and install it alongside the `.vpx` table file. A common font used for DMD's is  `Digital-7Italic-Italic.ttf` that [you can download from dafont.com](https://www.dafont.com/digital-7.font). That font installed for [Spongebob's Bikini Bottom](https://virtualpinballspreadsheet.github.io/games?game=OgtWKSmg) will look like this:
+
+```
+SpongeBob's Bikini Bottom (Original 2021)
+├── Digital-7Italic-Italic.ttf
+├── SpongeBob's Bikini Bottom Pinball VPW 2.1.vpx
+├── <snip other files>
+```
+
+You'll need to go through a similar exercise for PUP. Generally speaking, they will often go into a dedicated `fonts` subfolder within the `pupvideos` folder in [the 10.8.1+ file layout scheme](File-Layout#the-pupvideos-subdirectory) like so:
+
+```
+Table Name (Manufacturer Year)/
+├── Table file v1.1.vpx
+├── pupvideos/
+│   └── fonts/
+│       ├── <font1.ttf>
+│       ├── <font2.ttf>
+│       └── <snip other fonts>
+├── <snip other files>
+```
 
 ## Table Specific Fixes
 
