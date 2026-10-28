@@ -35,7 +35,7 @@
     - [The `pinmame/cfg` Subdirectory](#the-pinmamecfg-subdirectory)
     - [The `pinmame/altcolor` Subdirectory](#the-pinmamealtcolor-subdirectory)
     - [The `pinmame/alias.txt` File](#the-pinmamealiastxt-file)
-  - [The `pupvideos` Subdirectory](#the-pinmame-subdirectory)
+  - [The `pupvideos` Subdirectory](#the-pupvideos-subdirectory)
   - [The `scripts` Subdirectory](#the-scripts-subdirectory)
   - [The `serum` DMD Colorization Subdirectory](#the-serum-DMD-Colorization-subdirectory)
   - [The `<Table Name.UltraDMD>` Subdirectory](#the-table-nameultradmd-subdirectory)
