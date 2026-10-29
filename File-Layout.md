@@ -34,6 +34,7 @@
     - [The `pinmame/nvram` Subdirectory](#the-pinmamenvram-subdirectory)
     - [The `pinmame/cfg` Subdirectory](#the-pinmamecfg-subdirectory)
     - [The `pinmame/altcolor` Subdirectory](#the-pinmamealtcolor-subdirectory)
+    - [The `pinmame/altsound` Subdirectory](#the-pinmamealtsound-subdirectory)
     - [The `pinmame/alias.txt` File](#the-pinmamealiastxt-file)
   - [The `pupvideos` Subdirectory](#the-pupvideos-subdirectory)
   - [The `scripts` Subdirectory](#the-scripts-subdirectory)
@@ -212,8 +213,15 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 │   │   ├── xxx.cfg
 │   │   └── yyy.cfg
 │   ├── altcolor/
-│   │   ├── xxx.zip
-│   │   └── yyy.zip
+│   |   ├── <romname>
+│   │   |   |   ├── <romname>.pal
+│   │   |   |   └── <romname>.vni
+│   │   |   |   (or alternatively)
+│   │   |   |   ├── pin2dmd.pal
+│   │   |   |   └── pinmame.vni
+│   ├── altsound/
+│   |   ├── <romname>
+│   |   |   |   └── ...
 │   └── alias.txt
 ├── pupvideos/                               <= PinUp Player plugin will look here for pinup videos
 │   └── xxx/
@@ -582,6 +590,11 @@ TODO
 
 <a name="altcolor"></a>
 #### The `pinmame/altcolor` Subdirectory
+
+TODO
+
+<a name="altsound"></a>
+#### The `pinmame/altsound` Subdirectory
 
 TODO
 
