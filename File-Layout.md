@@ -25,7 +25,7 @@
     - [The `Table Name (Manufacturer Year).info` File](#miscfiles)
     - [The `Installation.txt` File](#miscfiles)
     - [The `Rulesheet.pdf` File](#miscfiles)
-  - [The `.altsound` Subdirectory](#the-altsound-subdirectory)
+  - [The `altsound` Subdirectory](#the-altsound-subdirectory)
   - [The `cache` Subdirectory](#the-cache-subdirectory)
   - [The `medias` Subdirectory](#the-medias-subdirectory)
   - [The `music` Subdirectory](#the-music-subdirectory)
@@ -213,15 +213,15 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 │   │   ├── xxx.cfg
 │   │   └── yyy.cfg
 │   ├── altcolor/
-│   |   ├── <romname>
-│   │   |   |   ├── <romname>.pal
-│   │   |   |   └── <romname>.vni
-│   │   |   |   (or alternatively)
-│   │   |   |   ├── pin2dmd.pal
-│   │   |   |   └── pinmame.vni
+│   |   ├── xxx/
+│   │   |   ├── <romname>.pal
+│   │   |   └── <romname>.vni
+│   │   |   (or alternatively)
+│   │   |   ├── pin2dmd.pal
+│   │   |   └── pinmame.vni
 │   ├── altsound/
-│   |   ├── <romname>
-│   |   |   |   └── ...
+│   |   ├── xxx/
+│   |   |   └── ...
 │   └── alias.txt
 ├── pupvideos/                               <= PinUp Player plugin will look here for pinup videos
 │   └── xxx/
@@ -354,9 +354,51 @@ TODO
 
 TODO
 
+<a name="altsound"></a>
 ### The `altsound` Subdirectory
 
-TODO
+As its name implies, VPinball supports alternate sound sets that change things up from the original, provide callouts in other languages, etc. This snippet from the [file layout tree](#tree) shows the Altsound file location expected by the latest version of VPinball:
+
+```
+Table Name (Manufacturer Year)/
+|   altsound
+│   └── xxx/
+│       └── ...
+```
+
+Their usage is straightforward:
+- download an Altsound set for a table you already have set up
+- extract the files in the archive so the new audio files are in the `altsound/<romname>` directory within the table directory.
+
+Let's work through an example of installing an Altsound file for [Terminator 2 (Williams 1991) g5k](https://vpuniverse.com/files/file/8179-terminator-2-williams-1991-g5k/).
+
+- Ensure you have Altsound Plugin support enabled within VPinball: `F12` -> `Plugin Settings` -> `Altsound` -> Enable -> Save changes -> Save globally
+- Assuming you already have the table itself working, create a `altsound` directory within the `Terminator 2 - Judgement Day (Williams 1991)` table directory
+- Head over to the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) and search for "Terminator 2 - Judgement Day". Select the table found in the search result
+- Scroll down to the "Alt. Sound" section of the page and you should see a link to Chrispring's version on VPU. Click that link to be redirected
+
+![T2 Altcolor link](img/general/T2_AltcolorLink.jpg)
+
+- Download [the Altsound file from VPUniverse](https://vpuniverse.com/files/file/21723-terminator-2-williams-1991-altsound/) and open the archive
+- The archive will contain a folder `t2_l8` with all the altsound `.ogg` files within. Drag **that folder and all of its contents** into the `altsound` directory you created earlier. The table's ROM is also named `t2_l8` so this is where VPinbal will be searching for the altsound files.
+
+When you're done, your table directory should look something like this:
+
+```
+Terminator 2 - Judgement Day (Williams 1991)
+├── Terminator 2 (Williams 1991) g5k 1.25.vpx
+└── altsound/
+    └── t2_l8/
+        ├──  0x0002-wait_1.ogg
+        ├──  0x0003-1_ball_lock.ogg
+        ├── 0x0004-multiball_restart_discount.ogg
+        ├── <snip>
+... any other files ...
+```
+
+After running through these step and firing up the table, VPinball should automatically pick up the alternate sound files in the `altsound/t2_l8` directory and you should hear all new background music, sound effects, and voice clips.
+
+VPinball *also* support a fallback location for altsound files in `pinmame/altsound` at time of writing *but* this may break in the future if fallback support is removed.
 
 ### The `cache` Subdirectory
 
@@ -704,7 +746,7 @@ After running through these steps, give the table a try. VPinball should automat
 
 ![AC/DC Luci Colorized DMD via Serum](https://vpuniverse.com/screenshots/monthly_2023_12/youshookme.gif.15d3e7b211687dde35001631f54d3741.gif)
 
-VPinball *also* support a fallback location for Serum files in `pinmame/altcolor` at time of writing *but* this may break in the future if fallback support is removed:
+VPinball *also* support a fallback location for Serum files in `pinmame/altcolor` at time of writing *but* this may break in the future if fallback support is removed.
 
 ```
 AC-DC LUCI Premium VR (Stern 2013)
@@ -801,7 +843,7 @@ After running through these steps, give the table a try. VPinball should automat
 
 ![Monster Bash Colorized DMD via VNI](https://github.com/user-attachments/assets/e35582fe-89a4-4134-8c5c-916581029f3c)
 
-Having said all that, VPinball *does* support `pin2dmd` file names at time of writing *but* this may break in the future if fallback support is removed:
+Having said all that, VPinball *does* support `pin2dmd` file names at time of writing *but* this may break in the future if fallback support is removed.
 
 ```
 Monster Bash (Williams 1998)
