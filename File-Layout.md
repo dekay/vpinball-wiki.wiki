@@ -377,7 +377,7 @@ Let's work through an example of installing an Altsound file for [Terminator 2 (
 - Head over to the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io/) and search for "Terminator 2 - Judgement Day". Select the table found in the search result
 - Scroll down to the "Alt. Sound" section of the page and you should see a link to Chrispring's version on VPU. Click that link to be redirected
 
-![T2 Altcolor link](img/general/T2_AltcolorLink.jpg)
+![T2 Altsound link](img/general/T2_AltsoundLink.jpg)
 
 - Download [the Altsound file from VPUniverse](https://vpuniverse.com/files/file/21723-terminator-2-williams-1991-altsound/) and open the archive
 - The archive will contain a folder `t2_l8` with all the altsound `.ogg` files within. Drag **that folder and all of its contents** into the `altsound` directory you created earlier. The table's ROM is also named `t2_l8` so this is where VPinbal will be searching for the altsound files.
