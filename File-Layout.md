@@ -72,6 +72,9 @@ VPinball is structured into three parts: the main application, the configuration
 
 > [!NOTE]
 > Starting with VPX 10.8.1, the configuration files are stored in a subdirectory per minor version, that is to say `10.8`, `10.9`, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
+>
+> The configuration file directory location can also be specified on the command line with the `-PrefPath [path]` option should you prefer another location. Most VPinball frontends will support this custom configuration file path as well.
+
 
 ## VPinball Table File Types
 
