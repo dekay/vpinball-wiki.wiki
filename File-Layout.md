@@ -191,6 +191,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 ├── Table Name (Manufacturer Year).info      <= This is an information file to store frontend datas, we decided to name after the folder name (not directly linked to VPX, see below)
 ├── Installation.txt                         <= Additional file the table authors decided to include
 ├── Rulesheet.pdf                            <= Additional file the table authors decided to include
+├── Fontfile.ttf                             <= Additional fonts, typically user supplied that might be required by the table
 ├── altsound/                                <= AltSound plugin will look here for altsound files
 │   └── xxx/
 │       └── ...
@@ -262,6 +263,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 
 - `Installation.txt` contains any installation-related information that table authors might choose to include
 - `Rulesheet.pdf` similarly contains any rules-related information that table authors might choose to include
+- `Fontfile.ttf` is one or more fonts required by the table that are usually up to the user to install. See [this section of the wiki](Table-Fixes-&-Performance-Optimizations#some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display) for more details.
 
 The following subsections will explain the rest of this tree in more detail.
 
