@@ -1,10 +1,27 @@
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
+
 ## Getting Started
 
-[This YouTube video from Major Frenchy](https://www.youtube.com/watch?v=MZbTrniZ08A) is a little long, but it covers absolutely all the basics a Mac user needs to know to get up and running.
+For the most part, the Mac version of VPinball works just like it does on other operating systems so much of the content on this wiki will be applicable.
 
-If you are using any version of 10.8, or the version of 10.8.1 that is the latest build on Releases as of this writing (the Aug 7 2025 build): contrary to the File Layout.md file in the documentation, the VPX support files do not live in ~/<user>/Library/Application Support/VPX. Instead they live in ~/.vpinball and it is here you will find things like the .ini file. If you are using a more recent build accessed via the Actions tab, the described Library file structure will be created.
+[This YouTube video from Major Frenchy](https://www.youtube.com/watch?v=MZbTrniZ08A) is a little long, but it covers absolutely all the basics a Mac user needs to know to get up and running. File locations for the application itself, the configuration files, and the table data are documented on the [File Layout page](File-Layout#vpinballs-structure). That is unless you are running the 10.8.0 or very early 10.8.1 versions, where the configuration files were located in `~/.vpinball`.
+
+## Updated the App
+
+Updating the app on Mac is as simple as getting a new build from either the [Releases page](https://github.com/vpinball/vpinball/releases) or  an [Action build](https://github.com/vpinball/vpinball/actions) and dragging the downloaded file into the Applications folder. On Mac, dragging is overwriting: even though an app is a folder, the OS treats it like one file so you don't have to worry about stale files from an older build getting leftover and messing things up.
+
+![Updating on macOS](img/mac/AppUpdate.jpg)
+
+Note that your settings are stored in another location and are preserved across app updates.
 
 ## Tips, Tricks, and Troubleshooting
+
+##### How do I hide the menu bar?
+
+Upon initial installation, you'll probably see the macOS toolbar overtop of the main playfield display. Fix this by using `F12` to bring up the built-in LiveUI and then `Display Settings` -> `Playfield Display` -> `Display Mode: Borderless Fullscreen`. Then click the Disc icon at the top of the settings window to save the change.
+
+![macOS Toolbar](img/mac/HideToolbar.jpg)
 
 ##### I can't open the virtual coin door to adjust volume or make other adjustments
 
