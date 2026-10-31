@@ -394,8 +394,8 @@ Terminator 2 - Judgement Day (Williams 1991)
 ├── Terminator 2 (Williams 1991) g5k 1.25.vpx
 └── altsound/
     └── t2_l8/
-        ├──  0x0002-wait_1.ogg
-        ├──  0x0003-1_ball_lock.ogg
+        ├── 0x0002-wait_1.ogg
+        ├── 0x0003-1_ball_lock.ogg
         ├── 0x0004-multiball_restart_discount.ogg
         ├── <snip>
 ... any other files ...
@@ -403,7 +403,7 @@ Terminator 2 - Judgement Day (Williams 1991)
 
 After running through these step and firing up the table, VPinball should automatically pick up the alternate sound files in the `altsound/t2_l8` directory and you should hear all new background music, sound effects, and voice clips.
 
-VPinball *also* support a fallback location for altsound files in `pinmame/altsound` at time of writing *but* this may break in the future if fallback support is removed.
+VPinball *also* support [a fallback location for altsound files](#the-pinmamealtsound-subdirectory) in `pinmame/altsound` at time of writing *but* this may break in the future if fallback support is removed.
 
 ### The `cache` Subdirectory
 
@@ -640,10 +640,24 @@ TODO
 
 TODO
 
-<a name="altsound"></a>
 #### The `pinmame/altsound` Subdirectory
 
-TODO
+The `pinmame/altsound` directory is a fallback to the `altsound` directory inside the table folder. See [the `altsound` section](#altsound) for details on how to get Altsound working in general. If for whatever reason you choose to store your Altsound files in the `pinmame\altsound` folder instead of the `altsound` folder, the example for [Terminator 2 - Judgement Day](https://vpuniverse.com/files/file/8179-terminator-2-williams-1991-g5k/) given in [the altsound section](#altsound) would look like this:
+
+```
+Terminator 2 - Judgement Day (Williams 1991)
+├── Terminator 2 (Williams 1991) g5k 1.25.vpx
+└── pinmame
+    └── altsound/
+        └── t2_l8/
+            ├── 0x0002-wait_1.ogg
+            ├── 0x0003-1_ball_lock.ogg
+            ├── 0x0004-multiball_restart_discount.ogg
+            ├── <snip>
+... any other files ...
+```
+
+The choice of `pinmame/altsound` vs just `altsound` is up to you, but the latter is *probably* the better option. The `pinmame/altsound` location is a fallback directory and there is a chance that support for it could be removed in the future.
 
 <a name="aliastxt"></a>
 #### The `pinmame/alias.txt` File
