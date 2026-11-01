@@ -1,3 +1,9 @@
+<!-- Note to self: Github markdown supports comments -->
+<!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
+
+> [!NOTE]
+> Baller Installer bundles stable VPinball releases (e.g. 10.8.0) and **does not** attempt to keep up with development builds like 10.8.1. Check the Baller Installer docs ahead of time to make sure it will install the VPinball version you're looking for.
+
 The **Baller Installer** is a community-built, all-in-one setup tool for installing Visual Pinball and its key components. It’s the easiest and fastest way to get up and running, especially for new users or those who want to avoid the hassle of manual configuration.
 
 Watch the full setup process in this January 2025 walkthrough by Way of the Wrench:  
