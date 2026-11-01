@@ -63,12 +63,14 @@ VPinball is structured into three parts: the main application, the configuration
   - Linux: `/home/<username>/.local/share/VPinballX/<version>`
   - Android & Meta Quest: `/data/data/org.vpinball.vpinball_bgfx/files/<version>`
   - iOS: preferences are stored in the app's Documents directory
+  - Web: the browser's site storage (IndexedDB)
 - The table and table-related data [discussed here](#table-folder-organization)
   - Windows: name and location are the user's choice, but often within `C:\Users\<username>\Documents\...`
   - MacOS: name and location are the user's choice, but often within `/Users/<username>/Documents`
   - Linux: name and location are the user's choice
   - Android & Meta Quest: `/data/data/org.vpinball.vpinball_bgfx/files/`
   - iOS: in the app's Documents directory
+  - Web: a table folder or file opened from the page is copied into browser memory for the session; Chrome and Edge write changes back to the opened folder when the table closes
 
 > [!NOTE]
 > Starting with VPX 10.8.1, the configuration files are stored in a subdirectory per minor version, that is to say `10.8`, `10.9`, etc. This allows the installation of multiple minor versions on the same system without settings conflicts.
