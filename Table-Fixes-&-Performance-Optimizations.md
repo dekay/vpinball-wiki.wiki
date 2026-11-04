@@ -1,9 +1,6 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
-> [!NOTE]
-> This page is just getting off the ground. More content to come.
-
 ## Table of Contents
 - [General Fixes](#general-fixes)
   - [Some Tables Lock Up After The Main Playfield is Displayed](#some-tables-lock-up-after-the-main-playfield-is-displayed)
@@ -146,4 +143,10 @@ This option is enabled by default so turn it off and delete the `cache` folder i
 
 ### `.vpx` File Size Optimizations
 
-TODO
+[VPXTool](https://github.com/francisdb/vpxtool) is a cross-platform utility for VPinball with a wide range of capabilities  you can discover by running `vpxtool --help` from the command line. One of its features is its `optimize` command that can compact a `.vpx` file by dropping unused embedded fonts, converting image and sound files to more to more compact formats, etc. The [vpxtool docs for this command](https://github.com/francisdb/vpxtool#shrinking-a-table) are extensive so be sure to check those out, but here are just a few examples.
+
+- `vpxtool optimize table.vpx`: perform a common set of optimizations that maintain compatibility with VPX 10.8.0
+- `vpxtool optimize --mono --flac table.vpx`: compress backglass sounds to mono as 10.8.1+ does anyway and use the lossless FLAC format for better compression
+- `vpxtool optimize --max-image-size=768 table.vpx`: resize larger images and textures to a maximum width of 768 pixels. This is especially useful on mobile devices with limited VRAM.
+
+Optimizing `.vpx` file sizes is also a good way to help offset the increase in storage space you'll need if you are using [texture caching](#texture-caching).
