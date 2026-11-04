@@ -86,8 +86,10 @@ To add the nudge sensor, select `Nudge & Tilt Settings` and `Add a new nudge sen
 ![Adding A Nudge Sensor](img/settings/AddNudgeSensor.jpg)
 
 Next, fill in the screen as shown for the side and front acceleration sensors. Note the following:
-- You want a `Nudge Sensor Type` of `Cabinet Sensor` because we're using a proper hardware-based cabinet-mounted accelerometer.
-- You want `Cabinet Weight` to be as close as you can get it. This value is important so don't leave it at the default `1 kg` unless your cabinet is actually a cigar box.
+- Specify the `Nudge Sensor Type`
+  - Select `Cabinet Sensor` if you have a tradition four legged pincab that springs back to its original position when nudged
+  - Select `Intent Sensor` if you have something like a PinOne Mini or a VirtuaTilt X-Arcade controller that can move around on a table and does not necessarily return to  its original position when nudged
+- `Cabinet Sensor` only: You want `Cabinet Weight` to be as close as you can get it. This value is important so don't leave it at the default `1 kg` unless your cabinet is actually a cigar box. Note that `Cabinet Weight` won't be shown if you specified `Intent Sensor` above.
 - You want the four Acceleration and Velocity sensors to be on **different** inputs. **Do not** make the mistake of putting the Acceleration and Velocity inputs both on the same axis, like putting both on "Left Stick X". Each of the four values are different from each other and are represented on a different axis. The sensor selections are implemented as drop down lists. If your lists are empty, VPinball isn't recognizing the sensor for some reason.
 - You want to almost certainly use a `Sensor Unit` of `2 Gravity` for the side and front Acceleration sensors. The Pinscape Pico and most other vendors have accelerometers set up for this value. The exception *might* be the original Pinscape board. It supports 1G but it scales down to that in software, so it is best to set its firmware to use the 2G range and use that same value on this screen.
 - Leave the `Unit scale` for Acceleration alone. It is automatically set to the proper value when you select the `Sensor unit`. For a value of `2 Gravity`, the `Unit Scale` will calculate to 2 * 9.80665 m/s^2 = 19.613 m/s^2
