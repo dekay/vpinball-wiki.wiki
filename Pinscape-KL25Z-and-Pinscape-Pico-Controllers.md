@@ -3,7 +3,9 @@
 
 ## Table of Contents
 - [Pinscape Pico](#pinscape-pico)
-  - [Nudge & Plunger Setup](#nudge--plunger-setup)
+  - [Nudge & Plunger](#nudge--plunger)
+    - [Nudge & Plunger Setup](#nudge--plunger-setup)
+    - [Nudge & Plunger Settings](#nudge--plunger-settings)
   - [Using xInput](#using-xinput)
   - [TV On / Off Control using Linux](#tv-on--off-control-using-linux)
   - [Sending a Key Event When Coin Door Opens & Closes](#sending-a-key-event-when-coin-door-opens--closes)
@@ -15,7 +17,9 @@
 
 The [Pinscape Pico](https://github.com/mjrgh/PinscapePico) is mjr's next generation pinball controller based off of Raspberry Pi's RP2040 microcontroller.
 
-### Nudge & Plunger Setup
+### Nudge & Plunger
+
+#### Nudge & Plunger Setup
 
 > [!WARNING]
 > At time of writing, detection of the Pico's `openpindev` interface isn't working per [this Github issue](https://github.com/vpinball/vpinball/issues/3303) on Linux. Not sure about Mac or mobile. Use the `gamepad` (preferred) or `xinput` interfaces instead in the json configuration file. This guide tells you how.
@@ -77,6 +81,8 @@ You might also be wondering about the use of `plunger.z0` instead of `plunger.z`
 > *For newer programs that support the Pinscape Plunger Speed Axis input, use Z0 for the position axis.  Simulators that accept the speed input don't have to attempt the hopeless task of inferring the speed from the position reports alone, since they get the true speed directly from the device.  They therefore don't need any special processing in the position reports to help them calculate the speed, so they can handle the instantaneous position reports of the Z0 input.*
 
 Once the Pico setup is complete, you'll need to fire up VPinball and bring up the LiveUI menu with `F12`.
+
+#### Nudge & Plunger Settings
 
 > [!TIP]
 > These setup instructions also work for the KL25Z-based Pinscape controller and can be followed for the most part for other controllers as well.
