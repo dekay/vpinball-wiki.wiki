@@ -5,7 +5,7 @@
 - [General Fixes](#general-fixes)
   - [Some Tables Lock Up After The Main Playfield is Displayed](#some-tables-lock-up-after-the-main-playfield-is-displayed)
   - [Some Tables Lock Up a Moment After The Main Playfield is Displayed](#some-tables-lock-up-a-moment-after-the-main-playfield-is-displayed)
-  - [Sound Doesn't Work on Some Tables](#sound-doesn't-work-on-some-tables)
+  - [Sound Doesn't Work on Some Tables](#sound-doesnt-work-on-some-tables)
   - [A Few Tables Won't Accept Coins](#a-few-tables-wont-accept-coins)
   - [Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display](some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display)
 - [Table Specific Fixes](#table-specific-fixes)
