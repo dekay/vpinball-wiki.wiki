@@ -10,13 +10,6 @@
 
 - [Sound](#sound)
   - [Missing Sound in Some Tables](#missing-sound-in-some-tables)
-- [Subs](#subs)
-  - [Sub Selection](#sub-selection)
-  - [Sub Design](#sub-design)
-- [SSF - Surround Sound Feedback](#ssf---surround-sound-feedback)
-  - [Amplifier Selection](#amplifier-selection)
-  - [Shaker and Exciter Selection](#shaker-and-exciter-selection)
-  - [Minimizing Hardware - Equalizer APO and Friends](#minimizing-hardware---equalizer-apo-and-friends)
 
 ## Sound
 
@@ -63,17 +56,3 @@ ww_u15.l1    NOT FOUND
 ww_u14.l1    NOT FOUND
 SOUND WAS DISABLED DUE TO PROBLEMS WITH SOUND ROMS
 ```
-
-## Subs
-
-### Sub Selection
-
-### Sub Design
-
-## SSF - Surround Sound Feedback
-
-### Amplifier Selection
-
-### Shaker and Exciter Selection
-
-### Minimizing Hardware - Equalizer APO and Friends
