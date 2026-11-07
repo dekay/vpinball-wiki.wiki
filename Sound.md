@@ -20,6 +20,8 @@
 
 TODO
 
+![LiveUI Audio Settings](img/general/AudioSettings.jpg)
+
 ### Volume Adjustment via PinMAME
 
 Many of the more modern pinball machines have built-in service menu functions for adjusting the table's volume with a few buttons. PinMAME faithfully emulates this function. So faithfully in fact, that there is no one way to do it: the different vendors chose different ways of doing it, potentially changing across different generations of hardware.
@@ -31,6 +33,8 @@ Many of the more modern pinball machines have built-in service menu functions fo
 
 > [!IMPORTANT]
 > Cranking the volume up to maximum can potentially cause the sounds to clip and sound distorted. For a volume menu that goes to `30`, it is best to go no higher than `27`.
+
+![PinMAME Volume Adjustment](img/general/PinMameVolumeAdjust.jpg)
 
 - **Most Williams games**
   - Open the simulated coin door with the `END` key. If you are on mobile and don't have an `END` key, you'll need to use a Bluetooth keyboard.
