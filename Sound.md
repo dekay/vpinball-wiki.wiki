@@ -8,12 +8,53 @@
 
 ## Table of Contents
 
-- [Sound](#sound)
-  - [Missing Sound in Some Tables](#missing-sound-in-some-tables)
+- [Volume Adjustment](#volume-adjustment)
+  - [Volume Adjustment via the LiveUI](#Volume-Adjustment-via-the-LiveUI)
+  - [Volume Adjustment via PinMAME](#Volume-Adjustment-via-PinMAME)
+- [Altsound](altsound)
+- [Missing Sound in Some Tables](#missing-sound-in-some-tables)
 
-## Sound
+## [Volume Adjustment](#volume-adjustment)
 
-### Missing Sound in Some Tables
+### Volume Adjustment via the LiveUI
+
+### Volume Adjustment via PinMAME
+
+Many of the more modern pinball machines have built-in service menu functions for adjusting the table's volume with a few buttons. PinMAME faithfully emulates this function. So faithfully in fact, that there is no one way to do it: the different vendors chose different ways of doing it, potentially changing across different generations of hardware.
+
+[This page on VPForums](https://www.vpforums.org/index.php?app=tutorials&cat=9) is a fantastic reference covering a wide variety of games and is too extensive to repeat here so definitely check that page out. Having said that, the notes that follow will cover a large percentage of the PinMAME-based tables out there.
+
+> [!NOTE]
+> Just because a table has a DMD doesn't mean it has a service menu volume adjustment. Some tables like [Diner (Williams 1990)](https://virtualpinballspreadsheet.github.io/games?game=2qcWVEi9) still used an old-school volume knob.
+
+> [!IMPORTANT]
+> Cranking the volume up to maximum can potentially cause the sounds to clip and sound distorted. For a volume menu that goes to `30`, it is best to go no higher than `27`.
+
+- **Most Williams games**
+  - Open the simulated coin door with the `END` key. If you are on mobile and don't have an `END` key, you'll need to use a Bluetooth keyboard.
+  - Use the `8` and `9` keys to lower and raise the volume, respectively
+  - Close the simulated coin door with the `END` key
+- **Later Data East/Sega Version 3B, Sega/Stern Whitestar + Modified Stern Whitestar**
+  - Press the `9` key to bring up the volume menu on the DMD
+  - Use the `8` and `9` keys to raise and lower the volume, respectively
+  - Once you are done, the volume menu will automatically disappear after a few seconds
+- **Data East/Sega Version 3 and Earlier 3B**
+  - Press `7` to enter the audits and adjustments menu
+  - Continue to press `7` until you see `Expand Adjustments` (or `Expand Adjusts`) in the DMD
+  - Press `1` to change option to Yes
+  - Continue to press `7` until you see `Volume Adjustment` or `Background Music Volume` in the DMD
+  - Press `1` to adjust the volume percentage. You can set it to `OFF`, `25%`, `50%`, `75%`, or `100%`
+  - Either continually press `7` to go through all the menu options to reset the table and save changes, or press `F3` to reset PinMAME.
+- **Capcom**
+  - Press `7` to enter menu system.
+  - Using the shift keys, cycle through the menus until you see `Set Volume`
+  - Press `1` to select that menu
+  - Using the shift keys, adjust the volume. `Left Shift` key lowers the volume, `Right Shift` key raises the volume
+  - Exit the menu system by pressing the `7` key once.
+
+All credit for this information goes to @ta2686 on VPForums.
+
+## Missing Sound in Some Tables
 
 Missing sound in PinMAME-based tables is often caused by a ROM `.zip` file missing the sound-related files. Like [MAME](https://www.mamedev.org/), [PinMAME](https://github.com/vpinball/pinmame) has the concept of "split sets". A split set is one where the parent set contains all of the normal data it should (table code + sound files), and the clone sets contain only what has changed as compared to the parent set (e.g. new bug fixes to the original table code) to save space. If you are playing a PinMAME-based table (one that requires ROMs) in VPinball 10.8.1+, you will likely have a `pinmame/roms` directory within the folder for a given table. That folder needs a complete set of files for everything to work properly, including any sound files.
 
