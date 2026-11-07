@@ -2,7 +2,7 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
 > [!NOTE]
-> At time of writing, only the Windows version of VPinball supports VR. That may change in the future as work is currently underway to port VPinball to the cross-platform [OpenXR API](https://www.khronos.org/openxr/).
+> ~~At time of writing, only the Windows version of VPinball supports VR. That may change in the future as work is currently underway to port VPinball to the cross-platform [OpenXR API](https://www.khronos.org/openxr/).~~ Most platforms now support VR
 
 Did you know that Visual Pinball supports VR Headsets so you can get your game on in 3D without a bulky cab filling up your basement? 
 
