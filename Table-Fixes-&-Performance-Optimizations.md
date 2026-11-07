@@ -5,6 +5,7 @@
 - [General Fixes](#general-fixes)
   - [Some Tables Lock Up After The Main Playfield is Displayed](#some-tables-lock-up-after-the-main-playfield-is-displayed)
   - [Some Tables Lock Up a Moment After The Main Playfield is Displayed](#some-tables-lock-up-a-moment-after-the-main-playfield-is-displayed)
+  - [Sound Doesn't Work on Some Tables](#sound-doesn't-work-on-some-tables)
   - [A Few Tables Won't Accept Coins](#a-few-tables-wont-accept-coins)
   - [Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display](some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display)
 - [Table Specific Fixes](#table-specific-fixes)
@@ -32,6 +33,12 @@ You are probably missing the ROMs that some tables require to run properly. This
 You might have seen `Factory Settings Restored` and `Bookkeeping Totals Cleared` on the DMD display just before it locked up. This is expected behavior. Some tables create a Nonvolatile RAM (NVRAM) file on first run and hang at this point.
 
 The solution is simply to exit VPinball and restart the table. The table will pick up the NVRAM file created on first run and play normally after that. Examples of tables that do this are Medieval Madness, The Addams Family, and Terminator 2. See [this writeup on NVRAM](File-Layout#the-pinmamenvram-subdirectory) for more details.
+
+### Sound Doesn't Work on Some Tables
+
+You are probably missing the Sound ROMs used by some PinMAME based tables, especially those that use sampled audio *and* call up a bugfixed ROM instead of the ROM that shipped with the original release of the table. [White Water (Williams 1993)](https://virtualpinballspreadsheet.github.io/games?game=LJRH3fKk) is a classic example of this, and whether you run into this problem depends on where you got your ROM from and how they are stored on your system.
+
+Check out [this wiki page](Sound%2C-Subs%2C-%26-SSF/#missing-sound-in-some-tables) for the fix.
 
 ### A Few Tables Won't Accept Coins
 
