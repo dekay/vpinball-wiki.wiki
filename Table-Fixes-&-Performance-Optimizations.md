@@ -38,7 +38,7 @@ The solution is simply to exit VPinball and restart the table. The table will pi
 
 You are probably missing the Sound ROMs used by some PinMAME based tables, especially those that use sampled audio *and* call up a bugfixed ROM instead of the ROM that shipped with the original release of the table. [White Water (Williams 1993)](https://virtualpinballspreadsheet.github.io/games?game=LJRH3fKk) is a classic example of this, and whether you run into this problem depends on where you got your ROM from and how they are stored on your system.
 
-Check out [this wiki page](Sound%2C-Subs%2C-%26-SSF/#missing-sound-in-some-tables) for the fix.
+Check out [this wiki page](Sound#missing-sound-in-some-tables) for the fix.
 
 ### A Few Tables Won't Accept Coins
 
