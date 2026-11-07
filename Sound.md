@@ -54,6 +54,10 @@ Many of the more modern pinball machines have built-in service menu functions fo
 
 All credit for this information goes to @ta2686 on VPForums.
 
+## Altsound
+
+VPinball supports alternate sound sets that change things up from the original, provide callouts in other languages, etc. [This section on the wiki's File Layout page](File-Layout#the-altsound-subdirectory) goes over how to get Altsound up and running.
+
 ## Missing Sound in Some Tables
 
 Missing sound in PinMAME-based tables is often caused by a ROM `.zip` file missing the sound-related files. Like [MAME](https://www.mamedev.org/), [PinMAME](https://github.com/vpinball/pinmame) has the concept of "split sets". A split set is one where the parent set contains all of the normal data it should (table code + sound files), and the clone sets contain only what has changed as compared to the parent set (e.g. new bug fixes to the original table code) to save space. If you are playing a PinMAME-based table (one that requires ROMs) in VPinball 10.8.1+, you will likely have a `pinmame/roms` directory within the folder for a given table. That folder needs a complete set of files for everything to work properly, including any sound files.
