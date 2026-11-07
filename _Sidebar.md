@@ -19,29 +19,31 @@ Getting Started
   * [iOS](iOS)
   * [Android](Android)
 
-Advanced
+Features & Add-Ons
 ---
-  * [Table Fixes & Performance Optimizations](Table-Fixes-&-Performance-Optimizations)
-  * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
-  * [Backing Up](Backing-Up)
-  * [Debugging](Debugging)
+* [Backglasses, Alphanumeric, and Dot Matrix Displays](Backglasses,-Alphanumeric,-and-Dot-Matrix-Displays)
+* [POV - Point of View Adjustment](Point-Of-View)
+* [Sound](Sound)
+* [VR](VR)
+* [Mapping an External Game Controller](map-external-Gamecontroller)
+* [Standalone (Mobile) using VR-Table with Puppack](Standalone-(Mobile)-using-VR%E2%80%90Table-with-Puppack)
 
 Plugins
 ---
 * [Altcolor (PAL, VNI, PAC, Serum)](Altcolor)
+* [Addressable LEDs & Matrices](AddressableLED)
+* [DOF - Direct Output Framework](DOF-‐-The-Direct-Output-Framework)
+* [PUP Packs](PUP-Packs)
 * [ScoreView Plugin](ScoreView-Plugin)
 
-Features & Add-Ons
+
+Advanced
 ---
-* [Addressable LEDs & Matrices](AddressableLED)
-* [Backglasses, Alphanumeric, and Dot Matrix Displays](Backglasses,-Alphanumeric,-and-Dot-Matrix-Displays)
-* [DOF - Direct Output Framework](DOF-‐-The-Direct-Output-Framework)
-* [POV - Point of View Adjustment](Point-Of-View)
-* [PUP Packs](PUP-Packs)
-* [Sound, Subs, and SSF](Sound,-Subs,-&-SSF)
-* [VR](VR)
-* [Mapping an External Game Controller](map-external-Gamecontroller)
-* [Standalone (Mobile) using VR-Table with Puppack](Standalone-(Mobile)-using-VR%E2%80%90Table-with-Puppack)
+  * [Subs and SSF (Surround Sound Feedback)](Subs-and-SSF-(Surround-Sound-Feedback))
+  * [Table Fixes & Performance Optimizations](Table-Fixes-&-Performance-Optimizations)
+  * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
+  * [Backing Up](Backing-Up)
+  * [Debugging](Debugging)
 
 DIY
 ---
