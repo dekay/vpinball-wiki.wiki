@@ -1,5 +1,23 @@
 We welcome your help to improve this wiki. Whether you are fixing typos, expanding documentation, or writing a new guide, every contribution helps.
 
+### AI Written Contributions
+
+Let's address the elephant in the room.
+
+> [!IMPORTANT]
+> AI written contributions are not allowed on this wiki. 
+
+There are many reasons for this:
+- they don't have much understanding of the issues people run into in the real world when using VPinball, nevermind the appropriate solutions
+- there's a lot of useful information in sources that AI can't scrape, like Discord
+- there's a dearth of documentation on the latest VPinball versions and they fall back to older, outdated information as a result
+- they are overly verbose
+- they will often explain things with code links and snippets that a) don't survive code churn and b) are the *last* thing an average user needing help wants to see.
+- the docs they generate don't have useful annotated screenshots to help people along
+- etc
+
+This wiki is written by humans for humans. Using AI as an aid to help you figure something out so you can write it up is *maybe* OK. However, the best content comes from using VPinball yourself and putting yourself in the user's shoes.
+
 ### Conventions
 <a name="tips-and-conventions"></a>
 - Use "VPinball" instead of "VPX" as an abbreviation. Maybe one day down the road, the version will bump to Version 11.
@@ -14,19 +32,10 @@ Keep formatting clean and minimal. Follow these style practices:
 - Use bold and italic text sparingly
 - Write in a clear, neutral tone. Informative and helpful is the goal
 
-### Changes
+### Following Changes To The Wiki
 If you want to follow changes to this wiki via RSS, use this URL in your feed reader:  
 `https://github.com/dekay/vpinball-wiki/wiki.atom`
 (For example, [Feedbro](https://addons.mozilla.org/en-CA/firefox/addon/feedbroreader/) for Firefox.)
-
-
-## Editing an Existing Page
-
-1. Navigate to the page you want to edit.
-2. Click the **Edit** button at the top right.
-3. Make your changes in the built-in GitHub editor.
-4. Use the **Preview** tab to check formatting before saving.
-5. Add a short description in the edit message field, such as `Fixed typos` or `Added folder layout`, then click **Save page**.
 
 ## Creating a New Page
 
@@ -40,6 +49,16 @@ If your content does not fit within an existing page:
 
 > [!IMPORTANT]
 > Don't save this page you're looking at right now under a new name and edit its contents or you'll wipe it out.
+
+
+
+## Editing an Existing Page
+
+1. Navigate to the page you want to edit.
+2. Click the **Edit** button at the top right.
+3. Make your changes in the built-in GitHub editor.
+4. Use the **Preview** tab to check formatting before saving.
+5. Add a short description in the edit message field, such as `Fixed typos` or `Added folder layout`, then click **Save page**.
 
 ## Adding a New Page to the Sidebar
 
