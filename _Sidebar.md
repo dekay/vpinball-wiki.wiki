@@ -38,6 +38,7 @@ Features & Add-Ons
 * [DOF - Direct Output Framework](DOF-‐-The-Direct-Output-Framework)
 * [POV - Point of View Adjustment](Point-Of-View)
 * [PUP Packs](PUP-Packs)
+* [Sound, Subs, and SSF](Sound,-Subs,-&-SSF)
 * [VR](VR)
 * [Mapping an External Game Controller](map-external-Gamecontroller)
 * [Standalone (Mobile) using VR-Table with Puppack](Standalone-(Mobile)-using-VR%E2%80%90Table-with-Puppack)
