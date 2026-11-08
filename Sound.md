@@ -36,7 +36,7 @@ Many of the more modern pinball machines have built-in service menu functions fo
 
 ![PinMAME Volume Adjustment](img/general/PinMameVolumeAdjust.jpg)
 
-- **Most Williams games**
+- **Bally/Midway/Williams WPC**
   - Open the simulated coin door with the `END` key. If you are on mobile and don't have an `END` key, you'll need to use a Bluetooth keyboard.
   - Use the `8` and `9` keys to lower and raise the volume, respectively
   - Close the simulated coin door with the `END` key
