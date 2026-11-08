@@ -1,3 +1,6 @@
+> [!CAUTION]
+> Unlike most of this wiki, this page is based on 10.8.0 and will need an update to 10.8.1 at some point
+
 Learn how to set up and run Visual Pinball (VPX) on Windows. Whether you're just testing it out on a desktop or setting up a full cabinet with backglass and DMD support.
 
 Watch a quick video overview by [Just Jamie on YouTube](https://youtu.be/pddjG_Oi7a?si=yN9oXshJV1WApHJ0) for the Visual Pinball 2025 setup.
