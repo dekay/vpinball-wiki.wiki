@@ -1,7 +1,7 @@
 # The Housing
 <img width="512" height="512" alt="548225a2-dbb6-4ef4-a804-7e6ae97882d1" src="https://github.com/user-attachments/assets/8580aada-8502-4f44-8460-a361d3726e40" />
 
-I got this as a Gift from Chris [**bietekwit** on Discord Virtual Pinball Chat] from Australia (a big Thank you in your Direction)
+I got this as a Gift from Chris [**bietekwiet** on Discord Virtual Pinball Chat] from Australia (a big Thank you in your Direction)
 
 Don't ask for the STL, i do not have that and i will not get it.
 This is just to show what can be done.
