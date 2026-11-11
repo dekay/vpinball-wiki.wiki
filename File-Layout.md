@@ -7,6 +7,9 @@
 > [!NOTE]
 > This page expands upon the official [File Layout Documentation](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md#tables-folder-organization) on VPinball's Github with more details and examples. In the event of a discrepancy between that page and this one, the former is likely correct.
 
+> [!NOTE]
+> This page needs to be updated for the new pinmame memmaps/gamedefs folders ([Github commit reference](https://github.com/vpinball/vpinball/commit/ad49e2cb350c6f51c2da017ebcfd0ec6b4819056))
+
 ## Table of Contents
 - [VPinball's Structure](#vpinballs-structure)
 - [VPinball Table File Types](#vpinball-table-file-types)
