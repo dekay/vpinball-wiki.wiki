@@ -22,7 +22,7 @@ The [Pinscape Pico](https://github.com/mjrgh/PinscapePico) is mjr's next generat
 #### Nudge & Plunger Setup
 
 > [!WARNING]
-> At time of writing, detection of the Pico's `openpindev` interface isn't working per [this Github issue](https://github.com/vpinball/vpinball/issues/3303) on Linux. Not sure about Mac or mobile. Use the `gamepad` (preferred) or `xinput` interfaces instead in the json configuration file. This guide tells you how.
+> The Pinscape Pico `openpindev` interface in 10.8.1+ was broken on Windows prior to 2026-07-24 and on Linux / Mac prior to 2026-11-09. Make sure you are using a newer build if you want to use this interface (recommended for better performance) vs the `gamepad` (next best) or `xinput` interfaces.
 
 The 10.8.1+ versions of VPinball support simultaneous position and speed inputs for the plunger and simultaneous velocity and acceleration inputs for nudge. The setup on the Pico is in turn a bit tricky because [the example configuration templates in mjr's repository](https://github.com/mjrgh/PinscapePico/tree/main/GUIConfigTool/ConfigTemplates) don't show an example of how to configure the Pico for this capability. So what we need to do is dive into [the Pico's JSON Configuration Reference](http://mjrnet.org/pinscape/PinscapePico/Help/JSONConfigRef.htm). Specifically, we'll show how to wire the nudge and plunger into the `gamepad` section of the Pico's json config file that looks like this:
 
@@ -85,7 +85,13 @@ Once the Pico setup is complete, you'll need to fire up VPinball and bring up th
 #### Nudge & Plunger Settings
 
 > [!TIP]
-> These setup instructions also work for the KL25Z-based Pinscape controller and can be followed for the most part for other controllers as well.
+> These setup instructions also work for the KL25Z-based Pinscape controller.
+
+> [!IMPORTANT]
+> These setup instructions can be followed for the most part for other controllers as well. If you are following these instructions for a non-Pinscape controller like the PinOne, it **does not** support sending velocity information over USB. If that's the case, leave the velocity sensors as `unmapped` and VPinball will calculate the velocity for you. The Arnoz Dudescab *does* support this ([reference](<https://discord.com/channels/652274650524418078/725345929477226506/1567226841427742772>)).
+
+> [!IMPORTANT]
+> These instructions need to be updated for the `Openpinballdevice` interface, which should be used vs. `gamepad` when available for the better performance it offers.
 
 To add the nudge sensor, select `Nudge & Tilt Settings` and `Add a new nudge sensor`. This screenshot shows a setup with a nudge sensor already added.
 
@@ -104,9 +110,6 @@ Next, fill in the screen as shown for the side and front acceleration sensors. N
 - Leave all other values at their default, at least to start with.
 
 ![Nudge Sensor Settings](img/settings/NudgeSettings.jpg)
-
-> [!IMPORTANT]
-> If you are following these instructions for a non-Pinscape controller like the PinOne, it *probably* doesn't support sending velocity information over USB. If that's the case, leave the velocity sensors as `unmapped` and VPinball will calculate the velocity for you.
 
 To add the plunger sensor, select `Plunger Settings` and `Add a new plunger sensor`. This screenshot shows a setup with a plunger sensor already added.
 
