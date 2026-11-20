@@ -150,6 +150,9 @@ This option is enabled by default so turn it off and delete the `cache` folder i
 
 ### `.vpx` File Size Optimizations
 
+> [!TIP]
+> As of 2026,11-19, VPX 10.9 development version adds a 'Audit & Fix' dialog to detect errors and quirks, and that can also re-encode images and sounds/music, so that shipped table versions can be semi-automatically optimized to use less storage:  non-WebP, non-EXR, non-Opus files get converted to these formats if its worth it, at reasonable conversion quality (i.e. trying to roughly match the original quality, but at more efficient compression)
+
 [VPXTool](https://github.com/francisdb/vpxtool) is a cross-platform utility for VPinball with a wide range of capabilities  you can discover by running `vpxtool --help` from the command line. One of its features is its `optimize` command that can compact a `.vpx` file by dropping unused embedded fonts, converting image and sound files to more compact formats, etc. The [vpxtool docs for this command](https://github.com/francisdb/vpxtool#shrinking-a-table) are extensive so be sure to check those out, but here are just a few examples.
 
 - `vpxtool optimize table.vpx`: perform a common set of optimizations that maintain compatibility with VPX 10.8.0
