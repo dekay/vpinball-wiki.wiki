@@ -2,6 +2,7 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
 ## Table of Contents
+- [Troubleshooting](#Troubleshooting)
 - [General Fixes](#general-fixes)
   - [Some Tables Lock Up After The Main Playfield is Displayed](#some-tables-lock-up-after-the-main-playfield-is-displayed)
   - [Some Tables Lock Up a Moment After The Main Playfield is Displayed](#some-tables-lock-up-a-moment-after-the-main-playfield-is-displayed)
@@ -16,9 +17,15 @@
   - [Texture Caching](#texture-caching)
   - [`.vpx` File Size Optimizations](#vpx-file-size-optimizations)
 
+## Troubleshooting
+
 <a name="logfile"></a>
-> [!TIP]
-> The `vpinball.log` file is your best friend when it comes to general troubleshooting. Start there whenever you're trying to diagnose a problem. The log file itself is [discussed here](File-Layout#the-vpinballlog-file) and [it can be found here](File-Layout#vpinballs-structure) with the other VPinball configuration files.
+The `vpinball.log` file is your best friend when it comes to general troubleshooting. Start there whenever you're trying to diagnose a problem. The log file itself is [discussed here](File-Layout#the-vpinballlog-file) and [it can be found here](File-Layout#vpinballs-structure) with the other VPinball configuration files. If you are using [DOF](DOF-%E2%80%90-The-Direct-Output-Framework), it also generates a log file named `DirectOutput.log` that can be found within the `directoutputconfig` folder of the [Configuration directory](File-Layout#configlocation) on your system.
+
+<a name="deleteyourini"></a>
+If you are having a strange problem that nobody else seems to have and you just can't figure it out, try deleting your `VPinballX.ini` file [located here](File-Layout#vpinballs-structure) after making a backup. A missing, stale, or bad value can creep into this file now and then, causing weird behavior.
+
+The usual PC troubleshooting steps also apply: reboot your PC in case a new update is causing problems, check that you've excluded your VPinball-related directories in your antivirus scanner, etc.
 
 ## General Fixes
 
