@@ -391,3 +391,19 @@ PAC is the fourth type of Altcolor. As discussed [in the Introduction](#Introduc
 Please refer to [this section of the File Layout page](File-Layout#the-serum-DMD-Colorization-subdirectory) on how to organize your files for the Serum Plugin. An example of getting the Serum colorization for AC/DC Luci is provided there as well.
 
 There are two Serum file formats you might come across: `.crz` and `.cromc`. The `.crz` formats are the original version and took up a lot of memory and disk space. The new `.cromc` is *much* more efficient. In fact, VPinball will create `.cromc` files for any of the older `.crz` files it finds during runtime.
+
+You might come across instances where the regular DMD looks fine but the individual dots are barely distinct on a Serum-colored DMD. This might cause artifacting as well. In the picture below, the regular DMD display is on the left and the equivalent Serum-colored DMD is on the right.
+
+![Regular DMD (Left) vs Serum (Right)](img/displays/RegularDMDvsSerum.jpg)
+
+It turns out that some Serum colorizations have a built in HD format that should be disabled to match the lower pixel density of the original. To do this:
+- select `F12` to bring up the LiveUI and then navigate to the Serum Plugin settings screen.
+- select `Disabled Sized` and change it from `None` to `32px height` (or `64px height` if you prefer)
+- save the changes, either globally or for the current table
+- Toggle the plugin's `Enable` setting Off and On for the changes to take effect.
+
+![Set Serum Pixel Height](img/displays/SerumDisableSize.jpg)
+
+The picture below shows the difference between 32px (left) and 64px (right).
+
+![Serum 32px Height (Left) vs 64px Height (Right)](img/displays/Serum32vs64.jpg)
