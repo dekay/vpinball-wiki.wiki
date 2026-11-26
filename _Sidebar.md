@@ -40,7 +40,7 @@ Plugins
 Advanced
 ---
   * [Subs and SSF (Surround Sound Feedback)](Subs-and-SSF-(Surround-Sound-Feedback))
-  * [Table Fixes & Performance Optimizations](Table-Fixes-&-Performance-Optimizations)
+  * [Troubleshooting, Table Fixes & Performance Optimizations](Troubleshooting,-Table-Fixes-&-Performance-Optimizations)
   * [Optimizations for iOS, iPad, & Android](Optimizations-For-iOS-Etc)
   * [Backing Up](Backing-Up)
   * [Debugging](Debugging)
