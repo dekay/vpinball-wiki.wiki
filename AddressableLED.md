@@ -222,8 +222,7 @@ Other tables contain code like this where what happens depends on the value of a
 ```
     PlaySoundAt SoundFX("CannoShot", DOFContactors),light41
 ```
-
-It turns out that on the first launch of a table using `Controller.vbs`, [it will add these values](https://github.com/vpinball/vpinball/blob/753f688b1c68008c0c64c603f4b190860a0dcec9/scripts/controller.vbs#L9) to the `Controller` section of the `VPinballX.ini` file behind the scenes ~~*but only on Windows*.~~ **Note**: VPX 10.8.1 as of 2026-02-15 automates this across all versions [thanks to this commit](https://github.com/vpinball/vpinball/commit/40dd999f479bc42e708bfb39222b5646a1e6c248) that resolved [this issue](https://github.com/vpinball/vpinball/issues/3067#event-22805724882)
+On first launch of a table using `Controller.vbs`, [VPinball will set this value appropriately](https://github.com/vpinball/vpinball/blob/753f688b1c68008c0c64c603f4b190860a0dcec9/scripts/controller.vbs#L9) and add it to the `Controller` section of the `VPinballX.ini` file behind the scenes on all platforms [thanks to this commit](https://github.com/vpinball/vpinball/commit/40dd999f479bc42e708bfb39222b5646a1e6c248) back in 2026-02-15. From the LiveUI (`F12` -> `Settings` -> `Legacy DOF & B2S Settings`) you will also see `DOF Contactors: Both` set, amongst others. These setting will also appear as `DOFContactors = 2` in your `VPinballX.ini` file.
 
 ```
 [Controller]
@@ -240,8 +239,6 @@ DOFDropTargets    = 2
 ```
 
 Note that the value can be `0`, `1`, or `2`. `0` enables only digital sound, `1` only DOF, and `2` both.
-
-You'll need to make these same changes manually within your `VPinballX.ini` file or you'll end up missing out on various effects that are tied to sound and other events on some tables. For example, hitting the slingshots in Total Nuclear Annihilation will only activate Playfield addressable LED effects if `DOFContactors = 2`. Note that empty placeholder values will exist within the `[Controller]` section of the file; you'll only need to add the `2`'s.
 
 > [!WARNING]
 > At time of writing, there is a lot of churn in the VPinball codebase as it moves toward a plugin-based architecture that in turn affects these settings. Ask on Discord if you're having trouble.
@@ -548,7 +545,7 @@ stty -F /dev/ttyUSB0 2000000
 - Are you using a Teensy? The Teensy firmware seems to have its own ideas for how the `<Width>` and `<Height>` values in the XML should be set. Try reversing the values and see if that solves the problem. The issue seems to be Teensy specific and doesn't seem to affect the Wemos: the latter seems happy to accommodate either value set to `1` as long as the other is set to the length of the strip. (Reference: [VPForums thread](https://www.vpforums.org/index.php?showtopic=55061))
 
 ##### The LED effects work fine on some tables but are missing on others
-- Make sure you have `DOFContactors = 2` specified in your `VPinballX.ini` file. This should happen automatically on Windows but needs to be done manually on Linux / Mac.
+- Make sure you have `DOF Contactors` set to `Both` in the LiveUI: `F12` -> `Settings` -> `Legacy DOF & B2S Settings`. This is the default on all platforms but doesn't hurt to check. This setting will also appear as `DOFContactors = 2` in your `VPinballX.ini` file.
 
 ##### I can't get any effects to look right with the Wemos
 
