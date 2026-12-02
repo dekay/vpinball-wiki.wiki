@@ -155,6 +155,8 @@ If you chose instead to save the change for the specific table you were playing 
 
 If you need to reset all settings to their default, just delete the file and it will be recreated the next time VPinball runs. Note that VPinball will migrate new settings to an older file if it can't find the setting it is looking for.
 
+VPinball also supports table content stored on a NAS serving multiple devices with different per-table override files [as discussed here](#profiles).
+
 ### The `vpinball.log` File
 
 > [!TIP]
@@ -316,6 +318,29 @@ For advanced uses, it is possible to specify the global and table override ini f
 
 > [!TIP]
 > Run VPinball with `-help` from within a terminal to see all supported command line parameters e.g. `VPinballX_BGFX -help` for the BGFX version.
+
+<a name="profiles"></a>
+Advanced users can also take advantage of VPinball's support for profiles. The `[Global]` section of the main `VPinballX.ini` file contains a `ProfileName` parameter that can be used to distinguish between multiple per-table override files within the Table directory. 
+
+```
+[Global]
+<snip>
+ProfileName =
+...
+```
+
+Where might this be useful? Consider the use case of a collection of tables living on a NAS that is serving multiple devices on a network e.g. a laptop, a mobile device, and a pincab. If that device had a line like
+
+```
+ProfileName = MyLaptop
+```
+
+in its `VPinballX.ini` file , then the per table ini file for a table like `AC-DC LUCI Premium VR (Stern 2013)` with a table file `AC-DC LUCI Premium VR (Stern 2013) v1.1.3.vpx` would be named `AC-DC LUCI Premium VR (Stern 2013) v1.1.3MyLaptop.ini`. Another device with a different or blank `ProfileName` would ignore this settings file entirely as it is specific to `MyLaptop`.
+
+> [!NOTE]
+> `ProfileName` is not available from the LiveUI and must be manually edited in the `VPinballX.ini` file.
+
+More details on the Profile feature are contained in [this Github commit](https://github.com/vpinball/vpinball/pull/4000).
 
 #### The `.vbs` Sidecar Script
 
