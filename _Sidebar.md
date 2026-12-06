@@ -11,6 +11,7 @@ Getting Started
 ---
 * [File Layout](File-Layout)
 * [Windows](Windows)
+* [Transitioning to 10.9 from a 10.8 Install](Transitioning-to-10.9-from-a-10.8-Install)
 * [Windows - Baller Installer](Windows-Baller-Installer)
 * [Other Operating Systems](Running-On-Other-OSs)
   * [Batocera](Batocera)
