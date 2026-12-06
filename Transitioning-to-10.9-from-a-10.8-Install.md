@@ -4,6 +4,7 @@
 - [File Structure Differences](#file-structure-differences-–-choice-time)
 - [How to Install](#how-to-install)
 - [Table UI for Everything](#table-ui-for-everything)
+- [Settings Migration](#settings-migration)
 - [Setup Wizard – Displays](#setup-wizard-–-displays)
 - [Graphics Settings and Backends](#graphics-settings-and-backends)
 - [Audio](#audio)
@@ -70,7 +71,8 @@ Possibly the biggest culture-shock for veterans moving to 10.9 is that there are
 'F12' will bring up a radically revised UI, which contains all system settings, table options, etc, with tab groupings across the top, subcategories listed on left of the frame, and actual options out to the right of that.  By default, the categories and options are navigated by the Magnasave buttons.  Right flip will drill down from tabs and to a subcategory.  Right/Left flips will still adjust values for individual settings once you’re down to that level, and escape will back you up a tier.
 
 This UI is the same, both in the frontend, and with a table loaded.  This does mean it is no longer possible to set up high level options from out in a Windows UI, which is quite an adjustment.  However, you can at least do that sort of global setup from the frontend view, without having to load a table.
-Settings Migration
+
+## Settings Migration
 
 Many of your still-existing control mappings and settings (for example, Window mode measurements for your playfield size, angle, etc) from 10.8 will be automatically copied over to your starting 10.9 ini, when you launch it for the first time (or whenever a 10.9 ini doesn’t exist).  This happens automatically, so you likely will not have to worry about redoing any key-mapping if it was already accurate in 10.8.
 
