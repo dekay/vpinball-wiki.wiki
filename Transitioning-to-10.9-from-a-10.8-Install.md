@@ -48,7 +48,7 @@ The expected and suggested location for installing is now a Visual Pinball folde
 - **You can choose to put off reorganizing your table files.**<br/>
 The idea of reorganizing all of your tables, B2S, override ini’s, roms, nvrams, user files, pups, etc, etc, then making the attendant updates to your frontend’s database, is typically the most daunting aspect of moving to 10.9, even with the assistance of tools.  The good news is: you do not have to do that, particularly if you intend to keep using your existing frontend.<br/><br/>
 To maintain your legacy folder layouts, there are a few additional simple steps.  During the setup of plugins, you’ll just have to tell each plugin where your old files are kept.  Also, your new alias file (if required) will need to live alongside your table files.  Both of these will be addressed below.<br/><br/>
-You will also need to copy your entire `Visual Pinball\user folder` to wherever you are keeping your tables.  While 10.9 honors the legacy location of most files, for whatever reason, it will not read the old user folder location.<br/><br/>
+You will also need to copy your entire `Visual Pinball\user` folder to wherever you are keeping your tables.  While 10.9 honors the legacy location of most files, for whatever reason, it will not read the old user folder location.<br/><br/>
 The biggest limitation to using the legacy layout comes if you want to use the new built-in frontend.  It absolutely requires having a `medias` subfolder relative to where the table file exists, with filenames matching new expectations.  If you decide to go all-in on the built-in frontend, you should plan to move to the new file layout sooner rather than later.
 
 ## How to Install
