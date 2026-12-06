@@ -116,7 +116,7 @@ As of 10.8, a cabinet owner had to manage a lot of different components that nee
 - B2S Server
 - Freezy’s DMD Extensions
 - DOF Framework
-- Pinup Popper
+- PinUP Player
 
 Those days are over.  Now all of these systems have been drawn into VPinball itself, via a new plugin system.  You no longer need to download separate clients, updates, or use configuration programs for them outside of VP (except for the DOF Config website).  Simply update VPinball itself.
 
