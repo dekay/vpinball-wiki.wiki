@@ -48,17 +48,17 @@ The expected and suggested location for installing is now a Visual Pinball folde
 - **You can choose to put off reorganizing your table files.**<br/>
 The idea of reorganizing all of your tables, B2S, override ini’s, roms, nvrams, user files, pups, etc, etc, then making the attendant updates to your frontend’s database, is typically the most daunting aspect of moving to 10.9, even with the assistance of tools.  The good news is: you do not have to do that, particularly if you intend to keep using your existing frontend.<br/><br/>
 To maintain your legacy folder layouts, there are a few additional simple steps.  During the setup of plugins, you’ll just have to tell each plugin where your old files are kept.  Also, your new alias file (if required) will need to live alongside your table files.  Both of these will be addressed below.<br/><br/>
-You will also need to copy your entire 'Visual Pinball\user folder' to wherever you are keeping your tables.  While 10.9 honors the legacy location of most files, for whatever reason, it will not read the old user folder location.<br/><br/>
-The biggest limitation to using the legacy layout comes if you want to use the new built-in frontend.  It absolutely requires having a 'medias' subfolder relative to where the table file exists, with filenames matching new expectations.  If you decide to go all-in on the built-in frontend, you should plan to move to the new file layout sooner rather than later.
+You will also need to copy your entire `Visual Pinball\user folder` to wherever you are keeping your tables.  While 10.9 honors the legacy location of most files, for whatever reason, it will not read the old user folder location.<br/><br/>
+The biggest limitation to using the legacy layout comes if you want to use the new built-in frontend.  It absolutely requires having a `medias` subfolder relative to where the table file exists, with filenames matching new expectations.  If you decide to go all-in on the built-in frontend, you should plan to move to the new file layout sooner rather than later.
 
 ## How to Install
 10.9 is still in active development, so you will not find a ‘release’ version as of this writing.  This means you will need to download an Action Build from the Vpinball github.  This is not complex.
 
 First, if you don’t have one yet, create a github login, which is free, and log in.  Then navigate to the [Vpinball Github repository](https://github.com/vpinball/vpinball/).
 
-Next, click on the “Actions” tab near the top of the page.  This will bring up a long list of “Workflow Runs” in the bottom-right half of the page.  Click on whichever item on first item on the list that has a green check icon to the left of it (other icons can indicate the download you want isn’t quite prepared yet for that build).  Scroll down the righthand pane that comes up, until you get to the Artifacts section.  Look for a file that will be called 'VPinballX_BGFX-10.9.0-(build number)-(hash value)-windows-x64-Release.zip' and then download it.  This is what you need the login for; you can’t download these artifacts without being logged in.
+Next, click on the “Actions” tab near the top of the page.  This will bring up a long list of “Workflow Runs” in the bottom-right half of the page.  Click on whichever item on first item on the list that has a green check icon to the left of it (other icons can indicate the download you want isn’t quite prepared yet for that build).  Scroll down the righthand pane that comes up, until you get to the Artifacts section.  Look for a file that will be called `VPinballX_BGFX-10.9.0-(build number)-(hash value)-windows-x64-Release.zip` and then download it.  This is what you need the login for; you can’t download these artifacts without being logged in.
 
-Once you have the zip, create a new folder to extract it to (do NOT unzip this on top of your existing 10.8 install at this time).  You can either do it where the devs intended ('C:\Program Files\Visual Pinball'), or somewhere closer to your original install with a different name (like 'C:\Visual Pinball Test Build').
+Once you have the zip, create a new folder to extract it to (do NOT unzip this on top of your existing 10.8 install at this time).  You can either do it where the devs intended (`C:\Program Files\Visual Pinball`), or somewhere closer to your original install with a different name (like `C:\Visual Pinball Test Build`).
 
 _**DO NOT**_ install the ‘GL’ build.  This is soon to be deprecated and pointless; you can choose to use OpenGL as a backend from within the BGFX builds.
 
@@ -68,7 +68,7 @@ _**DO NOT**_ install the ‘GL’ build.  This is soon to be deprecated and poin
 ## Table UI for Everything
 Possibly the biggest culture-shock for veterans moving to 10.9 is that there are virtually no settings that can be changed from the traditional editor interface.  In fact, just launching VPinball normally no longer even takes you to the classic editor window anymore; it instead will take you to a new “mini-frontend” view (more on that later).  You can still access the original editor by launching VP with the `-edit` argument, but it really is just for editing now.
 
-'F12' will bring up a radically revised UI, which contains all system settings, table options, etc, with tab groupings across the top, subcategories listed on left of the frame, and actual options out to the right of that.  By default, the categories and options are navigated by the Magnasave buttons.  Right flip will drill down from tabs and to a subcategory.  Right/Left flips will still adjust values for individual settings once you’re down to that level, and escape will back you up a tier.
+`F12` will bring up a radically revised UI, which contains all system settings, table options, etc, with tab groupings across the top, subcategories listed on left of the frame, and actual options out to the right of that.  By default, the categories and options are navigated by the Magnasave buttons.  Right flip will drill down from tabs and to a subcategory.  Right/Left flips will still adjust values for individual settings once you’re down to that level, and escape will back you up a tier.
 
 This UI is the same, both in the frontend, and with a table loaded.  This does mean it is no longer possible to set up high level options from out in a Windows UI, which is quite an adjustment.  However, you can at least do that sort of global setup from the frontend view, without having to load a table.
 
@@ -86,7 +86,7 @@ Your first launch of 10.9 will open up a Startup Wizard that will ease the trans
 - Screen 8 – Sets up your cabinet dimensions, if applicable.  These should be propagated from 10.8, if you set them up.  This is highly recommended because it improves the out-of-the-box accuracy of the Window point of view in cabinet mode.  If you’re unfamiliar with it, Window POV has nothing to do with an OS ‘Window’ and instead refers to the modern projection of the playfield that gives an excellent sense of depth for someone standing in front of the cabinet.
 - Screen 9 – Declare where your tables are stored.  Just pick the folder where all of your existing tables presently live.
 
-After that, it will prompt you to restart.  It will then also prompt you, for each of your input controllers that VPinball detects (like Pinscape) as to whether you want to apply the default control mappings to them.  If you are using purely default controls and haven’t reassigned any inputs on your controller’s side, then that’s likely fine.  If you’ve had to alter any of the mappings previously, especially on the output controller’s side, you likely want to say ‘no’ to preserve your existing control mappings from 10.8.
+After that, it will prompt you to restart.  It will then also prompt you, for each of your input controllers that VPinball detects (like Pinscape) as to whether you want to apply the default control mappings to them.  If you are using purely default controls and haven’t reassigned any inputs on your controller’s side, then that’s likely fine.  If you’ve had to alter any of the mappings previously, especially on the output controller’s side, you likely want to say 'no' to preserve your existing control mappings from 10.8.
 
 ## Graphics Settings and Backends
 
@@ -126,7 +126,7 @@ If you are choosing to keep your original folder layout, you will need to take a
 
 To be clear, if you fully convert to the new style folder layout, you do not need to set any of those paths.  Also, 10.9 will mix and match, if you transition partially, or a bit at a time.  It will look for the table’s files first from the new style folders, if they exist.  If the files (or folders) for a table don’t exist there, then VPinball will follow the path provided to your legacy folders.
 
-All of the global settings for these plugins are saved in the same master 'VPinballX.ini' configuration file.
+All of the global settings for these plugins are saved in the same master `VPinballX.ini` configuration file.
 
 ## Nudge Setup
 
@@ -183,7 +183,7 @@ The good news is, you will notice that DMD rendering is also greatly improved.  
 
 ## PUP Plugin
 
-The PUP Plugin makes setting up and using PUPs the most painless it has ever been.  It will always communicate exactly where your Backglass, Scoreview, and Topper screens are, and will generally ‘just work.’  The only thing you will continue to need to do is, upon initial table setup, run the batch file inside the table’s 'pupvideos' folder to tell the pack what your screen configuration is.
+The PUP Plugin makes setting up and using PUPs the most painless it has ever been.  It will always communicate exactly where your Backglass, Scoreview, and Topper screens are, and will generally ‘just work.’  The only thing you will continue to need to do is, upon initial table setup, run the batch file inside the table’s `pupvideos` folder to tell the pack what your screen configuration is.
 
 Essentially anything you would have previously wanted to configure in the Pup Pack Editor previously (from an end user perspective) can be configured in the plugin settings but, especially for cabinet users with defined monitors, this will rarely be necessary.
 
@@ -191,7 +191,7 @@ If your table has a DMD screen of any kind that is supposed to render over the P
 
 ## DOF
 
-DOF is another plugin that ‘just works’ when turned on.  It does not eliminate the need to set up your cabinet configuration through the online DOF Config tool or the need to update those configuration files over time.  The expected location of those cabinet configuration files has changed to 'C:\Users\xxx\AppData\Roaming\Vpinball\10.9\directoutput' and you can unzip new config files directly to there.  Alternatively, you can set the path to your existing Directoutput folder, and it can pull from there.
+DOF is another plugin that ‘just works’ when turned on.  It does not eliminate the need to set up your cabinet configuration through the online DOF Config tool or the need to update those configuration files over time.  The expected location of those cabinet configuration files has changed to `C:\Users\xxx\AppData\Roaming\Vpinball\10.9\directoutput` and you can unzip new config files directly to there.  Alternatively, you can set the path to your existing Directoutput folder, and it can pull from there.
 
 Know that the DOF Plugin requires the B2S Plugin to be enabled.  If B2S Plugin is off, the legacy B2S installation will only call the legacy DOF framework.  This means, if you are planning to use legacy B2S/Pinmame for any tables, for any reason (PAC files, Pinemhi, etc), it likely makes sense to use the legacy Directoutput folder so that you only have to update one set of configuration files.
 
@@ -202,17 +202,17 @@ Altcolor is broken into two plugins: Serum, and VNI.  They respectively support 
 
 A difference in behavior from the past is the Serum Plugin will prefer rendering DMDs in ‘high-def’ 64p resolution, whenever possible.  If you prefer the normal 32p look of a traditional DMD, the Serum plugin has a setting you can alter to disable certain resolutions.  Set the disabled resolution to 64p and it will force the display of classic resolution DMDs.  More on that [here](Altcolor#serum-plugin).
 
-One deliberate omission is '.pac' files.  No plugins currently support them.  If you already have your 10.8 system set up to decrypt and use '.pac' files, this is an edge case where maintaining your legacy files can serve a purpose.  For any tables where you want to continue to use your '.pac' files, disable the B2S plugin as a table override.  10.9 will then call up the legacy components and your other screens will display as they always have.  
+One deliberate omission is `.pac` files.  No plugins currently support them.  If you already have your 10.8 system set up to decrypt and use `.pac` files, this is an edge case where maintaining your legacy files can serve a purpose.  For any tables where you want to continue to use your `.pac` files, disable the B2S plugin as a table override.  10.9 will then call up the legacy components and your other screens will display as they always have.  
 
 See the [Altcolor](Altcolor) wiki page for (much) more information on Altcolor.
 
 ## Table Aliases
 
-Traditionally, table aliases have been kept all in one file, in the 'VPMAlias.txt' file inside your existing root 'VPinmame' folder.  This is one file that 10.9 will NOT read, and is not back-compatible with, even if you’ve mapped the Pinmame plugin to use your legacy file location.  It is now going to look for a file called 'alias.txt' in the root of a table’s 'pinmame' folder.  The file formatting is identical to that of the old VPMAlias, however 10.9 would prefer that each individual table have its own 'alias.txt' (in the table’s own Pinmame subfolder, of course) that contains only the one line that is relevant to that table.  So, you can solve this a couple of ways.
+Traditionally, table aliases have been kept all in one file, in the `VPMAlias.txt` file inside your existing root `VPinmame` folder.  This is one file that 10.9 will NOT read, and is not back-compatible with, even if you’ve mapped the Pinmame plugin to use your legacy file location.  It is now going to look for a file called `alias.txt` in the root of a table’s `pinmame` folder.  The file formatting is identical to that of the old VPMAlias, however 10.9 would prefer that each individual table have its own `alias.txt` (in the table’s own Pinmame subfolder, of course) that contains only the one line that is relevant to that table.  So, you can solve this a couple of ways.
 
 “The Right Way” is that that you can just use this table as practice for migrating a table to the new file layout.  There aren’t that many tables, in the grand scheme, that require alias files anyway.  You could transition that one table to the new format, with the new single-line alias file where it’s intended to be.  Don’t worry, as long as your legacy paths are defined, you can mix-and-match and use new file layout tables alongside the rest or your old stuff in the tables folder (just make sure you remember to update that table’s path in your frontend of choice).
 
-If committed to putting that off as long as possible, you have another option.  10.9 is just looking for 'alias.txt' and the relevant table line in it, so it doesn’t appear to care what else is in that file.  This means that you can actually just make a copy of your full 'VPMAlias.txt' file and rename the copy as 'alias.txt'.  Additionally, as long as you put it alongside the VPMAlias file in the root of your old VPinmame folder, and the Pinmame plugin has that path set up, it should read it and work from there.
+If committed to putting that off as long as possible, you have another option.  10.9 is just looking for `alias.txt` and the relevant table line in it, so it doesn’t appear to care what else is in that file.  This means that you can actually just make a copy of your full `VPMAlias.txt` file and rename the copy as `alias.txt`.  Additionally, as long as you put it alongside the VPMAlias file in the root of your old VPinmame folder, and the Pinmame plugin has that path set up, it should read it and work from there.
 
 Check out [this section of the wiki](File-Layout#the-pinmamealiastxt-file) for more on the `alias.txt` file.
 
