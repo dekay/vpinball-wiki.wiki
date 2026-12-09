@@ -1,19 +1,19 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [File Structure Differences](#file-structure-differences-–-choice-time)
+- [File Structure Differences](#file-structure-differences-and-choice-time)
 - [How to Install](#how-to-install)
 - [Table UI for Everything](#table-ui-for-everything)
 - [Settings Migration](#settings-migration)
-- [Setup Wizard – Displays](#setup-wizard-–-displays)
+- [Setup Wizard](#setup-wizard)
 - [Graphics Settings and Backends](#graphics-settings-and-backends)
 - [Audio](#audio)
 - [Coin Door Switch Settings](#coin-door-switch-settings)
-- [Plugins - Generally](#plugins---generally)
+- [Plugins Generally](#plugins-generally)
 - [Nudge Setup](#nudge-setup)
 - [Plunger Setup](#plunger-setup)
-- [Before Backglasses – Disable Nixie Plugin](#before-backglasses---disable-nixie-plugin)
-- [Backglasses and DMDs – B2S Plugin](#backglasses-and-dmds---b2s-plugin)
+- [Full DMD Users vs Nixie](#full-dmd-users-vs-nixie)
+- [Backglasses and DMDs with B2S Plugin](#backglasses-and-dmds-with-b2s-plugin)
 - [PUP Plugin](#pup-plugin)
 - [DOF](#dof)
 - [Altcolors and Altsounds](#altcolors-and-altsounds)
@@ -34,12 +34,12 @@ It is true that there is now a radically different file structure preferred and 
 3. **It’s worth it.**<br/>
 10.9 can do (very-nearly) everything 10.8 can, but better.  Graphics and latency performance alone are worth the leap, but you’ll also be free of managing and updating a half-dozen sub-components.
 
-## File Structure Differences – Choice Time
+## File Structure Differences and Choice Time
 
 The differences in the preferred file structure are, at first, overwhelming.  They’re well documented, and you can read about them [in detail in this wiki](https://github.com/dekay/vpinball-wiki/wiki/File-Layout) and in [the official Vpinball documentation](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md).  This is not going to rehash that, but will instead provide some practical advice for what you do and do not have to do with your files.
 
 - **Settings files will move.**<br/>
-Your global VPinball settings (VPinballX.ini) are now going to reside in a VPinballX folder within your Windows Roaming profile (specifically, in a subdirectory called 10.9).  The location can’t be changed, and that is where you can look for it for any manual editing of options.  As 10.9 has become more and more stable, the UI now covers practically anything you’d want to do there in a digestible fashion, so manual edits shouldn’t ordinarily be necessary.<br/>
+Your global VPinball settings (VPinballX.ini) are now going to reside in a VPinballX folder within your Windows Roaming profile (specifically, in a subdirectory called 10.9).  That location is where you can look for it for any manual editing of options.  As 10.9 has become more and more stable, the UI now covers practically anything you’d want to do there in a digestible fashion, so manual edits shouldn’t ordinarily be necessary.<br/>
 This is also a very good thing because it represents a moving away from any settings being stored in the Windows Registry.  Older VPinball clients and supporting software tended to store a hodgepodge of settings between files and registry keys, which could make it difficult to find a bad setting to clear or change it.
 
 - **You don’t need to change your Visual Pinball installation folder.**<br/>
@@ -76,7 +76,7 @@ This UI is the same, both in the frontend, and with a table loaded.  This does m
 
 Many of your still-existing control mappings and settings (for example, Window mode measurements for your playfield size, angle, etc) from 10.8 will be automatically copied over to your starting 10.9 ini, when you launch it for the first time (or whenever a 10.9 ini doesn’t exist).  This happens automatically, so you likely will not have to worry about redoing any key-mapping if it was already accurate in 10.8.
 
-## Setup Wizard – Displays
+## Setup Wizard
 
 Your first launch of 10.9 will open up a Startup Wizard that will ease the transition.  After a welcome screen, it will walk you through the setup of your displays, and your table path.
 
@@ -108,7 +108,7 @@ These settings will be under the Sound tab, and are not terribly dissimilar.  Yo
 
 For people who have an authentic-style coin door switch in your cabinet, these settings have not yet made it into the global ini, or the UI.  These are one set of settings which remain buried in the VPMKeys.vbs within the scripts sub-folder of your Visual Pinball install folder.  The values to set within that file remain unchanged.
 
-## Plugins - Generally
+## Plugins Generally
 
 As of 10.8, a cabinet owner had to manage a lot of different components that needed separately installed, separately updated, and separately configured.  This laundry list generally included:
 - VPinMame
@@ -163,11 +163,16 @@ Plunger also has a refined Velocity sensing feature, which is also limited to th
  
 If you have it available, map the Velocity Sensor to your Plunger Velocity axis.  You can then start by changing the unit to Pinscape Plunger Velocity.  However, that unit appears to generate results that are somewhere between significantly and dramatically lower force than position sensor alone [as discussed in this Github issue](https://github.com/vpinball/vpinball/issues/4055).  You will want to alter the sensor unit to custom and dial it up until it ‘feels’ right across a wide sampling of tables.  For the author, a unit scale of 19.0 (using a KL Pinscape and Arnoz Potar) led to acceptable results.  If you get frustrated and can’t dial it in to a value that works right across the board, you can always unmap the velocity sensor from the plunger settings to return to traditional position sensing-only behavior.
 
-## Before Backglasses – Disable Nixie Plugin
+## Full DMD Users vs Nixie
 
-Before configuring your backglasses, DMDs, and PUPs, I advise you immediately disable the plugin called “Nixie” for your initial transition.  This is a brand new system that allows for new ways of layering graphics with DMD displays, for things like adding scratches, cracks, and smudges over the display.  While it is cool, and has a lot of potential that some people are beginning to mine, at this point I’d argue it’s irrelevant to cab users.  Chances are, if you have built a cab, you already have your own natural dust or subtle scratches over your DMD, and don’t need artificial help.  More importantly, it (as of this writing) just does not coexist nicely with FullDMD B2S and the DMDs rendered there.
+This applies primarily if you are on 3-screen with a FullDMD.  Before configuring your backglasses, DMDs, and PUPs, I advise you immediately disable the plugin called “Nixie” for your initial transition.  This is a brand new system that allows for new ways of layering graphics with DMD displays, for things like adding scratches, cracks, and smudges over the display.   Chances are, if you have built a cab, you already have your own natural dust or subtle scratches over your DMD, and don’t need artificial help.  More importantly, it (as of this writing) just does not coexist nicely with FullDMD B2S and the DMDs rendered there.
 
-## Backglasses and DMDs – B2S Plugin
+If you are using a DMD-sized third screen, or don't use FullDMD, then leave it on.
+
+>[!NOTE]
+>The more technically correct way of handling this would be to alter the Scoreview display settings to raise the priority of B2S and PUP above Nixie, overwriting it.  Disabling it as presented as a simpler short term solution.  One dev has intimated that Nixie may later have functions unrelated to DMDs, so fixing priority is more future-proof.
+
+## Backglasses and DMDs with B2S Plugin
 
 The new B2S plugin is a dramatic improvement on the old implementation in every respect.  Animations are smoother and more natural, alphanumeric displays are lavishly rendered and more realistic (akin to the detail that used to require lots of separate configuration in Freezy), and it’s simpler to configure.  For a cab, it will use your already-defined Backglass and Scoreview screens, so it eliminates the old process of having to separately go through the screenres editor.  For the most purposes, turn it on and it works.  Since the B2S is now another window being rendered by VPinball, there is no longer a separate program window to tab through on the taskbar.
 
