@@ -32,7 +32,7 @@ If Wayland won't allow the window placement capability we need, we need to use a
 
 If we don't take the Wayland route, we've got two other mainstream choices: X11 and XWayland.
 
-X11 had a great run but its days are numbered. Gnome has already dropped X11 support and KDE has plans to do so in the future. Support for X11 is winding down and the bugs are piling up. Batocera still depends on X11 but even it will have to transition off of it sometime down the road.
+X11 had a great run but its days are numbered. Gnome has already dropped X11 support and KDE has plans to do so in the future. Support for X11 is winding down and the bugs are piling up. Batocera has also transitioned from X11 to Wayland by way of the "labwc" compositor.
 
 XWayland essentially offers a bridge between X11 and Wayland. It is an X server that runs under Wayland and provides compatibility for native X11 applications that are yet to provide Wayland support. However, window placement isn't guaranteed to work when using XWayland either: apps can make a request for screen and position placement but those requests may not be honored. Your mileage may vary. Another strike against XWayland is that [lag *may* be double that](https://davidjusto.com/articles/m2p-latency/#results) of X11, pure Wayland or even Windows.
 
