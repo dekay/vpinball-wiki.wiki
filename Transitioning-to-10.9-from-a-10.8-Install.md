@@ -2,6 +2,7 @@
 
 - [Overview](#overview)
 - [File Structure Differences](#file-structure-differences-and-choice-time)
+- [Choosing a Build](#choosing-a-build)
 - [How to Install](#how-to-install)
 - [Table UI for Everything](#table-ui-for-everything)
 - [Settings Migration](#settings-migration)
@@ -51,19 +52,27 @@ To maintain your legacy folder layouts, there are a few additional simple steps.
 You will also need to copy your entire `Visual Pinball\user` folder to wherever you are keeping your tables.  While 10.9 honors the legacy location of most files, for whatever reason, it will not read the old user folder location.<br/><br/>
 The biggest limitation to using the legacy layout comes if you want to use the new built-in frontend.  It absolutely requires having a `medias` subfolder relative to where the table file exists, with filenames matching new expectations.  If you decide to go all-in on the built-in frontend, you should plan to move to the new file layout sooner rather than later.
 
+## Choosing a Build
+Windows users are posed with one meaningful choice on builds right now.  The official, dev-recommended builds are the 'standalone' builds.  These rely completely on the new plugin system for all features, and eliminate the old Windows-style editor completely.  The 'legacy' builds maintain the classic Window editor (in addition to the new live editor), and also maintain compatibility with com objects, ie, legacy components.  There are niche situations where you may want to maintain that compatibility:
+- You rely heavily on the traditional Windows editor interface and want to continue having it available
+- You really want to keep using PAC files, already have an existing setup that is capable of using them, and you do not have any alternative means of replacing them
+- You want to continue using Pinemhi, at all (until it's updated for compatibility)
+
+If any of those three situations apply to you, you want the build called `VPinballX-Legacy_BGFX-10.9.0-(build number)-(hash value)-windows-x64-Release.zip`
+
+If none of those situations apply to you, or you do not know what I'm talking about, just get the official Windows build, which will be called `VPinballX-10.9.0-(build number)-(hash value)-windows-x64-Release.zip`
+
 ## How to Install
-10.9 is still in active development, so you will not find a ‘release’ version as of this writing.  This means you will need to download an Action Build from the Vpinball github.  This is not complex.
+10.9 is still in active development.  As of this writing, there are now official beta releases you can download.  All builds are available at the [Vpinball Github repository](https://github.com/vpinball/vpinball/).  If you only want the latest official beta, go to the Releases section and grab it there.
 
-First, if you don’t have one yet, create a github login, which is free, and log in.  Then navigate to the [Vpinball Github repository](https://github.com/vpinball/vpinball/).
+However, if you want the most up-to-the-minute features, you will need to download an Action Build.  This is not complex.  To download an action build, first (if you don’t have one yet), create a github login, which is free, and log in.  Next, click on the “Actions” tab near the top of the page.  This will bring up a long list of “Workflow Runs” in the bottom-right half of the page.  Click on whichever item on first item on the list that has a green check icon to the left of it (other icons can indicate the download you want isn’t quite prepared yet for that build).  Scroll down the righthand pane that comes up, until you get to the Artifacts section.  Look for a file that matches the filename described above and then download it.  This is what you need the login for; you can’t download these artifacts without being logged in.
 
-Next, click on the “Actions” tab near the top of the page.  This will bring up a long list of “Workflow Runs” in the bottom-right half of the page.  Click on whichever item on first item on the list that has a green check icon to the left of it (other icons can indicate the download you want isn’t quite prepared yet for that build).  Scroll down the righthand pane that comes up, until you get to the Artifacts section.  Look for a file that will be called `VPinballX_BGFX-10.9.0-(build number)-(hash value)-windows-x64-Release.zip` and then download it.  This is what you need the login for; you can’t download these artifacts without being logged in.
-
-Once you have the zip, create a new folder to extract it to (do NOT unzip this on top of your existing 10.8 install at this time).  You can either do it where the devs intended (`C:\Program Files\Visual Pinball`), or somewhere closer to your original install with a different name (like `C:\Visual Pinball Test Build`).
+Once you have your chosen `zip` downloaded, create a new folder to extract it to (do NOT unzip this on top of your existing 10.8 install at this time).  You can either do it where the devs intended (`C:\Program Files\Visual Pinball`), or somewhere closer to your original install with a different name (like `C:\Visual Pinball Test Build`).
 
 _**DO NOT**_ install the ‘GL’ build.  This is soon to be deprecated and pointless; you can choose to use OpenGL as a backend from within the BGFX builds.
 
 >[!NOTE]
->It’s currently difficult to envision a use case for installing the x86 (32 bit) version of VP today.  64-bit operating systems have been available since Windows XP, and have been the default and standard since Windows 11.  10.8 had a 64-bit edition, and every subcomponent that needed it had 64-bit capabilities.  Especially since those subcomponents are now going to be handled by internal plugins, there’s just no reason to not use the 64-bit version.  The only boutique situation that might apply is that if you have specific tables that you have a specific reason to run with legacy components which have not yet been upgraded to 32 bit versions (like Pinmame)… but even then, you’d be better off just installing the 64 bit version of Pinmame.
+>It’s currently difficult to envision a use case for installing the x86 (32 bit) version of VP today.  64-bit operating systems have been available since Windows XP, and have been the default and standard since Windows 11.  10.8 had a 64-bit edition, and every subcomponent that needed it had 64-bit capabilities.  Especially since those subcomponents are now going to be handled by internal plugins, there’s just no reason to not use the 64-bit version.  The official mainline version isn't even available in x86.  The only boutique situation that might apply is that if you are using the Legacy build and have specific tables that you have a specific reason to run with legacy components which have not yet been upgraded to 32 bit versions (like Pinmame)… but even then, you’d be better off just installing the 64 bit version of Pinmame.
 
 ## Table UI for Everything
 Possibly the biggest culture-shock for veterans moving to 10.9 is that there are virtually no settings that can be changed from the traditional editor interface.  In fact, just launching VPinball normally no longer even takes you to the classic editor window anymore; it instead will take you to a new “mini-frontend” view (more on that later).  You can still access the original editor by launching VP with the `-edit` argument, but it really is just for editing now.
