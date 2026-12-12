@@ -1,4 +1,4 @@
-The ScoreView Plugin is used to display the DMD without the need to modify the Script.
+The Nixie Plugin is used to display the DMD without the need to modify the Script.
 Once these Default Settings are made, you can load the Table. If the Table is loaded, open the Options Menu by tapping the top right Edge.
 
 
