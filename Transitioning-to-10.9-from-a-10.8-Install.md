@@ -174,12 +174,16 @@ If you have it available, map the Velocity Sensor to your Plunger Velocity axis.
 
 ## Full DMD Users vs Nixie
 
-This applies primarily if you are on 3-screen with a FullDMD.  Before configuring your backglasses, DMDs, and PUPs, I advise you immediately disable the plugin called “Nixie” for your initial transition.  This is a brand new system that allows for new ways of layering graphics with DMD displays, for things like adding scratches, cracks, and smudges over the display.   Chances are, if you have built a cab, you already have your own natural dust or subtle scratches over your DMD, and don’t need artificial help.  More importantly, it (as of this writing) just does not coexist nicely with FullDMD B2S and the DMDs rendered there.
+This applies if you are on 3-screen with a FullDMD.  
 
-If you are using a DMD-sized third screen, or don't use FullDMD, then leave it on.
+Nixie is a brand new system that allows for new ways of layering graphics with DMD displays, for things like adding scratches, cracks, and smudges over the display.   Chances are, if you have built a cab, you already have your own natural dust or subtle scratches over your DMD, and don’t need artificial help.  More importantly, it (as of this writing) just does not coexist nicely with FullDMD B2S and the DMDs rendered there.  Before configuring your backglasses, DMDs, and PUPs, you will need to adjust the display priorities on your Scoreview monitor.
+
+Go to your Display Settings, then enter Scoreview Display.  Near the bottom of this page you will find a section for Renderer Priorities, with several entries you can set a number for.  The highest number priority wins.  Adjust the values so that PUP is the highest (say, 5), B2S is next (3), and Nixie is lowest(1).  If you do not do this, your FullDMD screen won't show up on any table that activates Nixie.
+
+If you are using a SlimDMD, you will most likely want Nixie to be the highest priority.
 
 >[!NOTE]
->The more technically correct way of handling this would be to alter the Scoreview display settings to raise the priority of B2S and PUP above Nixie, overwriting it.  Disabling it as presented as a simpler short term solution.  One dev has intimated that Nixie may later have functions unrelated to DMDs, so fixing priority is more future-proof.
+>I previously suggested people in this situation to disable Nixie entirely.  Since then, Nixie has become an ancillary requirement for some of the Spike 2 emulation options.  With future-proofing in mind, it's important to just solve this problem 'the right way' from the beginning.
 
 ## Backglasses and DMDs with B2S Plugin
 
