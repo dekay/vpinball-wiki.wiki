@@ -21,7 +21,7 @@ AltColor provides a means for creating alternate color or multicolor DMD display
 * [PAC](#pac) is an encrypted Version of PAL & VNI. It is *not* open source and therefore not supported by the built-in plugin system used in VPinball. However, there are two workarounds availabe: 
   * decrypt the PAC file and get a PAL & VNI file pair
   * use a third-party PAC plugin (Windows only)
-* Last but not least, there is [Serum](#serum-plugin) and its `.crz` / `cROMc` format. This is the most modern version of Altcolor for which new colorizations are being actively created, and given that the format is open source, *is* natively supported by VPinball's built-in plugin system.
+* Last but not least, there is [Serum](#serum-plugin) and its `cROMc` format. This is the most modern version of Altcolor for which new colorizations are being actively created, and given that the format is open source, *is* natively supported by VPinball's built-in plugin system.
 
 ## PAL
 
@@ -390,7 +390,7 @@ PAC is the fourth type of Altcolor. As discussed [in the Introduction](#Introduc
 
 Please refer to [this section of the File Layout page](File-Layout#the-serum-DMD-Colorization-subdirectory) on how to organize your files for the Serum Plugin. An example of getting the Serum colorization for AC/DC Luci is provided there as well.
 
-There are two Serum file formats you might come across: `.crz` and `.cromc`. The `.crz` formats are the original version and took up a lot of memory and disk space. The new `.cromc` is *much* more efficient. In fact, VPinball will create `.cromc` files for any of the older `.crz` files it finds during runtime.
+There are two Serum file formats you might come across: `.crz` and `.cromc`. The `.crz` formats are the original version and took up a lot of memory and disk space. The new `.cromc` is *much* more efficient. Note that support for the older `.crz` format [was dropped in VPinball 10.9+ in December 2026](https://github.com/vpinball/vpinball/commit/ff6a338bb08bd5b2f34804c7689eddc32c2a6902).
 
 You might come across instances where the regular DMD looks fine but the individual dots are barely distinct on a Serum-colored DMD. This might cause artifacting as well. In the picture below, the regular DMD display is on the left and the equivalent Serum-colored DMD is on the right.
 
