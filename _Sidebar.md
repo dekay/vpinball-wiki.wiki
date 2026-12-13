@@ -35,7 +35,7 @@ Plugins
 * [Addressable LEDs & Matrices](AddressableLED)
 * [DOF - Direct Output Framework](DOF-‐-The-Direct-Output-Framework)
 * [PUP Packs](PUP-Packs)
-* [ScoreView Plugin](ScoreView-Plugin)
+* [Nixie Plugin](Nixie-Plugin)
 
 
 Advanced
