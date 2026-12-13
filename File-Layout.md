@@ -241,7 +241,7 @@ Table Name (Manufacturer Year)/              <= We created a dedicated folder to
 │   └── ...
 ├── serum/                                   <= Serum plugin will look here for colorization files
 │   └── xxx/
-│       └── xxx.crz (or .cromc)
+│       └── xxx.cromc
 ├── Table Name.UltraDMD/                     <= Folder with FlexDMD or UltraDMD content (name is directly defined in the table script)
 │   └── ...
 ├── user/                                    <= VPX stores values saved from script in this folder
@@ -765,7 +765,7 @@ This snippet from the [file layout tree](#tree) shows the Serum file locations e
 Table Name (Manufacturer Year)/
 ├── serum/
     └── xxx/
-        └── xxx.crz (or .cromc)
+        └── xxx.cromc
 ```
 
 Let's work through an example of installing a Serum colorization file for [AC/DC Luci](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/).
