@@ -43,6 +43,9 @@ The online DOF config tool does a great job of generating the various device con
 <a name="cabinetxml"></a>
 ### The cabinet.xml File
 
+> [!IMPORTANT]
+> All of the valid XML parameters for every device supported by DOF [are defined on the DirectOutput website](https://directoutput.github.io/DirectOutput/outputcontrollers_builtin.html)
+
 If you are trying to set up addressable LEDs, this is the output file created by tools like [Cleveland Software Design's Cabinet File Generator](https://pinball-docs.clevelandsoftwaredesign.com/docs/AddressableLED/cabinetGenerator) or [Arnoz Tiny Tools](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/) ([Google Translated version](https://shop.arnoz.com/laboratoire/2022/10/14/arnoz-tiny-tools-dl/)). This file defines things like the connection settings to your microcontroller and the specific details of the LED strings and matrices you have connected to it. There is *a lot* of complexity in this file that the tool thankfully hides from you. **You can call this file whatever you like** (we'll use `cabinet.xml` througout this wiki) but the name **must** match that defined in `GlobalConfig_B2SServer.xml` discussed next. Furthermore...
 
 > [!WARNING]
