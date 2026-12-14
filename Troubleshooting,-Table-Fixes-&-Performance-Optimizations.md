@@ -8,9 +8,11 @@
   - [Some Tables Lock Up a Moment After The Main Playfield is Displayed](#some-tables-lock-up-a-moment-after-the-main-playfield-is-displayed)
   - [Sound Doesn't Work on Some Tables](#sound-doesnt-work-on-some-tables)
   - [A Few Tables Won't Accept Coins](#a-few-tables-wont-accept-coins)
-  - [Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display](some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display)
+  - [Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display](#some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display)
+  - [Ball is Stuttering During Gameplay](#ball-is-stuttering-during-gameplay)
 - [Table Specific Fixes](#table-specific-fixes)
   - [AC/DC Luci Buzzing Audio](#acdc-luci-buzzing-audio)
+  - [Firepower Sounds Replaced by Bells and Chimes](#firepower-sounds-replaced-by-bells-and-chimes)
   - [Theatre of Magic U22 Error](#theatre-of-magic-u22-error)
 - [Performance Optimizations](#performance-optimizations)
   - [AI Optimized Table Scripts](#ai-optimized-table-scripts)
@@ -77,6 +79,12 @@ Table Name (Manufacturer Year)/
 ├── <snip other files>
 ```
 
+## Ball is Stuttering During Gameplay
+
+Are you on Windows and using an Nvidia GPU? Try going in to the Nvidia 3D settings and ensure that `Monitor Technology` is set to `Fixed Refresh` and **not** `Gsync compatible`. The `Vertical sync` setting set to `On` also seems to help but the former setting is the key.
+
+Reference: [this Discord message](https://discord.com/channels/652274650524418078/1076655472846831667/1578741076561363085).
+
 ## Table Specific Fixes
 
 ### AC/DC Luci Buzzing Audio in SSF
@@ -101,6 +109,12 @@ End Sub
 The edited script should keep the identical name to the `.vpx` file with only the extensions different. Save the script in the same directory as the table and VPX will preferentially use this "sidecar script" as discussed [here](File-Layout#the-vbs-sidecar-script). That link also documents how to extract the script for editing in the first place
 
 As user @tjaf [pointed out](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/page/7/?tab=comments#findComment-74691), "it is odd because playing those sounds in the sounds manager, they sound just fine and nothing like the buzz I hear during gameplay."
+
+### Firepower Sounds Replaced by Bells and Chimes
+
+Firepower has two DIP switches for setting up its sound configuration. What you almost certainly want are the awesome "Defender-like" sound effects playing in the background. If you hear bells and chimes instead, enable `Sound - DIP 1` and `Sound - DIP 2` from within the LiveUI via `Table` -> `Table Options`. 
+
+References: [this VPForums post](https://www.vpforums.org/index.php?showtopic=52143) and [this Github issue](https://github.com/vpinball/vpinball/issues/4722).
 
 ### Theatre of Magic U22 Error
 
