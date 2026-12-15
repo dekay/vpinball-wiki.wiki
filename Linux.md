@@ -1,8 +1,5 @@
 <!-- Note to self: Github markdown supports comments -->
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
-> **Help Needed**  
->  
-> Do you run VPinball on Linux?  We’d love to hear your experience and tips!  
 
 ## Table of Contents
 - [Running VPinball Under Wayland](#running-vpinball-under-wayland)
@@ -11,6 +8,7 @@
   - [Setting Up Window Rules and Window Focus in KDE](#setting-up-window-rules-and-window-focus-in-kde)
   - [Setting Up Window Rules and Window Focus in Sway](#setting-up-window-rules-and-window-focus-in-sway)
   - [Setting Up Window Rules and Window Focus in Hyprland](#setting-up-window-rules-and-window-focus-in-hyprland)
+- [Setting Up Frame Pacing](#setting-up-frame-pacing)
 - [Using Pinmame to Set Individual Channel Volumes and Dipswitch Settings](#using-pinmame-to-set-individual-channel-volumes-and-dipswitch-settings)
 - [Troubleshooting](#troubleshooting)
   - [Can't Enable 4K60 on Samsung TVs](#cant-enable-4k60-on-samsung-tvs)
@@ -39,6 +37,9 @@ XWayland essentially offers a bridge between X11 and Wayland. It is an X server 
 Given all this, let's future proof ourselves and develop a couple of solid high-performance solutions: one for KDE and then one for Sway.
 
 ### Setting Up Window Rules and Window Focus in KDE
+
+> [!IMPORTANT]
+> If you are running a three screen cabinet, you probably don't need any of these rules as you use "Borderless Fullscreen" for each of your Playfield, Backglass, and Scoreview screens. If you run a two screen cabinet, you'll end up needing to use "Windowed" for the Scoreview screen and that will necessitate rules like those discussed below. However, you will still need to follow [the "Focus under pointer" instructions](#focusunderpointer).
 
 KDE supports "Window Rules" available within System Settings that allows absolute positioning of any given window across one or more screens. The rules also support KDE's Kwin window manager concept of layers that have the order of priority shown below. Desktop has lowest priority and Overlay the highest. This gives more fine-grained control than another rule for "Keep above / below other windows"
 
@@ -87,9 +88,11 @@ That's it for the Window rules. Note how this approach can be easily scaled to a
 ```
   Score View Starting X = Playfield width + Backglass Width + DMD Width / 2 - Score View Width / 2
 ```
-The last part of this is getting the Window Focus correct. The issue is that VPinFE and VPX Playfield windows pop in and out of existence depending on what's going on. If VPX starts and its Playfield doesn't get focus, VPinball will put the window in a Paused state until it does get focus. The only way to get around this seems to configure KDE to use `Focus under mouse`. KDE warns you against this option as shown below, but no other option reliably works. The downside to this approach is, as noted by the KDE warning, that Alt-Tab won't work. If you really need this capability, you can always switch it to `Focus follows mouse` when you aren't playing pinball and switch it back when you are.
 
-![Focus Under Mouse](img/linux/FocusUnderMouse.jpg)
+<a name="focusunderpointer"></a>
+The last part of this is getting the Window Focus correct. The issue is that VPinFE and VPX Playfield windows pop in and out of existence depending on what's going on. If VPX starts and its Playfield doesn't get focus, VPinball will put the window in a Paused state until it does get focus. The only way to get around this seems to configure KDE to use `Focus under pointer`. KDE warns you against this option as shown below, but no other option reliably works. The downside to this approach is, as noted by the KDE warning, that Alt-Tab won't work. If you really need this capability, you can always switch it to `Focus follows pointer` when you aren't playing pinball and switch it back when you are.
+
+![Focus Under Pointer](img/linux/FocusUnderMouse.jpg)
 
 ### Setting Up Window Rules and Window Focus in Sway
 
@@ -150,6 +153,12 @@ Note the following in the script above
 ### Setting Up Window Rules and Window Focus in Hyprland
 
 [Hyprland](https://hypr.land/) is similar to Sway in that it is a tiling window manager and not a full-fledged desktop environment. [@patsoffice](https://github.com/patsoffice) has come up with a way to run VPinball + VinFE on Hyprland running NixOS(!). [This is the Discord announcement](https://discord.com/channels/652274650524418078/1076655472846831667/1493076814355238962), the Readme [is here](https://github.com/patsoffice/dotfiles/blob/hyprland-experiment/HYPRLAND_README.md), and the `.nix` config [is here](https://github.com/patsoffice/dotfiles/blob/hyprland-experiment/hosts/pinball/home.nix).
+
+## Setting Up Frame Pacing
+
+Frame Pacing is the default frame synchronization scheme used in VPinball 10.9+ but it is going to take some extra configuration work on your part to get it working smoothly under Wayland in Linux.
+
+TODO
 
 ## Using Pinmame to Set Individual Channel Volumes and Dipswitch Settings
 
