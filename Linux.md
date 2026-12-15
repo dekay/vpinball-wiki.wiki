@@ -75,7 +75,7 @@ If everything looks good, fire up VPinball and use `F11` to bring up the FPS cou
 
 ### Frame Pacing Setup under Hyprland
 
-Frame pacing setup is similar under Hyperland is not unlike that in KDE but the environment variables are named differently and they go into your existing `hyprland.conf` file (the [default location for which](https://wiki.hypr.land/0.41.0/configuring/configuring-hyprland/) is `~/.config/hypr/hyprland.conf`). To that file, add the following
+Frame pacing setup under Hyprland is not unlike that in KDE but the environment variables are named differently and they go into your existing `hyprland.conf` file (the [default location for which](https://wiki.hypr.land/0.41.0/configuring/configuring-hyprland/) is `~/.config/hypr/hyprland.conf`). To that file, add the following
 
 ```
 render {
