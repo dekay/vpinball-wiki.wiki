@@ -2,18 +2,89 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 
 ## Table of Contents
+- [Setting Up Frame Pacing (Important!)](#setting-up-frame-pacing-important)
+  - [Frame Pacing Setup under KDE](#frame-pacing-setup-under-kde)
+  - [Frame Pacing Setup under Hyprland](#frame-pacing-setup-under-hyprland)
 - [Running VPinball Under Wayland](#running-vpinball-under-wayland)
   - [The Problem With Wayland](#the-problem-with-wayland)
   - [The Problem With Everything Other Than Wayland](#the-problem-with-everything-other-than-wayland)
   - [Setting Up Window Rules and Window Focus in KDE](#setting-up-window-rules-and-window-focus-in-kde)
   - [Setting Up Window Rules and Window Focus in Sway](#setting-up-window-rules-and-window-focus-in-sway)
   - [Setting Up Window Rules and Window Focus in Hyprland](#setting-up-window-rules-and-window-focus-in-hyprland)
-- [Setting Up Frame Pacing](#setting-up-frame-pacing)
 - [Using Pinmame to Set Individual Channel Volumes and Dipswitch Settings](#using-pinmame-to-set-individual-channel-volumes-and-dipswitch-settings)
 - [Troubleshooting](#troubleshooting)
   - [Can't Enable 4K60 on Samsung TVs](#cant-enable-4k60-on-samsung-tvs)
   - [Can't Enable 4K60 on LG TVs running Batocera](#cant-enable-4k60-on-lg-tvs-running-batocera)
   - [Can't enable 4K120 VRR 10Bit Color on AMD GPUs](#cant-enable-4k120-vrr-10bit-color-on-amd-gpus)
+
+## Setting Up Frame Pacing (Important!)
+
+> [!IMPORTANT]
+> This section applies to you if you want to use Frame Pacing with a non-NVidia GPU on Linux under Wayland. Failing to do this could get VPinball stuck running at half your monitor's refresh rate. If you are running [VPinOS](https://github.com/vpinos/vpinos), it takes care of the stuff in this section for you behind the scenes.
+
+Frame Pacing is the default frame synchronization scheme used in VPinball 10.9+ because of the smooth, tear-free gameplay it provides at high framerates, but it is going to take some extra configuration work on your part to get it working smoothly under Wayland in Linux. [The reasons are complicated](https://github.com/vpinball/vpinball/pull/4730) but the fix isn't difficult. Suffice to say is the issue is rooted in Mesa, the open source graphics library that drives all GPUs in Linux besides Nvidia cards and their proprietary driver. If you want to use Frame Pacing but don't want VPinball running at half your monitor's refresh rate, read on.
+
+The first thing you need to do is hit `F12` to enter VPinball's LiveUI, navigate to `Graphics Settings` and set the following:
+- ensure the `Graphics Backend` is set to `Vulkan` (the default on Linux)
+- select `Display Synchronization` to `Frame Pacing` (again, the default)
+- set `Max. Prerendered Frames` to `2` (you **must** change this value from the default of `1`
+- select `Save Changes` and choose to apply them Globally
+
+![Set Prerendered Frames](img/linux/PrerenderedFrames.jpg)
+
+If you prefer to manually edit your `VPinballX.ini` file, the corresponding entries are:
+- `GfxBackend = Vulkan`
+- `MaxPrerenderedFrames = 2`
+- `SyncMode = 3`
+
+Next you need to configure your window manager. You *must* to this for Frame Pacing to work properly: bumping `MaxPrerenderedFrames` by itself is not enough. We'll show how it is done under KDE and under Hyprland.
+
+### Frame Pacing Setup under KDE
+
+There are a couple environment variables that you'll need to set up that control how KDE's "KWin" Window Manager works with Wayland. 
+
+- First, create a file `~/.config/plasma-workspace/env/kwin_env.sh` with the contents
+
+```
+#!/bin/sh
+# Set some environment variables to allow frame pacing on Linux
+export KWIN_WAYLAND_SUPPORT_COMMIT_TIMING_V1=0
+export KWIN_DRM_NO_DIRECT_SCANOUT=1
+```
+
+- then make it executable 
+
+`chmod +x ~/.config/plasma-workspace/env/kwin_env.sh`
+
+- next log out and back in so the changes take effect.
+
+- finally, check that KWin sees the new environment variables by running the following command in Konsole
+
+`qdbus6 org.kde.KWin /KWin supportInformation | grep -A 3 "Environment"`
+
+which should give
+
+```
+Environment variables
+=====================
+KWIN_DRM_NO_DIRECT_SCANOUT=1
+KWIN_WAYLAND_SUPPORT_COMMIT_TIMING_V1=0
+```
+
+If everything looks good, fire up VPinball and use `F11` to bring up the FPS counter in game. You should have smooth, tear-free gameplay at the refresh rate of your monitor assuming your CPU and GPU are up to the task. Hit `F11` a couple more times to close the FPS counter.
+
+### Frame Pacing Setup under Hyprland
+
+Frame pacing setup is similar under Hyperland is not unlike that in KDE but the environment variables are named differently and they go into your existing `hyprland.conf` file (the [default location for which](https://wiki.hypr.land/0.41.0/configuring/configuring-hyprland/) is `~/.config/hypr/hyprland.conf`). To that file, add the following
+
+```
+render {
+    direct_scanout = false
+    commit_timing_enabled = false
+}
+```
+
+After saving the file, log out and back in again for the changes to take effect. Then fire up VPinball and verify everything works as expected as in the previous section.
 
 ## Running VPinball Under Wayland
 
@@ -153,12 +224,6 @@ Note the following in the script above
 ### Setting Up Window Rules and Window Focus in Hyprland
 
 [Hyprland](https://hypr.land/) is similar to Sway in that it is a tiling window manager and not a full-fledged desktop environment. [@patsoffice](https://github.com/patsoffice) has come up with a way to run VPinball + VinFE on Hyprland running NixOS(!). [This is the Discord announcement](https://discord.com/channels/652274650524418078/1076655472846831667/1493076814355238962), the Readme [is here](https://github.com/patsoffice/dotfiles/blob/hyprland-experiment/HYPRLAND_README.md), and the `.nix` config [is here](https://github.com/patsoffice/dotfiles/blob/hyprland-experiment/hosts/pinball/home.nix).
-
-## Setting Up Frame Pacing
-
-Frame Pacing is the default frame synchronization scheme used in VPinball 10.9+ but it is going to take some extra configuration work on your part to get it working smoothly under Wayland in Linux.
-
-TODO
 
 ## Using Pinmame to Set Individual Channel Volumes and Dipswitch Settings
 
