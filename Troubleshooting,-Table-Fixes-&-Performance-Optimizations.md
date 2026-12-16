@@ -38,7 +38,7 @@ The usual PC troubleshooting steps also apply: reboot your PC in case a new upda
 These are the recommended settings for a number of different setups. Use this as a starting point for getting the most out of VPinball. 
 
 > [!TIP]
-> Don't be afraid to experiment with different settings, especially when it comes to your choice of backend on Windows.
+> Setting the `Playfield Display Settings` -> `Display Mode` to `Borderless Fullscreen` (the default) has less latency than setting it to `Windowed`. @Dioskilos [mentioned on Discord](https://discord.com/channels/652274650524418078/701756448887144499/1582874394085163030) that their real world measurements showed substantial reductions in flipper latency when set up this way in their cabinet.
 
 | Platform / GPU | Backend | Synchronization | Max. Prerendered Frames | Notes |
 |---|---|---|---|---|
@@ -49,6 +49,9 @@ These are the recommended settings for a number of different setups. Use this as
 | Linux, NVIDIA (proprietary driver) | Default (Vulkan) | Frame Pacing | 1 | |
 | Linux, **AMD / Intel (Mesa)**, Wayland | Default (Vulkan) | Frame Pacing | **2** | [**Read this**](Linux#setting-up-frame-pacing-important) for additional setup required for smooth play; on older builds use Vertical Sync instead |
 | macOS | Metal (default) | Frame Pacing | 1 | current builds only make the playfield wait for its screen; tested at 120 fps with two 60 Hz screens |
+
+> [!TIP]
+> Don't be afraid to experiment with different settings, especially when it comes to your choice of backend on Windows.
 
 <a name="nvidiasettings"></a>
 Are you on Windows and using an Nvidia GPU? Try going in to the Nvidia 3D settings and ensure that `Monitor Technology` is set to `Fixed Refresh` and **not** `Gsync compatible`. The `Vertical sync` setting set to `On` also seems to help but the former setting is the key. ([ Discord reference](https://discord.com/channels/652274650524418078/1076655472846831667/1578741076561363085).
