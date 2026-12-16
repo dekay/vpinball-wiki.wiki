@@ -3,13 +3,13 @@
 
 ## Table of Contents
 - [Troubleshooting](#Troubleshooting)
+  - [Ball Stutter or Low FPS Issues](#ball-stutter-or-low-fps-issues)
 - [General Fixes](#general-fixes)
   - [Some Tables Lock Up After The Main Playfield is Displayed](#some-tables-lock-up-after-the-main-playfield-is-displayed)
   - [Some Tables Lock Up a Moment After The Main Playfield is Displayed](#some-tables-lock-up-a-moment-after-the-main-playfield-is-displayed)
   - [Sound Doesn't Work on Some Tables](#sound-doesnt-work-on-some-tables)
   - [A Few Tables Won't Accept Coins](#a-few-tables-wont-accept-coins)
   - [Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display](#some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display)
-  - [Ball is Stuttering During Gameplay](#ball-is-stuttering-during-gameplay)
 - [Table Specific Fixes](#table-specific-fixes)
   - [AC/DC Luci Buzzing Audio](#acdc-luci-buzzing-audio)
   - [Firepower Sounds Replaced by Bells and Chimes](#firepower-sounds-replaced-by-bells-and-chimes)
@@ -28,6 +28,30 @@ The `vpinball.log` file is your best friend when it comes to general troubleshoo
 If you are having a strange problem that nobody else seems to have and you just can't figure it out, try deleting your `VPinballX.ini` file [located here](File-Layout#vpinballs-structure) after making a backup. A missing, stale, or bad value can creep into this file now and then, causing weird behavior.
 
 The usual PC troubleshooting steps also apply: reboot your PC in case a new update is causing problems, check that you've excluded your VPinball-related directories in your antivirus scanner, etc.
+
+## Ball Stutter or Low FPS Issues
+
+### Recommended Settings
+
+These are the recommended settings for a number of different setups. Use this as a starting point for getting the most out of VPinball. 
+
+> [!TIP]
+> Don't be afraid to experiment with different settings, especially when it comes to your choice of backend on Windows.
+
+| Platform / GPU | Backend | Synchronization | Max. Prerendered Frames | Notes |
+|---|---|---|---|---|
+| Windows 11, NVIDIA, single screen | Default (Direct3D 12) | Frame Pacing | 1 | |
+| Windows, NVIDIA, **multi-screen with G-Sync or G-SYNC Compatible (FreeSync monitor)** | **Direct3D 11** or **Vulkan** | Frame Pacing | 1 | D3D12 + G-Sync + a backglass/DMD on another screen can drop to ~60 fps (see below) |
+| Windows 11, AMD / Intel | Default | Frame Pacing | 1 | not specifically tested |
+| Windows 10, multi-screen with different refresh rates | any | Frame Pacing | 1 | may be capped at the slower screen's rate, see below |
+| Linux, NVIDIA (proprietary driver) | Default (Vulkan) | Frame Pacing | 1 | tested on VPinOS (Hyprland commit timing off, the VPinOS default): 120 fps on 3 screens |
+| Linux, **AMD / Intel (Mesa)**, Wayland | Default (Vulkan) | Frame Pacing | **2** | needs a VPX build from Dec 2026 or later; on older builds use Vertical Sync |
+| macOS | Metal (default) | Frame Pacing | 1 | current builds only make the playfield wait for its screen; tested at 120 fps with two 60 Hz screens |
+
+
+Are you on Windows and using an Nvidia GPU? Try going in to the Nvidia 3D settings and ensure that `Monitor Technology` is set to `Fixed Refresh` and **not** `Gsync compatible`. The `Vertical sync` setting set to `On` also seems to help but the former setting is the key.
+
+Reference: [this Discord message](https://discord.com/channels/652274650524418078/1076655472846831667/1578741076561363085).
 
 ## General Fixes
 
@@ -78,12 +102,6 @@ Table Name (Manufacturer Year)/
 │       └── <snip other fonts>
 ├── <snip other files>
 ```
-
-## Ball is Stuttering During Gameplay
-
-Are you on Windows and using an Nvidia GPU? Try going in to the Nvidia 3D settings and ensure that `Monitor Technology` is set to `Fixed Refresh` and **not** `Gsync compatible`. The `Vertical sync` setting set to `On` also seems to help but the former setting is the key.
-
-Reference: [this Discord message](https://discord.com/channels/652274650524418078/1076655472846831667/1578741076561363085).
 
 ## Table Specific Fixes
 
