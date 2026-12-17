@@ -54,6 +54,8 @@ These are the recommended settings for a number of different setups. Use this as
 | Linux, **AMD / Intel / NVK (Mesa)**, Wayland | Default (Vulkan) | Frame Pacing | **2** | [**Read this**](Linux#setting-up-frame-pacing-important) |
 | macOS | Metal (default) | Frame Pacing | 1 | Some people have issues with playfields locked to 60 fps with multiple screens. Issue under investigation |
 
+**Note**: At time of writing, VPinball [does not support rendering ancillary windows on a second GPU](https://github.com/vpinball/vpinball/issues/4727)
+
 **Also check your GPU driver settings.** VPX should be in charge of syncing. In the Nvidia app or Nvidia Control Panel, `Vertical Sync` should be `Use the 3D application setting` (the default). If it's forced off, Frame Pacing can't hold the playfield to the refresh rate: one cabinet went to 350 fps on a 120 Hz screen.
 
 > [!TIP]
