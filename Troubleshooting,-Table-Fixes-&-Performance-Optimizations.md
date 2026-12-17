@@ -11,7 +11,7 @@
   - [A Few Tables Won't Accept Coins](#a-few-tables-wont-accept-coins)
   - [Some Tables Have Missing or Incorrect Fonts for the PUP / DMD Display](#some-tables-have-missing-or-incorrect-fonts-for-the-pup--dmd-display)
 - [Table Specific Fixes](#table-specific-fixes)
-  - [AC/DC Luci Buzzing Audio](#acdc-luci-buzzing-audio)
+  - [AC/DC Luci Various Issues Audio](#acdc-luci-various-issues)
   - [Firepower Sounds Replaced by Bells and Chimes](#firepower-sounds-replaced-by-bells-and-chimes)
   - [Theatre of Magic U22 Error](#theatre-of-magic-u22-error)
 - [Performance Optimizations](#performance-optimizations)
@@ -118,7 +118,10 @@ Table Name (Manufacturer Year)/
 
 ## Table Specific Fixes
 
-### AC/DC Luci Buzzing Audio in SSF
+### AC/DC Luci Various Issues
+
+> [!Important]
+> [Version 1.3 of this table has been released](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod) that should fix all known issues that were present in Version 1.1.3. The information below will be kept around until these fixes have been verified.
 
 There is a strange buzzing sound on this table when using SSF that @yacuthulluzan on [the VPUniverse Forums](https://vpuniverse.com/files/file/12471-acdc-luci-stern-2013-vpw-mod/page/7/?tab=comments#findComment-74597) tracked down to the `Relay_Flash_Off.wav` and `Relay_Flash_On.wav` audio samples. 
 
