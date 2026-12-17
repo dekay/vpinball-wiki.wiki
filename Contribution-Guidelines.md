@@ -5,7 +5,7 @@ We welcome your help to improve this wiki. Whether you are fixing typos, expandi
 Let's address the elephant in the room.
 
 > [!IMPORTANT]
-> AI written contributions are not allowed on this wiki. 
+> AI written contributions are strongly discouraged on this wiki. 
 
 There are many reasons for this:
 - they don't have much understanding of the issues people run into in the real world when using VPinball, nevermind the appropriate solutions
