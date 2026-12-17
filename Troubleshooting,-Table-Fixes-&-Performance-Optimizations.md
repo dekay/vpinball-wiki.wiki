@@ -33,6 +33,9 @@ The usual PC troubleshooting steps also apply: reboot your PC in case a new upda
 
 ## Ball Stutter or Low FPS Issues
 
+> [!IMPORTANT]
+> This page is still a work in progress. A more detailed writeup is provided in [this gist by jsm174](https://gist.github.com/jsm174/5604368e884becd1c89875baefd1cef0)
+
 ### Recommended Settings
 
 These are the recommended settings for a number of different setups. Use this as a starting point for getting the most out of VPinball. 
@@ -43,17 +46,22 @@ These are the recommended settings for a number of different setups. Use this as
 | Platform / GPU | Backend | Synchronization | Max. Prerendered Frames | Notes |
 |---|---|---|---|---|
 | Windows 11, NVIDIA, single screen | Default (Direct3D 12) | Frame Pacing | 1 | |
-| Windows, NVIDIA, **multi-screen with G-Sync or G-SYNC Compatible (FreeSync monitor)** | **Direct3D 11** or **Vulkan** | Frame Pacing | 1 | D3D12 + G-Sync + a backglass/DMD on another screen can drop to ~60 FPS. [See below](#nvidiasettings) |
-| Windows 11, AMD / Intel | Default | Frame Pacing | 1 | not specifically tested |
+| Windows, NVIDIA, **several screens with G-Sync or G-SYNC Compatible** | **Direct3D 11** or **Vulkan** | Frame Pacing | 1 | Direct3D 12 can drop to ~60 fps in this setup. See below](#nvidiasettings)|
+| Windows 11, AMD / Intel | Default | Frame Pacing | 1 | |
 | Windows 10, multi-screen with different refresh rates | any | Frame Pacing | 1 | may be capped at the slower screen's rate, see below |
 | Linux, NVIDIA (proprietary driver) | Default (Vulkan) | Frame Pacing | 1 | |
 | Linux, **AMD / Intel (Mesa)**, Wayland | Default (Vulkan) | Frame Pacing | **2** | [**Read this**](Linux#setting-up-frame-pacing-important) for additional setup required for smooth play; on older builds use Vertical Sync instead |
-| macOS | Metal (default) | Frame Pacing | 1 | current builds only make the playfield wait for its screen; tested at 120 fps with two 60 Hz screens |
+| Linux, **AMD / Intel / NVK (Mesa)**, Wayland | Default (Vulkan) | Frame Pacing | **2** | [**Read this**](Linux#setting-up-frame-pacing-important) |
+| macOS | Metal (default) | Frame Pacing | 1 | Some people have issues with playfields locked to 60 fps with multiple screens. Issue under investigation |
+
+**Also check your GPU driver settings.** VPX should be in charge of syncing. In the Nvidia app or Nvidia Control Panel, `Vertical Sync` should be `Use the 3D application setting` (the default). If it's forced off, Frame Pacing can't hold the playfield to the refresh rate: one cabinet went to 350 fps on a 120 Hz screen.
 
 > [!TIP]
 > Don't be afraid to experiment with different settings, especially when it comes to your choice of backend on Windows.
 
 <a name="nvidiasettings"></a>
+
+
 Are you on Windows and using an Nvidia GPU? Try going in to the Nvidia 3D settings and ensure that `Monitor Technology` is set to `Fixed Refresh` and **not** `Gsync compatible`. The `Vertical sync` setting set to `On` also seems to help but the former setting is the key. ([ Discord reference](https://discord.com/channels/652274650524418078/1076655472846831667/1578741076561363085).
 
 TODO FINISH
