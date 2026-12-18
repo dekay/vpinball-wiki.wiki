@@ -1,42 +1,45 @@
 ### Ball Stutter or Low FPS Issues
 
-VPinball supports a vast array of different hardware and software setups: cabinet vs desktop vs mobile, Windows vs Linux vs Mac, one screen vs two vs three, Direct3D 11 / 12 / vs Vulkan vs Metal, Gsync vs Freesync vs fixed rate monitors in different combinations, etc etc etc. Given that, you'll want to pick the display settings that will give you the highest framerate and the lowest lag possible for your setup. The key knobs that you have available to tweak are:
+#### Available Settings
+
+VPinball supports a vast array of different hardware and software setups: cabinet vs desktop vs mobile, Windows vs Linux vs Mac, one screen vs two vs three, Direct3D 11 / 12 / vs Vulkan vs Metal, Gsync vs Freesync vs fixed rate monitors in different combinations, etc etc etc. Given that, you'll want to pick the display settings that will give you the highest framerate and the lowest lag possible for your setup. 
+
+The key knobs that you have available to tweak are:
 
 | Setting | ini key | Values | Default |
-|---|---|---|---|
-| Synchronization | `SyncMode` | `0` - No Sync<br>`1` - Vertical Sync<br>`2` - Adaptive Sync<br>`3` - Frame Pacing | `3` - Frame Pacing |
+|:---|:---|:---|:---|
+| Display Synchronization | `SyncMode` | `0` - No Sync<br>`1` - Vertical Sync<br>`2` - Adaptive Sync<br>`3` - Frame Pacing | `3` - Frame Pacing |
 | Max. Prerendered Frames | `MaxPrerenderedFrames` | `1`, `2`, or `3` | `1` |
 | Graphics Backend | `GfxBackend` | `Default`<br>`Direct3D11`<br>`Direct3D12`<br>`Vulkan`<br>`OpenGL` (Windows)<br>`Metal` (macOS) | `Default`, which is:<br>- `Direct3D11` on Windows<br>- `Vulkan` on Linux<br>- `Metal` on macOS |
-| Limit Framerate | `MaxFramerate` | -1 = the display's refresh rate | -1 |
+| Limit Framerate | `MaxFramerate` | `-1` = the display's refresh rate | `-1` |
 
 All of these are in the in-game Video options, or under `[Player]` in the `VPinballX.ini` file
 
-**Display Synchronization**
+##### Display Synchronization
 
-The two synchronization modes of choice are `Frame Pacing` and `Vertical Sync`. The plusses and minuses are:
-
-| | Frame Pacing (3) | Vertical Sync (1) |
-|---|---|---|
-| What it does | VPX times each frame itself, so frames reach the screen with as little delay as possible | the driver holds each frame until the next refresh |
-| Input latency | lowest | higher (typically one or more extra frames) |
-| Smoothness | smooth if the PC keeps up; stutters if it can't | very stable |
-| Use when | your PC holds the display's refresh rate | Frame Pacing stutters or drops to half rate and nothing below fixes it |
+The two synchronization modes of choice are `Frame Pacing` and `Vertical Sync`. `Frame Pacing` lets VPX manage the synchronization of frames to the display to minimize input latency and maximimize smoothness. `Vertical Sync` holds each frame until the next refresh, giving a solid framerate but adding a bit of input latency. 
 
 The VPinball devs recommend `Frame Pacing` on all platforms. However, if you have an older or weaker system that is not up to the task of getting smooth gameplay with `Frame Pacing`, use `Vertical Sync` instead. 
 
-**Max. Prerendered Frames**
+##### Max. Prerendered Frames
 
-Max. Prerendered Frames is how many finished frames may wait in line before being shown.
+Max. Prerendered Frames is how many finished frames can wait in line before being shown.
 
 - `1` - provides the lowest latency. Use this if you are running Windows, macOS, or the proprietary NVidia / AMD drivers on Linux.
 - `2` - one frame of buffer. It costs up to one refresh of latency (8.3 ms at 120 Hz) but gives the CPU and GPU some slack. You **must* use this on Linux if you are using `Frame Pacing` on Linux with the open source Mesa graphics stack under Wayland (almost everyone with an AMD or Intel GPU). More on this below.
 - `3` - adds yet another buffer and is rarely useful
 
+##### Graphics Backend
+
+VPinball is a cross-platform application. At time of writing it displays all backends on all platforms, even when they might not be useable on that platform (e.g. Metal on Windows). If you are going to use something other than `Default`, choose wiseley. `Metal` on macOS and `Vulkan` on Linux are pretty much no-brainers. Windows users should feel free to experiment between `Direct3D11`, `Direct3D12`, and `Vulkan` to determine the best performance setting for their configuration, as this seems to vary from one system to another.
+
+##### Limit Framerate
+
+`Limit Framerate` does not seem to get a lot of use. Perhaps it might be useful on low end hardware? The data isn't in yet but feel free to experiment if nothing else works for you.
+
+#### Recommended Settings
+
 These are the recommended settings for a number of different setups. Use this as a starting point for getting the most out of VPinball. 
-
-**Additional Performance Tips**
--  Setting the `Playfield Display Settings` -> `Display Mode` to `Borderless Fullscreen` (the default) has less latency than setting it to `Windowed`. @Dioskilos [mentioned on Discord](https://discord.com/channels/652274650524418078/701756448887144499/1582874394085163030) that their real world measurements showed substantial reductions in flipper latency when set up this way in their cabinet.
-
 
 | Platform / GPU | Backend | Synchronization | Max. Prerendered Frames | Notes |
 |---|---|---|---|---|
@@ -47,6 +50,8 @@ These are the recommended settings for a number of different setups. Use this as
 | Linux, NVIDIA (proprietary driver) | Default (Vulkan) | Frame Pacing | 1 | |
 | Linux, **AMD / Intel / NVK (Mesa)**, Wayland | Default (Vulkan) | Frame Pacing | **2** | [**Read this**](Linux#setting-up-frame-pacing-important) for additional setup required for achieving full framerates |
 | macOS | Metal (default) | Frame Pacing | 1 | Some people have issues with playfields locked to 60 fps with multiple screens. Issue under investigation |
+
+Setting the `Playfield Display Settings` -> `Display Mode` to `Borderless Fullscreen` (the default) has less latency than setting it to `Windowed`. @Dioskilos [mentioned on Discord](https://discord.com/channels/652274650524418078/701756448887144499/1582874394085163030) that their real world measurements showed substantial reductions in flipper latency when set up this way in their cabinet.
 
 **Note**: At time of writing, VPinball [does not support rendering ancillary windows on a second GPU](https://github.com/vpinball/vpinball/issues/4727)
 
