@@ -12,6 +12,7 @@ The key knobs that you have available to tweak are:
 | Max. Prerendered Frames | `MaxPrerenderedFrames` | `1`, `2`, or `3` | `1` |
 | Graphics Backend | `GfxBackend` | `Default`<br>`Direct3D11`<br>`Direct3D12`<br>`Vulkan`<br>`OpenGL` (Windows)<br>`Metal` (macOS) | `Default`, which is:<br>- `Direct3D11` on Windows<br>- `Vulkan` on Linux<br>- `Metal` on macOS |
 | Limit Framerate | `MaxFramerate` | `-1` = the display's refresh rate | `-1` |
+| Playfield Display<br>Mode | `PlayfieldFullScreen` | `0` = `Windowed`<br>`1` = `Borderless Fullscreen` | `1` - Borderless Fullscreen |
 
 All of these are in the in-game Video options, or under `[Player]` in the `VPinballX.ini` file
 
@@ -37,21 +38,25 @@ VPinball is a cross-platform application. At time of writing it displays all bac
 
 `Limit Framerate` does not seem to get a lot of use. Perhaps it might be useful on low end hardware? The data isn't in yet but feel free to experiment if nothing else works for you.
 
+##### Playfield Display Mode
+
+The `Borderless Fullscreen` Playfield Display fills the entire screen with VPinball goodness. Selecting `Windowed` will (after a restart) allow you to set the playfield size as if it were just another window on the screen.
+
+The VPinball devs recommend `Borderless Fullscreen` on all platforms (`Playfield Display Settings` -> `Display Mode` -> `Borderless Fullscreen`). This mode may also have less latency than setting it to `Windowed`. @Dioskilos [mentioned on Discord](https://discord.com/channels/652274650524418078/701756448887144499/1582874394085163030) that their real world measurements showed substantial reductions in flipper latency when set up this way in their cabinet. This might be because `Borderless Fullscreen` helps ensure "game mode" type functionality where the compositor can push frames at the highest possible rate.
+
 #### Recommended Settings
 
 These are the recommended settings for a number of different setups. Use this as a starting point for getting the most out of VPinball. 
 
-| Platform / GPU | Backend | Synchronization | Max. Prerendered Frames | Notes |
-|---|---|---|---|---|
-| Windows 11, NVIDIA, single screen | Default (Direct3D 12) | Frame Pacing | 1 | |
-| Windows, NVIDIA, **several screens with G-Sync or G-SYNC Compatible** | **Direct3D 11** or **Vulkan** | Frame Pacing | 1 | Direct3D 12 can drop to ~60 fps in this setup. See below](#nvidiasettings)|
-| Windows 11, AMD / Intel | Default | Frame Pacing | 1 | |
-| Windows 10, multi-screen with different refresh rates | any | Frame Pacing | 1 | may be capped at the slower screen's rate, see below |
-| Linux, NVIDIA (proprietary driver) | Default (Vulkan) | Frame Pacing | 1 | |
-| Linux, **AMD / Intel / NVK (Mesa)**, Wayland | Default (Vulkan) | Frame Pacing | **2** | [**Read this**](Linux#setting-up-frame-pacing-important) for additional setup required for achieving full framerates |
-| macOS | Metal (default) | Frame Pacing | 1 | Some people have issues with playfields locked to 60 fps with multiple screens. Issue under investigation |
-
-Setting the `Playfield Display Settings` -> `Display Mode` to `Borderless Fullscreen` (the default) has less latency than setting it to `Windowed`. @Dioskilos [mentioned on Discord](https://discord.com/channels/652274650524418078/701756448887144499/1582874394085163030) that their real world measurements showed substantial reductions in flipper latency when set up this way in their cabinet.
+| Platform / GPU | Backend | Synchronization | Max. Prerendered Frames | Playfield<br>Display Mode | Notes |
+|:---|:---|:---|:---|:---|:---|
+| Windows 11, NVIDIA, single screen | Default (Direct3D 12) | Frame Pacing | 1 | Borderless<br>Fullscreen | |
+| Windows, NVIDIA, **several screens with G-Sync or G-SYNC Compatible** | **Direct3D 11** or **Vulkan** | Frame Pacing | 1 | Borderless<br>Fullscreen | Direct3D 12 can drop to ~60 fps in this setup. See below](#nvidiasettings)|
+| Windows 11, AMD / Intel | Default | Frame Pacing | 1 | Borderless<br>Fullscreen | |
+| Windows 10, multi-screen with different refresh rates | any | Frame Pacing | 1 | Borderless<br>Fullscreen | may be capped at the slower screen's rate, see below |
+| Linux, NVIDIA (proprietary driver) | Default (Vulkan) | Frame Pacing | 1 | Borderless<br>Fullscreen | |
+| Linux, **AMD / Intel / NVK (Mesa)**, Wayland | Default (Vulkan) | Frame Pacing | **2** | Borderless<br>Fullscreen | [**Read this**](Linux#setting-up-frame-pacing-important) for additional setup required for achieving full framerates |
+| macOS | Metal (default) | Frame Pacing | 1 | Borderless<br>Fullscreen | Some people have issues with playfields locked to 60 fps with multiple screens. Issue under investigation |
 
 **Note**: At time of writing, VPinball [does not support rendering ancillary windows on a second GPU](https://github.com/vpinball/vpinball/issues/4727)
 
