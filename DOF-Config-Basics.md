@@ -12,9 +12,21 @@ Other tables use the ROM directly. The ROM will call Lamps (L), Solenoids/Driver
 ## Examples
 On the DOF Config website you can go to the configurations section and see what the configuration is for any given table (with a created profile). Here is AC/DC Limited Edition.
 
-<img width="597" height="144" alt="Table Dropdown with AC/DC Selected" src="https://github.com/user-attachments/assets/ae9f3fe8-5530-473c-9859-5d0b3b5de961" />
+<img width="600" height="144" alt="Table Dropdown with AC/DC Selected" src="https://github.com/user-attachments/assets/ae9f3fe8-5530-473c-9859-5d0b3b5de961" />
 
-<img width="1202" height="708" alt="AC/DC Details" src="https://github.com/user-attachments/assets/842d337b-50cb-4b8b-aaf9-ce0a1f532b34" />
+
+At the top of the profile you can see what ROMs use this profile.
+
+<img width="445" height="89" alt="Screenshot 2026-12-20 at 11 04 31 PM" src="https://github.com/user-attachments/assets/133154ef-b22d-4d4f-8052-91b7b495fae8" />
+
+Here is part of the profile.
+
+The left is pretty self explanatory and maps to the toys listed on your device profile. 
+
+<img width="601" height="354" alt="AC/DC Details" src="https://github.com/user-attachments/assets/842d337b-50cb-4b8b-aaf9-ce0a1f532b34" />
+
+
+
 
 
 
