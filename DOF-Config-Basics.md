@@ -59,7 +59,7 @@ Here’s a breakdown with a little help from Gemini:
 **`W34|W35 @t@`** — This is triggered whenever switches 34 or 35 (L. Ramp Standup L&R)  are activated by the ROM for the value of **`@t@`**. **`@t@`** is a variable for targets to indicate how long the and at what power the solenoid should activate. 
 
 **`W50|W51|W52 @t@`** — This is triggered whenever switches 50, 51, or 52  (LOWER P.F.
-S/U TARGETs) are activated by the ROM for the value of **`@t@`**. **`@t@`** is a variable for targets to indicate how long the and at what power the solenoid should activate. 
+S/U TARGETs) are activated by the ROM for the value of **`@t@`**. **`@t@`** is a variable for targets to indicate how long the and at what power the solenoid should activate. The variables can be found in the _Variables_ section under _Cabinet_ in the DOF Config tool. They are also part of the .ini file.
 
 Using | avoids repeating **`@dt@`** or **`@t@`** (or a color/duration/intensity) on every individual switch when they should behave the exact same way.
 
