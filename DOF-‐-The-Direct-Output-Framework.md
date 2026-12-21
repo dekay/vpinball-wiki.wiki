@@ -36,6 +36,8 @@ The DOF Config Tool will only generate those `ini` files for the hardware that y
 
 But what happens if you have multiples of a given Device? The DOF Config Tool has you covered. Note in the table above that there are gaps in the numbering between the different hardware devices. The DOF Config Tool will increment the base number for each additional board you have. For example, let's say you have a lot of LED's and have three Wemos D1 Mini's to control them. The Wemos is considered a `ws2811` device as noted in the table above, so the filename corresponding to the first D1 will have the name `directoutputconfig30.ini`. The DOF config tool then increments filenames by `1`, so `directoutputconfig31.ini` will represent the second D1 mini and `directoutputconfig32.ini` the third. Only the Ultimarc PAC Drive seems to be limited to one unit per cab.
 
+
+[DOF Config Basics](https://github.com/dekay/vpinball-wiki/wiki/DOF-Config-Basics)
 ## Manually Created Configuration Files
 
 The online DOF config tool does a great job of generating the various device configuration `ini` files that you'll need for your hardware, but there are two that you'll need to generate on your own
