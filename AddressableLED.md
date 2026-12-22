@@ -372,6 +372,13 @@ The HD effects created by the [Virtual Pinball Custom LED Effects (VPCLE)](https
 <img src="img/dof/MXEffectsLink.jpg">
 </p>
 
+The `mx.rar` file has around 80 other `.rar` files in it, one for each of the supported tables. It *isn't* just enough to extract those 80 `.rar` files into your `directoutputconfig` directory. You need to then in turn extract *every one* of the tables you want HD LED effects for into your `directoutputconf` directory. If you want to extract every `.rar` file and be done with it, you'll end up with hundreds of files in `directoutputconfig`, most of them being `.gif`, `.png`, or `.json`. Those 80 `.rar` files will expand out to around 180 extracted files, all sitting in your `directoutputconfig` directory. At least you can delete the `.rar.` files once you're done to save some clutter and some disk space.
+
+**Example**: `mx.rar` contains the file `Big Bang Bar.rar` that in turn has the files `bbb108.gif`, `bbb109.gif`, and `bbb109.json` in it. When you're done, you'd expect to see those three files in your `directoutputconfig` directory.
+
+> [!TIP]
+> If the HD LED effects aren't working for you, check near the end of the `DirectOutput.log` file for clues.
+
 The DOF Config Tool now supports automatically updating all supported tables to HD effects at the click of the button in the image shown below. There is also a filter in the DOF Config tool that lets you show only those tables that have HD effects. This is a real time saver, but note that **you'll still need to download the `mx.rar` file linked above if you use this feature**. The archive includes all of the `.png` and `.gif` files that represent the HD effects that you'll need to save to your PC. The "Apply MX Configuration to All Tables" only copies over the text strings that detail how the HD effects are applied.
 
 <p align="center">
@@ -410,8 +417,6 @@ By looking at the files in the `mx.rar` archive, you can get an idea of the appr
 
 ```
 You'll notice that they update the standard density "MX" effects rather than populate the "HD" effects. You'll also see that they deliberately blank out the `PF Back Flashers MX` field: the back flashers tend to interfere with HD DOF effects created by this group.
-
-TODO Write up that the images in `mx.rar` need to be extracted. They go into the directoutput config directory.
 
 <a name="hdmatrixincabxml"></a>
 ### Setting Up HD Matrices in Your `cabinet.xml` File
