@@ -2,9 +2,6 @@
 <!-- Github docs support five callouts: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] -->
 PuP Packs adds media contents to tables. More info on the [product page](https://www.nailbuster.com/wikipinup/doku.php?id=start).
 
-> [!NOTE]
-> PuP Packs do not work at all on the iOS or Android builds of Visual Pinball at this time [as discussed here](Running-On-iOS#troubleshooting). PuP support is only partially implemented in the Standalone versions: some tables are playable but many will have issues. [This gist explains the issues](https://gist.github.com/jsm174/e5aa4ebe70052b5cf2ef49ab40c35dfb).
-
 ## Add PuP Packs to an Existing Table
 
 VPinball will search for PuP Packs in a `pupvideos` directory in the same directory as the `*.vpx` file.
